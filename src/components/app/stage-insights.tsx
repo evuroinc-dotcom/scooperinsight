@@ -1,0 +1,140 @@
+'use client';
+
+import { useState, useEffect } from 'react';
+import { Activity, AlertCircle, CheckCircle, Droplets, Heart, Share2, RefreshCw } from 'lucide-react';
+import { getHealthInsights } from '@/app/actions';
+import type { HealthInsightsOutput } from '@/ai/flows/generate-health-insights';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { Skeleton } from '@/components/ui/skeleton';
+
+type StageInsightsProps = {
+  resetDemo: () => void;
+};
+
+const LoadingState = () => (
+  <div className="text-center py-12 animate-fade-in max-w-lg mx-auto">
+      <div className="w-16 h-16 mx-auto mb-6 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+      <h2 className="text-3xl font-bold text-foreground mb-3 font-headline">Generating Health Report...</h2>
+      <p className="text-lg text-muted-foreground">Our AI is analyzing Max's data to generate personalized insights. This will just take a moment.</p>
+  </div>
+);
+
+const ErrorState = ({ resetDemo, error }: { resetDemo: () => void, error: string | null }) => (
+  <div className="text-center py-12 animate-fade-in max-w-lg mx-auto">
+    <AlertCircle className="w-12 h-12 text-destructive mx-auto mb-4" />
+    <h2 className="text-3xl font-bold text-destructive mb-3 font-headline">Analysis Failed</h2>
+    <p className="text-lg text-muted-foreground mb-8">{error || 'An unexpected error occurred.'}</p>
+    <Button onClick={resetDemo}><RefreshCw className="mr-2" />Start Over</Button>
+  </div>
+);
+
+export default function StageInsights({ resetDemo }: StageInsightsProps) {
+  const [insights, setInsights] = useState<HealthInsightsOutput | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [scanDate, setScanDate] = useState('');
+
+  useEffect(() => {
+    const fetchInsights = async () => {
+      try {
+        setLoading(true);
+        const result = await getHealthInsights();
+        setInsights(result);
+      } catch (e) {
+        setError('Could not load health insights. Please try again.');
+        console.error(e);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    setScanDate(new Date().toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }));
+    fetchInsights();
+  }, []);
+
+  if (loading) return <LoadingState />;
+  if (error || !insights) return <ErrorState resetDemo={resetDemo} error={error} />;
+
+  const isStatusNormal = insights.overallStatus.toLowerCase().includes('normal');
+  const statusIcon = isStatusNormal ? <CheckCircle className="w-10 h-10" /> : <AlertCircle className="w-10 h-10" />;
+  const statusBg = isStatusNormal ? 'from-success to-green-600' : 'from-destructive to-red-600';
+
+  return (
+    <div className="max-w-4xl mx-auto animate-fade-in">
+      <div className="text-center mb-8">
+        <Badge variant="secondary" className="bg-success/10 text-success mb-4">Analysis Complete</Badge>
+        <h2 className="text-3xl font-bold text-foreground mb-3 font-headline">Health Insights for Max</h2>
+        <p className="text-lg text-muted-foreground">{scanDate}</p>
+      </div>
+
+      <div className={`bg-gradient-to-r ${statusBg} rounded-2xl shadow-lg p-6 mb-6 text-primary-foreground`}>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-4">
+            <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center">{statusIcon}</div>
+            <div>
+              <h3 className="text-2xl font-bold">{insights.overallStatus}</h3>
+              <p className="opacity-80">No immediate health concerns detected.</p>
+            </div>
+          </div>
+          <div className="text-right">
+            <p className="text-4xl font-bold">{insights.healthScore}</p>
+            <p className="text-sm opacity-80">Health Score</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <Card>
+          <CardContent className="p-5">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-2">
+                <Droplets className="w-5 h-5 text-primary" />
+                <h4 className="font-semibold text-foreground">Moisture Level</h4>
+              </div>
+              <Badge variant="outline" className="border-green-300 text-success-foreground bg-success">{insights.moistureStatus.split(' ')[0]}</Badge>
+            </div>
+            <div className="flex items-end space-x-2 mb-2">
+              <p className="text-3xl font-bold text-foreground">72%</p>
+              <p className="text-sm text-muted-foreground mb-1">Target: 65-75%</p>
+            </div>
+            <Progress value={72} className="h-2 [&>div]:bg-primary" />
+            <p className="text-xs text-muted-foreground mt-2">{insights.moistureStatus}</p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-5">
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-2">
+                <Heart className="w-5 h-5 text-accent" />
+                <h4 className="font-semibold text-foreground">Protein Level</h4>
+              </div>
+              <Badge variant="outline" className="border-green-300 text-success-foreground bg-success">{insights.proteinStatus.split(' ')[0]}</Badge>
+            </div>
+            <div className="flex items-end space-x-2 mb-2">
+              <p className="text-3xl font-bold text-foreground">25%</p>
+              <p className="text-sm text-muted-foreground mb-1">Target: 20-30%</p>
+            </div>
+            <Progress value={25} className="h-2 [&>div]:bg-accent" />
+            <p className="text-xs text-muted-foreground mt-2">{insights.proteinStatus}</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Card>
+        <CardContent className="p-5">
+          <h4 className="font-semibold text-foreground mb-2">Additional Insights</h4>
+          <p className="text-sm text-muted-foreground">{insights.additionalInsights}</p>
+        </CardContent>
+      </Card>
+
+      <div className="mt-8 flex justify-center space-x-4">
+        <Button variant="outline" onClick={resetDemo}><RefreshCw className="mr-2" />Restart Demo</Button>
+        <Button><Share2 className="mr-2" />Share with Vet</Button>
+      </div>
+    </div>
+  );
+}
