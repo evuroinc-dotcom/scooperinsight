@@ -1,6 +1,6 @@
 'use client';
 
-import { Heart, Zap, Cloud, TrendingUp, ChevronsUpDown } from 'lucide-react';
+import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -91,7 +91,39 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
   return (
     <div className="text-center py-12 animate-fade-in">
       <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg">
-        <Heart className="w-12 h-12 text-primary-foreground" />
+        <svg
+          width="48"
+          height="48"
+          viewBox="0 0 250 80"
+          className="text-primary-foreground"
+          fill="currentColor"
+        >
+          <text
+            x="10"
+            y="55"
+            fontFamily="serif"
+            fontSize="35"
+            fontWeight="bold"
+            letterSpacing="1"
+          >
+            <tspan>E</tspan>
+            <tspan>V</tspan>
+            <tspan>U</tspan>
+            <tspan>R</tspan>
+            <tspan>O</tspan>
+            <tspan>D</tspan>
+            <tspan>O</tspan>
+            <tspan>G</tspan>
+          </text>
+          <line
+            x1="10"
+            y1="65"
+            x2="240"
+            y2="65"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+        </svg>
       </div>
       <h2 className="text-4xl font-extrabold text-foreground mb-4 font-headline tracking-tight">
         Health Insights in Every Scoop
@@ -112,10 +144,10 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         <Card>
           <CardContent className="p-6 text-center">
             <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3">
-              <Zap className="w-6 h-6 text-primary" />
+              <BatteryFull className="w-6 h-6 text-primary" />
             </div>
-            <h3 className="font-semibold text-foreground mb-1">5 Second Scan</h3>
-            <p className="text-sm text-muted-foreground">Instant analysis</p>
+            <h3 className="font-semibold text-foreground mb-1">All-Day Battery</h3>
+            <p className="text-sm text-muted-foreground">Scan throughout the day</p>
           </CardContent>
         </Card>
         <Card>
@@ -123,8 +155,8 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3">
               <Cloud className="w-6 h-6 text-success" />
             </div>
-            <h3 className="font-semibold text-foreground mb-1">Cloud Sync</h3>
-            <p className="text-sm text-muted-foreground">Auto-backup data</p>
+            <h3 className="font-semibold text-foreground mb-1">Cloud Access</h3>
+            <p className="text-sm text-muted-foreground">Sync data automatically</p>
           </CardContent>
         </Card>
         <Card>
@@ -132,8 +164,8 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3">
               <TrendingUp className="w-6 h-6 text-accent" />
             </div>
-            <h3 className="font-semibold text-foreground mb-1">Vet Dashboard</h3>
-            <p className="text-sm text-muted-foreground">Professional insights</p>
+            <h3 className="font-semibold text-foreground mb-1">Vet Data Import</h3>
+            <p className="text-sm text-muted-foreground">Share insights easily</p>
           </CardContent>
         </Card>
       </div>
