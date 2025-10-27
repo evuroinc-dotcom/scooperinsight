@@ -1,70 +1,46 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Header from '@/components/app/header';
-import StageIntro from '@/components/app/stage-intro';
-import StageScoop from '@/components/app/stage-scoop';
-import StageScan from '@/components/app/stage-scan';
-import StageUpload from '@/components/app/stage-upload';
-import StageAnalysis from '@/components/app/stage-analysis';
-import StageInsights from '@/components/app/stage-insights';
+import { Card, CardContent } from '@/components/ui/card';
+
+function InsureChimePitch() {
+  return (
+    <div className="max-w-2xl mx-auto py-12 animate-fade-in">
+      <Card className="shadow-lg">
+        <CardContent className="p-8 space-y-6">
+          <div className="text-lg font-serif">
+            <p>Mr. President Christiana</p>
+            <p>Happy Birthday to you</p>
+          </div>
+          <p className="font-serif text-lg leading-relaxed">
+            You've built a fortress of trust in traditional auto insurance. But the market is evolving—and InsureChime is the bridge between legacy protection and fintech-powered reward.
+          </p>
+          <p className="font-serif text-lg leading-relaxed">
+            This isn't disruption. It's evolution—with your brand still front and center.
+          </p>
+          <p className="font-serif text-lg leading-relaxed">
+            By offering InsureChime, you're not just modernizing— you're aligning with the same mega-forces BlackRock calls "the future of finance".
+          </p>
+          <p className="font-serif text-lg leading-relaxed">
+            You've earned trust. We've built the tech. Let's combine forces and give your policyholders a reason to stay, engage, and refer.
+          </p>
+          <p className="font-serif text-xl font-bold">
+            Sell InsureChime. Elevate your legacy.
+          </p>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
 
 export default function ScooperleashDemoPage() {
-  const [stage, setStage] = useState(0);
-
-  const stages = ['intro', 'scoop', 'scan', 'upload', 'analysis', 'insights'];
-
-  const nextStage = () => {
-    if (stage < stages.length - 1) {
-      setStage((prevStage) => prevStage + 1);
-    } else {
-      setStage(0);
-    }
-  };
-
-  const resetDemo = () => {
-    setStage(0);
-  }
-
-  // Auto-advance for simulation stages
-  useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (stage === 2) { // Scan stage
-      timer = setTimeout(() => nextStage(), 3000);
-    }
-    if (stage === 3) { // Upload stage
-      timer = setTimeout(() => nextStage(), 2500);
-    }
-    if (stage === 4) { // Analysis stage
-      timer = setTimeout(() => nextStage(), 3000);
-    }
-    return () => clearTimeout(timer);
-  }, [stage]);
-
-  const renderStage = () => {
-    switch (stage) {
-      case 0:
-        return <StageIntro nextStage={nextStage} />;
-      case 1:
-        return <StageScoop nextStage={nextStage} />;
-      case 2:
-        return <StageScan />;
-      case 3:
-        return <StageUpload />;
-      case 4:
-        return <StageAnalysis />;
-      case 5:
-        return <StageInsights resetDemo={resetDemo} />;
-      default:
-        return <StageIntro nextStage={nextStage} />;
-    }
-  };
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
       <Header />
       <main className="max-w-6xl mx-auto px-6 py-8">
-        {renderStage()}
+        <InsureChimePitch />
       </main>
     </div>
   );
