@@ -2,13 +2,18 @@
 
 import { Heart, Zap, Cloud, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type StageIntroProps = {
   nextStage: () => void;
 };
 
 export default function StageIntro({ nextStage }: StageIntroProps) {
+  const breeds = [
+    'Labrador Retriever', 'French Bulldog', 'Golden Retriever', 'German Shepherd', 
+    'Poodle', 'Bulldog', 'Beagle', 'Rottweiler', 'Dachshund', 'Corgi', 'Australian Shepherd', 'Boxer'
+  ];
+
   return (
     <div className="text-center py-12 animate-fade-in">
       <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg">
@@ -55,6 +60,19 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             </div>
             <h3 className="font-semibold text-foreground mb-1">Vet Dashboard</h3>
             <p className="text-sm text-muted-foreground">Professional insights</p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="max-w-4xl mx-auto mt-16">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-center text-2xl font-bold text-foreground">EVURODOG Breeds</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-muted-foreground">
+              {breeds.map(breed => <li key={breed} className="text-center p-2 rounded-md hover:bg-secondary transition-colors">{breed}</li>)}
+            </ul>
           </CardContent>
         </Card>
       </div>

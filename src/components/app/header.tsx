@@ -2,38 +2,34 @@
 
 const Logo = () => (
   <svg
-    width="100"
+    width="120"
     height="40"
-    viewBox="0 0 200 80"
+    viewBox="0 0 250 80"
     className="text-foreground"
     fill="currentColor"
   >
     <text
       x="10"
-      y="35"
+      y="55"
       fontFamily="serif"
-      fontSize="30"
+      fontSize="35"
       fontWeight="bold"
-      letterSpacing="5"
+      letterSpacing="1"
     >
       <tspan>E</tspan>
-      <tspan dx="-5">N</tspan>
-      <tspan dx="-5">V</tspan>
-      <tspan dx="-5">U</tspan>
-      <tspan dx="-5">R</tspan>
-      <tspan dx="-5">O</tspan>
-    </text>
-    <text x="110" y="65" fontFamily="sans-serif" fontSize="12">
-      DESIGN STUDIO
-    </text>
-    <text x="15" y="20" fontFamily="sans-serif" fontSize="10">
-      estd 2016
+      <tspan>V</tspan>
+      <tspan>U</tspan>
+      <tspan>R</tspan>
+      <tspan>O</tspan>
+      <tspan>D</tspan>
+      <tspan>O</tspan>
+      <tspan>G</tspan>
     </text>
     <line
       x1="10"
-      y1="45"
-      x2="190"
-      y2="45"
+      y1="65"
+      x2="240"
+      y2="65"
       stroke="currentColor"
       strokeWidth="1"
     />
