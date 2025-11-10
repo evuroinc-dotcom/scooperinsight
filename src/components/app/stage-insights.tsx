@@ -4,15 +4,29 @@ import { useState, useEffect } from 'react';
 import { Activity, AlertCircle, CheckCircle, Droplets, Heart, Share2, RefreshCw } from 'lucide-react';
 import { getHealthInsights } from '@/app/actions';
 import type { HealthInsightsOutput } from '@/ai/flows/generate-health-insights';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
+import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
+import { ChartConfig } from '@/components/ui/chart';
 
 type StageInsightsProps = {
   resetDemo: () => void;
 };
+
+type InsightData = HealthInsightsOutput & {
+  historicalData: { date: string; healthScore: number }[];
+};
+
+const chartConfig = {
+  healthScore: {
+    label: 'Health Score',
+    color: 'hsl(var(--primary))',
+  },
+} satisfies ChartConfig;
 
 const LoadingState = () => (
   <div className="text-center py-12 animate-fade-in max-w-lg mx-auto">
@@ -32,7 +46,7 @@ const ErrorState = ({ resetDemo, error }: { resetDemo: () => void, error: string
 );
 
 export default function StageInsights({ resetDemo }: StageInsightsProps) {
-  const [insights, setInsights] = useState<HealthInsightsOutput | null>(null);
+  const [insights, setInsights] = useState<InsightData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [scanDate, setScanDate] = useState('');
@@ -42,7 +56,7 @@ export default function StageInsights({ resetDemo }: StageInsightsProps) {
       try {
         setLoading(true);
         const result = await getHealthInsights();
-        setInsights(result);
+        setInsights(result as InsightData);
       } catch (e) {
         setError('Could not load health insights. Please try again.');
         console.error(e);
@@ -123,6 +137,23 @@ export default function StageInsights({ resetDemo }: StageInsightsProps) {
           </CardContent>
         </Card>
       </div>
+
+      <Card className="mb-6">
+        <CardHeader>
+          <CardTitle>Historical Health Score</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ChartContainer config={chartConfig} className="h-64">
+            <LineChart data={insights.historicalData}>
+              <CartesianGrid vertical={false} />
+              <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} />
+              <YAxis domain={[80, 100]} hide />
+              <ChartTooltip content={<ChartTooltipContent />} />
+              <Line dataKey="healthScore" type="monotone" stroke="var(--color-healthScore)" strokeWidth={2} dot={true} />
+            </LineChart>
+          </ChartContainer>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardContent className="p-5">

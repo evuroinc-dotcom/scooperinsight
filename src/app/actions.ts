@@ -15,7 +15,17 @@ export async function getHealthInsights() {
   
   try {
     const insights = await generateHealthInsights(input);
-    return insights;
+    
+    // Add mock historical data for the chart
+    const historicalData = [
+      { date: '3 mo. ago', healthScore: 88 },
+      { date: '2 mo. ago', healthScore: 90 },
+      { date: '1 mo. ago', healthScore: 92 },
+      { date: 'This week', healthScore: insights.healthScore },
+    ];
+
+    return { ...insights, historicalData };
+
   } catch (error) {
     console.error("Error generating health insights:", error);
     // Return a mock error response or throw to be caught by the client
