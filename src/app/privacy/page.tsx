@@ -32,7 +32,10 @@ export default function PrivacyPolicyPage() {
           </ul>
           <p>This information is not stored, shared, or used for any purpose other than running the demonstration on your local device.</p>
 
-          <h2>3. How We Use Your Information</h2>
+          <h2>3. Cookies and Web Beacons</h2>
+          <p>Like any other website, ScooperInsights may use 'cookies'. These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information. Our advertising partners may also use cookies and web beacons to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.</p>
+
+          <h2>4. How We Use Your Information</h2>
           <p>The information collected is used solely to:</p>
           <ul>
             <li>Operate and maintain the application's simulation features.</li>
@@ -40,22 +43,22 @@ export default function PrivacyPolicyPage() {
             <li>Generate simulated health insights as part of the user experience.</li>
           </ul>
 
-          <h2>4. Data Security</h2>
+          <h2>5. Data Security</h2>
           <p>We are committed to protecting the data you provide. Since this is a simulation and data is processed locally, we do not transmit or store your data on external servers. We implement a variety of security measures to maintain the safety of your information within the application environment during your session.</p>
 
-          <h2>5. Your Data Protection Rights</h2>
+          <h2>6. Your Data Protection Rights</h2>
           <p>As per regulations such as the GDPR and CCPA, you have rights over your personal data. In the context of this demonstration app, since no personal data is permanently stored or transmitted, your session data is cleared when you close or refresh the application.</p>
 
-          <h2>6. Third-Party Services</h2>
+          <h2>7. Third-Party Services</h2>
           <p>This application does not integrate with any third-party services that would receive your data.</p>
 
-          <h2>7. Children's Privacy</h2>
+          <h2>8. Children's Privacy</h2>
           <p>Our service does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13.</p>
 
-          <h2>8. Changes to This Privacy Policy</h2>
+          <h2>9. Changes to This Privacy Policy</h2>
           <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
           
-          <h2>9. Contact Us</h2>
+          <h2>10. Contact Us</h2>
           <p>If you have any questions about this Privacy Policy, please contact us at privacy@evurodog.com.</p>
         </div>
       </main>
