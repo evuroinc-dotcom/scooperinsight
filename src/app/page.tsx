@@ -88,8 +88,14 @@ export default function ScooperleashDemoPage() {
       <main className="flex-grow max-w-6xl mx-auto px-6 py-8 w-full">
         {renderStage()}
       </main>
-      <footer className="text-center text-muted-foreground text-sm py-4">
-        © 2025 EVURODOG
+      <footer className="text-center text-muted-foreground text-sm p-4 border-t">
+        <div className="flex justify-center items-center space-x-4">
+          <span>© 2025 EVURODOG</span>
+          <span className="text-gray-400">|</span>
+          <a href="#" className="hover:text-primary transition-colors">Terms of Use</a>
+          <span className="text-gray-400">|</span>
+          <a href="#" className="hover:text-primary transition-colors">Privacy & Data Security</a>
+        </div>
       </footer>
     </div>
   );
