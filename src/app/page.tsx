@@ -8,6 +8,7 @@ import StageScan from '@/components/app/stage-scan';
 import StageUpload from '@/components/app/stage-upload';
 import StageAnalysis from '@/components/app/stage-analysis';
 import StageInsights from '@/components/app/stage-insights';
+import Link from 'next/link';
 
 const STAGES = {
   INTRO: 'intro',
@@ -92,9 +93,9 @@ export default function ScooperleashDemoPage() {
         <div className="flex justify-center items-center space-x-4">
           <span>© 2025 EVURODOG</span>
           <span className="text-gray-400">|</span>
-          <a href="#" className="hover:text-primary transition-colors">Terms of Use</a>
+          <Link href="/terms" className="hover:text-primary transition-colors">Terms of Use</Link>
           <span className="text-gray-400">|</span>
-          <a href="#" className="hover:text-primary transition-colors">Privacy & Data Security</a>
+          <Link href="/privacy" className="hover:text-primary transition-colors">Privacy & Data Security</Link>
         </div>
       </footer>
     </div>
