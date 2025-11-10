@@ -83,11 +83,14 @@ export default function ScooperleashDemoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
       <Header />
-      <main className="max-w-6xl mx-auto px-6 py-8">
+      <main className="flex-grow max-w-6xl mx-auto px-6 py-8 w-full">
         {renderStage()}
       </main>
+      <footer className="text-center text-muted-foreground text-sm py-4">
+        © 2025 EVURODOG
+      </footer>
     </div>
   );
 }
