@@ -1,5 +1,15 @@
 'use client';
 
+import { User } from 'lucide-react';
+import Link from 'next/link';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Button } from '@/components/ui/button';
+
 const Logo = () => (
   <svg
     width="120"
@@ -43,11 +53,28 @@ export default function Header() {
         <div className="flex items-center space-x-3">
           <Logo />
         </div>
-        <div className="text-right">
-          <p className="text-sm font-semibold text-success">
-            Max (Golden Retriever)
-          </p>
-          <p className="text-xs text-muted-foreground">2 years old</p>
+        <div className="flex items-center space-x-4">
+          <div className="text-right">
+            <p className="text-sm font-semibold text-success">
+              Max (Golden Retriever)
+            </p>
+            <p className="text-xs text-muted-foreground">2 years old</p>
+          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="icon" className="rounded-full">
+                <User className="h-5 w-5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem asChild>
+                <Link href="/">Owner View</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/walker">Walker View</Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </header>
