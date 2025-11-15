@@ -194,8 +194,8 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             <CardTitle className="text-center text-2xl font-bold text-foreground">Max's Profile</CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="w-[720px] h-[720px] max-w-full max-h-full mx-auto rounded-lg overflow-hidden relative">
-              <Image src="https://picsum.photos/seed/1/720/720" alt="Max's Profile Picture" layout="fill" objectFit="cover" data-ai-hint="golden retriever" />
+            <div className="w-48 h-48 mx-auto rounded-lg overflow-hidden relative">
+              <Image src="https://picsum.photos/seed/1/200/200" alt="Max's Profile Picture" layout="fill" objectFit="cover" data-ai-hint="golden retriever" />
             </div>
           </CardContent>
         </Card>
