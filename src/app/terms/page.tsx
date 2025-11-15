@@ -50,6 +50,10 @@ export default function TermsOfUsePage() {
         <div className="flex justify-center items-center space-x-4">
           <span>© 2025 EVURODOG</span>
           <span className="text-gray-400">|</span>
+          <Link href="/" className="hover:text-primary transition-colors">Owner View</Link>
+          <span className="text-gray-400">|</span>
+          <Link href="/walker" className="hover:text-primary transition-colors">Walker View</Link>
+          <span className="text-gray-400">|</span>
           <Link href="/terms" className="hover:text-primary transition-colors">Terms of Use</Link>
           <span className="text-gray-400">|</span>
           <Link href="/privacy" className="hover:text-primary transition-colors">Privacy & Data Security</Link>
