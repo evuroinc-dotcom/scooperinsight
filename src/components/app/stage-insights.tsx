@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Activity, AlertCircle, CheckCircle, Droplets, Heart, Share2, RefreshCw } from 'lucide-react';
+import { Activity, AlertCircle, CheckCircle, Droplets, Heart, Share2, RefreshCw, Camera, Video } from 'lucide-react';
 import { getHealthInsights } from '@/app/actions';
 import type { HealthInsightsOutput } from '@/ai/flows/generate-health-insights';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -12,6 +12,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
 import { ChartConfig } from '@/components/ui/chart';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Image from 'next/image';
 
 type StageInsightsProps = {
   resetDemo: () => void;
@@ -152,6 +154,41 @@ export default function StageInsights({ resetDemo }: StageInsightsProps) {
               <Line dataKey="healthScore" type="monotone" stroke="var(--color-healthScore)" strokeWidth={2} dot={true} />
             </LineChart>
           </ChartContainer>
+        </CardContent>
+      </Card>
+      
+      <Card className="mb-6">
+        <CardHeader>
+          <CardTitle className="flex items-center"><Camera className="mr-2" />Photo Gallery</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+            {PlaceHolderImages.slice(0, 15).map((image) => (
+              <div key={image.id} className="aspect-square relative rounded-lg overflow-hidden group">
+                 <Image src={image.imageUrl} alt={image.description} layout="fill" objectFit="cover" className="group-hover:scale-110 transition-transform duration-300" data-ai-hint={image.imageHint} />
+              </div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card className="mb-6">
+        <CardHeader>
+          <CardTitle className="flex items-center"><Video className="mr-2" />Video Gallery</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-3 gap-4">
+            {[...Array(3)].map((_, i) => (
+              <div key={i} className="aspect-video bg-secondary rounded-lg flex items-center justify-center relative group overflow-hidden">
+                <Image src={`https://picsum.photos/seed/${i+100}/300/200`} alt={`video placeholder ${i}`} layout="fill" objectFit="cover" className="group-hover:scale-110 transition-transform duration-300" data-ai-hint="dog playing" />
+                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors"></div>
+                <div className="absolute w-12 h-12 bg-white/50 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                </div>
+              </div>
+            ))}
+          </div>
+           <p className="text-xs text-muted-foreground mt-2">Videos are limited to 2 minutes in length.</p>
         </CardContent>
       </Card>
 

@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "dog-1",
+      "description": "A golden retriever puppy playing in a field of flowers.",
+      "imageUrl": "https://images.unsplash.com/photo-1633722715463-d30f4f325e24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnb2xkZW4lMjByZXRyaWV2ZXJ8ZW58MHx8fHwxNzYzMjQ0ODczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "golden retriever"
+    },
+    {
+      "id": "dog-2",
+      "description": "A fluffy samoyed smiling at the camera.",
+      "imageUrl": "https://images.unsplash.com/photo-1738597431031-acaf8b34513a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzYW1veWVkJTIwZG9nfGVufDB8fHx8MTc2MzIwNDA0NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "samoyed dog"
+    },
+    {
+      "id": "dog-3",
+      "description": "A german shepherd sitting majestically in a forest.",
+      "imageUrl": "https://images.unsplash.com/photo-1605725657590-b2cf0d31b1a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnZXJtYW4lMjBzaGVwaGVyZHxlbnwwfHx8fDE3NjMxNTA5MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "german shepherd"
+    },
+    {
+      "id": "dog-4",
+      "description": "A small chihuahua wearing a tiny sweater.",
+      "imageUrl": "https://images.unsplash.com/photo-1670793948132-17485fc49ff4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjaGlodWFodWElMjBkb2d8ZW58MHx8fHwxNzYzMjQ0ODczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "chihuahua dog"
+    },
+    {
+      "id": "dog-5",
+      "description": "A beagle with its long ears flying in the wind.",
+      "imageUrl": "https://images.unsplash.com/photo-1647097298829-e41dd4d8f92f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxiZWFnbGUlMjBkb2d8ZW58MHx8fHwxNzYzMjIwMTAwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "beagle dog"
+    },
+    {
+      "id": "dog-6",
+      "description": "A poodle with a stylish haircut.",
+      "imageUrl": "https://images.unsplash.com/photo-1652342516776-fcd4c54639c5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxwb29kbGUlMjBkb2d8ZW58MHx8fHwxNzYzMTczNDY0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "poodle dog"
+    },
+    {
+      "id": "dog-7",
+      "description": "A bulldog with a wrinkled face looking at the camera.",
+      "imageUrl": "https://images.unsplash.com/photo-1745502292520-6b8aa72bf106?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YnVsbGRvZyUyMGRvZ3xlbnwwfHx8fDE3NjMyNDQ4NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bulldog dog"
+    },
+    {
+      "id": "dog-8",
+      "description": "A siberian husky with bright blue eyes in the snow.",
+      "imageUrl": "https://images.unsplash.com/photo-1541451563641-c2bdc370f58a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2liZXJpYW4lMjBodXNreXxlbnwwfHx8fDE3NjMyNDQ4NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "siberian husky"
+    },
+    {
+      "id": "dog-9",
+      "description": "A corgi running on the beach.",
+      "imageUrl": "https://images.unsplash.com/photo-1706796656310-70f93b7969c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb3JnaSUyMGRvZ3xlbnwwfHx8fDE3NjMyNDQ4NzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corgi dog"
+    },
+    {
+      "id": "dog-10",
+      "description": "A dalmatian with its tongue out.",
+      "imageUrl": "https://images.unsplash.com/photo-1698522146643-48af8d585b10?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxkYWxtYXRpYW4lMjBkb2d8ZW58MHx8fHwxNzYzMjQ0ODczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dalmatian dog"
+    },
+    {
+      "id": "dog-11",
+      "description": "A labrador retriever fetching a ball from the water.",
+      "imageUrl": "https://images.unsplash.com/photo-1447684808650-354ae64db5b8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxsYWJyYWRvciUyMHJldHJpZXZlcnxlbnwwfHx8fDE3NjMyNDQ4NzN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "labrador retriever"
+    },
+    {
+      "id": "dog-12",
+      "description": "A shih tzu with a bow in its hair.",
+      "imageUrl": "https://images.unsplash.com/photo-1589210043112-d4835d91b37a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzaGloJTIwdHp1fGVufDB8fHx8MTc2MzI0NDg3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "shih tzu"
+    },
+    {
+      "id": "dog-13",
+      "description": "A boxer with a playful expression.",
+      "imageUrl": "https://images.unsplash.com/photo-1608396175621-3aadd2c1b598?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxib3hlciUyMGRvZ3xlbnwwfHx8fDE3NjMxNjkyODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "boxer dog"
+    },
+    {
+      "id": "dog-14",
+      "description": "A dachshund in a hot dog costume.",
+      "imageUrl": "https://images.unsplash.com/photo-1621757298894-7174d1b1bc40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYWNoc2h1bmQlMjBkb2d8ZW58MHx8fHwxNzYzMjQ0ODc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dachshund dog"
+    },
+    {
+      "id": "dog-15",
+      "description": "A great dane standing tall.",
+      "imageUrl": "https://images.unsplash.com/photo-1676290482129-be83455acd72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxncmVhdCUyMGRhbmV8ZW58MHx8fHwxNzYzMjQ0ODczfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "great dane"
+    }
+  ]
 }
