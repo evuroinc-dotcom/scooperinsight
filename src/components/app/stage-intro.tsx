@@ -1,6 +1,6 @@
 'use client';
 
-import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown } from 'lucide-react';
+import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -16,6 +16,19 @@ type StageIntroProps = {
   nextStage: () => void;
 };
 
+const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+);
+
+const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
+    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 12a4 4 0 1 0 4 4V8a8 8 0 1 1-8-8" />
+    </svg>
+);
+
+
 export default function StageIntro({ nextStage }: StageIntroProps) {
   const popularBreeds = [
     'Labrador Retriever', 'French Bulldog', 'Golden Retriever', 'German Shepherd', 
@@ -27,8 +40,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
     'Alapaha Blue Blood Bulldog', 'Alaskan Klee Kai', 'Alaskan Malamute', 'Alopekis', 'Alpine Dachsbracke', 
     'American Bulldog', 'American Bully', 'American Cocker Spaniel', 'American English Coonhound', 'American Eskimo Dog', 
     'American Foxhound', 'American Hairless Terrier', 'American Leopard Hound', 'American Pit Bull Terrier', 
-    'American Staffordshire Terrier', 'American Water Spaniel', 'Appenzeller Sennenhund', 'Argentine Dogo', 
-    'Ariegeois', 'Armant', 'Armenian Gampr dog', 'Artois Hound', 'Australian Cattle Dog', 'Australian Kelpie', 
+    'American Staffordshire Terrier', 'American Water Spaniel', 'Appenzeller Sennenhund', 'Argentine Dogo', 'Ariegeois', 'Armant', 'Armenian Gampr dog', 'Artois Hound', 'Australian Cattle Dog', 'Australian Kelpie', 
     'Australian Shepherd', 'Australian Silky Terrier', 'Australian Stumpy Tail Cattle Dog', 'Australian Terrier', 
     'Austrian Black and Tan Hound', 'Austrian Pinscher', 'Azawakh', 'Bakharwal dog', 'Banjara Hound', 'Barbet', 
     'Basenji', 'Basset Artésien Normand', 'Basset Bleu de Gascogne', 'Basset Fauve de Bretagne', 'Basset Hound', 
@@ -44,7 +56,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
     'Catahoula Leopard Dog', 'Catalan Sheepdog', 'Caucasian Shepherd Dog', 'Cavalier King Charles Spaniel', 
     'Central Asian Shepherd Dog', 'Cesky Fousek', 'Cesky Terrier', 'Chesapeake Bay Retriever', 'Chien Français Blanc et Noir', 
     'Chien Français Blanc et Orange', 'Chien Français Tricolore', 'Chihuahua', 'Chinese Crested', 'Chinese Imperial Dog', 
-    'Chinook', 'Chippiparai', 'Chow Chow', 'Cirneco dell\'Etna', 'Clumber Spaniel', 'Cocker Spaniel', 'Collie', 
+    'Chinook', 'Chippiparai', 'Chow Chow', 'Cirneco dell\'Etna', 'Clumber Spaniel', 'Cocker Spaniel', 'Collie',
     'Coton de Tulear', 'Cretan Hound', 'Croatian Sheepdog', 'Curly-Coated Retriever', 'Cursinu', 'Czechoslovakian Wolfdog', 
     'Dachshund', 'Dalmatian', 'Dandie Dinmont Terrier', 'Danish-Swedish Farmdog', 'Doberman Pinscher', 'Dogo Argentino', 
     'Dogue de Bordeaux', 'Drentse Patrijshond', 'Drever', 'Dunker', 'Dutch Shepherd', 'Dutch Smoushond', 'East Siberian Laika', 
@@ -56,8 +68,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
     'Giant Schnauzer', 'Glen of Imaal Terrier', 'Golden Retriever', 'Gordon Setter', 'Grand Anglo-Français Blanc et Noir', 
     'Grand Anglo-Français Blanc et Orange', 'Grand Anglo-Français Tricolore', 'Grand Basset Griffon Vendéen', 'Grand Bleu de Gascogne', 
     'Grand Griffon Vendéen', 'Great Dane', 'Great Pyrenees', 'Greater Swiss Mountain Dog', 'Greek Harehound', 'Greenland Dog', 
-    'Greyhound', 'Griffon Bleu de Gascogne', 'Griffon Fauve de Bretagne', 'Griffon Nivernais', 'Halden Hound', 'Hamiltonstovare', 
-    'Hanover Hound', 'Harrier', 'Havanese', 'Hokkaido', 'Hovawart', 'Hygen Hound', 'Ibizan Hound', 'Icelandic Sheepdog', 'Indian Spitz', 
+    'Greyhound', 'Griffon Bleu de Gascogne', 'Griffon Fauve de Bretagne', 'Griffon Nivernais', 'Halden Hound', 'Hamiltonstovare', 'Hanover Hound', 'Harrier', 'Havanese', 'Hokkaido', 'Hovawart', 'Hygen Hound', 'Ibizan Hound', 'Icelandic Sheepdog', 'Indian Spitz', 
     'Irish Red and White Setter', 'Irish Setter', 'Irish Terrier', 'Irish Water Spaniel', 'Irish Wolfhound', 'Italian Greyhound', 
     'Jack Russell Terrier', 'Jagdterrier', 'Japanese Chin', 'Japanese Spitz', 'Japanese Terrier', 'Jindo', 'Kai Ken', 'Kangal Shepherd Dog', 
     'Kanni', 'Karelian Bear Dog', 'Karst Shepherd', 'Keeshond', 'Kerry Blue Terrier', 'King Charles Spaniel', 'King Shepherd', 'Kishu', 
@@ -170,7 +181,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         </Card>
       </div>
 
-      <div className="max-w-4xl mx-auto mt-16">
+       <div className="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
             <CardTitle className="text-center text-2xl font-bold text-foreground">EVURODOG Breeds</CardTitle>
@@ -199,6 +210,17 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
               </DropdownMenu>
             </div>
           </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="text-center text-2xl font-bold text-foreground">Owner Login</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+                <Button className="w-full" variant="outline"><FacebookIcon className="mr-2" />Login with Facebook</Button>
+                <Button className="w-full" variant="outline"><TikTokIcon className="mr-2" />Login with TikTok</Button>
+                <Button className="w-full" variant="outline"><Mail className="mr-2" />Login with Gmail</Button>
+            </CardContent>
         </Card>
       </div>
     </div>
