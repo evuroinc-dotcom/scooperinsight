@@ -1,7 +1,7 @@
 
 'use client';
 
-import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown, Mail } from 'lucide-react';
+import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown, Mail, Calendar as CalendarIcon, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -12,6 +12,14 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Textarea } from '@/components/ui/textarea';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import Image from 'next/image';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
 
 type StageIntroProps = {
   nextStage: () => void;
@@ -31,6 +39,7 @@ const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
 
 
 export default function StageIntro({ nextStage }: StageIntroProps) {
+  const [date, setDate] = useState<Date>();
   const popularBreeds = [
     'Labrador Retriever', 'French Bulldog', 'Golden Retriever', 'German Shepherd', 
     'Poodle', 'Bulldog', 'Beagle', 'Rottweiler', 'Dachshund', 'Corgi', 'Australian Shepherd', 'Boxer'
@@ -123,14 +132,11 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             <tspan>U</tspan>
             <tspan>R</tspan>
             <tspan>O</tspan>
-            <tspan>D</tspan>
-            <tspan>O</tspan>
-            <tspan>G</tspan>
           </text>
           <line
             x1="10"
             y1="65"
-            x2="240"
+            x2="140"
             y2="65"
             stroke="currentColor"
             strokeWidth="1"
@@ -182,7 +188,80 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         </Card>
       </div>
 
-       <div className="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
+       <div className="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <Card className="md:col-span-1">
+          <CardHeader>
+            <CardTitle className="text-center text-2xl font-bold text-foreground">Max's Profile</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="w-[720px] h-[720px] max-w-full max-h-full mx-auto rounded-lg overflow-hidden relative">
+              <Image src="https://picsum.photos/seed/1/720/720" alt="Max's Profile Picture" layout="fill" objectFit="cover" data-ai-hint="golden retriever" />
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="md:col-span-2 space-y-6">
+          <Card>
+              <CardHeader>
+                  <CardTitle className="text-center text-2xl font-bold text-foreground">Pet Parent/ bud</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                  <Button className="w-full" variant="outline"><FacebookIcon className="mr-2" />Login with Facebook</Button>
+                  <Button className="w-full" variant="outline"><TikTokIcon className="mr-2" />Login with TikTok</Button>
+                  <Button className="w-full" variant="outline"><Mail className="mr-2" />Login with Gmail</Button>
+              </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-center text-2xl font-bold text-foreground">Post a Job</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Textarea placeholder="Describe the job... e.g., 'Need someone to walk Max twice a day.'" />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      variant={"outline"}
+                      className={cn(
+                        "w-full justify-start text-left font-normal col-span-2",
+                        !date && "text-muted-foreground"
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {date ? format(date, "PPP") : <span>Pick a date</span>}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0">
+                    <Calendar
+                      mode="single"
+                      selected={date}
+                      onSelect={setDate}
+                      initialFocus
+                    />
+                  </PopoverContent>
+                </Popover>
+
+                <Select>
+                  <SelectTrigger className="w-full">
+                    <Clock className="mr-2 h-4 w-4" />
+                    <SelectValue placeholder="Select time" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`).map(time => (
+                      <SelectItem key={time} value={time}>{time}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button className="w-full bg-primary hover:bg-primary/90">Post Job</Button>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+
+       <div className="max-w-4xl mx-auto mt-16">
         <Card>
           <CardHeader>
             <CardTitle className="text-center text-2xl font-bold text-foreground">EVURODOG Breeds</CardTitle>
@@ -212,18 +291,10 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             </div>
           </CardContent>
         </Card>
-
-        <Card>
-            <CardHeader>
-                <CardTitle className="text-center text-2xl font-bold text-foreground">Pet Parent/ bud</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-                <Button className="w-full" variant="outline"><FacebookIcon className="mr-2" />Login with Facebook</Button>
-                <Button className="w-full" variant="outline"><TikTokIcon className="mr-2" />Login with TikTok</Button>
-                <Button className="w-full" variant="outline"><Mail className="mr-2" />Login with Gmail</Button>
-            </CardContent>
-        </Card>
       </div>
+
     </div>
   );
 }
+
+    

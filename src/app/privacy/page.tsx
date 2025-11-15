@@ -59,12 +59,12 @@ export default function PrivacyPolicyPage() {
           <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
           
           <h2>10. Contact Us</h2>
-          <p>If you have any questions about this Privacy Policy, please contact us at privacy@evurodog.com.</p>
+          <p>If you have any questions about this Privacy Policy, please contact us at privacy@evuro.com.</p>
         </div>
       </main>
       <footer className="text-center text-muted-foreground text-sm p-4 border-t">
         <div className="flex justify-center items-center space-x-4">
-          <span>© 2025 EVURODOG</span>
+          <span>© 2025 EVURO</span>
           <span className="text-gray-400">|</span>
           <Link href="/" className="hover:text-primary transition-colors">Owner View</Link>
           <span className="text-gray-400">|</span>
@@ -78,3 +78,5 @@ export default function PrivacyPolicyPage() {
     </div>
   );
 }
+
+    

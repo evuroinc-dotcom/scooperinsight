@@ -1,3 +1,4 @@
+
 'use client';
 
 import { User } from 'lucide-react';
@@ -31,14 +32,11 @@ const Logo = () => (
       <tspan>U</tspan>
       <tspan>R</tspan>
       <tspan>O</tspan>
-      <tspan>D</tspan>
-      <tspan>O</tspan>
-      <tspan>G</tspan>
     </text>
     <line
       x1="10"
       y1="65"
-      x2="240"
+      x2="140"
       y2="65"
       stroke="currentColor"
       strokeWidth="1"
@@ -80,3 +78,5 @@ export default function Header() {
     </header>
   );
 }
+
+    

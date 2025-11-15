@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -91,7 +92,7 @@ export default function ScooperleashDemoPage() {
       </main>
       <footer className="text-center text-muted-foreground text-sm p-4 border-t">
         <div className="flex justify-center items-center space-x-4">
-          <span>© 2025 EVURODOG</span>
+          <span>© 2025 EVURO</span>
           <span className="text-gray-400">|</span>
           <Link href="/" className="hover:text-primary transition-colors">Owner View</Link>
           <span className="text-gray-400">|</span>
@@ -105,3 +106,5 @@ export default function ScooperleashDemoPage() {
     </div>
   );
 }
+
+    
