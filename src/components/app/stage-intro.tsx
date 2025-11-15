@@ -20,6 +20,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
+import { Badge } from '@/components/ui/badge';
 
 type StageIntroProps = {
   nextStage: () => void;
@@ -191,11 +192,16 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
        <div className="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
         <Card className="md:col-span-1">
           <CardHeader>
-            <CardTitle className="text-center text-2xl font-bold text-foreground">Max's Profile</CardTitle>
+            <CardTitle className="text-center text-2xl font-bold text-foreground">Pet Parent Profile</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="w-48 h-48 mx-auto rounded-lg overflow-hidden relative">
               <Image src="https://picsum.photos/seed/1/200/200" alt="Max's Profile Picture" layout="fill" objectFit="cover" data-ai-hint="golden retriever" />
+            </div>
+            <div className="text-center mt-4">
+              <p className="text-lg font-semibold text-foreground">John D.</p>
+              <p className="text-sm text-muted-foreground">San Francisco, CA</p>
+              <Badge variant="outline" className="mt-2">Golden Retriever</Badge>
             </div>
           </CardContent>
         </Card>
