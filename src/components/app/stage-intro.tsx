@@ -1,3 +1,4 @@
+
 'use client';
 
 import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown, Mail } from 'lucide-react';
@@ -214,7 +215,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
 
         <Card>
             <CardHeader>
-                <CardTitle className="text-center text-2xl font-bold text-foreground">Owner Login</CardTitle>
+                <CardTitle className="text-center text-2xl font-bold text-foreground">Pet Parent/ bud</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
                 <Button className="w-full" variant="outline"><FacebookIcon className="mr-2" />Login with Facebook</Button>
