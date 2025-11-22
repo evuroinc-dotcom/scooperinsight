@@ -31,7 +31,7 @@ export default function TermsOfUsePage() {
           <p>The service and its original content, features, and functionality are and will remain the exclusive property of EVURO and its licensors. Our trademarks and trade dress may not be used in connection with any product or service without the prior written consent of EVURO.</p>
 
           <h2>4. Data and Content</h2>
-          <p>Our service allows you to simulate the generation of health data. This data is for demonstration purposes only and should not be considered as actual medical advice. EVURO is not responsible for any decisions made based on this simulated data.</p>
+          <p>Our service allows you to simulate the generation of health data. This data is for wellness check purposes only and should not be considered as actual medical advice. EVURO is not responsible for any decisions made based on this simulated data.</p>
 
           <h2>5. Limitation of Liability</h2>
           <p>In no event shall EVURO, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the service.</p>
