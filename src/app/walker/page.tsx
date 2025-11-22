@@ -5,7 +5,7 @@ import React from 'react';
 import Header from '@/components/app/header';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Dog, Clock, Footprints, Mail } from 'lucide-react';
+import { ArrowLeft, Dog, Clock, Footprints, LogIn } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import {
   Card,
@@ -59,18 +59,6 @@ const walkHistory = [
   },
 ];
 
-const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-    </svg>
-);
-
-const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 12a4 4 0 1 0 4 4V8a8 8 0 1 1-8-8" />
-    </svg>
-);
-
 
 export default function DogWalkerPage() {
   const [date, setDate] = React.useState<Date | undefined>(new Date());
@@ -109,13 +97,15 @@ export default function DogWalkerPage() {
             </Card>
             <Card>
                 <CardHeader>
-                    <CardTitle>Walker Login</CardTitle>
-                    <CardDescription>Sign in with your social account.</CardDescription>
+                    <CardTitle>Account</CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-3">
-                    <Button className="w-full" variant="outline"><FacebookIcon className="mr-2" />Login with Facebook</Button>
-                    <Button className="w-full" variant="outline"><TikTokIcon className="mr-2" />Login with TikTok</Button>
-                    <Button className="w-full" variant="outline"><Mail className="mr-2" />Login with Gmail</Button>
+                <CardContent>
+                    <Button asChild className="w-full">
+                        <Link href="/walker/login">
+                            <LogIn className="mr-2" />
+                            Walker Login
+                        </Link>
+                    </Button>
                 </CardContent>
             </Card>
           </div>
@@ -171,5 +161,3 @@ export default function DogWalkerPage() {
     </div>
   );
 }
-
-    
