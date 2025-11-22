@@ -22,7 +22,7 @@ export default function TermsOfUsePage() {
           <p className="text-muted-foreground">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
 
           <h2>1. Introduction</h2>
-          <p>Welcome to ScooperInsights ("we", "our", "us"). These Terms of Use govern your use of our application and services. By accessing or using our service, you agree to be bound by these terms.</p>
+          <p>Welcome to Scooperleash™ USA LLC ("we", "our", "us"). These Terms of Use govern your use of our application and services. By accessing or using our service, you agree to be bound by these terms.</p>
 
           <h2>2. Use of Our Service</h2>
           <p>You agree to use our service for its intended purpose of simulating pet health analysis. You must not use the service for any illegal or unauthorized purpose. You agree to comply with all laws, rules, and regulations applicable to your use of the service.</p>
