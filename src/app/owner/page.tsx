@@ -1,0 +1,137 @@
+'use client';
+
+import React, { useState } from 'react';
+import Header from '@/components/app/header';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { ArrowLeft, Calendar as CalendarIcon, Clock } from 'lucide-react';
+import { Calendar } from '@/components/ui/calendar';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Textarea } from '@/components/ui/textarea';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+
+export default function OwnerPortalPage() {
+  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [jobDate, setJobDate] = useState<Date | undefined>();
+
+  return (
+    <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
+      <Header />
+      <main className="flex-grow max-w-4xl mx-auto px-6 py-8 w-full">
+        <div className="mb-8">
+          <Button asChild variant="outline">
+            <Link href="/">
+              <ArrowLeft className="mr-2" />
+              Back to Demo
+            </Link>
+          </Button>
+        </div>
+        <div className="text-center mb-8">
+            <h1 className="text-4xl font-extrabold text-foreground mb-2 font-headline tracking-tight">Owner Portal</h1>
+            <p className="text-xl text-muted-foreground">Manage your pet's schedule and book walks.</p>
+        </div>
+        
+        <Card>
+            <CardContent className="p-6">
+                <Tabs defaultValue="schedule">
+                    <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="schedule">Schedule</TabsTrigger>
+                        <TabsTrigger value="post-job">Post a Job</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="schedule" className="mt-6">
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Walk Schedule</CardTitle>
+                                <CardDescription>View upcoming and past walks for Max.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Calendar
+                                    mode="single"
+                                    selected={date}
+                                    onSelect={setDate}
+                                    className="rounded-md border"
+                                />
+                            </CardContent>
+                        </Card>
+                    </TabsContent>
+                    <TabsContent value="post-job" className="mt-6">
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Post a New Job</CardTitle>
+                                <CardDescription>Fill out the details below to find a walker for Max.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-4">
+                                <div>
+                                    <Textarea placeholder="Describe the job... e.g., 'Need someone to walk Max twice a day.'" />
+                                </div>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <Popover>
+                                    <PopoverTrigger asChild>
+                                        <Button
+                                        variant={"outline"}
+                                        className={cn(
+                                            "w-full justify-start text-left font-normal col-span-2",
+                                            !jobDate && "text-muted-foreground"
+                                        )}
+                                        >
+                                        <CalendarIcon className="mr-2 h-4 w-4" />
+                                        {jobDate ? format(jobDate, "PPP") : <span>Pick a date</span>}
+                                        </Button>
+                                    </PopoverTrigger>
+                                    <PopoverContent className="w-auto p-0">
+                                        <Calendar
+                                        mode="single"
+                                        selected={jobDate}
+                                        onSelect={setJobDate}
+                                        initialFocus
+                                        />
+                                    </PopoverContent>
+                                    </Popover>
+
+                                    <Select>
+                                    <SelectTrigger className="w-full">
+                                        <Clock className="mr-2 h-4 w-4" />
+                                        <SelectValue placeholder="Select time" />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`).map(time => (
+                                        <SelectItem key={time} value={time}>{time}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                    </Select>
+                                </div>
+                                <Button className="w-full bg-primary hover:bg-primary/90">Post Job</Button>
+                            </CardContent>
+                        </Card>
+                    </TabsContent>
+                </Tabs>
+            </CardContent>
+        </Card>
+
+      </main>
+      <footer className="text-center text-muted-foreground text-sm p-4 border-t">
+        <div className="flex justify-center items-center space-x-4">
+          <span>© 2025 EVURO</span>
+          <span className="text-gray-400">|</span>
+          <Link href="/owner" className="hover:text-primary transition-colors">Owner View</Link>
+          <span className="text-gray-400">|</span>
+          <Link href="/walker" className="hover:text-primary transition-colors">Walker View</Link>
+          <span className="text-gray-400">|</span>
+          <Link href="/terms" className="hover:text-primary transition-colors">Terms of Use</Link>
+          <span className="text-gray-400">|</span>
+          <Link href="/privacy" className="hover:text-primary transition-colors">Privacy & Data Security</Link>
+        </div>
+      </footer>
+    </div>
+  );
+}

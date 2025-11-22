@@ -66,7 +66,7 @@ export default function Header() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem asChild>
-                <Link href="/">Owner View</Link>
+                <Link href="/owner">Owner Portal</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/walker">Walker View</Link>

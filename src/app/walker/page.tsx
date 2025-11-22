@@ -149,7 +149,7 @@ export default function DogWalkerPage() {
         <div className="flex justify-center items-center space-x-4">
           <span>© 2025 EVURO</span>
           <span className="text-gray-400">|</span>
-          <Link href="/" className="hover:text-primary transition-colors">Owner View</Link>
+          <Link href="/owner" className="hover:text-primary transition-colors">Owner Portal</Link>
           <span className="text-gray-400">|</span>
           <Link href="/walker" className="hover:text-primary transition-colors">Walker View</Link>
           <span className="text-gray-400">|</span>
