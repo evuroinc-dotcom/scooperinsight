@@ -49,7 +49,9 @@ export default function Header() {
     <header className="bg-card/80 backdrop-blur-sm shadow-sm border-b sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <div className="flex items-center space-x-3">
-          <Logo />
+           <Link href="/">
+            <Logo />
+          </Link>
         </div>
         <div className="flex items-center space-x-4">
           <div className="text-right">
@@ -65,6 +67,9 @@ export default function Header() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
+              <DropdownMenuItem asChild>
+                <Link href="/login">Login / Sign Up</Link>
+              </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/owner">Owner Portal</Link>
               </DropdownMenuItem>

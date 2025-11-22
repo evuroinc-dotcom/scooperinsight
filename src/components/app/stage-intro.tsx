@@ -12,31 +12,16 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Textarea } from '@/components/ui/textarea';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar } from '@/components/ui/calendar';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Image from 'next/image';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
+import Link from 'next/link';
 
 type StageIntroProps = {
   nextStage: () => void;
 };
-
-const FacebookIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-    </svg>
-);
-
-const TikTokIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 12a4 4 0 1 0 4 4V8a8 8 0 1 1-8-8" />
-    </svg>
-);
 
 
 export default function StageIntro({ nextStage }: StageIntroProps) {
@@ -208,60 +193,15 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
 
         <div className="md:col-span-2 space-y-6">
           <Card>
-              <CardHeader>
-                  <CardTitle className="text-center text-2xl font-bold text-foreground">Pet Parent/ bud</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                  <Button className="w-full" variant="outline"><FacebookIcon className="mr-2" />Login with Facebook</Button>
-                  <Button className="w-full" variant="outline"><TikTokIcon className="mr-2" />Login with TikTok</Button>
-                  <Button className="w-full" variant="outline"><Mail className="mr-2" />Login with Gmail</Button>
-              </CardContent>
-          </Card>
-          <Card>
             <CardHeader>
-              <CardTitle className="text-center text-2xl font-bold text-foreground">Post a Job</CardTitle>
+              <CardTitle className="text-center text-2xl font-bold text-foreground">
+                Pet Parent & Walker Login
+              </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <Textarea placeholder="Describe the job... e.g., 'Need someone to walk Max twice a day.'" />
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      variant={"outline"}
-                      className={cn(
-                        "w-full justify-start text-left font-normal col-span-2",
-                        !date && "text-muted-foreground"
-                      )}
-                    >
-                      <CalendarIcon className="mr-2 h-4 w-4" />
-                      {date ? format(date, "PPP") : <span>Pick a date</span>}
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0">
-                    <Calendar
-                      mode="single"
-                      selected={date}
-                      onSelect={setDate}
-                      initialFocus
-                    />
-                  </PopoverContent>
-                </Popover>
-
-                <Select>
-                  <SelectTrigger className="w-full">
-                    <Clock className="mr-2 h-4 w-4" />
-                    <SelectValue placeholder="Select time" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`).map(time => (
-                      <SelectItem key={time} value={time}>{time}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <Button className="w-full bg-primary hover:bg-primary/90">Post Job</Button>
+            <CardContent>
+              <Button className="w-full" asChild>
+                <Link href="/login">Login or Sign Up</Link>
+              </Button>
             </CardContent>
           </Card>
         </div>
