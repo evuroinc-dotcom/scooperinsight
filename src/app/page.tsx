@@ -27,7 +27,7 @@ const STAGE_DURATIONS: { [key: string]: number } = {
   [STAGES.ANALYSIS]: 3500,
 };
 
-export default function ScooperleashDemoPage() {
+export default function EvuroPetDemoPage() {
   const [stage, setStage] = useState(STAGES.INTRO);
 
   const nextStage = () => {

@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
           <p className="text-muted-foreground">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
 
           <h2>1. Introduction</h2>
-          <p>Scooperleash™ USA LLC ("we", "our", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our application. The data processed in this application is for demonstration purposes only.</p>
+          <p>EVURO ("we", "our", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our application. The data processed in this application is for demonstration purposes only.</p>
 
           <h2>2. Information We Collect</h2>
           <p>Our application simulates the collection of pet health data. We may collect information that you provide directly to us, such as:</p>
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
           <p>This information is not stored, shared, or used for any purpose other than running the demonstration on your local device.</p>
 
           <h2>3. Cookies and Web Beacons</h2>
-          <p>Like any other website, Scooperleash™ USA LLC may use 'cookies'. These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information. Our advertising partners may also use cookies and web beacons to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.</p>
+          <p>Like any other website, EVURO may use 'cookies'. These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information. Our advertising partners may also use cookies and web beacons to measure the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see on websites that you visit.</p>
 
           <h2>4. How We Use Your Information</h2>
           <p>The information collected is used solely to:</p>

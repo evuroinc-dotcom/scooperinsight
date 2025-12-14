@@ -25,7 +25,7 @@ export default function StageScoop({ nextStage }: StageScoopProps) {
         <Badge variant="secondary" className="bg-primary/10 text-primary mb-4">Step 1 of 4</Badge>
         <h2 className="text-3xl font-bold text-foreground mb-3 font-headline">Scoop As Usual</h2>
         <p className="text-lg text-muted-foreground">
-          Use your Scooperleash like any normal pooper scooper with a biodegradable bag.
+          Use your EvuroPet device like any normal pooper scooper with a biodegradable bag.
         </p>
       </div>
       
@@ -41,7 +41,7 @@ export default function StageScoop({ nextStage }: StageScoopProps) {
                 <Activity className="w-8 h-8 text-primary-foreground" />
               </div>
             </div>
-            <p className="text-center mt-6 text-muted-foreground italic">Scooperleash with specimen collected</p>
+            <p className="text-center mt-6 text-muted-foreground italic">EvuroPet device with specimen collected</p>
           </div>
         </CardContent>
       </Card>
