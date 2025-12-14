@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Header from '@/components/app/header';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Calendar as CalendarIcon, Clock } from 'lucide-react';
+import { ArrowLeft, Calendar as CalendarIcon, Clock, Globe } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import {
   Card,
@@ -23,6 +23,12 @@ import { format } from 'date-fns';
 export default function OwnerPortalPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [jobDate, setJobDate] = useState<Date | undefined>();
+
+  const timeSlots = Array.from({ length: 48 }, (_, i) => {
+    const hours = Math.floor(i / 2);
+    const minutes = i % 2 === 0 ? '00' : '30';
+    return `${String(hours).padStart(2, '0')}:${minutes}`;
+  });
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
@@ -76,38 +82,50 @@ export default function OwnerPortalPage() {
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                     <Popover>
-                                    <PopoverTrigger asChild>
-                                        <Button
-                                        variant={"outline"}
-                                        className={cn(
-                                            "w-full justify-start text-left font-normal col-span-2",
-                                            !jobDate && "text-muted-foreground"
-                                        )}
-                                        >
-                                        <CalendarIcon className="mr-2 h-4 w-4" />
-                                        {jobDate ? format(jobDate, "PPP") : <span>Pick a date</span>}
-                                        </Button>
-                                    </PopoverTrigger>
-                                    <PopoverContent className="w-auto p-0">
-                                        <Calendar
-                                        mode="single"
-                                        selected={jobDate}
-                                        onSelect={setJobDate}
-                                        initialFocus
-                                        />
-                                    </PopoverContent>
+                                        <PopoverTrigger asChild>
+                                            <Button
+                                            variant={"outline"}
+                                            className={cn(
+                                                "w-full justify-start text-left font-normal",
+                                                !jobDate && "text-muted-foreground"
+                                            )}
+                                            >
+                                            <CalendarIcon className="mr-2 h-4 w-4" />
+                                            {jobDate ? format(jobDate, "PPP") : <span>Pick a date</span>}
+                                            </Button>
+                                        </PopoverTrigger>
+                                        <PopoverContent className="w-auto p-0">
+                                            <Calendar
+                                            mode="single"
+                                            selected={jobDate}
+                                            onSelect={setJobDate}
+                                            initialFocus
+                                            />
+                                        </PopoverContent>
                                     </Popover>
 
                                     <Select>
-                                    <SelectTrigger className="w-full">
-                                        <Clock className="mr-2 h-4 w-4" />
-                                        <SelectValue placeholder="Select time" />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        {Array.from({ length: 24 }, (_, i) => `${String(i).padStart(2, '0')}:00`).map(time => (
-                                        <SelectItem key={time} value={time}>{time}</SelectItem>
-                                        ))}
-                                    </SelectContent>
+                                        <SelectTrigger className="w-full">
+                                            <Clock className="mr-2 h-4 w-4" />
+                                            <SelectValue placeholder="Select time" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {timeSlots.map(time => (
+                                            <SelectItem key={time} value={time}>{time}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+
+                                    <Select>
+                                        <SelectTrigger className="w-full">
+                                            <Globe className="mr-2 h-4 w-4" />
+                                            <SelectValue placeholder="Timezone" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="est">EST</SelectItem>
+                                            <SelectItem value="pst">PST</SelectItem>
+                                            <SelectItem value="mst">Mountain Time</SelectItem>
+                                        </SelectContent>
                                     </Select>
                                 </div>
                                 <Button className="w-full bg-primary hover:bg-primary/90">Post Job</Button>
