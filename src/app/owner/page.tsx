@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Header from '@/components/app/header';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Calendar as CalendarIcon, Clock, Globe } from 'lucide-react';
+import { ArrowLeft, Building, Calendar as CalendarIcon, Clock, Globe } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import {
   Card,
@@ -19,6 +19,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 
 export default function OwnerPortalPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
@@ -76,7 +78,7 @@ export default function OwnerPortalPage() {
                                 <CardTitle>Post a New Job</CardTitle>
                                 <CardDescription>Fill out the details below to find a walker for Max.</CardDescription>
                             </CardHeader>
-                            <CardContent className="space-y-4">
+                            <CardContent className="space-y-6">
                                 <div>
                                     <Textarea placeholder="Describe the job... e.g., 'Need someone to walk Max twice a day.'" />
                                 </div>
@@ -128,6 +130,20 @@ export default function OwnerPortalPage() {
                                         </SelectContent>
                                     </Select>
                                 </div>
+
+                                <div className="flex items-center space-x-4 rounded-md border p-4">
+                                  <Building />
+                                  <div className="flex-1 space-y-1">
+                                    <Label htmlFor="concierge-switch" className="font-semibold">
+                                      Connect to Building Concierge
+                                    </Label>
+                                    <p className="text-xs text-muted-foreground">
+                                      Only available if your property management has contracted with EvuroPet Evurodogwalk™.
+                                    </p>
+                                  </div>
+                                  <Switch id="concierge-switch" />
+                                </div>
+
                                 <Button className="w-full bg-primary hover:bg-primary/90">Post Job</Button>
                             </CardContent>
                         </Card>
