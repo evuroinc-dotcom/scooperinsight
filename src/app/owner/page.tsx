@@ -20,7 +20,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { Label } from '@/components/ui/label';
-import { Switch } from '@/components/ui/switch';
 
 export default function OwnerPortalPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
@@ -131,17 +130,24 @@ export default function OwnerPortalPage() {
                                     </Select>
                                 </div>
 
-                                <div className="flex items-center space-x-4 rounded-md border p-4">
-                                  <Building />
-                                  <div className="flex-1 space-y-1">
-                                    <Label htmlFor="concierge-switch" className="font-semibold">
-                                      Connect to Building Concierge
-                                    </Label>
-                                    <p className="text-xs text-muted-foreground">
+                                <div className="space-y-2">
+                                  <Label htmlFor="concierge-select">Concierge Service Integration</Label>
+                                  <Select>
+                                    <SelectTrigger id="concierge-select">
+                                      <Building className="mr-2" />
+                                      <SelectValue placeholder="Select a concierge service..." />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                      <SelectItem value="none">None</SelectItem>
+                                      <SelectItem value="alfred">Alfred</SelectItem>
+                                      <SelectItem value="amenify">Amenify</SelectItem>
+                                      <SelectItem value="carson">Carson</SelectItem>
+                                      <SelectItem value="livunltd">LIVunLtd</SelectItem>
+                                    </SelectContent>
+                                  </Select>
+                                   <p className="text-xs text-muted-foreground">
                                       Only available if your property management has contracted with EvuroPet Evurodogwalk™.
                                     </p>
-                                  </div>
-                                  <Switch id="concierge-switch" />
                                 </div>
 
                                 <Button className="w-full bg-primary hover:bg-primary/90">Post Job</Button>
