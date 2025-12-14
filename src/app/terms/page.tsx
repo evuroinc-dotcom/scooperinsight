@@ -3,6 +3,7 @@ import Header from '@/components/app/header';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
+import Footer from '@/components/app/footer';
 
 export default function TermsOfUsePage() {
   return (
@@ -31,7 +32,7 @@ export default function TermsOfUsePage() {
           <p>The service and its original content, features, and functionality are and will remain the exclusive property of EVURO and its licensors. Our trademarks and trade dress may not be used in connection with any product or service without the prior written consent of EVURO.</p>
 
           <h2>4. Data and Content</h2>
-          <p>Our service allows you to simulate the generation of health data. This data is for wellness check purposes only and should not be considered as actual medical advice. EVURO is not responsible for any decisions made based on this simulated data.</p>
+          <p>Our service allows you to simulate the generation of health data. This data is for wellness check purposes only and should not be considered as actual medical advice. EvuroPet is not responsible for any decisions made based on this simulated data.</p>
 
           <h2>5. Limitation of Liability</h2>
           <p>In no event shall EVURO, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the service.</p>
@@ -46,19 +47,7 @@ export default function TermsOfUsePage() {
           <p>If you have any questions about these Terms, please contact us at support@evuro.com.</p>
         </div>
       </main>
-      <footer className="text-center text-muted-foreground text-sm p-4 border-t">
-        <div className="flex justify-center items-center space-x-4">
-          <span>© 2025 EVURO</span>
-          <span className="text-gray-400">|</span>
-          <Link href="/owner" className="hover:text-primary transition-colors">Owner Portal</Link>
-          <span className="text-gray-400">|</span>
-          <Link href="/walker" className="hover:text-primary transition-colors">Walker View</Link>
-          <span className="text-gray-400">|</span>
-          <Link href="/terms" className="hover:text-primary transition-colors">Terms of Use</Link>
-          <span className="text-gray-400">|</span>
-          <Link href="/privacy" className="hover:text-primary transition-colors">Privacy & Data Security</Link>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

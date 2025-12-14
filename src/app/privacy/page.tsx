@@ -3,6 +3,7 @@ import Header from '@/components/app/header';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
+import Footer from '@/components/app/footer';
 
 export default function PrivacyPolicyPage() {
   return (
@@ -62,19 +63,7 @@ export default function PrivacyPolicyPage() {
           <p>If you have any questions about this Privacy Policy, please contact us at privacy@evuro.com.</p>
         </div>
       </main>
-      <footer className="text-center text-muted-foreground text-sm p-4 border-t">
-        <div className="flex justify-center items-center space-x-4">
-          <span>© 2025 EVURO</span>
-          <span className="text-gray-400">|</span>
-          <Link href="/owner" className="hover:text-primary transition-colors">Owner Portal</Link>
-          <span className="text-gray-400">|</span>
-          <Link href="/walker" className="hover:text-primary transition-colors">Walker View</Link>
-          <span className="text-gray-400">|</span>
-          <Link href="/terms" className="hover:text-primary transition-colors">Terms of Use</Link>
-          <span className="text-gray-400">|</span>
-          <Link href="/privacy" className="hover:text-primary transition-colors">Privacy & Data Security</Link>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

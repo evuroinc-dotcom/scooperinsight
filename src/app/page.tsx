@@ -9,7 +9,7 @@ import StageScan from '@/components/app/stage-scan';
 import StageUpload from '@/components/app/stage-upload';
 import StageAnalysis from '@/components/app/stage-analysis';
 import StageInsights from '@/components/app/stage-insights';
-import Link from 'next/link';
+import Footer from '@/components/app/footer';
 
 const STAGES = {
   INTRO: 'intro',
@@ -90,19 +90,7 @@ export default function EvuroPetDemoPage() {
       <main className="flex-grow max-w-6xl mx-auto px-6 py-8 w-full">
         {renderStage()}
       </main>
-      <footer className="text-center text-muted-foreground text-sm p-4 border-t">
-        <div className="flex justify-center items-center space-x-4">
-          <span>© 2025 EVURO</span>
-          <span className="text-gray-400">|</span>
-          <Link href="/owner" className="hover:text-primary transition-colors">Owner Portal</Link>
-          <span className="text-gray-400">|</span>
-          <Link href="/walker" className="hover:text-primary transition-colors">Walker View</Link>
-          <span className="text-gray-400">|</span>
-          <Link href="/terms" className="hover:text-primary transition-colors">Terms of Use</Link>
-          <span className="text-gray-400">|</span>
-          <Link href="/privacy" className="hover:text-primary transition-colors">Privacy & Data Security</Link>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }
