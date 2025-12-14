@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="flex justify-center items-center space-x-2 md:space-x-4">
         <span>© 2025 EVURO</span>
         <span className="text-gray-400">|</span>
-        <span className="font-semibold">Copyright & Trademark</span>
+        <Link href="/terms" className="hover:text-primary transition-colors">Copyright & Trademark</Link>
         <span className="text-gray-400">|</span>
         <Link href="/privacy" className="hover:text-primary transition-colors">EVURO Privacy Statement</Link>
       </div>
