@@ -1,7 +1,6 @@
-
 'use client';
 
-import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown, Mail, Calendar as CalendarIcon, Clock } from 'lucide-react';
+import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown, Mail, Calendar as CalendarIcon, Clock, Bot, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -12,12 +11,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Image from 'next/image';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import { askAiAboutBreed } from '@/app/actions';
+import ReactMarkdown from 'react-markdown';
 
 type StageIntroProps = {
   nextStage: () => void;
@@ -26,6 +28,27 @@ type StageIntroProps = {
 
 export default function StageIntro({ nextStage }: StageIntroProps) {
   const [date, setDate] = useState<Date>();
+  const [selectedBreed, setSelectedBreed] = useState<string>('');
+  const [aiResponse, setAiResponse] = useState<string>('');
+  const [isLoadingAi, setIsLoadingAi] = useState(false);
+  const [aiError, setAiError] = useState<string | null>(null);
+
+  const handleAskAi = async () => {
+    if (!selectedBreed) return;
+    setIsLoadingAi(true);
+    setAiError(null);
+    setAiResponse('');
+    try {
+      const response = await askAiAboutBreed(selectedBreed);
+      setAiResponse(response);
+    } catch (err) {
+      setAiError('Sorry, I was unable to retrieve health information for that breed.');
+    } finally {
+      setIsLoadingAi(false);
+    }
+  };
+
+
   const popularBreeds = [
     'Labrador Retriever', 'French Bulldog', 'Golden Retriever', 'German Shepherd', 
     'Poodle', 'Bulldog', 'Beagle', 'Rottweiler', 'Dachshund', 'Corgi', 'Australian Shepherd', 'Boxer'
@@ -239,8 +262,57 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         </Card>
       </div>
 
+      <div className="max-w-4xl mx-auto mt-16">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center justify-center text-2xl font-bold text-foreground">
+              <Bot className="mr-2" />
+              Ask AI About Breed Health
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex flex-col sm:flex-row items-center gap-4">
+               <Select onValueChange={setSelectedBreed} value={selectedBreed}>
+                <SelectTrigger className="w-full sm:w-72">
+                  <SelectValue placeholder="Select a breed..." />
+                </SelectTrigger>
+                <SelectContent>
+                  <ScrollArea className="h-72">
+                    {allBreeds.map(breed => (
+                      <SelectItem key={breed} value={breed}>{breed}</SelectItem>
+                    ))}
+                  </ScrollArea>
+                </SelectContent>
+              </Select>
+              <Button onClick={handleAskAi} disabled={!selectedBreed || isLoadingAi} className="w-full sm:w-auto">
+                {isLoadingAi ? 'Thinking...' : 'Get Health Insights'}
+              </Button>
+            </div>
+            {isLoadingAi && (
+              <div className="flex items-center justify-center p-8">
+                <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                <p className="ml-4 text-muted-foreground">Fetching AI insights...</p>
+              </div>
+            )}
+            {aiError && (
+              <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-md flex items-center text-destructive">
+                <AlertCircle className="w-5 h-5 mr-3" />
+                <span>{aiError}</span>
+              </div>
+            )}
+            {aiResponse && (
+               <Card className="bg-secondary/50">
+                 <CardContent className="p-6">
+                    <div className="prose prose-sm dark:prose-invert max-w-none">
+                      <ReactMarkdown>{aiResponse}</ReactMarkdown>
+                    </div>
+                 </CardContent>
+               </Card>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+
     </div>
   );
 }
-
-    

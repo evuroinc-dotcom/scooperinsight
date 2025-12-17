@@ -1,6 +1,8 @@
 'use server';
 
 import { generateHealthInsights, type HealthInsightsInput } from '@/ai/flows/generate-health-insights';
+import { getBreedHealthInfo } from '@/ai/flows/get-breed-health-info';
+
 
 export async function getHealthInsights() {
   // Using fixed data for the demo as requested.
@@ -30,5 +32,16 @@ export async function getHealthInsights() {
     console.error("Error generating health insights:", error);
     // Return a mock error response or throw to be caught by the client
     throw new Error('Failed to generate health insights.');
+  }
+}
+
+
+export async function askAiAboutBreed(breed: string) {
+  try {
+    const result = await getBreedHealthInfo({ breedName: breed });
+    return result.healthProfile;
+  } catch (error) {
+    console.error("Error getting breed health info:", error);
+    throw new Error('Failed to get breed health information.');
   }
 }
