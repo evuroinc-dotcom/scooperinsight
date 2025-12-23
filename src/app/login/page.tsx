@@ -7,8 +7,23 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PawPrint, Footprints } from 'lucide-react';
 import Footer from '@/components/app/footer';
+import { useAuth } from '@/firebase';
+import { signInAnonymously } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
+  const auth = useAuth();
+  const router = useRouter();
+
+  const handlePetParentLogin = async () => {
+    try {
+      await signInAnonymously(auth);
+      router.push('/owner');
+    } catch (error) {
+      console.error("Anonymous sign-in failed", error);
+    }
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
       <Header />
@@ -20,11 +35,9 @@ export default function LoginPage() {
             </CardHeader>
             <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <Button asChild variant="outline" className="h-24 flex-col">
-                        <Link href="/owner">
-                            <PawPrint className="w-8 h-8 mb-2" />
-                            <span className="font-semibold">Pet Parent</span>
-                        </Link>
+                    <Button onClick={handlePetParentLogin} variant="outline" className="h-24 flex-col">
+                        <PawPrint className="w-8 h-8 mb-2" />
+                        <span className="font-semibold">Pet Parent</span>
                     </Button>
                     <Button asChild variant="outline" className="h-24 flex-col">
                         <Link href="/walker/login">

@@ -5,8 +5,8 @@
  * This ensures that a user can only ever access their own data tree.
  *
  * Data Structure: All application data is stored under the `/users/{userId}` path. This includes
- * a user's pets (`/pets`), the scans for each pet (`/scans`), and the health insights derived
- * from each scan (`/healthInsights`). This structure leverages the Firestore path itself as a
+ * a user's pets (`/pets`), the scans for each pet (`/scans`), the health insights derived
+ * from each scan (`/healthInsights`), and their dog walking jobs (`/walks`). This structure leverages the Firestore path itself as a
  * primary component of the authorization logic.
  *
  * Key Security Decisions:
@@ -158,6 +158,16 @@ service cloud.firestore {
       allow create: if isOwner(userId) && hasValidHealthInsightData(scanId, healthInsightId);
       allow update: if isExistingOwner(userId) && isHealthInsightDataImmutable();
       allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Secures a user's collection of walk jobs. Only the owner can manage their own jobs.
+     * @path /users/{userId}/walks/{walkId}
+     * @allow (create) A user can post a new walk job for their pet.
+     * @principle Enforces that only the authenticated owner of the data can read or write it.
+     */
+    match /users/{userId}/walks/{walkId} {
+      allow get, list, create, update, delete: if isOwner(userId);
     }
   }
 }

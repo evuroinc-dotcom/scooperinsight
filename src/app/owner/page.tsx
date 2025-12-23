@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Header from '@/components/app/header';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, Building, Calendar as CalendarIcon, Clock, Globe, Bell, CreditCard, Shield } from 'lucide-react';
+import { ArrowLeft, Building, Calendar as CalendarIcon, Clock, Globe, CreditCard, User, Dog } from 'lucide-react';
 import { Calendar } from '@/components/ui/calendar';
 import {
   Card,
@@ -22,17 +22,91 @@ import { format } from 'date-fns';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import Footer from '@/components/app/footer';
+import { useAuth, useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, addDoc } from 'firebase/firestore';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+
 
 export default function OwnerPortalPage() {
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const firestore = useFirestore();
+  const router = useRouter();
+  const { toast } = useToast();
+
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [jobDate, setJobDate] = useState<Date | undefined>();
   const [isSubscribed, setIsSubscribed] = useState(true);
+  const [jobDescription, setJobDescription] = useState('');
+  const [jobTime, setJobTime] = useState('');
+  const [jobTimezone, setJobTimezone] = useState('');
+  const [conciergeService, setConciergeService] = useState('none');
+  const [isPosting, setIsPosting] = useState(false);
+
+  const walksQuery = useMemoFirebase(() => {
+    if (!user) return null;
+    return collection(firestore, `users/${user.uid}/walks`);
+  }, [firestore, user]);
+
+  const { data: walks, isLoading: isLoadingWalks } = useCollection(walksQuery);
 
   const timeSlots = Array.from({ length: 48 }, (_, i) => {
     const hours = Math.floor(i / 2);
     const minutes = i % 2 === 0 ? '00' : '30';
     return `${String(hours).padStart(2, '0')}:${minutes}`;
   });
+
+  const handlePostJob = async () => {
+    if (!user) {
+      toast({ title: "Error", description: "You must be logged in to post a job.", variant: "destructive" });
+      return;
+    }
+    if (!jobDescription || !jobDate || !jobTime) {
+      toast({ title: "Error", description: "Please fill all required fields.", variant: "destructive" });
+      return;
+    }
+
+    setIsPosting(true);
+    try {
+      await addDoc(collection(firestore, `users/${user.uid}/walks`), {
+        description: jobDescription,
+        date: format(jobDate, 'yyyy-MM-dd'),
+        time: jobTime,
+        timezone: jobTimezone,
+        conciergeService: conciergeService,
+        petName: 'Max',
+        status: 'Posted',
+        postedAt: new Date(),
+      });
+      toast({ title: "Success", description: "Your job has been posted." });
+      setJobDescription('');
+      setJobDate(undefined);
+      setJobTime('');
+      setJobTimezone('');
+      setConciergeService('none');
+    } catch (error) {
+      console.error("Error posting job:", error);
+      toast({ title: "Error", description: "Failed to post job. Please try again.", variant: "destructive" });
+    } finally {
+      setIsPosting(false);
+    }
+  };
+  
+  if (isUserLoading) {
+    return (
+      <div className="flex flex-col min-h-screen items-center justify-center">
+        <p>Loading...</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    router.push('/login');
+    return null;
+  }
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
@@ -66,12 +140,36 @@ export default function OwnerPortalPage() {
                                 <CardDescription>View upcoming and past walks for Max.</CardDescription>
                             </CardHeader>
                             <CardContent>
-                                <Calendar
-                                    mode="single"
-                                    selected={date}
-                                    onSelect={setDate}
-                                    className="rounded-md border"
-                                />
+                               <Table>
+                                  <TableHeader>
+                                    <TableRow>
+                                      <TableHead>Date</TableHead>
+                                      <TableHead><Dog className="inline-block mr-1" /> Pet</TableHead>
+                                      <TableHead><Clock className="inline-block mr-1" /> Time</TableHead>
+                                      <TableHead>Description</TableHead>
+                                      <TableHead className="text-right">Status</TableHead>
+                                    </TableRow>
+                                  </TableHeader>
+                                  <TableBody>
+                                    {isLoadingWalks ? (
+                                      <TableRow><TableCell colSpan={5} className="text-center">Loading walks...</TableCell></TableRow>
+                                    ) : walks && walks.length > 0 ? (
+                                      walks.map((walk: any) => (
+                                        <TableRow key={walk.id}>
+                                          <TableCell className="font-medium">{walk.date}</TableCell>
+                                          <TableCell>{walk.petName}</TableCell>
+                                          <TableCell>{walk.time}</TableCell>
+                                          <TableCell>{walk.description}</TableCell>
+                                          <TableCell className="text-right">
+                                            <Badge variant={walk.status === 'Completed' ? 'default' : 'secondary'} className="bg-success text-success-foreground">{walk.status}</Badge>
+                                          </TableCell>
+                                        </TableRow>
+                                      ))
+                                    ) : (
+                                       <TableRow><TableCell colSpan={5} className="text-center">No walks scheduled.</TableCell></TableRow>
+                                    )}
+                                  </TableBody>
+                                </Table>
                             </CardContent>
                         </Card>
                     </TabsContent>
@@ -83,7 +181,10 @@ export default function OwnerPortalPage() {
                             </CardHeader>
                             <CardContent className="space-y-6">
                                 <div>
-                                    <Textarea placeholder="Describe the job... e.g., 'Need someone to walk Max twice a day.'" />
+                                    <Textarea 
+                                      value={jobDescription}
+                                      onChange={(e) => setJobDescription(e.target.value)}
+                                      placeholder="Describe the job... e.g., 'Need someone to walk Max twice a day.'" />
                                 </div>
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                     <Popover>
@@ -109,7 +210,7 @@ export default function OwnerPortalPage() {
                                         </PopoverContent>
                                     </Popover>
 
-                                    <Select>
+                                    <Select value={jobTime} onValueChange={setJobTime}>
                                         <SelectTrigger className="w-full">
                                             <Clock className="mr-2 h-4 w-4" />
                                             <SelectValue placeholder="Select time" />
@@ -121,7 +222,7 @@ export default function OwnerPortalPage() {
                                         </SelectContent>
                                     </Select>
 
-                                    <Select>
+                                    <Select value={jobTimezone} onValueChange={setJobTimezone}>
                                         <SelectTrigger className="w-full">
                                             <Globe className="mr-2 h-4 w-4" />
                                             <SelectValue placeholder="Timezone" />
@@ -136,7 +237,7 @@ export default function OwnerPortalPage() {
 
                                 <div className="space-y-2">
                                   <Label htmlFor="concierge-select">Concierge Service Integration</Label>
-                                  <Select>
+                                  <Select value={conciergeService} onValueChange={setConciergeService}>
                                     <SelectTrigger id="concierge-select">
                                       <Building className="mr-2" />
                                       <SelectValue placeholder="Select a concierge service..." />
@@ -154,7 +255,9 @@ export default function OwnerPortalPage() {
                                     </p>
                                 </div>
 
-                                <Button className="w-full bg-primary hover:bg-primary/90">Post Job</Button>
+                                <Button onClick={handlePostJob} disabled={isPosting} className="w-full bg-primary hover:bg-primary/90">
+                                  {isPosting ? 'Posting...' : 'Post Job'}
+                                </Button>
                             </CardContent>
                         </Card>
                     </TabsContent>
@@ -165,6 +268,18 @@ export default function OwnerPortalPage() {
                                 <CardDescription>Manage your subscription and notification settings.</CardDescription>
                             </CardHeader>
                             <CardContent className="space-y-6">
+                               <div className="flex items-center space-x-4 rounded-lg border p-4">
+                                  <User className="h-6 w-6" />
+                                  <div className="flex-1 space-y-1">
+                                    <p className="text-sm font-medium leading-none">
+                                      Logged In
+                                    </p>
+                                    <p className="text-sm text-muted-foreground">
+                                      You are logged in anonymously.
+                                    </p>
+                                  </div>
+                                  <Button variant="outline" onClick={() => auth.signOut()}>Logout</Button>
+                                </div>
                                 <div className="flex items-center justify-between rounded-lg border p-4">
                                     <div className="space-y-0.5">
                                         <Label className="text-base">Email Notifications</Label>

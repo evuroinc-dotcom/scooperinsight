@@ -91,6 +91,55 @@
         "healthScore",
         "systemsNormal"
       ]
+    },
+    "Walk": {
+      "title": "Walk",
+      "type": "object",
+      "description": "Represents a scheduled or posted dog walk job.",
+      "properties": {
+        "description": {
+          "type": "string",
+          "description": "Details about the walk job."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The date for the walk."
+        },
+        "time": {
+          "type": "string",
+          "description": "The time for the walk."
+        },
+        "timezone": {
+          "type": "string",
+          "description": "Timezone for the walk."
+        },
+        "conciergeService": {
+          "type": "string",
+          "description": "The selected concierge service."
+        },
+        "petName": {
+          "type": "string",
+          "description": "The name of the pet to be walked."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the walk job."
+        },
+        "postedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the job was posted."
+        }
+      },
+      "required": [
+        "description",
+        "date",
+        "time",
+        "petName",
+        "status",
+        "postedAt"
+      ]
     }
   },
   "auth": {
@@ -117,6 +166,12 @@
         "$ref": "#/entities/HealthInsight"
       },
       "description": "Stores health insights for each scan.  Uses path-based ownership under the scan: `/users/{userId}/pets/{petId}/scans/{scanId}`."
+    },
+    "/users/{userId}/walks/{walkId}": {
+      "schema": {
+        "$ref": "#/entities/Walk"
+      },
+      "description": "Stores walk job postings for each user."
     }
   }
 }
