@@ -4,7 +4,7 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Pet",
       "type": "object",
-      "description": "Represents a pet that uses the ScooperInsights service.",
+      "description": "Represents a pet that uses the EvuroPet service.",
       "properties": {
         "id": {
           "type": "string",
@@ -100,80 +100,23 @@
     ]
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/users/{userId}/pets/{petId}",
-        "definition": {
-          "entityName": "Pet",
-          "schema": {
-            "$ref": "#/backend/entities/Pet"
-          },
-          "description": "Stores pet information for each user. Uses path-based ownership: `/users/{userId}`. This collection stores all of the user's pets.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The ID of the user."
-            },
-            {
-              "name": "petId",
-              "description": "The ID of the pet."
-            }
-          ]
-        }
+    "/users/{userId}/pets/{petId}": {
+      "schema": {
+        "$ref": "#/entities/Pet"
       },
-      {
-        "path": "/users/{userId}/pets/{petId}/scans/{scanId}",
-        "definition": {
-          "entityName": "Scan",
-          "schema": {
-            "$ref": "#/backend/entities/Scan"
-          },
-          "description": "Stores scan data for each pet. Uses path-based ownership under the pet: `/users/{userId}/pets/{petId}`.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The ID of the user."
-            },
-            {
-              "name": "petId",
-              "description": "The ID of the pet."
-            },
-            {
-              "name": "scanId",
-              "description": "The ID of the scan."
-            }
-          ]
-        }
+      "description": "Stores pet information for each user. Uses path-based ownership: `/users/{userId}`. This collection stores all of the user's pets."
+    },
+    "/users/{userId}/pets/{petId}/scans/{scanId}": {
+      "schema": {
+        "$ref": "#/entities/Scan"
       },
-      {
-        "path": "/users/{userId}/pets/{petId}/scans/{scanId}/healthInsights/{healthInsightId}",
-        "definition": {
-          "entityName": "HealthInsight",
-          "schema": {
-            "$ref": "#/backend/entities/HealthInsight"
-          },
-          "description": "Stores health insights for each scan.  Uses path-based ownership under the scan: `/users/{userId}/pets/{petId}/scans/{scanId}`.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The ID of the user."
-            },
-            {
-              "name": "petId",
-              "description": "The ID of the pet."
-            },
-            {
-              "name": "scanId",
-              "description": "The ID of the scan."
-            },
-            {
-              "name": "healthInsightId",
-              "description": "The ID of the health insight."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed to ensure Authorization Independence, DBAC, and QAPs. It leverages path-based ownership for `Pet`, `Scan`, and `HealthInsight` entities which are nested under the `/users/{userId}` collection. This structure simplifies security rules by associating all data directly with the user's ID and avoids the need for complex `get()` calls to parent documents for authorization. Since all the entities that compose the functional scope are owned by the user, we create a hierarchy under the user's ID.\n\nThe structure achieves Authorization Independence by avoiding hierarchical authorization dependencies. Each document's access control is determined solely by the `request.auth.uid` matching the `userId` path parameter, eliminating the need to fetch parent document data for authorization.\n\nThis structure supports QAPs by enabling secure `list` operations. Because data is segregated by user ID, rules can efficiently filter and allow listing only the data belonging to the authenticated user. This approach prevents unauthorized access to other users' data during `list` operations. All the entities have the same authorization requirements."
+      "description": "Stores scan data for each pet. Uses path-based ownership under the pet: `/users/{userId}/pets/{petId}`."
+    },
+    "/users/{userId}/pets/{petId}/scans/{scanId}/healthInsights/{healthInsightId}": {
+      "schema": {
+        "$ref": "#/entities/HealthInsight"
+      },
+      "description": "Stores health insights for each scan.  Uses path-based ownership under the scan: `/users/{userId}/pets/{petId}/scans/{scanId}`."
+    }
   }
 }
