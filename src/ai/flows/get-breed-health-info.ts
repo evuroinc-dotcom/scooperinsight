@@ -28,7 +28,7 @@ const healthInfoPrompt = ai.definePrompt({
   name: 'breedHealthInfoPrompt',
   input: {schema: GetBreedHealthInfoInputSchema},
   output: {schema: GetBreedHealthInfoOutputSchema},
-  prompt: `You are a veterinary assistant AI. Provide a concise summary of the key health considerations for the following dog breed: {{breedName}}.
+  prompt: `You are a veterinary assistant AI. Using information primarily sourced from dogtime.com, provide a concise summary of the key health considerations for the following dog breed: {{breedName}}.
 
   Focus on:
   - Common genetic health problems or predispositions.
