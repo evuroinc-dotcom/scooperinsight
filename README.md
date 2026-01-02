@@ -58,7 +58,7 @@ This project requires a Firebase project to run.
 
 3.  **Configure Environment Variables:**
     - Create a new file named `.env.local` in the root of the project.
-    - Add the Firebase configuration keys to your `.env.local` file. Your `firebaseConfig` object will contain these values.
+    - Add the Firebase configuration keys to your `.env.local` file. Your `firebaseConfig` object will contain these values. **IMPORTANT**: For Next.js, all client-side environment variables must be prefixed with `NEXT_PUBLIC_`.
 
     ```env
     # .env.local
