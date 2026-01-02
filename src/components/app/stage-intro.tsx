@@ -22,6 +22,7 @@ import { askAiAboutBreed } from '@/app/actions';
 import ReactMarkdown from 'react-markdown';
 import { useUser } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 
 type StageIntroProps = {
@@ -256,7 +257,23 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
           </CardHeader>
           <CardContent>
             <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-muted-foreground">
-              {popularBreeds.map(breed => <li key={breed} className="text-center p-2 rounded-md hover:bg-secondary transition-colors">{breed}</li>)}
+              {popularBreeds.map((breed, index) => {
+                  const image = PlaceHolderImages[index % PlaceHolderImages.length];
+                  return (
+                    <li key={breed} className="text-center p-2 rounded-md hover:bg-secondary transition-colors">
+                      <div className="w-24 h-24 mx-auto mb-2 rounded-full overflow-hidden relative">
+                        <Image
+                          src={image.imageUrl}
+                          alt={breed}
+                          layout="fill"
+                          objectFit="cover"
+                          data-ai-hint={image.imageHint}
+                        />
+                      </div>
+                      {breed}
+                    </li>
+                  )
+                })}
             </ul>
             <div className="mt-6 flex justify-center">
               <DropdownMenu>
