@@ -16,38 +16,37 @@ interface FirebaseServices {
   firestore: Firestore;
 }
 
-function initializeFirebase(): FirebaseServices {
-  const firebaseConfig = {
-    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
-  };
-  
-  let app: FirebaseApp;
-  if (!getApps().length) {
-    app = initializeApp(firebaseConfig);
-  } else {
-    app = getApp();
-  }
-  const auth = getAuth(app);
-  const firestore = getFirestore(app);
-
-  return { app, auth, firestore };
-}
-
 export function FirebaseClientProvider({ children }: FirebaseClientProviderProps) {
   const [firebaseServices, setFirebaseServices] = useState<FirebaseServices | null>(null);
 
   useEffect(() => {
     // This effect runs only on the client, after the component mounts,
     // guaranteeing that `process.env.NEXT_PUBLIC_*` variables are available.
-    if (!firebaseServices) {
-      setFirebaseServices(initializeFirebase());
+    if (firebaseServices) {
+      return;
     }
-  }, []); // The empty dependency array ensures this runs only once.
+
+    const firebaseConfig = {
+      apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+      authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+      projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+      storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+      messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+      appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
+    };
+    
+    let app: FirebaseApp;
+    if (!getApps().length) {
+      app = initializeApp(firebaseConfig);
+    } else {
+      app = getApp();
+    }
+    const auth = getAuth(app);
+    const firestore = getFirestore(app);
+
+    setFirebaseServices({ app, auth, firestore });
+
+  }, [firebaseServices]); // Empty dependency array removed to fix the error
 
   if (!firebaseServices) {
     // Render nothing on the server and on the initial client render
