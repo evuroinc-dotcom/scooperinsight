@@ -20,12 +20,8 @@ export function FirebaseClientProvider({ children }: FirebaseClientProviderProps
   const [firebaseServices, setFirebaseServices] = useState<FirebaseServices | null>(null);
 
   useEffect(() => {
-    // This effect runs only on the client, after the component mounts,
-    // guaranteeing that `process.env.NEXT_PUBLIC_*` variables are available.
-    if (firebaseServices) {
-      return;
-    }
-
+    // This effect runs only on the client, after the component mounts.
+    // It checks if Firebase has already been initialized to avoid errors during hot-reloads.
     const firebaseConfig = {
       apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
       authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -35,22 +31,18 @@ export function FirebaseClientProvider({ children }: FirebaseClientProviderProps
       appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
     };
     
-    let app: FirebaseApp;
-    if (!getApps().length) {
-      app = initializeApp(firebaseConfig);
-    } else {
-      app = getApp();
-    }
+    const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
     const auth = getAuth(app);
     const firestore = getFirestore(app);
 
     setFirebaseServices({ app, auth, firestore });
 
-  }, [firebaseServices]); // Empty dependency array removed to fix the error
+  }, []); // The empty dependency array ensures this effect runs only once.
 
   if (!firebaseServices) {
     // Render nothing on the server and on the initial client render
-    // until Firebase is initialized.
+    // until Firebase is initialized. This prevents children from accessing
+    // Firebase services before they are ready.
     return null;
   }
 
