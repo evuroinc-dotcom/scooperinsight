@@ -5,14 +5,31 @@ import { getBreedHealthInfo } from '@/ai/flows/get-breed-health-info';
 
 
 export async function getHealthInsights() {
-  // Using fixed data for the demo as requested.
+  // Mock data based on the data architect's model.
+  const householdData = {
+    nickname: "Hydra",
+    breed: "French Bulldog",
+  };
+
+  const walkData = {
+    timestamp: new Date().toISOString(),
+    hydrationStatus: "amber",
+    petHeartRate: 138,
+    signals: {
+      carbohydrate: [42, 48, 51, 47],
+      protein: [60, 58, 59, 61],
+      oxygen: [72, 70, 68, 71],
+      nitrogen: [55, 56, 54, 53]
+    }
+  };
+
   const input: HealthInsightsInput = {
-    petName: 'Max',
-    scanDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-    moistureLevel: 72,
-    proteinLevel: 25, // Assuming a value for demonstration
-    compositionMarkers: 'Normal. No unusual particulates detected.',
-    historicalTrends: 'Moisture and protein levels are consistent with previous scans over the last 3 months.',
+    petNickname: householdData.nickname,
+    breed: householdData.breed,
+    walkTimestamp: walkData.timestamp,
+    hydrationStatus: walkData.hydrationStatus,
+    petHeartRate: walkData.petHeartRate,
+    signals: walkData.signals,
   };
   
   try {
@@ -26,7 +43,15 @@ export async function getHealthInsights() {
       { date: 'This week', healthScore: insights.healthScore },
     ];
 
-    return { ...insights, historicalData };
+    // Pass along the raw signal data for UI display
+    const averageSignals = {
+        carbohydrate: Math.round(walkData.signals.carbohydrate.reduce((a, b) => a + b, 0) / walkData.signals.carbohydrate.length),
+        protein: Math.round(walkData.signals.protein.reduce((a, b) => a + b, 0) / walkData.signals.protein.length),
+        oxygen: Math.round(walkData.signals.oxygen.reduce((a, b) => a + b, 0) / walkData.signals.oxygen.length),
+        nitrogen: Math.round(walkData.signals.nitrogen.reduce((a, b) => a + b, 0) / walkData.signals.nitrogen.length),
+    };
+
+    return { ...insights, ...walkData, historicalData, averageSignals };
 
   } catch (error) {
     console.error("Error generating health insights:", error);

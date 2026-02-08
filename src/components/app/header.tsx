@@ -56,9 +56,9 @@ export default function Header() {
         <div className="flex items-center space-x-4">
           <div className="text-right">
             <p className="text-sm font-semibold text-success">
-              Max (Golden Retriever)
+              Hydra (French Bulldog)
             </p>
-            <p className="text-xs text-muted-foreground">2 years old</p>
+            <p className="text-xs text-muted-foreground">3 years old</p>
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -83,5 +83,3 @@ export default function Header() {
     </header>
   );
 }
-
-    
