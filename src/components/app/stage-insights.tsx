@@ -13,6 +13,7 @@ import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
 import { ChartConfig } from '@/components/ui/chart';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
+import html2pdf from "html2pdf.js";
 
 type StageInsightsProps = {
   resetDemo: () => void;
@@ -62,6 +63,18 @@ export default function StageInsights({ resetDemo }: StageInsightsProps) {
   const [error, setError] = useState<string | null>(null);
   const [scanDate, setScanDate] = useState('');
 
+  const exportPDF = () => {
+    const element = document.getElementById("report-root");
+    const opt = {
+      margin: 0.5,
+      filename: 'EvuroPet_Health_Report.pdf',
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+    };
+    html2pdf().from(element).set(opt).save();
+  };
+
   useEffect(() => {
     const fetchInsights = async () => {
       try {
@@ -101,7 +114,7 @@ export default function StageInsights({ resetDemo }: StageInsightsProps) {
   }
 
   return (
-    <div className="max-w-4xl mx-auto animate-fade-in">
+    <div id="report-root" className="max-w-4xl mx-auto animate-fade-in">
       <header className="text-center mb-8">
         <h1 className="text-3xl font-bold text-foreground mb-1 font-headline">{insights.nickname} · ScooperLeash OMAXY</h1>
         <p className="text-sm text-muted-foreground">Tag ID: {insights.tagId}</p>
@@ -280,9 +293,9 @@ export default function StageInsights({ resetDemo }: StageInsightsProps) {
         <p>Data captured during active scoop events only. Processed locally before sync.</p>
       </footer>
 
-      <div className="mt-8 flex justify-center space-x-4">
+      <div className="mt-8 flex justify-center space-x-4 print:hidden">
         <Button variant="outline" onClick={resetDemo}><RefreshCw className="mr-2" />Restart Demo</Button>
-        <Button><Share2 className="mr-2" />Share with Vet</Button>
+        <Button onClick={exportPDF}><Share2 className="mr-2" />Share with Vet</Button>
       </div>
     </div>
   );
