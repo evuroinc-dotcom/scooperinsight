@@ -5,6 +5,7 @@ import { FirebaseProvider } from '@/firebase/provider';
 import { getApp, getApps, initializeApp, type FirebaseApp } from 'firebase/app';
 import { getAuth, type Auth } from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
+import { firebaseConfig, isFirebaseConfigured } from '@/firebase/config';
 
 interface FirebaseClientProviderProps {
   children: ReactNode;
@@ -20,29 +21,21 @@ export function FirebaseClientProvider({ children }: FirebaseClientProviderProps
   const [firebaseServices, setFirebaseServices] = useState<FirebaseServices | null>(null);
 
   useEffect(() => {
-    // This effect runs only on the client, after the component mounts.
-    // It checks if Firebase has already been initialized to avoid errors during hot-reloads.
-    const firebaseConfig = {
-      apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-      authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-      projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-      storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-      messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-      appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID
-    };
-    
-    const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-    const auth = getAuth(app);
-    const firestore = getFirestore(app);
+    // The effect runs only on the client, and only if the Firebase config is present.
+    if (isFirebaseConfigured) {
+      const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+      const auth = getAuth(app);
+      const firestore = getFirestore(app);
 
-    setFirebaseServices({ app, auth, firestore });
-
+      setFirebaseServices({ app, auth, firestore });
+    }
+    // If config is not populated, firebaseServices remains null.
   }, []); // The empty dependency array ensures this effect runs only once.
 
-  if (!firebaseServices) {
-    // Render nothing on the server and on the initial client render
-    // until Firebase is initialized. This prevents children from accessing
-    // Firebase services before they are ready.
+  if (!isFirebaseConfigured || !firebaseServices) {
+    // On the server, or if config is missing, or during initial client render,
+    // we return null. This prevents children from accessing Firebase services
+    // before they are ready and avoids the app crashing if config is missing.
     return null;
   }
 
