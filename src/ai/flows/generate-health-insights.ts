@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { BREED_PROFILES } from '@/lib/breedProfiles';
 
 const HealthInsightsInputSchema = z.object({
   petNickname: z.string().describe("The pet's nickname."),
@@ -35,7 +36,7 @@ const HealthInsightsOutputSchema = z.object({
   proteinAnalysis: z.string().describe('Analysis of the protein levels with recommendations.'),
   oxygenAnalysis: z.string().describe('Analysis of the oxygen levels with recommendations.'),
   nitrogenAnalysis: z.string().describe('Analysis of the nitrogen levels with recommendations.'),
-  additionalInsights: z.string().describe('A summary of additional insights or recommendations.'),
+  narrativeSummary: z.string().describe('A calm, journal-style health summary.'),
 });
 export type HealthInsightsOutput = z.infer<typeof HealthInsightsOutputSchema>;
 
@@ -43,9 +44,16 @@ export async function generateHealthInsights(input: HealthInsightsInput): Promis
   return generateHealthInsightsFlow(input);
 }
 
+const ProfileSchema = z.object({
+    baseline: z.string(),
+    care: z.string(),
+});
+
+const PromptInputSchema = z.intersection(HealthInsightsInputSchema, z.object({ profile: ProfileSchema }));
+
 const healthInsightsPrompt = ai.definePrompt({
   name: 'healthInsightsPrompt',
-  input: {schema: HealthInsightsInputSchema},
+  input: {schema: PromptInputSchema},
   output: {schema: HealthInsightsOutputSchema},
   prompt: `You are an AI veterinarian analyzing a health report for a pet named {{petNickname}}, who is a {{breed}}.
 The data was collected during a walk on {{walkTimestamp}}.
@@ -59,10 +67,22 @@ Analyze the following data points. For each of the signal arrays, calculate the 
 - Oxygen Signal Readings: [{{#each signals.oxygen}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}]
 - Nitrogen Signal Readings: [{{#each signals.nitrogen}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}]
 
-Based on this data, provide a detailed health analysis. Generate a health score out of 100.
-For each category (Hydration, Heart Rate, Carbohydrate, Protein, Oxygen, Nitrogen), provide a concise, one-sentence analysis and a recommendation if necessary.
-For heart rate, consider that a typical resting heart rate for a {{breed}} is different from an active heart rate during a walk.
-Finally, provide a summary of any additional insights. Be clear, encouraging, and easy for a pet owner to understand.
+Based on this data, provide the structured analysis for all fields in the output schema.
+
+For the 'narrativeSummary' field, generate a calm, journal-style health summary.
+For this summary, use the following context:
+
+Breed insight:
+{{{profile.baseline}}}
+
+The tone for the narrative summary should be:
+- Informative
+- Reassuring
+- Non-diagnostic
+- Modern
+
+End the narrative summary with a supportive care note:
+{{{profile.care}}}
 `,
 });
 
@@ -73,7 +93,9 @@ const generateHealthInsightsFlow = ai.defineFlow(
     outputSchema: HealthInsightsOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const profile = BREED_PROFILES[input.breed] || BREED_PROFILES.default;
+    const promptInput = { ...input, profile };
+    const {output} = await healthInsightsPrompt(promptInput);
     return output!;
   }
 );

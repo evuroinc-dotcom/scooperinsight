@@ -256,10 +256,10 @@ export default function StageInsights({ resetDemo }: StageInsightsProps) {
 
       <Card>
         <CardHeader>
-            <CardTitle>Additional Insights</CardTitle>
+            <CardTitle>Health Journal Summary</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">{insights.additionalInsights}</p>
+          <p className="text-sm text-muted-foreground">{insights.narrativeSummary}</p>
         </CardContent>
       </Card>
 
