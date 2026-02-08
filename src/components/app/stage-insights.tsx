@@ -7,7 +7,6 @@ import type { HealthInsightsOutput } from '@/ai/flows/generate-health-insights';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from 'recharts';
@@ -20,6 +19,8 @@ type StageInsightsProps = {
 };
 
 type InsightData = HealthInsightsOutput & {
+  nickname: string;
+  tagId: string;
   historicalData: { date: string; healthScore: number }[];
   hydrationStatus: string;
   petHeartRate: number;
@@ -101,12 +102,12 @@ export default function StageInsights({ resetDemo }: StageInsightsProps) {
 
   return (
     <div className="max-w-4xl mx-auto animate-fade-in">
-      <div className="text-center mb-8">
-        <Badge variant="secondary" className="bg-success/10 text-success mb-4">Analysis Complete</Badge>
-        <h2 className="text-3xl font-bold text-foreground mb-3 font-headline">Health Insights for Hydra</h2>
-        <p className="text-lg text-muted-foreground">{scanDate}</p>
-      </div>
-
+      <header className="text-center mb-8">
+        <h1 className="text-3xl font-bold text-foreground mb-1 font-headline">{insights.nickname} · ScooperLeash OMAXY</h1>
+        <p className="text-sm text-muted-foreground">Tag ID: {insights.tagId}</p>
+        <p className="text-sm text-muted-foreground mt-2">{scanDate}</p>
+      </header>
+      
       <div className={`bg-gradient-to-r ${statusBg} rounded-2xl shadow-lg p-6 mb-6 text-primary-foreground`}>
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
@@ -123,101 +124,122 @@ export default function StageInsights({ resetDemo }: StageInsightsProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-        {/* Hydration */}
+      <div className="mb-6 space-y-6">
         <Card>
-          <CardContent className="p-5">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center space-x-2">
-                <Droplets className="w-5 h-5 text-primary" />
-                <h4 className="font-semibold text-foreground">Hydration</h4>
+            <CardHeader>
+                <CardTitle>Health Journal Summary</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="prose prose-sm dark:prose-invert max-w-none">
+                <p>{insights.narrativeSummary}</p>
               </div>
-              {getHydrationBadge(insights.hydrationStatus)}
-            </div>
-            <p className="text-xs text-muted-foreground">{insights.hydrationAnalysis}</p>
-          </CardContent>
+            </CardContent>
         </Card>
 
-        {/* Heart Rate */}
         <Card>
-          <CardContent className="p-5">
-             <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center space-x-2">
-                  <Activity className="w-5 h-5 text-destructive" />
-                  <h4 className="font-semibold text-foreground">Pet Heart Rate</h4>
-                </div>
-                 <Badge variant="outline">Active</Badge>
-              </div>
-              <p className="text-3xl font-bold text-foreground mb-1">{insights.petHeartRate} <span className="text-base font-normal text-muted-foreground">BPM</span></p>
-            <p className="text-xs text-muted-foreground mt-1">{insights.heartRateAnalysis}</p>
-          </CardContent>
-        </Card>
-
-        {/* Protein */}
-        <Card>
-          <CardContent className="p-5">
-            <div className="flex items-center space-x-2 mb-3">
-              <Beef className="w-5 h-5 text-accent" />
-              <h4 className="font-semibold text-foreground">Protein</h4>
-            </div>
-            <p className="text-3xl font-bold text-foreground mb-1">{insights.averageSignals.protein} <span className="text-base font-normal text-muted-foreground">/ 100</span></p>
-            <p className="text-xs text-muted-foreground mt-1">{insights.proteinAnalysis}</p>
-          </CardContent>
-        </Card>
-
-        {/* Carbohydrate */}
-        <Card>
-          <CardContent className="p-5">
-            <div className="flex items-center space-x-2 mb-3">
-              <Leaf className="w-5 h-5 text-green-500" />
-              <h4 className="font-semibold text-foreground">Carbohydrate</h4>
-            </div>
-            <p className="text-3xl font-bold text-foreground mb-1">{insights.averageSignals.carbohydrate} <span className="text-base font-normal text-muted-foreground">/ 100</span></p>
-            <p className="text-xs text-muted-foreground mt-1">{insights.carbohydrateAnalysis}</p>
-          </CardContent>
-        </Card>
-
-        {/* Oxygen */}
-        <Card>
-          <CardContent className="p-5">
-            <div className="flex items-center space-x-2 mb-3">
-              <Wind className="w-5 h-5 text-sky-500" />
-              <h4 className="font-semibold text-foreground">Oxygen</h4>
-            </div>
-            <p className="text-3xl font-bold text-foreground mb-1">{insights.averageSignals.oxygen} <span className="text-base font-normal text-muted-foreground">/ 100</span></p>
-            <p className="text-xs text-muted-foreground mt-1">{insights.oxygenAnalysis}</p>
-          </CardContent>
-        </Card>
-
-        {/* Nitrogen */}
-        <Card>
-          <CardContent className="p-5">
-            <div className="flex items-center space-x-2 mb-3">
-              <Atom className="w-5 h-5 text-purple-500" />
-              <h4 className="font-semibold text-foreground">Nitrogen</h4>
-            </div>
-             <p className="text-3xl font-bold text-foreground mb-1">{insights.averageSignals.nitrogen} <span className="text-base font-normal text-muted-foreground">/ 100</span></p>
-            <p className="text-xs text-muted-foreground mt-1">{insights.nitrogenAnalysis}</p>
-          </CardContent>
+            <CardHeader>
+            <CardTitle>Historical Health Score</CardTitle>
+            </CardHeader>
+            <CardContent>
+            <ChartContainer config={chartConfig} className="h-64">
+                <LineChart data={insights.historicalData}>
+                <CartesianGrid vertical={false} />
+                <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} />
+                <YAxis domain={[80, 100]} hide />
+                <ChartTooltip content={<ChartTooltipContent />} />
+                <Line dataKey="healthScore" type="monotone" stroke="var(--color-healthScore)" strokeWidth={2} dot={true} />
+                </LineChart>
+            </ChartContainer>
+            </CardContent>
         </Card>
       </div>
-
+      
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>Historical Health Score</CardTitle>
+          <CardTitle>Detailed Signal Analysis</CardTitle>
         </CardHeader>
         <CardContent>
-          <ChartContainer config={chartConfig} className="h-64">
-            <LineChart data={insights.historicalData}>
-              <CartesianGrid vertical={false} />
-              <XAxis dataKey="date" tickLine={false} axisLine={false} tickMargin={8} />
-              <YAxis domain={[80, 100]} hide />
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <Line dataKey="healthScore" type="monotone" stroke="var(--color-healthScore)" strokeWidth={2} dot={true} />
-            </LineChart>
-          </ChartContainer>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {/* Hydration */}
+              <Card>
+              <CardContent className="p-5">
+                  <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center space-x-2">
+                      <Droplets className="w-5 h-5 text-primary" />
+                      <h4 className="font-semibold text-foreground">Hydration</h4>
+                  </div>
+                  {getHydrationBadge(insights.hydrationStatus)}
+                  </div>
+                  <p className="text-xs text-muted-foreground">{insights.hydrationAnalysis}</p>
+              </CardContent>
+              </Card>
+
+              {/* Heart Rate */}
+              <Card>
+              <CardContent className="p-5">
+                  <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center space-x-2">
+                      <Activity className="w-5 h-5 text-destructive" />
+                      <h4 className="font-semibold text-foreground">Pet Heart Rate</h4>
+                      </div>
+                      <Badge variant="outline">Active</Badge>
+                  </div>
+                  <p className="text-3xl font-bold text-foreground mb-1">{insights.petHeartRate} <span className="text-base font-normal text-muted-foreground">BPM</span></p>
+                  <p className="text-xs text-muted-foreground mt-1">{insights.heartRateAnalysis}</p>
+              </CardContent>
+              </Card>
+
+              {/* Protein */}
+              <Card>
+              <CardContent className="p-5">
+                  <div className="flex items-center space-x-2 mb-3">
+                  <Beef className="w-5 h-5 text-accent" />
+                  <h4 className="font-semibold text-foreground">Protein</h4>
+                  </div>
+                  <p className="text-3xl font-bold text-foreground mb-1">{insights.averageSignals.protein} <span className="text-base font-normal text-muted-foreground">/ 100</span></p>
+                  <p className="text-xs text-muted-foreground mt-1">{insights.proteinAnalysis}</p>
+              </CardContent>
+              </Card>
+
+              {/* Carbohydrate */}
+              <Card>
+              <CardContent className="p-5">
+                  <div className="flex items-center space-x-2 mb-3">
+                  <Leaf className="w-5 h-5 text-green-500" />
+                  <h4 className="font-semibold text-foreground">Carbohydrate</h4>
+                  </div>
+                  <p className="text-3xl font-bold text-foreground mb-1">{insights.averageSignals.carbohydrate} <span className="text-base font-normal text-muted-foreground">/ 100</span></p>
+                  <p className="text-xs text-muted-foreground mt-1">{insights.carbohydrateAnalysis}</p>
+              </CardContent>
+              </Card>
+
+              {/* Oxygen */}
+              <Card>
+              <CardContent className="p-5">
+                  <div className="flex items-center space-x-2 mb-3">
+                  <Wind className="w-5 h-5 text-sky-500" />
+                  <h4 className="font-semibold text-foreground">Oxygen</h4>
+                  </div>
+                  <p className="text-3xl font-bold text-foreground mb-1">{insights.averageSignals.oxygen} <span className="text-base font-normal text-muted-foreground">/ 100</span></p>
+                  <p className="text-xs text-muted-foreground mt-1">{insights.oxygenAnalysis}</p>
+              </CardContent>
+              </Card>
+
+              {/* Nitrogen */}
+              <Card>
+              <CardContent className="p-5">
+                  <div className="flex items-center space-x-2 mb-3">
+                  <Atom className="w-5 h-5 text-purple-500" />
+                  <h4 className="font-semibold text-foreground">Nitrogen</h4>
+                  </div>
+                  <p className="text-3xl font-bold text-foreground mb-1">{insights.averageSignals.nitrogen} <span className="text-base font-normal text-muted-foreground">/ 100</span></p>
+                  <p className="text-xs text-muted-foreground mt-1">{insights.nitrogenAnalysis}</p>
+              </CardContent>
+              </Card>
+          </div>
         </CardContent>
       </Card>
+
 
       <Card className="mb-6">
         <CardHeader>
@@ -254,14 +276,9 @@ export default function StageInsights({ resetDemo }: StageInsightsProps) {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-            <CardTitle>Health Journal Summary</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-sm text-muted-foreground">{insights.narrativeSummary}</p>
-        </CardContent>
-      </Card>
+      <footer className="text-center text-muted-foreground text-xs mt-8">
+        <p>Data captured during active scoop events only. Processed locally before sync.</p>
+      </footer>
 
       <div className="mt-8 flex justify-center space-x-4">
         <Button variant="outline" onClick={resetDemo}><RefreshCw className="mr-2" />Restart Demo</Button>

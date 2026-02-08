@@ -9,6 +9,7 @@ export async function getHealthInsights() {
   const householdData = {
     nickname: "Hydra",
     breed: "French Bulldog",
+    tagId: "SL-HYDRA-0091",
   };
 
   const walkData = {
@@ -51,7 +52,7 @@ export async function getHealthInsights() {
         nitrogen: Math.round(walkData.signals.nitrogen.reduce((a, b) => a + b, 0) / walkData.signals.nitrogen.length),
     };
 
-    return { ...insights, ...walkData, historicalData, averageSignals };
+    return { ...insights, ...walkData, ...householdData, historicalData, averageSignals };
 
   } catch (error) {
     console.error("Error generating health insights:", error);
