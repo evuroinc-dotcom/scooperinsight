@@ -20,7 +20,6 @@ import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { askAiAboutBreed } from '@/app/actions';
 import ReactMarkdown from 'react-markdown';
-import { useUser } from '@/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 
@@ -36,7 +35,6 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
   const [aiResponse, setAiResponse] = useState<string>('');
   const [isLoadingAi, setIsLoadingAi] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
-  const { user, isUserLoading } = useUser();
 
   const handleAskAi = async () => {
     if (!selectedBreed) return;
@@ -212,51 +210,20 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
       </div>
 
        <div className="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        {isUserLoading ? (
-            <div className="md:col-span-3 space-y-6">
-              <Skeleton className="h-64 w-full" />
-            </div>
-          ) : user ? (
-            <Card className="md:col-span-3">
+          <div className="md:col-span-3 space-y-6">
+            <Card>
               <CardHeader>
-                <CardTitle className="text-center text-2xl font-bold text-foreground flex items-center justify-center">
-                  <User className="mr-2" />
-                  Pet Parent Profile
+                <CardTitle className="text-center text-2xl font-bold text-foreground">
+                  Pet Parent & Walker Login
                 </CardTitle>
               </CardHeader>
-              <CardContent className="flex flex-col md:flex-row items-center gap-8">
-                <div className="w-48 h-48 mx-auto md:mx-0 rounded-lg overflow-hidden relative flex-shrink-0">
-                  <Image src="https://picsum.photos/seed/1/200/200" alt="Max's Profile Picture" layout="fill" objectFit="cover" data-ai-hint="golden retriever" />
-                </div>
-                <div className="text-center md:text-left">
-                  <p className="text-lg font-semibold text-foreground">{user.displayName || "John D."}</p>
-                  <p className="text-sm text-muted-foreground">{user.email || "San Francisco, CA"}</p>
-                  <Badge variant="outline" className="mt-2">Golden Retriever</Badge>
-                   <div className="mt-4">
-                    <Button asChild>
-                      <Link href="/owner">Go to Owner Portal</Link>
-                    </Button>
-                  </div>
-                </div>
+              <CardContent>
+                <Button className="w-full" asChild>
+                  <Link href="/login">Login or Sign Up</Link>
+                </Button>
               </CardContent>
             </Card>
-          ) : (
-            <div className="md:col-span-3 space-y-6">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-center text-2xl font-bold text-foreground">
-                    Pet Parent & Walker Login
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <Button className="w-full" asChild>
-                    <Link href="/login">Login or Sign Up</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
-          )}
+          </div>
       </div>
 
        <div className="max-w-4xl mx-auto mt-16">

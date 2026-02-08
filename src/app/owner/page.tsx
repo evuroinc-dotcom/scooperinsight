@@ -22,18 +22,31 @@ import { format } from 'date-fns';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import Footer from '@/components/app/footer';
-import { useAuth, useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, addDoc } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 
+const mockWalks = [
+  {
+    id: 'walk1',
+    date: '2024-07-25',
+    petName: 'Max',
+    time: '09:00',
+    description: 'Morning walk in the park.',
+    status: 'Completed'
+  },
+  {
+    id: 'walk2',
+    date: '2024-07-26',
+    petName: 'Max',
+    time: '17:00',
+    description: 'Evening stroll.',
+    status: 'Posted'
+  }
+];
 
 export default function OwnerPortalPage() {
-  const { user, isUserLoading } = useUser();
-  const auth = useAuth();
-  const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
 
@@ -46,12 +59,9 @@ export default function OwnerPortalPage() {
   const [conciergeService, setConciergeService] = useState('none');
   const [isPosting, setIsPosting] = useState(false);
 
-  const walksQuery = useMemoFirebase(() => {
-    if (!user) return null;
-    return collection(firestore, `users/${user.uid}/walks`);
-  }, [firestore, user]);
-
-  const { data: walks, isLoading: isLoadingWalks } = useCollection(walksQuery);
+  // Using mock data instead of Firestore
+  const [walks, setWalks] = useState(mockWalks);
+  const isLoadingWalks = false; // No longer loading from a remote source
 
   const timeSlots = Array.from({ length: 48 }, (_, i) => {
     const hours = Math.floor(i / 2);
@@ -60,18 +70,16 @@ export default function OwnerPortalPage() {
   });
 
   const handlePostJob = async () => {
-    if (!user) {
-      toast({ title: "Error", description: "You must be logged in to post a job.", variant: "destructive" });
-      return;
-    }
     if (!jobDescription || !jobDate || !jobTime) {
       toast({ title: "Error", description: "Please fill all required fields.", variant: "destructive" });
       return;
     }
 
     setIsPosting(true);
-    try {
-      await addDoc(collection(firestore, `users/${user.uid}/walks`), {
+    // Simulate API call
+    setTimeout(() => {
+      const newJob = {
+        id: `walk${walks.length + 1}`,
         description: jobDescription,
         date: format(jobDate, 'yyyy-MM-dd'),
         time: jobTime,
@@ -79,34 +87,17 @@ export default function OwnerPortalPage() {
         conciergeService: conciergeService,
         petName: 'Max',
         status: 'Posted',
-        postedAt: new Date(),
-      });
+      };
+      setWalks(prevWalks => [newJob, ...prevWalks]);
       toast({ title: "Success", description: "Your job has been posted." });
       setJobDescription('');
       setJobDate(undefined);
       setJobTime('');
       setJobTimezone('');
       setConciergeService('none');
-    } catch (error) {
-      console.error("Error posting job:", error);
-      toast({ title: "Error", description: "Failed to post job. Please try again.", variant: "destructive" });
-    } finally {
       setIsPosting(false);
-    }
+    }, 1000);
   };
-  
-  if (isUserLoading) {
-    return (
-      <div className="flex flex-col min-h-screen items-center justify-center">
-        <p>Loading...</p>
-      </div>
-    );
-  }
-
-  if (!user) {
-    router.push('/login');
-    return null;
-  }
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
@@ -272,13 +263,13 @@ export default function OwnerPortalPage() {
                                   <User className="h-6 w-6" />
                                   <div className="flex-1 space-y-1">
                                     <p className="text-sm font-medium leading-none">
-                                      Logged In
+                                      Not Logged In
                                     </p>
                                     <p className="text-sm text-muted-foreground">
-                                      You are logged in anonymously.
+                                      This is a demo. No user data is saved.
                                     </p>
                                   </div>
-                                  <Button variant="outline" onClick={() => auth.signOut()}>Logout</Button>
+                                  <Button variant="outline" onClick={() => router.push('/login')}>Login</Button>
                                 </div>
                                 <div className="flex items-center justify-between rounded-lg border p-4">
                                     <div className="space-y-0.5">
