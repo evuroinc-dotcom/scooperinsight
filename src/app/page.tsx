@@ -10,6 +10,10 @@ import StageScan from '@/components/app/stage-scan';
 import StageUpload from '@/components/app/stage-upload';
 import StageAnalysis from '@/components/app/stage-analysis';
 import Footer from '@/components/app/footer';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 
 const STAGES = {
   INTRO: 'intro',
@@ -17,7 +21,6 @@ const STAGES = {
   SCAN: 'scan',
   UPLOAD: 'upload',
   ANALYSIS: 'analysis',
-  INSIGHTS: 'insights', // This is now a navigation trigger
 };
 
 const STAGE_DURATIONS: { [key: string]: number } = {
@@ -32,24 +35,12 @@ export default function EvuroPetDemoPage() {
   const router = useRouter();
 
   const nextStage = () => {
-    switch (stage) {
-      case STAGES.INTRO:
-        setStage(STAGES.SCOOP);
-        break;
-      case STAGES.SCOOP:
-        setStage(STAGES.SCAN);
-        break;
-      case STAGES.SCAN:
-        setStage(STAGES.UPLOAD);
-        break;
-      case STAGES.UPLOAD:
-        setStage(STAGES.ANALYSIS);
-        break;
-      case STAGES.ANALYSIS:
-        router.push('/report/demo-walk');
-        break;
-      default:
-        break;
+    const currentStageIndex = Object.values(STAGES).indexOf(stage);
+    if (currentStageIndex < Object.values(STAGES).length - 1) {
+      setStage(Object.values(STAGES)[currentStageIndex + 1]);
+    } else {
+      // After last stage, navigate to dashboard with Pro plan
+      router.push('/report/demo-walk?plan=pro');
     }
   };
 
@@ -58,19 +49,14 @@ export default function EvuroPetDemoPage() {
   };
 
   useEffect(() => {
-    if (stage !== STAGES.INTRO && stage !== STAGES.ANALYSIS) {
+    if (stage !== STAGES.INTRO) {
       const timer = setTimeout(() => {
         nextStage();
       }, STAGE_DURATIONS[stage]);
       return () => clearTimeout(timer);
     }
-     if (stage === STAGES.ANALYSIS) {
-        const timer = setTimeout(() => {
-            nextStage();
-        }, STAGE_DURATIONS[stage]);
-        return () => clearTimeout(timer);
-    }
   }, [stage]);
+
 
   const renderStage = () => {
     switch (stage) {
@@ -93,7 +79,34 @@ export default function EvuroPetDemoPage() {
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
       <Header />
       <main className="flex-grow max-w-6xl mx-auto px-6 py-8 w-full">
-        {renderStage()}
+        {stage === STAGES.INTRO ? (
+           <>
+            <StageIntro nextStage={nextStage} />
+            <div className="max-w-4xl mx-auto mt-16">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-center text-2xl font-bold text-foreground">
+                    View Dashboard by Plan
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-col sm:flex-row gap-4 justify-center">
+                  <Button asChild>
+                    <Link href="/report/demo-walk?plan=free">
+                      Free Plan Dashboard <ArrowRight className="ml-2" />
+                    </Link>
+                  </Button>
+                   <Button asChild variant="outline">
+                    <Link href="/report/demo-walk?plan=pro">
+                      Insight Pro Dashboard <ArrowRight className="ml-2" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </>
+        ) : (
+           renderStage()
+        )}
       </main>
       <Footer />
     </div>
