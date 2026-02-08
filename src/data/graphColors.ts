@@ -1,3 +1,4 @@
+
 export const SIGNAL_COLORS = {
   carbohydrate: "#FF9F1C", // Solar Orange
   protein: "#3A86FF",      // Electric Blue

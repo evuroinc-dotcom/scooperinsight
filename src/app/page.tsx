@@ -2,13 +2,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import Header from '@/components/app/header';
 import StageIntro from '@/components/app/stage-intro';
 import StageScoop from '@/components/app/stage-scoop';
 import StageScan from '@/components/app/stage-scan';
 import StageUpload from '@/components/app/stage-upload';
 import StageAnalysis from '@/components/app/stage-analysis';
-import StageInsights from '@/components/app/stage-insights';
 import Footer from '@/components/app/footer';
 
 const STAGES = {
@@ -17,7 +17,7 @@ const STAGES = {
   SCAN: 'scan',
   UPLOAD: 'upload',
   ANALYSIS: 'analysis',
-  INSIGHTS: 'insights',
+  INSIGHTS: 'insights', // This is now a navigation trigger
 };
 
 const STAGE_DURATIONS: { [key: string]: number } = {
@@ -29,6 +29,7 @@ const STAGE_DURATIONS: { [key: string]: number } = {
 
 export default function EvuroPetDemoPage() {
   const [stage, setStage] = useState(STAGES.INTRO);
+  const router = useRouter();
 
   const nextStage = () => {
     switch (stage) {
@@ -45,7 +46,7 @@ export default function EvuroPetDemoPage() {
         setStage(STAGES.ANALYSIS);
         break;
       case STAGES.ANALYSIS:
-        setStage(STAGES.INSIGHTS);
+        router.push('/report/demo-walk');
         break;
       default:
         break;
@@ -57,11 +58,17 @@ export default function EvuroPetDemoPage() {
   };
 
   useEffect(() => {
-    if (stage !== STAGES.INTRO && stage !== STAGES.INSIGHTS) {
+    if (stage !== STAGES.INTRO && stage !== STAGES.ANALYSIS) {
       const timer = setTimeout(() => {
         nextStage();
       }, STAGE_DURATIONS[stage]);
       return () => clearTimeout(timer);
+    }
+     if (stage === STAGES.ANALYSIS) {
+        const timer = setTimeout(() => {
+            nextStage();
+        }, STAGE_DURATIONS[stage]);
+        return () => clearTimeout(timer);
     }
   }, [stage]);
 
@@ -77,8 +84,6 @@ export default function EvuroPetDemoPage() {
         return <StageUpload />;
       case STAGES.ANALYSIS:
         return <StageAnalysis />;
-      case STAGES.INSIGHTS:
-        return <StageInsights resetDemo={resetDemo} />;
       default:
         return <StageIntro nextStage={nextStage} />;
     }
@@ -94,5 +99,3 @@ export default function EvuroPetDemoPage() {
     </div>
   );
 }
-
-    

@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -10,12 +11,12 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { BREED_PROFILES } from '@/lib/breedProfiles';
+import { BREED_NARRATIVES } from '@/data/breedNarratives';
 
 const HealthInsightsInputSchema = z.object({
-  petNickname: z.string().describe("The pet's nickname."),
+  nickname: z.string().describe("The pet's nickname."),
   breed: z.string().describe("The pet's breed."),
-  walkTimestamp: z.string().describe('The ISO 8601 timestamp of the walk.'),
+  timestamp: z.string().describe('The ISO 8601 timestamp of the walk.'),
   hydrationStatus: z.string().describe('The hydration status from the scan (e.g., "amber", "clear", "dark").'),
   petHeartRate: z.number().describe("The pet's average heart rate during the walk."),
   signals: z.object({
@@ -27,7 +28,7 @@ const HealthInsightsInputSchema = z.object({
 });
 export type HealthInsightsInput = z.infer<typeof HealthInsightsInputSchema>;
 
-const HealthInsightsOutputSchema = z.object({
+export const HealthInsightsOutputSchema = z.object({
   overallStatus: z.string().describe('A one-sentence overall health status of the pet (e.g., "Good health, but watch hydration.").'),
   healthScore: z.number().describe('A numerical health score for the pet, from 0 to 100.'),
   hydrationAnalysis: z.string().describe('Analysis of the hydration status with recommendations.'),
@@ -55,8 +56,8 @@ const healthInsightsPrompt = ai.definePrompt({
   name: 'healthInsightsPrompt',
   input: {schema: PromptInputSchema},
   output: {schema: HealthInsightsOutputSchema},
-  prompt: `You are an AI veterinarian analyzing a health report for a pet named {{petNickname}}, who is a {{breed}}.
-The data was collected during a walk on {{walkTimestamp}}.
+  prompt: `You are an AI veterinarian analyzing a health report for a pet named {{nickname}}, who is a {{breed}}.
+The data was collected during a walk on {{timestamp}}.
 
 Analyze the following data points. For each of the signal arrays, calculate the average to determine the primary reading.
 
@@ -93,7 +94,7 @@ const generateHealthInsightsFlow = ai.defineFlow(
     outputSchema: HealthInsightsOutputSchema,
   },
   async input => {
-    const profile = BREED_PROFILES[input.breed] || BREED_PROFILES.default;
+    const profile = BREED_NARRATIVES[input.breed] || BREED_NARRATIVES.default;
     const promptInput = { ...input, profile };
     const {output} = await healthInsightsPrompt(promptInput);
     return output!;
