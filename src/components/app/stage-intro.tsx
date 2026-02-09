@@ -1,3 +1,4 @@
+
 'use client';
 
 import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown, Mail, Calendar as CalendarIcon, Clock, Bot, AlertCircle, User } from 'lucide-react';
@@ -198,15 +199,17 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             <p className="text-sm text-muted-foreground">Sync data automatically</p>
           </CardContent>
         </Card>
-        <Card>
-          <CardContent className="p-6 text-center">
-            <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3">
-              <TrendingUp className="w-6 h-6 text-accent" />
-            </div>
-            <h3 className="font-semibold text-foreground mb-1">Vet Data Import</h3>
-            <p className="text-sm text-muted-foreground">Share insights easily</p>
-          </CardContent>
-        </Card>
+        <Link href="/report/demo-walk?plan=pro" className="block rounded-lg transition-all transform hover:scale-105 hover:shadow-xl">
+          <Card className="h-full">
+            <CardContent className="p-6 text-center">
+              <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3">
+                <TrendingUp className="w-6 h-6 text-accent" />
+              </div>
+              <h3 className="font-semibold text-foreground mb-1">Vet Data Import</h3>
+              <p className="text-sm text-muted-foreground">Share insights easily</p>
+            </CardContent>
+          </Card>
+        </Link>
       </div>
 
        <div className="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
