@@ -94,7 +94,7 @@ export default function AppShellPage() {
 
 
   return (
-    <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
+    <div className="flex flex-col min-h-screen text-foreground font-body">
       <Header />
       <main className="flex-grow flex items-center justify-center w-full px-6 py-12">
         {renderContent()}
