@@ -4,7 +4,7 @@
 import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useParams, useSearchParams } from 'next/navigation';
-import { Activity, AlertCircle, Share2, RefreshCw, Droplets, Beef, Wind, Bot, ShieldCheck, ShieldAlert, BarChart2 } from 'lucide-react';
+import { Activity, AlertCircle, Share2, RefreshCw, Droplets, Beef, Wind, Bot, ShieldAlert, BarChart2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';

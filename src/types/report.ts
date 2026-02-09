@@ -1,4 +1,3 @@
-
 // This type represents the JSON shape for the /pets/:petId/dashboard endpoint
 
 export interface Pet {
