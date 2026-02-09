@@ -57,11 +57,6 @@ export default function RegisterPage() {
                   Login
                 </Link>
               </div>
-               <div className="text-center pt-4">
-                  <Button asChild variant="link">
-                      <Link href="/">Back to Demo</Link>
-                  </Button>
-              </div>
             </CardContent>
         </Card>
       </main>

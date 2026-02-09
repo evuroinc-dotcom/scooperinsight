@@ -217,7 +217,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             <Card>
               <CardHeader>
                 <CardTitle className="text-center text-2xl font-bold text-foreground">
-                  Pet Parent & Walker Login
+                  Manage Your Account
                 </CardTitle>
               </CardHeader>
               <CardContent>

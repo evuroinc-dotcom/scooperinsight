@@ -22,11 +22,10 @@ export default function LoginPage() {
     // In a real app, you'd handle the JWT response and user roles.
     toast({
       title: "Login Successful",
-      description: "Redirecting to your portal...",
+      description: "Redirecting to your dashboard...",
     });
-    // Based on the role from the API, redirect to the correct portal.
-    // For this demo, we'll assume an OWNER role.
-    router.push('/owner');
+    // Redirect to the main dashboard page.
+    router.push('/report/demo-walk?plan=pro');
   };
 
   return (
@@ -35,8 +34,8 @@ export default function LoginPage() {
       <main className="flex-grow flex items-center justify-center w-full px-6">
         <Card className="w-full max-w-md">
             <CardHeader className="text-center">
-                <CardTitle className="text-2xl font-bold">Pet Parent Login</CardTitle>
-                <CardDescription>Enter your credentials to access your portal.</CardDescription>
+                <CardTitle className="text-2xl font-bold">Account Login</CardTitle>
+                <CardDescription>Enter your credentials to access your dashboard.</CardDescription>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleLogin} className="space-y-4">
@@ -55,11 +54,6 @@ export default function LoginPage() {
                 <Link href="/register" className="underline">
                   Sign up
                 </Link>
-              </div>
-               <div className="text-center pt-4">
-                  <Button asChild variant="link">
-                      <Link href="/">Back to Demo</Link>
-                  </Button>
               </div>
             </CardContent>
         </Card>

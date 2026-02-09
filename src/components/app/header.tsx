@@ -70,11 +70,8 @@ export default function Header() {
               <DropdownMenuItem asChild>
                 <Link href="/login">Login / Sign Up</Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/owner">Owner Portal</Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/walker">Walker View</Link>
+               <DropdownMenuItem asChild>
+                <Link href="/report/demo-walk?plan=pro">Dashboard</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
