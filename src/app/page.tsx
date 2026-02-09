@@ -41,7 +41,7 @@ export default function AppShellPage() {
     if (!user) {
         return (
             <div className="w-full">
-                <h2 className="text-3xl font-bold text-center mb-8">Welcome to ScooperInsight</h2>
+                <h2 className="text-3xl font-bold text-center mb-8 text-white">Welcome to ScooperInsight</h2>
                 <AuthForm onAuth={setUser} />
             </div>
         );
@@ -96,7 +96,7 @@ export default function AppShellPage() {
   return (
     <div className="flex flex-col min-h-screen text-foreground font-body">
       <Header />
-      <main className="flex-grow flex items-center justify-center w-full px-6 py-12">
+      <main className={`flex-grow flex items-center justify-center w-full px-6 py-12 ${!user ? 'bg-gradient-to-br from-green-900 to-gray-900' : ''}`}>
         {renderContent()}
       </main>
       <Footer />
