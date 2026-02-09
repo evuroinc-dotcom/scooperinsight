@@ -18,7 +18,7 @@ export interface DeviceFeatures {
 
 export interface Device {
   deviceId: string;
-  plan: 'FREE_PREVIEW' | 'INSIGHTPLUS' | 'INSIGHT_PRO';
+  plan: 'FREE_PREVIEW' | 'INSIGHT_PLUS' | 'INSIGHT_PRO';
   features: DeviceFeatures;
 }
 

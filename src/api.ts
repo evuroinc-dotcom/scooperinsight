@@ -1,133 +1,76 @@
-
 'use client';
 
-import type { DashboardData } from '@/types/report';
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:4000";
 
-// This is a mock API client to simulate backend calls.
-// In a real application, this would use fetch() to make network requests.
+function getToken() {
+  if (typeof window === "undefined") return null;
+  return localStorage.getItem("si_token");
+}
 
-// Helper function to generate mock historical data
-const generateGraphData = (points: number, base: number, variance: number) => {
-    return Array.from({ length: points }, (_, i) => ({
-      t: new Date(Date.now() - (points - i) * 24 * 60 * 60 * 1000).toISOString(),
-      v: Math.floor(base + (Math.random() - 0.5) * variance),
-    }));
-  };
-  
-  // Helper function to classify scores
-  const classifyScore = (score: number | null) => {
-    if (score === null) return "UNKNOWN";
-    if (score < 30) return "LOW";
-    if (score > 70) return "HIGH";
-    return "BALANCED";
-  };
-  
-  const classifyFatigue = (score: number | null) => {
-    if (score === null) return "UNKNOWN";
-    if (score > 70) return "HIGH_FATIGUE";
-    if (score < 30) return "RESTED";
-    return "NORMAL";
-  };
-  
-  
-const generateMockDashboardData = (plan: 'FREE_PREVIEW' | 'INSIGHT_PRO'): DashboardData => {
-    const isPro = plan === 'INSIGHT_PRO';
-  
-    const latestTelemetry = {
-      hydration: 62,
-      nutrition: 55,
-      fatigue: 28,
-    };
-  
-    const dashboard: DashboardData = {
-      pet: {
-        id: "pet_123",
-        name: "Hydra",
-        breed: "French Bulldog",
-        ageYears: 3,
-      },
-      device: {
-        deviceId: "SL-TEST-001",
-        plan: plan,
-        features: {
-          hydrationTile: true,
-          nutritionTile: true,
-          fatigueTile: true,
-          graphs: isPro,
-          aiInsights: isPro,
-          pdfReport: isPro,
-        },
-      },
-      tiles: {
-        hydration: {
-          score: latestTelemetry.hydration,
-          status: classifyScore(latestTelemetry.hydration),
-        },
-        nutrition: {
-          score: latestTelemetry.nutrition,
-          status: classifyScore(latestTelemetry.nutrition),
-        },
-        fatigue: {
-          score: latestTelemetry.fatigue,
-          status: classifyFatigue(latestTelemetry.fatigue),
-        },
-      },
-      graphs: isPro
-        ? {
-            hydration: generateGraphData(30, 60, 10),
-            nutrition: generateGraphData(30, 55, 15),
-            fatigue: generateGraphData(30, 30, 20),
-          }
-        : null,
-      insights: isPro
-        ? [
-            {
-              id: 'ins_1',
-              type: 'HYDRATION_DROP',
-              message: 'Hydration dipped 12% vs last week average. Ensure fresh water is available.',
-              createdAt: new Date().toISOString(),
-            },
-            {
-              id: 'ins_2',
-              type: 'NUTRITION_SPIKE',
-              message: 'A significant spike in protein was detected. Any recent changes to diet?',
-              createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-            },
-          ]
-        : [],
-      scanDate: new Date().toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }),
-    };
-  
-    return dashboard;
-  };
+function authHeaders() {
+  const token = getToken();
+  return token ? { Authorization: `Bearer ${token}` } : {};
+}
 
-  
-export const api = {
-    async getDashboard(petId: string, deviceId: string): Promise<DashboardData> {
-      console.log(`Fetching dashboard for petId: ${petId}, deviceId: ${deviceId}`);
-      // Simulate network delay
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      // For this mock, we'll determine the plan from the deviceId for simplicity
-      const plan = deviceId.includes('pro') ? 'INSIGHT_PRO' : 'FREE_PREVIEW';
-
-      if (petId === 'error') {
-        throw new Error("Simulated server error: Pet not found.");
-      }
-      
-      return generateMockDashboardData(plan);
-    },
-    async upgradeSubscription(deviceId: string, plan: 'INSIGHT_PRO' | 'FREE_PREVIEW') {
-        console.log(`Upgrading ${deviceId} to ${plan}`);
-        await new Promise(resolve => setTimeout(resolve, 500));
-        alert('Subscription upgraded to INSIGHT_PRO! Please refresh the page to see changes.');
-        return {
-            plan: plan,
-            renewedAt: new Date().toISOString()
-        }
-    },
-    async downloadPdfReport(petId: string, deviceId: string) {
-        console.log(`Downloading PDF for petId: ${petId}, deviceId: ${deviceId}`);
-        alert('PDF download would start here for Pro plan users.');
+async function request(path: string, options: RequestInit = {}) {
+  const res = await fetch(`${API_BASE}${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+      ...authHeaders()
     }
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(text || `Request failed: ${res.status}`);
+  }
+
+  const contentType = res.headers.get("Content-Type") || "";
+  if (contentType.includes("application/pdf")) {
+    return res.arrayBuffer();
+  }
+  if (contentType.includes("application/json")) {
+    return res.json();
+  }
+  return res.text();
+}
+
+export const api = {
+  login: (email: string, password: string) =>
+    request("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password })
+    }),
+
+  register: (email: string, password: string) =>
+    request("/auth/register", {
+      method: "POST",
+      body: JSON.stringify({ email, password })
+    }),
+
+  createPet: (data: { name: string; breed: string; ageYears?: number; accountId: string }) =>
+    request("/pets", {
+      method: "POST",
+      body: JSON.stringify(data)
+    }),
+
+  claimDevice: (data: { deviceId: string; accountId: string; petId: string }) =>
+    request("/devices/claim", {
+      method: "POST",
+      body: JSON.stringify(data)
+    }),
+
+  getDashboard: (petId: string, deviceId: string) =>
+    request(`/insights/pets/${petId}/dashboard?deviceId=${encodeURIComponent(deviceId)}`),
+
+  upgradeSubscription: (deviceId: string, plan: "INSIGHT_PLUS" | "INSIGHT_PRO") =>
+    request(`/subscriptions/devices/${encodeURIComponent(deviceId)}/upgrade`, {
+      method: "POST",
+      body: JSON.stringify({ plan })
+    }),
+
+  downloadPdfReport: (petId: string, deviceId: string) =>
+    request(`/reports/pets/${petId}/pdf?deviceId=${encodeURIComponent(deviceId)}`)
 };

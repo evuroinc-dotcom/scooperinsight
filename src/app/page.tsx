@@ -2,111 +2,102 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 import Header from '@/components/app/header';
-import StageIntro from '@/components/app/stage-intro';
-import StageScoop from '@/components/app/stage-scoop';
-import StageScan from '@/components/app/stage-scan';
-import StageUpload from '@/components/app/stage-upload';
-import StageAnalysis from '@/components/app/stage-analysis';
 import Footer from '@/components/app/footer';
+import { AuthForm } from '@/components/app/AuthForm';
+import { BreedCard } from '@/components/app/BreedCard';
+import { ClaimDeviceForm } from '@/components/app/ClaimDeviceForm';
+import { PetDashboard } from '@/components/PetDashboard';
+import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 
-const STAGES = {
-  INTRO: 'intro',
-  SCOOP: 'scoop',
-  SCAN: 'scan',
-  UPLOAD: 'upload',
-  ANALYSIS: 'analysis',
-};
+// This component now orchestrates the entire user flow.
+export default function AppShellPage() {
+  const [user, setUser] = useState<any | null>(null);
+  const [pet, setPet] = useState<any | null>(null);
+  const [device, setDevice] = useState<any | null>(null);
 
-const STAGE_DURATIONS: { [key: string]: number } = {
-  [STAGES.SCOOP]: 3000,
-  [STAGES.SCAN]: 4000,
-  [STAGES.UPLOAD]: 4000,
-  [STAGES.ANALYSIS]: 3500,
-};
-
-export default function EvuroPetDemoPage() {
-  const [stage, setStage] = useState(STAGES.INTRO);
-  const router = useRouter();
-
-  const nextStage = () => {
-    const currentStageIndex = Object.values(STAGES).indexOf(stage);
-    if (currentStageIndex < Object.values(STAGES).length - 1) {
-      setStage(Object.values(STAGES)[currentStageIndex + 1]);
-    } else {
-      // After last stage, navigate to dashboard with Pro plan
-      router.push('/report/demo-walk?plan=pro');
-    }
-  };
-
-  const resetDemo = () => {
-    setStage(STAGES.INTRO);
-  };
-
+  // This effect checks localStorage to see if the user was "logged in"
   useEffect(() => {
-    if (stage !== STAGES.INTRO) {
-      const timer = setTimeout(() => {
-        nextStage();
-      }, STAGE_DURATIONS[stage]);
-      return () => clearTimeout(timer);
+    const accountId = localStorage.getItem('si_accountId');
+    if (accountId) {
+      setUser({ accountId });
     }
-  }, [stage]);
+  }, []);
 
+  const popularBreeds = [
+    'Labrador Retriever', 'French Bulldog', 'Golden Retriever'
+  ];
 
-  const renderStage = () => {
-    switch (stage) {
-      case STAGES.INTRO:
-        return <StageIntro nextStage={nextStage} />;
-      case STAGES.SCOOP:
-        return <StageScoop nextStage={nextStage} />;
-      case STAGES.SCAN:
-        return <StageScan />;
-      case STAGES.UPLOAD:
-        return <StageUpload />;
-      case STAGES.ANALYSIS:
-        return <StageAnalysis />;
-      default:
-        return <StageIntro nextStage={nextStage} />;
-    }
+  const getBreedImage = (breedName: string): ImagePlaceholder => {
+    const breedKeywords = breedName.toLowerCase().split(' ');
+    const image = PlaceHolderImages.find(img => 
+      breedKeywords.some(keyword => img.imageHint.includes(keyword))
+    );
+    return image || PlaceHolderImages[0];
   };
+
+  const renderContent = () => {
+    if (!user) {
+        return (
+            <div className="w-full">
+                <h2 className="text-3xl font-bold text-center mb-8">Welcome to ScooperInsight</h2>
+                <AuthForm onAuth={setUser} />
+            </div>
+        );
+    }
+  
+    if (!pet) {
+      const accountId = user.accountId;
+      return (
+        <div className="w-full max-w-4xl">
+            <Card>
+                <CardHeader>
+                    <CardTitle className="text-center text-2xl font-bold text-foreground">Select a Breed to Start</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        {popularBreeds.map(breed => (
+                            <BreedCard
+                                key={breed}
+                                breed={breed}
+                                image={getBreedImage(breed)}
+                                accountId={accountId}
+                                onPetCreated={setPet}
+                            />
+                        ))}
+                    </div>
+                </CardContent>
+            </Card>
+        </div>
+      );
+    }
+  
+    if (!device) {
+      return (
+        <ClaimDeviceForm
+          accountId={user.accountId}
+          petId={pet.id}
+          onClaimed={setDevice}
+        />
+      );
+    }
+  
+    return (
+        <Card className="w-full max-w-5xl">
+            <CardContent className="p-6">
+                <PetDashboard petId={pet.id} deviceId={device.deviceId} />
+            </CardContent>
+        </Card>
+    );
+  }
+
 
   return (
     <div className="flex flex-col min-h-screen bg-gradient-to-br from-blue-50 via-white to-green-50 text-foreground font-body">
       <Header />
-      <main className="flex-grow max-w-6xl mx-auto px-6 py-8 w-full">
-        {stage === STAGES.INTRO ? (
-           <>
-            <StageIntro nextStage={nextStage} />
-            <div className="max-w-4xl mx-auto mt-16">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-center text-2xl font-bold text-foreground">
-                    View Dashboard by Plan
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-col sm:flex-row gap-4 justify-center">
-                  <Button asChild>
-                    <Link href="/report/demo-walk?plan=free">
-                      Free Plan Dashboard <ArrowRight className="ml-2" />
-                    </Link>
-                  </Button>
-                   <Button asChild variant="outline">
-                    <Link href="/report/demo-walk?plan=pro">
-                      Insight Pro Dashboard <ArrowRight className="ml-2" />
-                    </Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
-          </>
-        ) : (
-           renderStage()
-        )}
+      <main className="flex-grow flex items-center justify-center w-full px-6 py-12">
+        {renderContent()}
       </main>
       <Footer />
     </div>
