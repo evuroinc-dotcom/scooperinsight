@@ -39,7 +39,11 @@ const AnalysisStep = ({ label, isComplete, isProcessing }: AnalysisStepProps) =>
   );
 };
 
-export default function StageAnalysis() {
+type StageAnalysisProps = {
+  nextStage: () => void;
+};
+
+export default function StageAnalysis({ nextStage }: StageAnalysisProps) {
   const [completedSteps, setCompletedSteps] = useState(0);
 
   useEffect(() => {
@@ -47,9 +51,10 @@ export default function StageAnalysis() {
       setTimeout(() => setCompletedSteps(1), 500),
       setTimeout(() => setCompletedSteps(2), 1500),
       setTimeout(() => setCompletedSteps(3), 2500),
+      setTimeout(() => nextStage(), 4000) // Call nextStage after animations
     ];
     return () => timers.forEach(clearTimeout);
-  }, []);
+  }, [nextStage]);
 
   return (
     <div className="max-w-2xl mx-auto animate-fade-in">

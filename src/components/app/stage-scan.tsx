@@ -3,8 +3,20 @@
 import { Zap } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { useEffect } from 'react';
 
-export default function StageScan() {
+type StageScanProps = {
+  nextStage: () => void;
+};
+
+export default function StageScan({ nextStage }: StageScanProps) {
+  useEffect(() => {
+    const timer = setTimeout(() => {
+        nextStage();
+    }, 4000); // Let animation run for 4s
+    return () => clearTimeout(timer);
+  }, [nextStage]);
+
   return (
     <div className="max-w-2xl mx-auto animate-fade-in">
       <div className="text-center mb-8">

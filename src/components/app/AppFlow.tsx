@@ -10,6 +10,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import StageIntro from './stage-intro';
+import StageScoop from './stage-scoop';
+import StageScan from './stage-scan';
+import StageUpload from './stage-upload';
+import StageAnalysis from './stage-analysis';
 
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
@@ -17,6 +21,7 @@ export function AppFlow() {
   const [device, setDevice] = useState<any | null>(null);
   const [breedSearch, setBreedSearch] = useState('');
   const [isIntroVisible, setIntroVisible] = useState(true);
+  const [demoStage, setDemoStage] = useState(0);
 
   // This effect checks localStorage to see if the user was "logged in"
   // and rehydrates the state of the demo.
@@ -38,9 +43,16 @@ export function AppFlow() {
     }
   }, []);
 
+  useEffect(() => {
+    if (demoStage > 4) {
+        const timer = setTimeout(() => setDemoStage(0), 3000); // Show last stage for a bit
+        return () => clearTimeout(timer);
+    }
+  }, [demoStage]);
+
   const handleAuth = (authedUser: any) => {
-    // The AuthForm already sets the accountId in localStorage
     setUser(authedUser);
+    setIntroVisible(false); // After auth, move into the app flow
   };
   
   const handlePetCreated = (createdPet: any) => {
@@ -56,6 +68,9 @@ export function AppFlow() {
   const handleStartApp = () => {
     setIntroVisible(false);
   };
+
+  const startDemo = () => setDemoStage(1);
+  const nextDemoStage = () => setDemoStage(s => s + 1);
 
   const allBreeds = [
     'Affenpinscher', 'Afghan Hound', 'Aidi', 'Airedale Terrier', 'Akbash', 'Akita', 'Alano Español', 
@@ -138,6 +153,11 @@ export function AppFlow() {
   };
   
   const renderContent = () => {
+    if (demoStage === 1) return <StageScoop nextStage={nextDemoStage} />;
+    if (demoStage === 2) return <StageScan nextStage={nextDemoStage} />;
+    if (demoStage === 3) return <StageUpload nextStage={nextDemoStage} />;
+    if (demoStage === 4) return <StageAnalysis nextStage={nextDemoStage} />;
+
     if (isIntroVisible) {
       return <StageIntro nextStage={handleStartApp} />;
     }
@@ -196,13 +216,7 @@ export function AppFlow() {
       );
     }
   
-    return (
-        <Card className="w-full max-w-5xl">
-            <CardContent className="p-6">
-                <PetDashboard petId={pet.id} deviceId={device.deviceId} />
-            </CardContent>
-        </Card>
-    );
+    return <StageIntro nextStage={startDemo} />;
   }
 
   return (

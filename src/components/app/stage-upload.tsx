@@ -6,7 +6,11 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 
-export default function StageUpload() {
+type StageUploadProps = {
+  nextStage: () => void;
+};
+
+export default function StageUpload({ nextStage }: StageUploadProps) {
   const [progress, setProgress] = useState(10);
   const [isUploading, setIsUploading] = useState(true);
 
@@ -24,6 +28,15 @@ export default function StageUpload() {
 
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (!isUploading) { // When upload is complete
+        const timer = setTimeout(() => {
+            nextStage();
+        }, 1500); // Wait for a moment
+        return () => clearTimeout(timer);
+    }
+  }, [isUploading, nextStage]);
 
   return (
     <div className="max-w-2xl mx-auto animate-fade-in">
