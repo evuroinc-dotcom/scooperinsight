@@ -165,7 +165,9 @@ const classifyFatigue = (score: number | null) => {
   
 const generateMockDashboardData = (plan: 'FREE_PREVIEW' | 'INSIGHT_PLUS' | 'INSIGHT_PRO'): DashboardData => {
     const isPro = plan === 'INSIGHT_PRO';
-    const hasGraphs = isPro || plan === 'INSIGHT_PLUS';
+    const isPlus = plan === 'INSIGHT_PLUS';
+    const hasGraphs = isPro || isPlus;
+    const hasAiInsights = isPro;
   
     const latestTelemetry = {
       hydration: 62,
@@ -188,7 +190,7 @@ const generateMockDashboardData = (plan: 'FREE_PREVIEW' | 'INSIGHT_PLUS' | 'INSI
           nutritionTile: true,
           fatigueTile: true,
           graphs: hasGraphs,
-          aiInsights: hasGraphs,
+          aiInsights: hasAiInsights,
           pdfReport: isPro,
         },
       },
@@ -213,7 +215,7 @@ const generateMockDashboardData = (plan: 'FREE_PREVIEW' | 'INSIGHT_PLUS' | 'INSI
             fatigue: generateGraphData(30, 30, 20),
           }
         : null,
-      insights: hasGraphs
+      insights: hasAiInsights
         ? [
             {
               id: 'ins_1',
