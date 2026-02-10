@@ -3,8 +3,8 @@
   --foreground: 222.2 84% 4.9%;
   --card: 0 0% 100%;
   --card-foreground: 222.2 84% 4.9%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
+  --popover: 24 95% 53%;
+  --popover-foreground: 210 40% 98%;
   --primary: 221 83% 53%;
   --primary-foreground: 210 40% 98%;
   --secondary: 210 40% 96.1%;
@@ -40,8 +40,8 @@
   --foreground: 140 10% 85%;
   --card: 140 25% 10%;
   --card-foreground: 140 10% 85%;
-  --popover: 140 25% 10%;
-  --popover-foreground: 140 10% 85%;
+  --popover: 24 80% 35%;
+  --popover-foreground: 20 20% 95%;
   --primary: 140 70% 40%;
   --primary-foreground: 140 15% 95%;
   --secondary: 140 20% 15%;
