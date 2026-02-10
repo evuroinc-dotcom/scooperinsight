@@ -74,7 +74,7 @@ export default function Header() {
                 <Link href="/">Check Data</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="/">Enhanced Wellness Report</Link>
+                <Link href="/enhanced-report">Enhanced Wellness Report</Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem asChild>
