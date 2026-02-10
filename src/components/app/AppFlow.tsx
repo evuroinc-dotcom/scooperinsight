@@ -179,7 +179,21 @@ export function AppFlow() {
     if (!pet) {
       const accountId = user.accountId;
       return (
-        <div className="w-full max-w-4xl">
+        <div className="w-full max-w-4xl mx-auto p-4">
+            <div className="text-center mb-8 bg-card p-8 rounded-lg shadow-sm">
+                <h2 className="text-3xl font-bold flex items-center justify-center">
+                    <span className="text-4xl mr-3">🐶</span> ScooperLeash™
+                </h2>
+                <h3 className="text-2xl font-semibold text-foreground mt-6 tracking-tight">
+                    Turning Daily Pet Care Into Actionable Health Intelligence
+                </h3>
+                <p className="text-muted-foreground mt-3 max-w-3xl mx-auto">
+                    ScooperLeash is a smart leash and scoop system that transforms routine pet care into meaningful, non-invasive health insight. By activating only during natural care moments, ScooperLeash captures valuable metabolic and exertion signals without continuous monitoring, medical claims, or behavioral disruption.
+                </p>
+                <p className="font-semibold text-foreground mt-4 italic">
+                    This is ambient intelligence for pet care — designed for scale.
+                </p>
+            </div>
             <Card>
                 <CardHeader>
                     <CardTitle className="text-center text-2xl font-bold text-foreground">Select a Breed to Start</CardTitle>
