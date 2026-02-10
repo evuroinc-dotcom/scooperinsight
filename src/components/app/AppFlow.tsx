@@ -14,13 +14,13 @@ import StageScoop from './stage-scoop';
 import StageScan from './stage-scan';
 import StageUpload from './stage-upload';
 import StageAnalysis from './stage-analysis';
+import { Button } from '../ui/button';
 
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
   const [pet, setPet] = useState<any | null>(null);
   const [device, setDevice] = useState<any | null>(null);
   const [breedSearch, setBreedSearch] = useState('');
-  const [isIntroVisible, setIntroVisible] = useState(true);
   const [demoStage, setDemoStage] = useState(0);
 
   // This effect checks localStorage to see if the user was "logged in"
@@ -29,7 +29,6 @@ export function AppFlow() {
     const accountId = localStorage.getItem('si_accountId');
     if (accountId) {
       setUser({ accountId });
-      setIntroVisible(false); // Skip intro if already logged in
     }
     
     const petData = localStorage.getItem('si_pet');
@@ -52,7 +51,6 @@ export function AppFlow() {
 
   const handleAuth = (authedUser: any) => {
     setUser(authedUser);
-    setIntroVisible(false); // After auth, move into the app flow
   };
   
   const handlePetCreated = (createdPet: any) => {
@@ -65,10 +63,6 @@ export function AppFlow() {
     setDevice(claimedDevice);
   };
   
-  const handleStartApp = () => {
-    setIntroVisible(false);
-  };
-
   const startDemo = () => setDemoStage(1);
   const nextDemoStage = () => setDemoStage(s => s + 1);
 
@@ -158,15 +152,26 @@ export function AppFlow() {
     if (demoStage === 3) return <StageUpload nextStage={nextDemoStage} />;
     if (demoStage === 4) return <StageAnalysis nextStage={nextDemoStage} />;
 
-    if (isIntroVisible) {
-      return <StageIntro nextStage={handleStartApp} />;
-    }
-
     if (!user) {
         return (
-            <div className="w-full">
-                <h2 className="text-3xl font-bold text-center mb-8 text-white">Welcome to ScooperInsight</h2>
-                <AuthForm onAuth={handleAuth} />
+            <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center">
+                <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg">
+                    <svg width="48" height="48" viewBox="0 0 250 80" className="text-primary-foreground" fill="currentColor">
+                        <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
+                            <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
+                        </text>
+                        <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
+                    </svg>
+                </div>
+                <h2 className="text-4xl font-extrabold text-white mb-4 font-headline tracking-tight text-center">
+                    Health Insights in Every Scoop
+                </h2>
+                <p className="text-xl text-green-200/80 mb-8 max-w-2xl mx-auto text-center">
+                    Revolutionary NIR technology analyzes your dog's waste in seconds, providing veterinary-grade health insights right from your daily walk.
+                </p>
+                <div className="w-full max-w-md">
+                    <AuthForm onAuth={handleAuth} />
+                </div>
             </div>
         );
     }
@@ -220,7 +225,7 @@ export function AppFlow() {
   }
 
   return (
-    <div className={`flex flex-grow items-center justify-center w-full min-h-full ${!user && !isIntroVisible ? 'bg-gradient-to-br from-green-900 to-gray-900' : ''}`}>
+    <div className={`flex flex-grow items-center justify-center w-full min-h-full ${!user ? 'bg-gradient-to-br from-green-900 to-gray-900' : ''}`}>
         {renderContent()}
     </div>
   );

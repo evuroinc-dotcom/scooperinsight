@@ -1,4 +1,3 @@
-
 'use client';
 
 import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown, Mail, Calendar as CalendarIcon, Clock, Bot, AlertCircle, User } from 'lucide-react';
@@ -23,6 +22,7 @@ import { askAiAboutBreed } from '@/app/actions';
 import ReactMarkdown from 'react-markdown';
 import { Skeleton } from '@/components/ui/skeleton';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
+import { AuthForm } from './AuthForm';
 
 
 type StageIntroProps = {
@@ -210,21 +210,6 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             </CardContent>
           </Card>
         </Link>
-      </div>
-
-       <div className="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="md:col-span-3 space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-center text-2xl font-bold text-foreground">
-                  Manage Your Account
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <Button className="w-full" onClick={nextStage}>Login or Sign Up</Button>
-              </CardContent>
-            </Card>
-          </div>
       </div>
 
        <div className="max-w-4xl mx-auto mt-16">
