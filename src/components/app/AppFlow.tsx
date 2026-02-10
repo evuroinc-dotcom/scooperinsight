@@ -9,12 +9,14 @@ import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-imag
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import StageIntro from './stage-intro';
 
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
   const [pet, setPet] = useState<any | null>(null);
   const [device, setDevice] = useState<any | null>(null);
   const [breedSearch, setBreedSearch] = useState('');
+  const [isIntroVisible, setIntroVisible] = useState(true);
 
   // This effect checks localStorage to see if the user was "logged in"
   // and rehydrates the state of the demo.
@@ -22,6 +24,7 @@ export function AppFlow() {
     const accountId = localStorage.getItem('si_accountId');
     if (accountId) {
       setUser({ accountId });
+      setIntroVisible(false); // Skip intro if already logged in
     }
     
     const petData = localStorage.getItem('si_pet');
@@ -48,6 +51,10 @@ export function AppFlow() {
   const handleDeviceClaimed = (claimedDevice: any) => {
     localStorage.setItem('si_device', JSON.stringify(claimedDevice));
     setDevice(claimedDevice);
+  };
+  
+  const handleStartApp = () => {
+    setIntroVisible(false);
   };
 
   const allBreeds = [
@@ -131,6 +138,10 @@ export function AppFlow() {
   };
   
   const renderContent = () => {
+    if (isIntroVisible) {
+      return <StageIntro nextStage={handleStartApp} />;
+    }
+
     if (!user) {
         return (
             <div className="w-full">
@@ -195,7 +206,7 @@ export function AppFlow() {
   }
 
   return (
-    <div className={`flex flex-grow items-center justify-center w-full min-h-full ${!user ? 'bg-gradient-to-br from-green-900 to-gray-900' : ''}`}>
+    <div className={`flex flex-grow items-center justify-center w-full min-h-full ${!user && !isIntroVisible ? 'bg-gradient-to-br from-green-900 to-gray-900' : ''}`}>
         {renderContent()}
     </div>
   );

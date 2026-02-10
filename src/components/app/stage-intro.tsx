@@ -221,9 +221,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <Button className="w-full" asChild>
-                  <Link href="/login">Login or Sign Up</Link>
-                </Button>
+                <Button className="w-full" onClick={nextStage}>Login or Sign Up</Button>
               </CardContent>
             </Card>
           </div>
