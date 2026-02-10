@@ -89,6 +89,24 @@
       "description": "A great dane standing tall.",
       "imageUrl": "https://images.unsplash.com/photo-1676290482129-be83455acd72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxncmVhdCUyMGRhbmV8ZW58MHx8fHwxNzYzMjQ0ODczfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "great dane"
+    },
+    {
+      "id": "device-1",
+      "description": "The standard ScooperLeash in charcoal.",
+      "imageUrl": "https://images.unsplash.com/photo-1587204212959-543394a50891?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXQlMjBsZWFzaHxlbnwwfHx8fDE3NjM4NjA0ODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "smart leash"
+    },
+    {
+      "id": "device-2",
+      "description": "The ScooperLeash Pro with extended battery in white.",
+      "imageUrl": "https://images.unsplash.com/photo-1611252399242-2868da8c2a55?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3aGl0ZSUyMGRldmljZXxlbnwwfHx8fDE3NjM4NjA1MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white device"
+    },
+    {
+      "id": "device-3",
+      "description": "A limited edition ScooperLeash in vibrant blue.",
+      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibHVlJTIwZ2FkZ2V0fGVufDB8fHx8MTc2Mzg2MDU2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blue gadget"
     }
   ]
 }
