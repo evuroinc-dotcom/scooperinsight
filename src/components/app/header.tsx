@@ -1,12 +1,12 @@
-
 'use client';
 
-import { User } from 'lucide-react';
+import { LayoutGrid } from 'lucide-react';
 import Link from 'next/link';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
@@ -63,15 +63,22 @@ export default function Header() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon" className="rounded-full">
-                <User className="h-5 w-5" />
+                <LayoutGrid className="h-5 w-5" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem asChild>
-                <Link href="/login">Login / Sign Up</Link>
+                <Link href="/">Register Device</Link>
               </DropdownMenuItem>
-               <DropdownMenuItem asChild>
-                <Link href="/report/demo-walk?plan=pro">Dashboard</Link>
+              <DropdownMenuItem asChild>
+                <Link href="/">Check Data</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/">Enhanced Wellness Report</Link>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link href="/">Login / Sign Up</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
