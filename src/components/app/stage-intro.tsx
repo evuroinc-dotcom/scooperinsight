@@ -238,23 +238,18 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
                 })}
             </ul>
             <div className="mt-6 flex justify-center">
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="outline" className="w-full md:w-auto">
-                    View All {allBreeds.length} Breeds
-                    <ChevronsUpDown className="ml-2 h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="w-64">
+              <Select onValueChange={setSelectedBreed} value={selectedBreed || undefined}>
+                <SelectTrigger className="w-full md:w-auto">
+                  <SelectValue placeholder={`View All ${allBreeds.length} Breeds...`} />
+                </SelectTrigger>
+                <SelectContent>
                   <ScrollArea className="h-72">
-                    <DropdownMenuGroup>
-                      {allBreeds.map(breed => (
-                        <DropdownMenuItem key={breed}>{breed}</DropdownMenuItem>
-                      ))}
-                    </DropdownMenuGroup>
+                    {allBreeds.map(breed => (
+                      <SelectItem key={breed} value={breed}>{breed}</SelectItem>
+                    ))}
                   </ScrollArea>
-                </DropdownMenuContent>
-              </DropdownMenu>
+                </SelectContent>
+              </Select>
             </div>
           </CardContent>
         </Card>
