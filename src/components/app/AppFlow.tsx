@@ -237,9 +237,15 @@ export function AppFlow() {
   
     return <StageIntro nextStage={startDemo} />;
   }
+  
+  const backgroundClass = !user
+    ? 'bg-gradient-to-br from-green-900 to-gray-900'
+    : user && !pet
+    ? 'bg-gradient-to-br from-rose-100 via-pink-100 to-amber-100'
+    : '';
 
   return (
-    <div className={`flex flex-grow items-center justify-center w-full min-h-full ${!user ? 'bg-gradient-to-br from-green-900 to-gray-900' : ''}`}>
+    <div className={`flex flex-grow items-center justify-center w-full min-h-full ${backgroundClass}`}>
         {renderContent()}
     </div>
   );

@@ -16,7 +16,7 @@ const Logo = () => (
     width="120"
     height="40"
     viewBox="0 0 250 80"
-    className="text-foreground"
+    className="text-gray-100"
     fill="currentColor"
   >
     <text
@@ -46,7 +46,7 @@ const Logo = () => (
 
 export default function Header() {
   return (
-    <header className="bg-card/80 backdrop-blur-sm shadow-sm border-b sticky top-0 z-50">
+    <header className="bg-gray-900 text-gray-200 border-b border-gray-800 shadow-md sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <div className="flex items-center space-x-3">
            <Link href="/">
@@ -55,14 +55,14 @@ export default function Header() {
         </div>
         <div className="flex items-center space-x-4">
           <div className="text-right">
-            <p className="text-sm font-semibold text-success">
+            <p className="text-sm font-semibold text-green-400">
               Hydra (French Bulldog)
             </p>
-            <p className="text-xs text-muted-foreground">3 years old</p>
+            <p className="text-xs text-gray-400">3 years old</p>
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="icon" className="rounded-full">
+              <Button variant="ghost" size="icon" className="rounded-full hover:bg-gray-800">
                 <LayoutGrid className="h-5 w-5" />
               </Button>
             </DropdownMenuTrigger>
