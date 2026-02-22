@@ -21,6 +21,7 @@ export function AppFlow() {
   const [pet, setPet] = useState<any | null>(null);
   const [device, setDevice] = useState<any | null>(null);
   const [breedSearch, setBreedSearch] = useState('');
+  const [showSuggestions, setShowSuggestions] = useState(false);
   const [demoStage, setDemoStage] = useState(0);
 
   // This effect checks localStorage to see if the user was "logged in"
@@ -134,9 +135,12 @@ export function AppFlow() {
     'Labrador Retriever', 'French Bulldog', 'Golden Retriever'
   ];
 
-  const filteredBreeds = breedSearch
+  const searchSuggestions = breedSearch
     ? allBreeds.filter(breed => breed.toLowerCase().includes(breedSearch.toLowerCase()))
-    : popularBreeds;
+    : [];
+
+  const breedsInGrid = breedSearch ? searchSuggestions : popularBreeds;
+
 
   const getBreedImage = (breedName: string): ImagePlaceholder => {
     const breedKeywords = breedName.toLowerCase().split(' ');
@@ -197,18 +201,46 @@ export function AppFlow() {
             <Card>
                 <CardHeader>
                     <CardTitle className="text-center text-2xl font-bold text-foreground">Select a Breed to Start</CardTitle>
-                    <div className="pt-4 px-4">
+                    <div className="pt-4 px-4 relative">
                         <Input 
                             placeholder="Search for a breed..."
                             value={breedSearch}
-                            onChange={(e) => setBreedSearch(e.target.value)}
+                            onChange={(e) => {
+                              setBreedSearch(e.target.value);
+                              setShowSuggestions(!!e.target.value);
+                            }}
+                            onBlur={() => {
+                              // Delay hiding to allow click on a suggestion
+                              setTimeout(() => setShowSuggestions(false), 150);
+                            }}
+                            onFocus={() => {
+                              if (breedSearch) setShowSuggestions(true);
+                            }}
                         />
+                         {showSuggestions && searchSuggestions.length > 0 && (
+                            <Card className="absolute top-full w-[calc(100%-2rem)] left-1/2 -translate-x-1/2 z-10 mt-1 shadow-lg max-h-60 overflow-y-auto">
+                                <CardContent className="p-1">
+                                    {searchSuggestions.slice(0, 10).map(breed => (
+                                        <div
+                                            key={breed}
+                                            className="p-2 text-sm text-left hover:bg-secondary cursor-pointer rounded-md"
+                                            onMouseDown={() => {
+                                                setBreedSearch(breed);
+                                                setShowSuggestions(false);
+                                            }}
+                                        >
+                                            {breed}
+                                        </div>
+                                    ))}
+                                </CardContent>
+                            </Card>
+                        )}
                     </div>
                 </CardHeader>
                 <CardContent>
                     <ScrollArea className="h-[50vh]">
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-4">
-                          {filteredBreeds.map(breed => (
+                          {breedsInGrid.map(breed => (
                               <BreedCard
                                   key={breed}
                                   breed={breed}
