@@ -1,3 +1,4 @@
+
 'use client';
 
 import { LayoutGrid } from 'lucide-react';
@@ -71,7 +72,7 @@ export default function Header() {
                 <Link href="/">Register Device</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="/">Check Data</Link>
+                <Link href="/check-data">Check Data</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="/enhanced-report">Enhanced Wellness Report</Link>
