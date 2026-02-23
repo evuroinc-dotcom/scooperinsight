@@ -1,3 +1,4 @@
+
 'use client';
 import React from 'react';
 
@@ -21,7 +22,7 @@ export default function CheckDataPage() {
                     --red-dim: rgba(255,94,94,0.12);
                     --text: #f0f2f8;
                     --muted: #7b8099;
-                    --font-display: 'Syne', sans-serif;
+                    --font-display: 'Exo 2', sans-serif;
                     --font-body: 'DM Sans', sans-serif;
                     --font-mono: 'Space Mono', monospace;
                     --aqua: #00e5ff;
@@ -638,3 +639,4 @@ export default function CheckDataPage() {
         </div>
     );
 }
+

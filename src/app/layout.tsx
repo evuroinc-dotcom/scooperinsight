@@ -32,7 +32,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         {!isSpecialPage && <Header />}
-        {children}
+        <main className={isSpecialPage ? 'h-screen' : ''}>{children}</main>
         {!isSpecialPage && <Footer />}
         <Toaster />
       </body>
