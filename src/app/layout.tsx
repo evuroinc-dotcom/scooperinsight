@@ -20,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  const isCheckDataPage = pathname === '/check-data';
+  const isSpecialPage = pathname === '/check-data' || pathname === '/enhanced-report';
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -32,9 +32,9 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body className="font-body antialiased">
-        {!isCheckDataPage && <Header />}
+        {!isSpecialPage && <Header />}
         {children}
-        {!isCheckDataPage && <Footer />}
+        {!isSpecialPage && <Footer />}
         <Toaster />
       </body>
     </html>
