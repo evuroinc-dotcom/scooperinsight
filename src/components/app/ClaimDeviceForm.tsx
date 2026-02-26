@@ -16,19 +16,19 @@ interface ClaimDeviceFormProps {
 
 const hardwareOptions = [
   {
-    name: 'ScooperLeash Standard',
+    name: 'Omaxy',
     description: 'The original smart leash for everyday use. Durable and reliable.',
     deviceId: 'SL-TEST-001',
     imageId: 'device-1',
   },
   {
-    name: 'ScooperLeash Pro',
-    description: 'Extended battery life and premium materials for the serious pet owner.',
+    name: 'Omaxy NIR BLE',
+    description: 'Extended battery life and premium NIR sensors for high-fidelity signals.',
     deviceId: 'SL-TEST-PRO',
     imageId: 'device-2',
   },
   {
-    name: 'ScooperLeash Mini',
+    name: 'BADU55',
     description: 'A lighter, more compact version perfect for smaller breeds.',
     deviceId: 'SL-TEST-MINI',
     imageId: 'device-3',
@@ -87,7 +87,7 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
     <div className="w-full max-w-4xl">
       <Card>
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold">Select Your ScooperLeash</CardTitle>
+          <CardTitle className="text-2xl font-bold">Select Your Device</CardTitle>
           <CardDescription>Choose the hardware you purchased to activate it.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -103,7 +103,7 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
                         src={image.imageUrl}
                         alt={device.name}
                         fill
-                        objectFit="cover"
+                        className="object-cover"
                         data-ai-hint={image.imageHint}
                       />
                     </div>
