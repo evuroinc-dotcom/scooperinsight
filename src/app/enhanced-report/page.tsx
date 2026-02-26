@@ -5,21 +5,41 @@ import {
   Leaf, 
   Droplets, 
   Activity, 
-  ChevronRight, 
+  ChevronDown, 
   TrendingUp, 
   AlertCircle, 
   ArrowLeft,
-  LayoutGrid
+  LayoutGrid,
+  Mail,
+  MessageSquare,
+  Stethoscope,
+  Printer
 } from 'lucide-react';
 import Link from 'next/link';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { useToast } from '@/hooks/use-toast';
 
 export default function EnhancedReportPage() {
   const [activeTab, setActiveTab] = useState('protein');
   const [isLoaded, setIsLoaded] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     setIsLoaded(true);
   }, []);
+
+  const handleShare = (method: string) => {
+    toast({
+      title: method === 'Printer' ? 'Connecting to printer...' : `Sharing via ${method}...`,
+      description: "Your Nutrition Intelligence Journal is being prepared for export.",
+    });
+  };
 
   return (
     <div className="nutrition-page-wrapper">
@@ -296,10 +316,33 @@ export default function EnhancedReportPage() {
                 </div>
               </div>
 
-              <button className="mt-8 w-full py-4 border border-white/10 rounded-2xl hover:bg-white/5 transition-all text-sm font-semibold flex items-center justify-center gap-2">
-                Download PDF Analysis
-                <ChevronRight size={16} />
-              </button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className="mt-8 w-full py-4 border border-white/10 rounded-2xl hover:bg-white/5 transition-all text-sm font-semibold flex items-center justify-center gap-2">
+                    Download PDF Analysis
+                    <ChevronDown size={16} className="opacity-50" />
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="center" className="w-[300px]">
+                  <DropdownMenuItem onClick={() => handleShare('Email')} className="py-3 cursor-pointer">
+                    <Mail className="mr-3 h-4 w-4" />
+                    <span>Share to Email</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleShare('SMS')} className="py-3 cursor-pointer">
+                    <MessageSquare className="mr-3 h-4 w-4" />
+                    <span>Share via SMS</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => handleShare('Vet')} className="py-3 cursor-pointer">
+                    <Stethoscope className="mr-3 h-4 w-4" />
+                    <span>Send to Vet</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => handleShare('Printer')} className="py-3 cursor-pointer">
+                    <Printer className="mr-3 h-4 w-4" />
+                    <span>Print Report</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         </div>

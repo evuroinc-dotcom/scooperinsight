@@ -1,11 +1,17 @@
-
 'use client';
 
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Download } from "lucide-react";
+import { Download, Mail, MessageSquare, Stethoscope, Printer, ChevronDown } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 interface UpgradeControlsProps {
   deviceId: string;
@@ -41,26 +47,12 @@ export function UpgradeControls({ deviceId, currentPlan, features, petId }: Upgr
     }
   }
 
-  async function handleDownloadPdf() {
-    toast({ title: "Generating PDF...", description: "Your download will begin shortly." });
-    try {
-        // In a real app, you would use the api client:
-        // const buffer = await api.downloadPdfReport(petId, deviceId);
-        // const blob = new Blob([buffer], { type: "application/pdf" });
-        // const url = URL.createObjectURL(blob);
-        // window.open(url, "_blank");
-      
-      // For demonstration, we'll just alert.
-      alert('PDF download would start here for a real backend connection.');
-
-    } catch (err: any) {
-      toast({
-        variant: "destructive",
-        title: "Download Failed",
-        description: err.message || "Failed to download report.",
-      });
-    }
-  }
+  const handleShare = (method: string) => {
+    toast({
+      title: method === 'Printer' ? 'Printer search...' : `Sharing via ${method}`,
+      description: `Preparing your health analytics for ${method.toLowerCase()}...`,
+    });
+  };
 
   return (
     <Card className="mt-6">
@@ -93,10 +85,34 @@ export function UpgradeControls({ deviceId, currentPlan, features, petId }: Upgr
                 <div className="flex flex-col sm:flex-row gap-4 items-center">
                 <p className="text-sm text-muted-foreground">You’re on the <span className="font-semibold text-foreground">Insight Pro</span> plan.</p>
                 {features.pdfReport && (
-                    <Button onClick={handleDownloadPdf}>
-                        <Download className="mr-2" />
-                        Download Health PDF
-                    </Button>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <Button>
+                                <Download className="mr-2 h-4 w-4" />
+                                Download Health PDF
+                                <ChevronDown className="ml-2 h-4 w-4 opacity-50" />
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" className="w-[240px]">
+                            <DropdownMenuItem onClick={() => handleShare('Email')} className="cursor-pointer">
+                                <Mail className="mr-2 h-4 w-4" />
+                                <span>Share to Email</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleShare('SMS')} className="cursor-pointer">
+                                <MessageSquare className="mr-2 h-4 w-4" />
+                                <span>Share via SMS</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => handleShare('Vet')} className="cursor-pointer">
+                                <Stethoscope className="mr-2 h-4 w-4" />
+                                <span>Send to Vet</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem onClick={() => handleShare('Printer')} className="cursor-pointer">
+                                <Printer className="mr-2 h-4 w-4" />
+                                <span>Print Report</span>
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                 )}
                 </div>
             )}
