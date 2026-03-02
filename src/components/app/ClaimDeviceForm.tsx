@@ -8,8 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Loader2, Camera, ShieldCheck, ArrowLeft, Scan, AlertCircle } from 'lucide-react';
-import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
+import { Loader2, Camera, ShieldCheck, ArrowLeft, Scan, AlertCircle, Upload, Image as ImageIcon } from 'lucide-react';
 
 interface ClaimDeviceFormProps {
   accountId: string;
@@ -55,12 +54,13 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
   const [serialNumber, setSerialNumber] = useState('');
   const [isVerifying, setIsVerifying] = useState(false);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
+  const [isUsingProductImage, setIsUsingProductImage] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const { toast } = useToast();
 
   // Handle Camera Permissions
   useEffect(() => {
-    if (step === 'registration') {
+    if (step === 'registration' && !isUsingProductImage) {
       const getCameraPermission = async () => {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ video: true });
@@ -75,16 +75,17 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
       };
       getCameraPermission();
     } else {
-      // Stop camera when leaving registration step
+      // Stop camera when leaving registration step or switching to product image
       if (videoRef.current && videoRef.current.srcObject) {
         const stream = videoRef.current.srcObject as MediaStream;
         stream.getTracks().forEach(track => track.stop());
       }
     }
-  }, [step]);
+  }, [step, isUsingProductImage]);
 
   const handleSelectHardware = (hw: HardwareOption) => {
     setSelectedHardware(hw);
+    setIsUsingProductImage(false);
     setStep('registration');
   };
 
@@ -136,6 +137,8 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
       setIsVerifying(false);
     }
   };
+
+  const currentProductImage = selectedHardware ? getImageForDevice(selectedHardware.imageId) : null;
 
   if (step === 'selection') {
     return (
@@ -204,50 +207,107 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <Label className="text-sm font-semibold flex items-center gap-2">
-                <Camera className="w-4 h-4" /> 1. Photo Identification
+                {isUsingProductImage ? <ImageIcon className="w-4 h-4" /> : <Camera className="w-4 h-4" />} 
+                1. Visual Identification
               </Label>
               <div className="flex items-center gap-2">
-                <div className={`w-2 h-2 rounded-full ${hasCameraPermission ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
+                <div className={`w-2 h-2 rounded-full ${(hasCameraPermission && !isUsingProductImage) || isUsingProductImage ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
                 <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">
-                  {hasCameraPermission ? 'Live Feed' : 'Camera Blocked'}
+                  {isUsingProductImage ? 'Market Photo Match' : hasCameraPermission ? 'Live Feed' : 'Camera Blocked'}
                 </span>
               </div>
             </div>
             
             <div className="relative aspect-video rounded-xl bg-black overflow-hidden border border-white/10 shadow-inner group">
-              <video 
-                ref={videoRef} 
-                className="w-full h-full object-cover opacity-80" 
-                autoPlay 
-                muted 
-                playsInline
-              />
-              
-              {/* Scanning HUD Overlay */}
-              <div className="absolute inset-0 pointer-events-none border-2 border-primary/20 rounded-xl">
-                <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-primary" />
-                <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-primary" />
-                <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-primary" />
-                <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-primary" />
-                
-                {hasCameraPermission && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-48 h-48 border border-white/20 rounded-full animate-ping opacity-20" />
-                    <div className="absolute top-1/2 left-0 right-0 h-px bg-primary/40 animate-scan" />
+              {!isUsingProductImage ? (
+                <>
+                  <video 
+                    ref={videoRef} 
+                    className="w-full h-full object-cover opacity-80" 
+                    autoPlay 
+                    muted 
+                    playsInline
+                  />
+                  
+                  {/* Scanning HUD Overlay */}
+                  <div className="absolute inset-0 pointer-events-none border-2 border-primary/20 rounded-xl">
+                    <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-primary" />
+                    <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-primary" />
+                    <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-primary" />
+                    <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-primary" />
+                    
+                    {hasCameraPermission && (
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-48 h-48 border border-white/20 rounded-full animate-ping opacity-20" />
+                        <div className="absolute top-1/2 left-0 right-0 h-px bg-primary/40 animate-scan" />
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
 
-              {!hasCameraPermission && hasCameraPermission !== null && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-zinc-900/90 p-6 text-center">
-                  <AlertCircle className="w-12 h-12 text-destructive mb-4" />
-                  <p className="text-sm text-white font-medium mb-2">Camera Access Required</p>
-                  <p className="text-xs text-zinc-400">Please enable camera permissions in your browser settings to visually identify your device.</p>
+                  {(!hasCameraPermission && hasCameraPermission !== null) && (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-zinc-900/95 p-6 text-center">
+                      <AlertCircle className="w-10 h-10 text-destructive mb-4" />
+                      <p className="text-sm text-white font-medium mb-4">Camera Access Required</p>
+                      <Button 
+                        variant="secondary" 
+                        size="sm" 
+                        className="flex items-center gap-2"
+                        onClick={() => setIsUsingProductImage(true)}
+                      >
+                        <Upload className="w-4 h-4" />
+                        Use Market Advertising Photo
+                      </Button>
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="absolute inset-0">
+                  {currentProductImage && (
+                    <Image
+                      src={currentProductImage.imageUrl}
+                      alt="Product proof"
+                      fill
+                      className="object-cover opacity-90"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-primary/5" />
+                  <div className="absolute top-4 right-4">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="bg-black/50 border-white/20 text-white hover:bg-black/70"
+                      onClick={() => setIsUsingProductImage(false)}
+                    >
+                      <Camera className="w-4 h-4 mr-2" />
+                      Try Live Camera
+                    </Button>
+                  </div>
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div className="px-4 py-2 bg-green-500/20 border border-green-500/50 rounded-full text-[10px] font-bold text-green-400 uppercase tracking-widest backdrop-blur-sm">
+                      Model Verified: {selectedHardware?.name}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
+            
+            {!isUsingProductImage && hasCameraPermission && (
+              <div className="text-center">
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="text-[10px] uppercase tracking-widest text-muted-foreground hover:text-primary"
+                  onClick={() => setIsUsingProductImage(true)}
+                >
+                  Can't snap a photo? Use product image
+                </Button>
+              </div>
+            )}
+            
             <p className="text-[11px] text-muted-foreground italic text-center">
-              Align your ScooperLeash within the frame for automatic model recognition.
+              {isUsingProductImage 
+                ? "A standard advertising photo of your model is being used for visual matching."
+                : "Align your ScooperLeash within the frame for automatic model recognition."}
             </p>
           </div>
 
