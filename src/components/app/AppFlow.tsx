@@ -4,7 +4,6 @@ import React, { useState, useEffect } from 'react';
 import { AuthForm } from '@/components/app/AuthForm';
 import { BreedCard } from '@/components/app/BreedCard';
 import { ClaimDeviceForm } from '@/components/app/ClaimDeviceForm';
-import { PetDashboard } from '@/components/PetDashboard';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -13,7 +12,6 @@ import StageScoop from './stage-scoop';
 import StageScan from './stage-scan';
 import StageUpload from './stage-upload';
 import StageAnalysis from './stage-analysis';
-import { Button } from '../ui/button';
 import { BreedSearchAutocomplete } from './BreedSearchAutocomplete';
 
 export function AppFlow() {
@@ -23,41 +21,29 @@ export function AppFlow() {
   const [breedSearch, setBreedSearch] = useState('');
   const [demoStage, setDemoStage] = useState(0);
 
-  // This effect checks localStorage to see if the user was "logged in"
-  // and rehydrates the state of the demo.
   useEffect(() => {
     const accountId = localStorage.getItem('si_accountId');
-    if (accountId) {
-      setUser({ accountId });
-    }
+    if (accountId) setUser({ accountId });
     
     const petData = localStorage.getItem('si_pet');
-    if (petData) {
-      setPet(JSON.parse(petData));
-    }
+    if (petData) setPet(JSON.parse(petData));
 
     const deviceData = localStorage.getItem('si_device');
-    if (deviceData) {
-      setDevice(JSON.parse(deviceData));
-    }
+    if (deviceData) setDevice(JSON.parse(deviceData));
   }, []);
 
   useEffect(() => {
     if (demoStage > 4) {
-        const timer = setTimeout(() => setDemoStage(0), 3000); // Show last stage for a bit
+        const timer = setTimeout(() => setDemoStage(0), 3000);
         return () => clearTimeout(timer);
     }
   }, [demoStage]);
 
-  const handleAuth = (authedUser: any) => {
-    setUser(authedUser);
-  };
-  
+  const handleAuth = (authedUser: any) => setUser(authedUser);
   const handlePetCreated = (createdPet: any) => {
     localStorage.setItem('si_pet', JSON.stringify(createdPet));
     setPet(createdPet);
   };
-
   const handleDeviceClaimed = (claimedDevice: any) => {
     localStorage.setItem('si_device', JSON.stringify(claimedDevice));
     setDevice(claimedDevice);
@@ -67,112 +53,36 @@ export function AppFlow() {
   const nextDemoStage = () => setDemoStage(s => s + 1);
 
   const allBreeds = [
-    'Labrador Retriever',
-    'French Bulldog',
-    'German Shepherd',
-    'Golden Retriever',
-    'Bulldog',
-    'Poodle',
-    'Beagle',
-    'Rottweiler',
-    'German Shorthaired Pointer',
-    'Dachshund',
-    'Pembroke Welsh Corgi',
-    'Australian Shepherd',
-    'Yorkshire Terrier',
-    'Boxer',
-    'Great Dane',
-    'Siberian Husky',
-    'Cavalier King Charles Spaniel',
-    'Doberman Pinscher',
-    'Miniature Schnauzer',
-    'Shih Tzu',
-    'Boston Terrier',
-    'Bernese Mountain Dog',
-    'Pomeranian',
-    'Havanese',
-    'Shetland Sheepdog',
-    'Brittany',
-    'Springer Spaniel',
-    'Pug',
-    'Cocker Spaniel',
-    'Border Collie',
-    'Mastiff',
-    'Chihuahua',
-    'Basset Hound',
-    'Newfoundland',
-    'Belgian Malinois',
-    'Rhodesian Ridgeback',
-    'West Highland White Terrier',
-    'Maltese',
-    'Shiba Inu',
-    'Bloodhound',
-    'Bull Terrier',
-    'Dalmatian',
-    'Bichon Frise',
-    'Akita',
-    'Collie',
-    'Papillon',
-    'Weimaraner',
-    'Saint Bernard',
-    'Vizsla',
-    'Portuguese Water Dog',
-    'Soft Coated Wheaten Terrier',
-    'Chinese Shar-Pei',
-    'Chesapeake Bay Retriever',
-    'Alaskan Malamute',
-    'Scottish Terrier',
-    'Australian Cattle Dog',
-    'Cairn Terrier',
-    'Airedale Terrier',
-    'Samoyed',
-    'Giant Schnauzer',
-    'Irish Setter',
-    'Lhasa Apso',
-    'Old English Sheepdog',
-    'Great Pyrenees',
-    'Wirehaired Pointing Griffon',
-    'Basenji',
-    'English Springer Spaniel',
-    'Staffordshire Bull Terrier',
-    'Whippet',
-    'Italian Greyhound',
-    'Brussels Griffon',
-    'Chow Chow',
-    'Greyhound',
-    'Jack Russell Terrier',
-    'Afghan Hound',
-    'American Staffordshire Terrier',
-    'Anatolian Shepherd',
-    'Bearded Collie',
-    'Bouvier des Flandres',
-    'Cardigan Welsh Corgi',
-    'English Cocker Spaniel',
-    'English Setter',
-    'Field Spaniel',
-    'Finnish Spitz',
-    'Flat-Coated Retriever',
-    'Gordon Setter',
-    'Irish Wolfhound',
-    'Keeshond',
-    'Norwegian Elkhound',
-    'Pointer',
-    'Saluki',
-    'Standard Schnauzer',
-    'Welsh Springer Spaniel',
-    'Welsh Terrier'
+    'Labrador Retriever', 'French Bulldog', 'German Shepherd', 'Golden Retriever', 'Bulldog',
+    'Poodle', 'Beagle', 'Rottweiler', 'German Shorthaired Pointer', 'Dachshund',
+    'Pembroke Welsh Corgi', 'Australian Shepherd', 'Yorkshire Terrier', 'Boxer', 'Great Dane',
+    'Siberian Husky', 'Cavalier King Charles Spaniel', 'Doberman Pinscher', 'Miniature Schnauzer',
+    'Shih Tzu', 'Boston Terrier', 'Bernese Mountain Dog', 'Pomeranian', 'Havanese',
+    'Shetland Sheepdog', 'Brittany', 'Springer Spaniel', 'Pug', 'Cocker Spaniel',
+    'Border Collie', 'Mastiff', 'Chihuahua', 'Basset Hound', 'Newfoundland', 'Belgian Malinois',
+    'Rhodesian Ridgeback', 'West Highland White Terrier', 'Maltese', 'Shiba Inu',
+    'Bloodhound', 'Bull Terrier', 'Dalmatian', 'Bichon Frise', 'Akita', 'Collie',
+    'Papillon', 'Weimaraner', 'Saint Bernard', 'Vizsla', 'Portuguese Water Dog',
+    'Soft Coated Wheaten Terrier', 'Chinese Shar-Pei', 'Chesapeake Bay Retriever',
+    'Alaskan Malamute', 'Scottish Terrier', 'Australian Cattle Dog', 'Cairn Terrier',
+    'Airedale Terrier', 'Samoyed', 'Giant Schnauzer', 'Irish Setter', 'Lhasa Apso',
+    'Old English Sheepdog', 'Great Pyrenees', 'Wirehaired Pointing Griffon', 'Basenji',
+    'English Springer Spaniel', 'Staffordshire Bull Terrier', 'Whippet', 'Italian Greyhound',
+    'Brussels Griffon', 'Chow Chow', 'Greyhound', 'Jack Russell Terrier', 'Afghan Hound',
+    'American Staffordshire Terrier', 'Anatolian Shepherd', 'Bearded Collie',
+    'Bouvier des Flandres', 'Cardigan Welsh Corgi', 'English Cocker Spaniel', 'English Setter',
+    'Field Spaniel', 'Finnish Spitz', 'Flat-Coated Retriever', 'Gordon Setter',
+    'Irish Wolfhound', 'Keeshond', 'Norwegian Elkhound', 'Pointer', 'Saluki',
+    'Standard Schnauzer', 'Welsh Springer Spaniel', 'Welsh Terrier'
   ];
 
-  const popularBreeds = [
-    'Labrador Retriever', 'French Bulldog', 'Golden Retriever'
-  ];
+  const popularBreeds = ['Labrador Retriever', 'French Bulldog', 'Golden Retriever'];
 
   const searchSuggestions = breedSearch
     ? allBreeds.filter(breed => breed.toLowerCase().includes(breedSearch.toLowerCase()))
     : [];
 
   const breedsInGrid = breedSearch ? searchSuggestions : popularBreeds;
-
 
   const getBreedImage = (breedName: string): ImagePlaceholder => {
     const breedKeywords = breedName.toLowerCase().split(' ');
@@ -213,44 +123,30 @@ export function AppFlow() {
     }
   
     if (!pet) {
-      const accountId = user.accountId;
       return (
         <div className="w-full max-w-4xl mx-auto p-4">
-            <div className="text-center mb-8 bg-card p-8 rounded-lg shadow-sm">
-                <h2 className="text-3xl font-bold flex items-center justify-center">
-                    <span className="text-4xl mr-3">🐶</span> ScooperLeash™
-                </h2>
-                <h3 className="text-2xl font-semibold text-foreground mt-6 tracking-tight">
-                    Turning Daily Pet Care Into Actionable Health Intelligence
-                </h3>
-                <p className="text-muted-foreground mt-3 max-w-3xl mx-auto">
-                    ScooperLeash is a smart leash and scoop system that transforms routine pet care into meaningful, non-invasive health insight. By activating only during natural care moments, ScooperLeash captures valuable metabolic and exertion signals without continuous monitoring, medical claims, or behavioral disruption.
-                </p>
-                <p className="font-semibold text-foreground mt-4 italic">
-                    This is ambient intelligence for pet care — designed for scale.
-                </p>
-            </div>
-            <Card>
-                <CardHeader>
-                    <CardTitle className="text-center text-2xl font-bold text-foreground">Select a Breed to Start</CardTitle>
-                    <div className="pt-4 px-4 relative">
+            <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden">
+                <CardHeader className="bg-gradient-to-r from-rose-100 to-pink-50 p-8 text-center border-b border-rose-200/30">
+                    <CardTitle className="text-3xl font-bold text-rose-900">Select Your Breed</CardTitle>
+                    <p className="text-rose-700/60 mt-2">Personalize your ScooperLeash™ experience.</p>
+                    <div className="mt-8 relative max-w-md mx-auto">
                         <BreedSearchAutocomplete
                           breeds={allBreeds}
                           value={breedSearch}
                           onValueChange={setBreedSearch}
-                          placeholder="Search for a breed to see suggestions..."
+                          placeholder="Type breed name to search..."
                         />
                     </div>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="p-8">
                     <ScrollArea className="h-[50vh]">
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-4">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           {breedsInGrid.map(breed => (
                               <BreedCard
                                   key={breed}
                                   breed={breed}
                                   image={getBreedImage(breed)}
-                                  accountId={accountId}
+                                  accountId={user.accountId}
                                   onPetCreated={handlePetCreated}
                               />
                           ))}
@@ -276,10 +172,10 @@ export function AppFlow() {
   }
   
   const backgroundClass = !user
-    ? 'bg-gradient-to-br from-green-900 to-gray-900'
+    ? 'bg-gradient-to-br from-gray-900 to-black'
     : user && !pet
-    ? 'bg-gradient-to-br from-rose-100 via-pink-100 to-amber-100'
-    : '';
+    ? 'bg-gradient-to-br from-rose-50 via-[#fdf2f2] to-amber-50'
+    : 'bg-background';
 
   return (
     <div className={`flex flex-grow items-center justify-center w-full min-h-full ${backgroundClass}`}>

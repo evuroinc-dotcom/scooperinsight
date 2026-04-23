@@ -1,4 +1,3 @@
-
 'use client';
 
 import { LayoutGrid } from 'lucide-react';
@@ -13,73 +12,45 @@ import {
 import { Button } from '@/components/ui/button';
 
 const Logo = () => (
-  <svg
-    width="120"
-    height="40"
-    viewBox="0 0 250 80"
-    className="text-gray-100"
-    fill="currentColor"
-  >
-    <text
-      x="10"
-      y="55"
-      fontFamily="serif"
-      fontSize="35"
-      fontWeight="bold"
-      letterSpacing="1"
-    >
-      <tspan>E</tspan>
-      <tspan>V</tspan>
-      <tspan>U</tspan>
-      <tspan>R</tspan>
-      <tspan>O</tspan>
+  <svg width="120" height="40" viewBox="0 0 250 80" className="text-white" fill="currentColor">
+    <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
+      <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
     </text>
-    <line
-      x1="10"
-      y1="65"
-      x2="140"
-      y2="65"
-      stroke="currentColor"
-      strokeWidth="1"
-    />
+    <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
   </svg>
 );
 
 export default function Header() {
   return (
-    <header className="bg-gray-900 text-gray-200 border-b border-gray-800 shadow-md sticky top-0 z-50">
+    <header className="bg-gradient-to-b from-[#1a1f2e] to-[#0d0f14] text-gray-200 border-b border-white/5 shadow-xl sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center space-x-3">
-           <Link href="/">
-            <Logo />
-          </Link>
-        </div>
-        <div className="flex items-center space-x-4">
-          <div className="text-right">
-            <p className="text-sm font-semibold text-green-400">
-              Hydra (French Bulldog)
-            </p>
-            <p className="text-xs text-gray-400">3 years old</p>
+        <Link href="/" className="hover:opacity-80 transition-opacity">
+          <Logo />
+        </Link>
+        <div className="flex items-center space-x-6">
+          <div className="text-right hidden sm:block">
+            <p className="text-xs font-mono uppercase tracking-widest text-cyan-400/80">Active Device</p>
+            <p className="text-sm font-bold text-white">Omaxy NIR BLE</p>
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full hover:bg-gray-800">
+              <Button variant="ghost" size="icon" className="rounded-full bg-white/5 hover:bg-white/10 text-white">
                 <LayoutGrid className="h-5 w-5" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem asChild>
-                <Link href="/">Register Device</Link>
+            <DropdownMenuContent align="end" className="w-[240px] bg-[#1a1f2e] border-white/10 text-white">
+              <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
+                <Link href="/">Dashboard Control</Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/check-data">Check Data</Link>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
+                <Link href="/check-data">Live Data Sync</Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="/enhanced-report">Enhanced Wellness Report</Link>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
+                <Link href="/enhanced-report">Wellness Journal</Link>
               </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem asChild>
-                <Link href="/">Login / Sign Up</Link>
+              <DropdownMenuSeparator className="bg-white/5" />
+              <DropdownMenuItem asChild className="cursor-pointer py-3 text-rose-400 hover:bg-rose-500/10">
+                <Link href="/">Sign Out Session</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
