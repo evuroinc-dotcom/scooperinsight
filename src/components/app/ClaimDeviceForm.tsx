@@ -55,12 +55,13 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
   const [isVerifying, setIsVerifying] = useState(false);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isUsingProductImage, setIsUsingProductImage] = useState(false);
+  const [isCameraRequested, setIsCameraRequested] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const { toast } = useToast();
 
   // Handle Camera Permissions
   useEffect(() => {
-    if (step === 'registration' && !isUsingProductImage) {
+    if (step === 'registration' && isCameraRequested && !isUsingProductImage) {
       const getCameraPermission = async () => {
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ video: true });
@@ -71,21 +72,36 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
         } catch (error) {
           console.error('Error accessing camera:', error);
           setHasCameraPermission(false);
+          setIsCameraRequested(false);
+          toast({
+            variant: "destructive",
+            title: "Camera Access Denied",
+            description: "Please enable camera permissions or use the product image fallback.",
+          });
         }
       };
       getCameraPermission();
     } else {
-      // Stop camera when leaving registration step or switching to product image
+      // Stop camera when leaving registration step, switching to product image, or if not requested
+      if (videoRef.current && videoRef.current.srcObject) {
+        const stream = videoRef.current.srcObject as MediaStream;
+        stream.getTracks().forEach(track => track.stop());
+        videoRef.current.srcObject = null;
+      }
+    }
+
+    return () => {
       if (videoRef.current && videoRef.current.srcObject) {
         const stream = videoRef.current.srcObject as MediaStream;
         stream.getTracks().forEach(track => track.stop());
       }
-    }
-  }, [step, isUsingProductImage]);
+    };
+  }, [step, isUsingProductImage, isCameraRequested, toast]);
 
   const handleSelectHardware = (hw: HardwareOption) => {
     setSelectedHardware(hw);
     setIsUsingProductImage(false);
+    setIsCameraRequested(false);
     setStep('registration');
   };
 
@@ -211,9 +227,9 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
                 1. Visual Identification
               </Label>
               <div className="flex items-center gap-2">
-                <div className={`w-2 h-2 rounded-full ${(hasCameraPermission && !isUsingProductImage) || isUsingProductImage ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
+                <div className={`w-2 h-2 rounded-full ${(hasCameraPermission && isCameraRequested && !isUsingProductImage) || isUsingProductImage ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`} />
                 <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">
-                  {isUsingProductImage ? 'Market Photo Match' : hasCameraPermission ? 'Live Feed' : 'Camera Blocked'}
+                  {isUsingProductImage ? 'Market Photo Match' : isCameraRequested ? (hasCameraPermission ? 'Live Feed' : 'Camera Blocked') : 'Camera Standby'}
                 </span>
               </div>
             </div>
@@ -221,30 +237,49 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
             <div className="relative aspect-video rounded-xl bg-black overflow-hidden border border-white/10 shadow-inner group">
               {!isUsingProductImage ? (
                 <>
-                  <video 
-                    ref={videoRef} 
-                    className="w-full h-full object-cover opacity-80" 
-                    autoPlay 
-                    muted 
-                    playsInline
-                  />
+                  {isCameraRequested ? (
+                    <video 
+                      ref={videoRef} 
+                      className="w-full h-full object-cover opacity-80" 
+                      autoPlay 
+                      muted 
+                      playsInline
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-zinc-900/50 p-6 text-center">
+                       <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+                          <Camera className="w-8 h-8 text-primary" />
+                       </div>
+                       <p className="text-sm text-white/70 mb-4 font-medium">Ready for AI Device Scan</p>
+                       <Button 
+                         variant="default" 
+                         size="sm" 
+                         onClick={() => setIsCameraRequested(true)}
+                         className="shadow-xl"
+                       >
+                         Activate Camera for Identification
+                       </Button>
+                    </div>
+                  )}
                   
                   {/* Scanning HUD Overlay */}
-                  <div className="absolute inset-0 pointer-events-none border-2 border-primary/20 rounded-xl">
-                    <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-primary" />
-                    <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-primary" />
-                    <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-primary" />
-                    <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-primary" />
-                    
-                    {hasCameraPermission && (
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="w-48 h-48 border border-white/20 rounded-full animate-ping opacity-20" />
-                        <div className="absolute top-1/2 left-0 right-0 h-px bg-primary/40 animate-scan" />
-                      </div>
-                    )}
-                  </div>
+                  {isCameraRequested && (
+                    <div className="absolute inset-0 pointer-events-none border-2 border-primary/20 rounded-xl">
+                      <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-primary" />
+                      <div className="absolute top-4 right-4 w-8 h-8 border-t-2 border-r-2 border-primary" />
+                      <div className="absolute bottom-4 left-4 w-8 h-8 border-b-2 border-l-2 border-primary" />
+                      <div className="absolute bottom-4 right-4 w-8 h-8 border-b-2 border-r-2 border-primary" />
+                      
+                      {hasCameraPermission && (
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="w-48 h-48 border border-white/20 rounded-full animate-ping opacity-20" />
+                          <div className="absolute top-1/2 left-0 right-0 h-px bg-primary/40 animate-scan" />
+                        </div>
+                      )}
+                    </div>
+                  )}
 
-                  {(!hasCameraPermission && hasCameraPermission !== null) && (
+                  {(!hasCameraPermission && hasCameraPermission !== null && isCameraRequested) && (
                     <div className="absolute inset-0 flex flex-col items-center justify-center bg-zinc-900/95 p-6 text-center">
                       <AlertCircle className="w-10 h-10 text-destructive mb-4" />
                       <p className="text-sm text-white font-medium mb-4">Camera Access Required</p>
@@ -276,7 +311,10 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
                       variant="outline" 
                       size="sm" 
                       className="bg-black/50 border-white/20 text-white hover:bg-black/70"
-                      onClick={() => setIsUsingProductImage(false)}
+                      onClick={() => {
+                        setIsUsingProductImage(false);
+                        setIsCameraRequested(false);
+                      }}
                     >
                       <Camera className="w-4 h-4 mr-2" />
                       Try Live Camera
@@ -291,13 +329,16 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
               )}
             </div>
             
-            {!isUsingProductImage && hasCameraPermission && (
+            {(!isUsingProductImage && (!isCameraRequested || hasCameraPermission)) && (
               <div className="text-center">
                 <Button 
                   variant="ghost" 
                   size="sm" 
                   className="text-[10px] uppercase tracking-widest text-muted-foreground hover:text-primary"
-                  onClick={() => setIsUsingProductImage(true)}
+                  onClick={() => {
+                    setIsUsingProductImage(true);
+                    setIsCameraRequested(false);
+                  }}
                 >
                   Can't snap a photo? Use product image
                 </Button>
@@ -307,7 +348,7 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
             <p className="text-[11px] text-muted-foreground italic text-center">
               {isUsingProductImage 
                 ? "A standard advertising photo of your model is being used for visual matching."
-                : "Align your ScooperLeash within the frame for automatic model recognition."}
+                : isCameraRequested ? "Align your ScooperLeash within the frame for automatic model recognition." : "Privacy: Your camera will only turn on after you click activate."}
             </p>
           </div>
 
