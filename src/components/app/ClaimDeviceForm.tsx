@@ -8,12 +8,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Loader2, Camera, ShieldCheck, ArrowLeft, Scan, AlertCircle, Upload, Image as ImageIcon } from 'lucide-react';
+import { Loader2, Camera, ShieldCheck, ArrowLeft, Scan, AlertCircle, Upload, Image as ImageIcon, PawPrint } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 interface ClaimDeviceFormProps {
   accountId: string;
-  petId: string;
+  pet: any;
   onClaimed: (device: any) => void;
+  onResetPet: () => void;
 }
 
 interface HardwareOption {
@@ -48,7 +50,7 @@ const getImageForDevice = (imageId: string) => {
   return PlaceHolderImages.find(img => img.id === imageId) || PlaceHolderImages[0];
 };
 
-export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceFormProps) {
+export function ClaimDeviceForm({ accountId, pet, onClaimed, onResetPet }: ClaimDeviceFormProps) {
   const [step, setStep] = useState<'selection' | 'registration'>('selection');
   const [selectedHardware, setSelectedHardware] = useState<HardwareOption | null>(null);
   const [serialNumber, setSerialNumber] = useState('');
@@ -82,7 +84,6 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
       };
       getCameraPermission();
     } else {
-      // Stop camera when leaving registration step, switching to product image, or if not requested
       if (videoRef.current && videoRef.current.srcObject) {
         const stream = videoRef.current.srcObject as MediaStream;
         stream.getTracks().forEach(track => track.stop());
@@ -118,7 +119,6 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
 
     setIsVerifying(true);
     try {
-      // Simulate API verification
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       const fullDeviceId = `${selectedHardware?.deviceIdPrefix}-${serialNumber.toUpperCase()}`;
@@ -141,7 +141,7 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
       onClaimed(mockDevice);
       toast({
         title: 'Device Verified!',
-        description: `${selectedHardware?.name} is now linked to your account.`,
+        description: `${selectedHardware?.name} is now linked to ${pet.name}'s profile.`,
       });
     } catch (err) {
       toast({
@@ -154,6 +154,24 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
     }
   };
 
+  const ProfileContext = () => (
+    <div className="mb-8 p-4 bg-primary/5 border border-primary/10 rounded-2xl flex items-center justify-between">
+      <div className="flex items-center gap-4">
+        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary shadow-sm">
+          <PawPrint size={24} />
+        </div>
+        <div>
+          <p className="text-[10px] font-mono text-primary/60 uppercase tracking-widest leading-none mb-1">Target Profile</p>
+          <p className="font-bold text-foreground leading-none">{pet.name}</p>
+          <p className="text-xs text-muted-foreground">{pet.breed}</p>
+        </div>
+      </div>
+      <Button variant="ghost" size="sm" onClick={onResetPet} className="text-xs text-primary hover:text-primary hover:bg-primary/5">
+        Change Breed
+      </Button>
+    </div>
+  );
+
   const currentProductImage = selectedHardware ? getImageForDevice(selectedHardware.imageId) : null;
 
   if (step === 'selection') {
@@ -163,6 +181,9 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
           <h2 className="text-3xl font-extrabold text-foreground mb-2">Identify Your Hardware</h2>
           <p className="text-muted-foreground">Select the ScooperLeash model you own to begin the activation process.</p>
         </div>
+
+        <ProfileContext />
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {hardwareOptions.map(hw => {
             const image = getImageForDevice(hw.imageId);
@@ -182,6 +203,9 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
                   <div className="p-6 flex flex-col flex-grow">
                     <h3 className="font-bold text-xl mb-2">{hw.name}</h3>
                     <p className="text-muted-foreground text-sm flex-grow">{hw.description}</p>
+                    {hw.name === 'BADU55' && (
+                      <Badge variant="secondary" className="mt-4 w-fit bg-rose-50 text-rose-600 border-rose-100">Recommended for {pet.breed}</Badge>
+                    )}
                   </div>
                 </CardContent>
                 <CardFooter className="px-6 pb-6 pt-0">
@@ -203,6 +227,8 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
         <ArrowLeft className="w-4 h-4" /> Back to Selection
       </Button>
 
+      <ProfileContext />
+
       <Card className="border-2 border-primary/20 overflow-hidden">
         <CardHeader className="bg-primary/5 border-b border-primary/10">
           <div className="flex items-center justify-between">
@@ -219,7 +245,6 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
           </div>
         </CardHeader>
         <CardContent className="p-8 space-y-8">
-          {/* Photo ID Section */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <Label className="text-sm font-semibold flex items-center gap-2">
@@ -262,7 +287,6 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
                     </div>
                   )}
                   
-                  {/* Scanning HUD Overlay */}
                   {isCameraRequested && (
                     <div className="absolute inset-0 pointer-events-none border-2 border-primary/20 rounded-xl">
                       <div className="absolute top-4 left-4 w-8 h-8 border-t-2 border-l-2 border-primary" />
@@ -329,22 +353,6 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
               )}
             </div>
             
-            {(!isUsingProductImage && (!isCameraRequested || hasCameraPermission)) && (
-              <div className="text-center">
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  className="text-[10px] uppercase tracking-widest text-muted-foreground hover:text-primary"
-                  onClick={() => {
-                    setIsUsingProductImage(true);
-                    setIsCameraRequested(false);
-                  }}
-                >
-                  Can't snap a photo? Use product image
-                </Button>
-              </div>
-            )}
-            
             <p className="text-[11px] text-muted-foreground italic text-center">
               {isUsingProductImage 
                 ? "A standard advertising photo of your model is being used for visual matching."
@@ -353,7 +361,6 @@ export function ClaimDeviceForm({ accountId, petId, onClaimed }: ClaimDeviceForm
           </div>
 
           <form onSubmit={handleRegister} className="space-y-6">
-            {/* Serial Number Section */}
             <div className="space-y-4">
               <Label htmlFor="serial" className="text-sm font-semibold flex items-center gap-2">
                 <Scan className="w-4 h-4" /> 2. Enter Serial Number

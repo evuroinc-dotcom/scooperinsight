@@ -48,6 +48,11 @@ export function AppFlow() {
     localStorage.setItem('si_device', JSON.stringify(claimedDevice));
     setDevice(claimedDevice);
   };
+
+  const handleResetPet = () => {
+    localStorage.removeItem('si_pet');
+    setPet(null);
+  };
   
   const startDemo = () => setDemoStage(1);
   const nextDemoStage = () => setDemoStage(s => s + 1);
@@ -162,8 +167,9 @@ export function AppFlow() {
       return (
         <ClaimDeviceForm
           accountId={user.accountId}
-          petId={pet.id}
+          pet={pet}
           onClaimed={handleDeviceClaimed}
+          onResetPet={handleResetPet}
         />
       );
     }
