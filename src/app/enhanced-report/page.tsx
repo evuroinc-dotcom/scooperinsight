@@ -6,7 +6,6 @@ import {
   Droplets, 
   Activity, 
   ChevronDown, 
-  TrendingUp, 
   AlertCircle, 
   ArrowLeft,
   Mail,
@@ -25,16 +24,26 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
+import { ReportStyleSelector, type ReportStyle } from '@/components/report/ReportStyleSelector';
 
 export default function EnhancedReportPage() {
   const [activeTab, setActiveTab] = useState('protein');
+  const [isStyleSelectorOpen, setIsStyleSelectorOpen] = useState(false);
+  const [selectedStyle, setSelectedStyle] = useState<ReportStyle | null>(null);
   const { toast } = useToast();
 
   const handleShare = (method: string) => {
     toast({
       title: method === 'Printer' ? 'Connecting to printer...' : `Preparing share via ${method}...`,
-      description: "Your Nutrition Intelligence Journal is being formatted for export.",
+      description: `Your ${selectedStyle?.toUpperCase()} style report is being formatted for export.`,
     });
+    setSelectedStyle(null);
+  };
+
+  const handleStyleSelect = (style: ReportStyle) => {
+    setSelectedStyle(style);
+    setIsStyleSelectorOpen(false);
+    // The dropdown remains closed, so we wait for next click or trigger it
   };
 
   return (
@@ -192,34 +201,54 @@ export default function EnhancedReportPage() {
                 </p>
               </div>
 
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button className="w-full h-14 rounded-2xl bg-orange-600 hover:bg-orange-500 font-bold text-lg">
-                    <Download className="mr-2" size={20} />
-                    Download Health PDF
-                    <ChevronDown className="ml-2 opacity-50" size={16} />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="center" className="w-[280px] p-2">
-                  <DropdownMenuItem onClick={() => handleShare('Email')} className="h-12 cursor-pointer rounded-lg">
-                    <Mail className="mr-3 h-4 w-4" /> Share via Email
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => handleShare('SMS')} className="h-12 cursor-pointer rounded-lg">
-                    <MessageSquare className="mr-3 h-4 w-4" /> Share via SMS
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => handleShare('Vet')} className="h-12 cursor-pointer rounded-lg">
-                    <Stethoscope className="mr-3 h-4 w-4" /> Send to Veterinarian
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => handleShare('Printer')} className="h-12 cursor-pointer rounded-lg">
-                    <Printer className="mr-3 h-4 w-4" /> Print Full Report
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              {!selectedStyle ? (
+                <Button 
+                  onClick={() => setIsStyleSelectorOpen(true)}
+                  className="w-full h-14 rounded-2xl bg-orange-600 hover:bg-orange-500 font-bold text-lg"
+                >
+                  <Download className="mr-2" size={20} />
+                  Choose Report Style
+                </Button>
+              ) : (
+                <DropdownMenu defaultOpen={true}>
+                  <DropdownMenuTrigger asChild>
+                    <Button className="w-full h-14 rounded-2xl bg-orange-600 hover:bg-orange-500 font-bold text-lg">
+                      <Download className="mr-2" size={20} />
+                      Share {selectedStyle} Report
+                      <ChevronDown className="ml-2 opacity-50" size={16} />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="center" className="w-[280px] p-2">
+                    <DropdownMenuItem onClick={() => handleShare('Email')} className="h-12 cursor-pointer rounded-lg">
+                      <Mail className="mr-3 h-4 w-4" /> Share via Email
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleShare('SMS')} className="h-12 cursor-pointer rounded-lg">
+                      <MessageSquare className="mr-3 h-4 w-4" /> Share via SMS
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => handleShare('Vet')} className="h-12 cursor-pointer rounded-lg">
+                      <Stethoscope className="mr-3 h-4 w-4" /> Send to Veterinarian
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => handleShare('Printer')} className="h-12 cursor-pointer rounded-lg">
+                      <Printer className="mr-3 h-4 w-4" /> Print Full Report
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => setSelectedStyle(null)} className="h-10 cursor-pointer rounded-lg text-muted-foreground italic text-xs justify-center">
+                      Change Report Style
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
             </div>
           </div>
         </div>
       </main>
+
+      <ReportStyleSelector 
+        isOpen={isStyleSelectorOpen}
+        onClose={() => setIsStyleSelectorOpen(false)}
+        onSelect={handleStyleSelect}
+      />
     </div>
   );
 }
