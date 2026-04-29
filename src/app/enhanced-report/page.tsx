@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   Leaf, 
   Droplets, 
@@ -26,6 +26,15 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { ReportStyleSelector, type ReportStyle } from '@/components/report/ReportStyleSelector';
 
+const LogoMini = () => (
+  <svg width="80" height="26" viewBox="0 0 250 80" className="text-white" fill="currentColor">
+    <text x="10" y="55" fontFamily="serif" fontSize="45" fontWeight="bold" letterSpacing="2">
+      <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
+    </text>
+    <line x1="10" y1="65" x2="180" y2="65" stroke="currentColor" strokeWidth="2" />
+  </svg>
+);
+
 export default function EnhancedReportPage() {
   const [activeTab, setActiveTab] = useState('protein');
   const [isStyleSelectorOpen, setIsStyleSelectorOpen] = useState(false);
@@ -43,7 +52,6 @@ export default function EnhancedReportPage() {
   const handleStyleSelect = (style: ReportStyle) => {
     setSelectedStyle(style);
     setIsStyleSelectorOpen(false);
-    // The dropdown remains closed, so we wait for next click or trigger it
   };
 
   return (
@@ -110,11 +118,16 @@ export default function EnhancedReportPage() {
       <header className="nt-header">
         <div className="nt-container">
           <nav className="flex justify-between items-center mb-12">
-            <Link href="/" className="flex items-center gap-2 text-sm text-white/50 hover:text-white transition-all">
-              <ArrowLeft size={16} /> Return to Home
+            <Link href="/" className="hover:opacity-80 transition-opacity">
+              <LogoMini />
             </Link>
-            <div className="px-4 py-1.5 bg-white/5 rounded-full font-mono text-[10px] tracking-widest text-white/30">
-              SESSION_ID: 4A2F_HYDRA
+            <div className="flex items-center gap-6">
+              <Link href="/" className="flex items-center gap-2 text-sm text-white/50 hover:text-white transition-all">
+                <ArrowLeft size={16} /> Return to Home
+              </Link>
+              <div className="px-4 py-1.5 bg-white/5 rounded-full font-mono text-[10px] tracking-widest text-white/30">
+                SESSION_ID: 4A2F_HYDRA
+              </div>
             </div>
           </nav>
           

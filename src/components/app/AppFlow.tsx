@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { AuthForm } from '@/components/app/AuthForm';
 import { BreedCard } from '@/components/app/BreedCard';
 import { ClaimDeviceForm } from '@/components/app/ClaimDeviceForm';
@@ -106,14 +107,16 @@ export function AppFlow() {
     if (!user) {
         return (
             <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center">
-                <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg">
-                    <svg width="48" height="48" viewBox="0 0 250 80" className="text-primary-foreground" fill="currentColor">
-                        <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
-                            <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
-                        </text>
-                        <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
-                    </svg>
-                </div>
+                <Link href="/" className="group">
+                  <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+                      <svg width="48" height="48" viewBox="0 0 250 80" className="text-primary-foreground" fill="currentColor">
+                          <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
+                              <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
+                          </text>
+                          <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
+                      </svg>
+                  </div>
+                </Link>
                 <h2 className="text-4xl font-extrabold text-white mb-4 font-headline tracking-tight text-center">
                     Health Insights in Every Scoop
                 </h2>

@@ -1,37 +1,22 @@
 'use client';
 
-import { BatteryFull, Cloud, TrendingUp, ChevronsUpDown, Mail, Calendar as CalendarIcon, Clock, Bot, AlertCircle, User } from 'lucide-react';
+import { BatteryFull, Cloud, TrendingUp, Bot, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Image from 'next/image';
 import { useState } from 'react';
-import { cn } from '@/lib/utils';
-import { format } from 'date-fns';
-import { Badge } from '@/components/ui/badge';
-import Link from 'next/link';
 import { askAiAboutBreed } from '@/app/actions';
 import ReactMarkdown from 'react-markdown';
-import { Skeleton } from '@/components/ui/skeleton';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
-import { AuthForm } from './AuthForm';
-
+import Link from 'next/link';
 
 type StageIntroProps = {
   nextStage: () => void;
 };
 
-
 export default function StageIntro({ nextStage }: StageIntroProps) {
-  const [date, setDate] = useState<Date>();
   const [selectedBreed, setSelectedBreed] = useState<string>('');
   const [aiResponse, setAiResponse] = useState<string>('');
   const [isLoadingAi, setIsLoadingAi] = useState(false);
@@ -52,7 +37,6 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
     }
   };
 
-
   const popularBreeds = [
     'Labrador Retriever', 'French Bulldog', 'Golden Retriever', 'German Shepherd', 
     'Poodle', 'Bulldog', 'Beagle', 'Rottweiler', 'Dachshund', 'Corgi', 'Australian Shepherd', 'Boxer'
@@ -63,7 +47,6 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
     const image = PlaceHolderImages.find(img => 
       breedKeywords.some(keyword => img.imageHint.includes(keyword))
     );
-    // Fallback to a default image if no match is found
     return image || PlaceHolderImages[0];
   };
 
@@ -129,42 +112,44 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
     'Tyrolean Hound', 'Vizsla', 'Volpino Italiano', 'Weimaraner', 'Welsh Springer Spaniel', 'Welsh Terrier', 'West Highland White Terrier', 
     'West Siberian Laika', 'Westphalian Dachsbracke', 'Wetterhoun', 'Whippet', 'White Shepherd', 'Wire Fox Terrier', 'Wirehaired Pointing Griffon', 
     'Wirehaired Vizsla', 'Xoloitzcuintli', 'Yakutian Laika', 'Yorkshire Terrier'
-  ].filter((v, i, a) => a.indexOf(v) === i).sort(); // Unique and sorted
+  ].filter((v, i, a) => a.indexOf(v) === i).sort();
 
   return (
     <div className="text-center py-12 animate-fade-in">
-      <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg">
-        <svg
-          width="48"
-          height="48"
-          viewBox="0 0 250 80"
-          className="text-primary-foreground"
-          fill="currentColor"
-        >
-          <text
-            x="10"
-            y="55"
-            fontFamily="serif"
-            fontSize="35"
-            fontWeight="bold"
-            letterSpacing="1"
+      <Link href="/" className="group">
+        <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+          <svg
+            width="48"
+            height="48"
+            viewBox="0 0 250 80"
+            className="text-primary-foreground"
+            fill="currentColor"
           >
-            <tspan>E</tspan>
-            <tspan>V</tspan>
-            <tspan>U</tspan>
-            <tspan>R</tspan>
-            <tspan>O</tspan>
-          </text>
-          <line
-            x1="10"
-            y1="65"
-            x2="140"
-            y2="65"
-            stroke="currentColor"
-            strokeWidth="1"
-          />
-        </svg>
-      </div>
+            <text
+              x="10"
+              y="55"
+              fontFamily="serif"
+              fontSize="35"
+              fontWeight="bold"
+              letterSpacing="1"
+            >
+              <tspan>E</tspan>
+              <tspan>V</tspan>
+              <tspan>U</tspan>
+              <tspan>R</tspan>
+              <tspan>O</tspan>
+            </text>
+            <line
+              x1="10"
+              y1="65"
+              x2="140"
+              y2="65"
+              stroke="currentColor"
+              strokeWidth="1"
+            />
+          </svg>
+        </div>
+      </Link>
       <h2 className="text-4xl font-extrabold text-foreground mb-4 font-headline tracking-tight">
         Health Insights in Every Scoop
       </h2>
