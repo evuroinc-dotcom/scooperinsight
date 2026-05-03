@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Download, Mail, MessageSquare, Stethoscope, Printer, ChevronDown, FileText } from "lucide-react";
+import { Download, Mail, MessageSquare, Stethoscope, Printer, ChevronDown, FileText, ShieldCheck } from "lucide-react";
+import Link from 'next/link';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -62,10 +63,20 @@ export function UpgradeControls({ deviceId, currentPlan, features, petId }: Upgr
 
   return (
     <>
-      <Card className="mt-6">
+      <Card className="mt-6 border-primary/20 bg-primary/5">
           <CardHeader>
-              <CardTitle>Plans & Reports</CardTitle>
-              <CardDescription>Manage your subscription plan and access reports.</CardDescription>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle>Plans & Reports</CardTitle>
+                  <CardDescription>Manage your subscription plan and access reports.</CardDescription>
+                </div>
+                <Button asChild variant="outline" size="sm" className="bg-white/50 border-primary/10">
+                  <Link href="/plans">
+                    <ShieldCheck className="mr-2 h-4 w-4 text-primary" />
+                    Web3 Arch Specs
+                  </Link>
+                </Button>
+              </div>
           </CardHeader>
           <CardContent>
               {currentPlan === "FREE_PREVIEW" && (
