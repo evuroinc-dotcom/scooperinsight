@@ -23,26 +23,42 @@ interface HardwareOption {
   description: string;
   deviceIdPrefix: string;
   imageId: string;
+  recommendation?: string;
 }
 
 const hardwareOptions: HardwareOption[] = [
   {
     name: 'Omaxy',
-    description: 'The original smart leash for everyday use. Durable and reliable.',
+    description: 'The original smart leash for everyday use. Features NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-STD',
     imageId: 'device-1',
   },
   {
     name: 'Omaxy NIR BLE',
-    description: 'Extended battery life and premium NIR sensors for high-fidelity signals.',
+    description: 'Extended battery life and premium NIR sensors for high-fidelity signals. NIR BLE enabled.',
     deviceIdPrefix: 'SL-PRO',
     imageId: 'device-2',
   },
   {
     name: 'BADU55',
-    description: 'A lighter, more compact version perfect for smaller breeds.',
+    description: 'A lighter, more compact version for smaller breeds. Features NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-MINI',
     imageId: 'device-3',
+    recommendation: 'Smaller Breeds',
+  },
+  {
+    name: 'Crawl',
+    description: 'Balanced design for dog breeds 60 lbs to 90 lbs. Includes NIR BLE spectrophotometry.',
+    deviceIdPrefix: 'SL-CRAWL',
+    imageId: 'device-2',
+    recommendation: '60 - 90 lbs',
+  },
+  {
+    name: 'Rwal',
+    description: 'Heavy-duty construction perfect for breeds 80 lbs and up. Features NIR BLE spectrophotometry.',
+    deviceIdPrefix: 'SL-RWAL',
+    imageId: 'device-1',
+    recommendation: '80+ lbs',
   },
 ];
 
@@ -61,7 +77,6 @@ export function ClaimDeviceForm({ accountId, pet, onClaimed, onResetPet }: Claim
   const videoRef = useRef<HTMLVideoElement>(null);
   const { toast } = useToast();
 
-  // Handle Camera Permissions
   useEffect(() => {
     if (step === 'registration' && isCameraRequested && !isUsingProductImage) {
       const getCameraPermission = async () => {
@@ -122,7 +137,7 @@ export function ClaimDeviceForm({ accountId, pet, onClaimed, onResetPet }: Claim
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       const fullDeviceId = `${selectedHardware?.deviceIdPrefix}-${serialNumber.toUpperCase()}`;
-      const plan = selectedHardware?.name.includes('BLE') ? 'INSIGHT_PRO' : 'FREE_PREVIEW';
+      const plan = selectedHardware?.name.includes('BLE') || selectedHardware?.name === 'Rwal' || selectedHardware?.name === 'Crawl' ? 'INSIGHT_PRO' : 'FREE_PREVIEW';
 
       const mockDevice = {
         deviceId: fullDeviceId,
@@ -167,7 +182,7 @@ export function ClaimDeviceForm({ accountId, pet, onClaimed, onResetPet }: Claim
         </div>
       </div>
       <Button variant="ghost" size="sm" onClick={onResetPet} className="text-xs text-primary hover:text-primary hover:bg-primary/5">
-        Change Breed
+        Not the right breed?
       </Button>
     </div>
   );
@@ -176,7 +191,7 @@ export function ClaimDeviceForm({ accountId, pet, onClaimed, onResetPet }: Claim
 
   if (step === 'selection') {
     return (
-      <div className="w-full max-w-5xl mx-auto p-4 animate-fade-in">
+      <div className="w-full max-w-6xl mx-auto p-4 animate-fade-in">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-extrabold text-foreground mb-2">Identify Your Hardware</h2>
           <p className="text-muted-foreground">Select the ScooperLeash model you own to begin the activation process.</p>
@@ -184,13 +199,13 @@ export function ClaimDeviceForm({ accountId, pet, onClaimed, onResetPet }: Claim
 
         <ProfileContext />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {hardwareOptions.map(hw => {
             const image = getImageForDevice(hw.imageId);
             return (
               <Card key={hw.name} className="flex flex-col group hover:border-primary transition-all cursor-pointer" onClick={() => handleSelectHardware(hw)}>
                 <CardContent className="p-0 flex flex-col flex-grow">
-                  <div className="relative w-full h-56 overflow-hidden rounded-t-lg">
+                  <div className="relative w-full h-48 overflow-hidden rounded-t-lg">
                     <Image
                       src={image.imageUrl}
                       alt={hw.name}
@@ -199,17 +214,19 @@ export function ClaimDeviceForm({ accountId, pet, onClaimed, onResetPet }: Claim
                       data-ai-hint={image.imageHint}
                     />
                     <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors" />
-                  </div>
-                  <div className="p-6 flex flex-col flex-grow">
-                    <h3 className="font-bold text-xl mb-2">{hw.name}</h3>
-                    <p className="text-muted-foreground text-sm flex-grow">{hw.description}</p>
-                    {hw.name === 'BADU55' && (
-                      <Badge variant="secondary" className="mt-4 w-fit bg-rose-50 text-rose-600 border-rose-100">Recommended for {pet.breed}</Badge>
+                    {hw.recommendation && (
+                      <div className="absolute top-4 left-4">
+                        <Badge className="bg-primary/90 backdrop-blur-sm shadow-lg">{hw.recommendation}</Badge>
+                      </div>
                     )}
                   </div>
+                  <div className="p-5 flex flex-col flex-grow">
+                    <h3 className="font-bold text-lg mb-2">{hw.name}</h3>
+                    <p className="text-muted-foreground text-xs leading-relaxed flex-grow">{hw.description}</p>
+                  </div>
                 </CardContent>
-                <CardFooter className="px-6 pb-6 pt-0">
-                  <Button variant="outline" className="w-full group-hover:bg-primary group-hover:text-primary-foreground">
+                <CardFooter className="px-5 pb-5 pt-0">
+                  <Button variant="outline" size="sm" className="w-full group-hover:bg-primary group-hover:text-primary-foreground">
                     Register This Model
                   </Button>
                 </CardFooter>
