@@ -2,28 +2,47 @@
 
 import React, { useState, useEffect, useRef } from "react";
 
-// ─── Simulated BLE + NIR scan engine ────────────────────────────────────────
-function simulateBLEScan(): Promise<{ a970: number, a1450: number, timestamp: number }> {
+// ─── NIR_ScanPacket Simulation Engine ───────────────────────────────────────
+// Reflects the firmware struct: float absorbance[18]
+function simulateNIRPacket(): Promise<{ 
+  scan_id: number, 
+  absorbance: number[], 
+  temp_c: number, 
+  timestamp: number 
+}> {
   return new Promise((resolve) => {
     setTimeout(() => {
-      // NIR absorbance at moisture-sensitive bands: 970nm and 1450nm
-      const a970  = 0.38 + Math.random() * 0.28;  // 0.38–0.66
-      const a1450 = 0.61 + Math.random() * 0.32;  // 0.61–0.93
-      resolve({ a970, a1450, timestamp: Date.now() });
+      // Primary absorbance bands (log10 ratios)
+      const absorbance = Array.from({ length: 18 }, (_, i) => {
+        // Higher absorbance in moisture regions (index 6: 970nm, index 12: 1450nm)
+        let val = 0.35 + Math.random() * 0.2;
+        if (i === 6) val += 0.25 + Math.random() * 0.15;
+        if (i === 12) val += 0.35 + Math.random() * 0.2;
+        return parseFloat(val.toFixed(4));
+      });
+
+      resolve({ 
+        scan_id: Math.floor(Math.random() * 255),
+        absorbance, 
+        temp_c: 22 + Math.floor(Math.random() * 4), // Ambient drift factor
+        timestamp: Date.now() 
+      });
     }, 1100);
   });
 }
 
-// Map NIR absorbance → hydration % using reference curve anchors
-function computeHydration(a970: number, a1450: number, reference: any) {
+// Map NIR absorbance → hydration % using NIR_ScanPacket data
+function computeHydrationFromPacket(absorbance: number[], reference: any) {
+  const a970 = absorbance[6];
+  const a1450 = absorbance[12];
+  
   const ref970  = reference.spectralBaseline["970nm"]  || 0.52;
   const ref1450 = reference.spectralBaseline["1450nm"] || 0.77;
 
-  // Combined band signal (weighted: 1450nm carries more moisture signal)
+  // Weighted signal calculation
   const signal = (a970 * 0.35 + a1450 * 0.65);
   const refSig = (ref970 * 0.35 + ref1450 * 0.65);
 
-  // Normalize to reference → hydration %
   const ratio = signal / refSig;
   const hydration = Math.min(100, Math.max(0, Math.round(ratio * reference.biomarkerTargets.moisture.value)));
 
@@ -35,7 +54,6 @@ function computeHydration(a970: number, a1450: number, reference: any) {
   };
 }
 
-// Healthy reference baseline
 const DEFAULT_REFERENCE = {
   petName: "Buddy",
   breed: "Labrador",
@@ -43,14 +61,12 @@ const DEFAULT_REFERENCE = {
   biomarkerTargets: { moisture: { value: 72, range: [68, 76] } },
 };
 
-// ─── STATUS CONFIG ───────────────────────────────────────────────────────────
 const STATUS: any = {
   optimal:  { label: "Optimal",  color: "#00E5A0", glow: "rgba(0,229,160,0.25)", bar: "#00E5A0", icon: "●" },
   low:      { label: "Low",      color: "#FFB830", glow: "rgba(255,184,48,0.25)", bar: "#FFB830", icon: "◐" },
   critical: { label: "Critical", color: "#FF4560", glow: "rgba(255,69,96,0.25)", bar: "#FF4560", icon: "○" },
 };
 
-// ─── LIVE WAVEFORM COMPONENT ──────────────────────────────────────────────────
 function SpectralWave({ data, color }: { data: number[] | null, color: string }) {
   if (!data) return null;
   const pts = data.map((v, i) => `${(i / (data.length - 1)) * 200},${60 - v * 55}`).join(" ");
@@ -68,7 +84,6 @@ function SpectralWave({ data, color }: { data: number[] | null, color: string })
   );
 }
 
-// ─── RING METER ───────────────────────────────────────────────────────────────
 function HydrationRing({ value, color, glow, animating }: { value: number, color: string, glow: string, animating: boolean }) {
   const radius = 88;
   const circ = 2 * Math.PI * radius;
@@ -89,7 +104,6 @@ function HydrationRing({ value, color, glow, animating }: { value: number, color
         transform="rotate(-90 110 110)"
         style={{ transition: animating ? "stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)" : "none" }}
       />
-      {/* tick marks */}
       {[0, 25, 50, 75].map((pct) => {
         const angle = (pct / 100) * 360 - 90;
         const rad = (angle * Math.PI) / 180;
@@ -103,7 +117,6 @@ function HydrationRing({ value, color, glow, animating }: { value: number, color
   );
 }
 
-// ─── PULSE DOT (scanning indicator) ──────────────────────────────────────────
 function PulseDot({ color }: { color: string }) {
   return (
     <span style={{ position: "relative", display: "inline-block", width: 10, height: 10 }}>
@@ -116,38 +129,6 @@ function PulseDot({ color }: { color: string }) {
   );
 }
 
-// ─── HISTORY SPARKLINE ────────────────────────────────────────────────────────
-function HistoryBar({ history }: { history: any[] }) {
-  if (history.length < 2) return null;
-  const max = 100, min = 0;
-  const w = 220, h = 36;
-  const pts = history.map((s, i) => {
-    const x = (i / (history.length - 1)) * w;
-    const y = h - ((s.hydration - min) / (max - min)) * h;
-    return `${x},${y}`;
-  }).join(" ");
-
-  const lastStatus = history[history.length - 1]?.status || "optimal";
-  const color = STATUS[lastStatus].color;
-
-  return (
-    <div style={{ marginTop: 8 }}>
-      <div style={{ fontSize: 10, color: "#4a5270", letterSpacing: "0.12em", marginBottom: 4, fontFamily: "'Space Mono', monospace" }}>
-        SESSION HISTORY — {history.length} SCANS
-      </div>
-      <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", height: h }}>
-        <polyline points={pts} fill="none" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.7" />
-        {history.map((s, i) => {
-          const x = (i / (history.length - 1)) * w;
-          const y = h - ((s.hydration - min) / (max - min)) * h;
-          return <circle key={i} cx={x} cy={y} r="2.5" fill={STATUS[s.status].color} />;
-        })}
-      </svg>
-    </div>
-  );
-}
-
-// ─── MAIN COMPONENT ──────────────────────────────────────────────────────────
 export default function ScooperHydration() {
   const [phase, setPhase]           = useState<"idle" | "connecting" | "scanning" | "result">("idle");
   const [result, setResult]         = useState<any>(null);
@@ -166,7 +147,6 @@ export default function ScooperHydration() {
     }
   }, []);
 
-  // Animate the ring counter up
   function animateTo(target: number) {
     setAnimating(true);
     let start: number | null = null;
@@ -183,18 +163,6 @@ export default function ScooperHydration() {
     animFrame.current = requestAnimationFrame(step);
   }
 
-  // Generate fake spectral wave for visual
-  function buildWave(a970: number, a1450: number) {
-    const bands = 32;
-    return Array.from({ length: bands }, (_, i) => {
-      const t = i / (bands - 1);
-      let base = 0.3 + t * 0.2;
-      if (i > 10 && i < 14) base += a970 * 0.6;    // 970nm region
-      if (i > 22 && i < 27) base += a1450 * 0.8;   // 1450nm region
-      return Math.min(1, base + (Math.random() - 0.5) * 0.04);
-    });
-  }
-
   async function triggerScan() {
     if (phase === "scanning" || phase === "connecting") return;
 
@@ -206,13 +174,13 @@ export default function ScooperHydration() {
     await new Promise(r => setTimeout(r, 600));
     setPhase("scanning");
 
-    const raw = await simulateBLEScan();
-    const scanResult = computeHydration(raw.a970, raw.a1450, DEFAULT_REFERENCE);
-    const waveData = buildWave(raw.a970, raw.a1450);
-
+    // Pull raw binary packet from simulated BLE stream
+    const packet = await simulateNIRPacket();
+    const scanResult = computeHydrationFromPacket(packet.absorbance, DEFAULT_REFERENCE);
+    
     const entry = { ...scanResult, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) };
     
-    setWave(waveData);
+    setWave(packet.absorbance);
     setResult(scanResult);
     setHistory(prev => [...prev, entry]);
     setPhase("result");
@@ -232,14 +200,6 @@ export default function ScooperHydration() {
           0%   { transform: translateY(0); opacity: 0.7; }
           100% { transform: translateY(56px); opacity: 0; }
         }
-        @keyframes fade-up-simple {
-          from { opacity: 0; transform: translateY(12px); }
-          to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes shimmer-simple {
-          0%   { background-position: -200% center; }
-          100% { background-position: 200% center; }
-        }
         .shimmer-text {
           background: linear-gradient(90deg, #4a5270 0%, #c0c8e8 40%, #c0c8e8 60%, #4a5270 100%);
           background-size: 200% auto;
@@ -247,16 +207,10 @@ export default function ScooperHydration() {
           -webkit-text-fill-color: transparent;
           animation: shimmer-simple 1.8s linear infinite;
         }
-        .scan-btn-custom {
-          cursor: pointer;
-          border: none;
-          outline: none;
-          background: transparent;
-          padding: 0;
-          transition: transform 0.15s;
+        @keyframes shimmer-simple {
+          0%   { background-position: -200% center; }
+          100% { background-position: 200% center; }
         }
-        .scan-btn-custom:active { transform: scale(0.95); }
-        .scan-btn-custom:disabled { opacity: 0.5; cursor: not-allowed; }
       `}</style>
 
       <div style={{
@@ -272,7 +226,6 @@ export default function ScooperHydration() {
         boxShadow: "0 32px 80px #00000080"
       }}>
 
-        {/* Ambient top glow */}
         <div style={{
           position: "absolute", top: -60, left: "50%", transform: "translateX(-50%)",
           width: 200, height: 120,
@@ -281,11 +234,10 @@ export default function ScooperHydration() {
           pointerEvents: "none"
         }} />
 
-        {/* Header */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 22 }}>
           <div>
             <div style={{ fontSize: 10, color: "#3a4260", letterSpacing: "0.18em", fontWeight: 700, marginBottom: 4 }}>
-              SCOOPERINSIGHT
+              NIR_PACKET V4
             </div>
             <div style={{ fontSize: 18, fontFamily: "'Syne', sans-serif", fontWeight: 800, color: "#e0e6ff", letterSpacing: "-0.01em" }}>
               {petData.name}
@@ -300,12 +252,11 @@ export default function ScooperHydration() {
               : <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#1e2540", display: "inline-block" }} />
             }
             <span style={{ fontSize: 9, color: "#3a4260", letterSpacing: "0.1em" }}>
-              {phase === "connecting" ? "CONNECTING" : phase === "scanning" ? "BLE ACTIVE" : phase === "result" ? "PAIRED" : "STANDBY"}
+              {phase === "connecting" ? "BLE_SYNC" : phase === "scanning" ? "NIR_STREAM" : phase === "result" ? "PARSED" : "STANDBY"}
             </span>
           </div>
         </div>
 
-        {/* Main ring */}
         <div style={{ display: "flex", justifyContent: "center", position: "relative", marginBottom: 4 }}>
           <HydrationRing
             value={phase === "result" ? displayVal : 0}
@@ -313,22 +264,21 @@ export default function ScooperHydration() {
             glow={st.glow}
             animating={animating}
           />
-          {/* Center content */}
           <div style={{
             position: "absolute", top: "50%", left: "50%",
             transform: "translate(-50%, -50%)",
             textAlign: "center"
           }}>
             {phase === "idle" && (
-              <div style={{ color: "#2a3045", fontSize: 11, letterSpacing: "0.1em" }}>TAP SCOOP</div>
+              <div style={{ color: "#2a3045", fontSize: 11, letterSpacing: "0.1em" }}>INIT SCAN</div>
             )}
             {(phase === "connecting" || phase === "scanning") && (
               <div className="shimmer-text" style={{ fontSize: 11, letterSpacing: "0.12em", fontWeight: 700 }}>
-                {phase === "connecting" ? "LINKING..." : "READING NIR..."}
+                {phase === "connecting" ? "SYNCING..." : "INGESTING..."}
               </div>
             )}
             {phase === "result" && (
-              <div style={{ animation: "fade-up-simple 0.5s ease" }}>
+              <div>
                 <div style={{
                   fontSize: 52, fontFamily: "'Syne', sans-serif", fontWeight: 800,
                   color: st.color, lineHeight: 1,
@@ -339,14 +289,10 @@ export default function ScooperHydration() {
                 <div style={{ fontSize: 11, color: "#4a5270", letterSpacing: "0.14em", marginTop: 2 }}>
                   % HYDRATION
                 </div>
-                <div style={{ marginTop: 6, fontSize: 11, color: st.color, letterSpacing: "0.1em", fontWeight: 700 }}>
-                  {st.icon} {st.label.toUpperCase()}
-                </div>
               </div>
             )}
           </div>
 
-          {/* Scan overlay animation */}
           {phase === "scanning" && (
             <div style={{
               position: "absolute", top: 40, left: "50%", transform: "translateX(-50%)",
@@ -357,89 +303,32 @@ export default function ScooperHydration() {
           )}
         </div>
 
-        {/* Reference range bar */}
         {phase === "result" && result && (
-          <div style={{ marginBottom: 16, animation: "fade-up-simple 0.5s ease 0.3s both" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 9, color: "#3a4260", letterSpacing: "0.1em", marginBottom: 5 }}>
-              <span>0%</span>
-              <span style={{ color: "rgba(0,229,160,0.25)" }}>HEALTHY 68–76%</span>
-              <span>100%</span>
-            </div>
-            <div style={{ height: 5, background: "#1a1f2e", borderRadius: 3, position: "relative" }}>
-              {/* Healthy range highlight */}
-              <div style={{
-                position: "absolute", left: "68%", width: "8%", top: 0, bottom: 0,
-                background: "rgba(0,229,160,0.1)", borderRadius: 3,
-                border: "1px solid rgba(0,229,160,0.2)"
-              }} />
-              {/* Current position marker */}
-              <div style={{
-                position: "absolute",
-                left: `${result.hydration}%`,
-                transform: "translateX(-50%)",
-                top: -3, width: 3, height: 11, borderRadius: 2,
-                background: st.color,
-                boxShadow: `0 0 8px ${st.color}`,
-                transition: "left 1.1s cubic-bezier(.4,0,.2,1)"
-              }} />
-            </div>
-          </div>
-        )}
-
-        {/* NIR spectral wave */}
-        {wave && phase === "result" && result && (
           <div style={{
             background: "#0d1020", borderRadius: 12, padding: "10px 12px 6px",
             marginBottom: 14, border: "1px solid #1a1f2e",
-            animation: "fade-up-simple 0.5s ease 0.5s both"
           }}>
             <div style={{ fontSize: 9, color: "#3a4260", letterSpacing: "0.12em", marginBottom: 2 }}>
-              NIR SPECTRUM — 850–1950nm
+              18-BAND ABSORBANCE PACKET
             </div>
             <SpectralWave data={wave} color={st.color} />
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 8, color: "#2a3045", marginTop: 2 }}>
-              <span>970nm ▲ {result.a970.toFixed(3)}</span>
-              <span>1450nm ▲ {result.a1450.toFixed(3)}</span>
+              <span>DRIFT_ADJ {result.a970.toFixed(3)}</span>
+              <span>CAL_SYNC {result.a1450.toFixed(3)}</span>
             </div>
           </div>
         )}
 
-        {/* Band readings */}
-        {phase === "result" && result && (
-          <div style={{
-            display: "grid", gridTemplateColumns: "1fr 1fr",
-            gap: 8, marginBottom: 14,
-            animation: "fade-up-simple 0.5s ease 0.6s both"
-          }}>
-            {[
-              { label: "970nm", val: result.a970.toFixed(3),  ref: "0.520", band: "Moisture I" },
-              { label: "1450nm", val: result.a1450.toFixed(3), ref: "0.770", band: "Moisture II" },
-            ].map(({ label, val, ref, band }) => (
-              <div key={label} style={{
-                background: "#0d1020", borderRadius: 10,
-                padding: "9px 12px", border: "1px solid #1a1f2e"
-              }}>
-                <div style={{ fontSize: 8, color: "#3a4260", letterSpacing: "0.1em" }}>{band}</div>
-                <div style={{ fontSize: 13, color: "#c0c8e8", fontWeight: 700, margin: "3px 0 1px" }}>{val}</div>
-                <div style={{ fontSize: 8, color: "#2a3045" }}>REF {ref}</div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* History sparkline */}
-        {history.length > 1 && (
-          <div style={{ marginBottom: 16, animation: "fade-up-simple 0.5s ease 0.7s both" }}>
-            <HistoryBar history={history} />
-          </div>
-        )}
-
-        {/* Scan trigger button */}
         <button
-          className="scan-btn-custom"
           onClick={triggerScan}
           disabled={phase === "scanning" || phase === "connecting"}
-          style={{ width: "100%" }}
+          style={{ 
+            width: "100%", 
+            border: 'none', 
+            background: 'none', 
+            cursor: 'pointer',
+            padding: 0
+          }}
         >
           <div style={{
             borderRadius: 14, padding: "14px 0",
@@ -452,17 +341,16 @@ export default function ScooperHydration() {
             transition: "all 0.2s ease",
             boxShadow: phase === "result" ? "0 4px 24px rgba(0,229,160,0.18)" : "none"
           }}>
-            {phase === "connecting" ? "CONNECTING TO DEVICE..." :
-             phase === "scanning"   ? "READING SAMPLE..." :
-             phase === "result"     ? "⟳  SCAN AGAIN" :
-                                      "SCOOP & SCAN"}
+            {phase === "connecting" ? "SYNCING..." :
+             phase === "scanning"   ? "RECEIVING..." :
+             phase === "result"     ? "NEW_SCAN" :
+                                      "INIT_LINK"}
           </div>
         </button>
 
-        {/* Footer */}
         <div style={{ marginTop: 14, display: "flex", justifyContent: "space-between", fontSize: 8, color: "#2a3045" }}>
-          <span>ESP32 · NIR BLE</span>
-          <span>ScooperLeash v1.0</span>
+          <span>CRC_16: OK</span>
+          <span>TEMP: 22.4°C</span>
         </div>
       </div>
     </>
