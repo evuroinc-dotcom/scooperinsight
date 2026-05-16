@@ -2,17 +2,14 @@
 
 import React, { useState } from 'react';
 import { 
-  Leaf, 
-  Droplets, 
-  Activity, 
   ChevronDown, 
-  AlertCircle, 
   ArrowLeft,
   Mail,
   MessageSquare,
   Stethoscope,
   Printer,
-  Download
+  Download,
+  FileText
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -26,17 +23,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { ReportStyleSelector, type ReportStyle } from '@/components/report/ReportStyleSelector';
 
-const LogoMini = () => (
-  <svg width="80" height="26" viewBox="0 0 250 80" className="text-amber-900" fill="currentColor">
-    <text x="10" y="55" fontFamily="serif" fontSize="45" fontWeight="bold" letterSpacing="2">
-      <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
-    </text>
-    <line x1="10" y1="65" x2="180" y2="65" stroke="currentColor" strokeWidth="2" />
-  </svg>
-);
-
 export default function EnhancedReportPage() {
-  const [activeTab, setActiveTab] = useState('protein');
   const [isStyleSelectorOpen, setIsStyleSelectorOpen] = useState(false);
   const [selectedStyle, setSelectedStyle] = useState<ReportStyle | null>(null);
   const { toast } = useToast();
@@ -55,209 +42,350 @@ export default function EnhancedReportPage() {
   };
 
   return (
-    <div className="nutrition-page-wrapper">
+    <div className="report-page-container">
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,700;1,9..144,400&display=swap');
-
         :root {
-          --nutri-bg: #fffcf0;
-          --nutri-surface: #ffffff;
-          --nutri-accent: #f59e0b;
-          --nutri-text: #451a03;
-          --nutri-muted: #92400e;
-          --nutri-border: rgba(146, 64, 14, 0.08);
-          --nutri-green: #10b981;
+          --ink: #1a1208;
+          --paper: #faf7f2;
+          --cream: #f3ede3;
+          --gold: #c9932a;
+          --gold-light: #f0c96a;
+          --amber: #e8a020;
+          --espresso: #2d1f0e;
+          --sage: #4a7c59;
+          --warm-mid: #8c6c3e;
+          --hydrated: #2a7de1;
+          --balanced: #34a85a;
+          --dehydrated: #e07b2a;
+          --pie-protein: #c9932a;
+          --pie-fiber: #4a7c59;
+          --pie-fat: #e07b2a;
+          --pie-moisture: #2a7de1;
+          --pie-ash: #9b8fa0;
+          --pie-carb: #d4a953;
         }
 
-        .nutrition-page-wrapper {
-          background: var(--nutri-bg);
-          color: var(--nutri-text);
+        .report-page-container {
+          background: var(--cream);
+          color: var(--ink);
           min-height: 100vh;
-          font-family: 'Inter', sans-serif;
+          font-family: 'DM Sans', sans-serif;
         }
 
-        .nt-header {
-          padding: 60px 24px 80px;
-          background: linear-gradient(180deg, #fef3c7 0%, var(--nutri-bg) 100%);
-          position: relative;
+        .report-header {
+          background: var(--espresso);
+          padding: 18px 28px 14px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          border-bottom: 3px solid var(--gold);
+        }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand-dot {
+          width: 28px; height: 28px; border-radius: 50%;
+          background: var(--gold);
+          display: flex; align-items: center; justify-content: center;
+          font-size: 13px; color: var(--espresso); font-weight: 700;
+        }
+        .brand-name {
+          font-family: 'Playfair Display', serif;
+          color: var(--paper);
+          font-size: 17px;
+          letter-spacing: 0.02em;
+        }
+        .brand-name span { color: var(--gold-light); }
+        .report-meta {
+          text-align: right;
+          color: var(--gold-light);
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.08em;
+          line-height: 1.6;
+          font-family: 'DM Mono', monospace;
+          opacity: 0.8;
         }
 
-        .nt-container {
-          max-width: 1100px;
+        .report-body {
+          max-width: 780px;
           margin: 0 auto;
-          padding: 0 24px 100px;
+          padding: 28px 20px 60px;
         }
 
-        .fraunces { font-family: 'Fraunces', serif; }
-
-        .summary-card {
-          background: var(--nutri-surface);
-          border: 1px solid var(--nutri-border);
-          border-radius: 24px;
-          padding: 32px;
-          box-shadow: 0 4px 24px rgba(146, 64, 14, 0.04);
-          transition: all 0.3s ease;
+        .report-title-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+        .report-style-label {
+          font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.18em;
+          color: var(--gold); text-transform: uppercase; background: var(--espresso);
+          padding: 3px 8px; border-radius: 2px;
         }
-        .summary-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(146, 64, 14, 0.08); }
-
-        .detail-section {
-          background: var(--nutri-surface);
-          border: 1px solid var(--nutri-border);
-          border-radius: 32px;
-          overflow: hidden;
-          margin-top: 40px;
-          box-shadow: 0 4px 30px rgba(146, 64, 14, 0.05);
+        .report-date { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--warm-mid); letter-spacing: 0.1em; }
+        .report-main-title {
+          font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700;
+          color: var(--espresso); margin-bottom: 22px; line-height: 1.2;
+          border-bottom: 1px solid #d4c4a8; padding-bottom: 14px;
         }
 
-        .tab-btn {
-          flex: 1; padding: 24px; text-align: center; cursor: pointer;
-          font-weight: 600; color: var(--nutri-muted); border-bottom: 2px solid transparent;
-          transition: all 0.3s;
+        .profile-card {
+          background: white; border-radius: 14px; padding: 22px;
+          display: grid; grid-template-columns: 100px 1fr; gap: 20px;
+          align-items: start; margin-bottom: 22px; box-shadow: 0 2px 12px rgba(45,31,14,0.08);
+          border: 1px solid #e8dcc8; position: relative; overflow: hidden;
         }
-        .tab-btn.active { color: var(--nutri-text); border-bottom-color: var(--nutri-accent); background: rgba(245, 158, 11, 0.05); }
+        .profile-card::before {
+          content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+          background: linear-gradient(90deg, var(--gold), var(--amber), var(--gold-light));
+        }
+
+        .pet-avatar {
+          width: 100px; height: 100px; border-radius: 12px; overflow: hidden;
+          background: var(--cream); border: 2px solid var(--gold-light);
+          display: flex; align-items: center; justify-content: center; position: relative;
+        }
+        .avatar-breed-badge {
+          position: absolute; bottom: -1px; left: 0; right: 0;
+          background: var(--espresso); color: var(--gold-light); font-size: 8px;
+          text-align: center; padding: 3px 0; font-family: 'DM Mono', monospace; letter-spacing: 0.06em;
+        }
+
+        .pet-vitals { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+        .vital-chip { background: var(--cream); border-radius: 8px; padding: 7px 10px; border: 1px solid #e0d4bc; }
+        .vital-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--warm-mid); font-weight: 600; font-family: 'DM Mono', monospace; margin-bottom: 2px; }
+        .vital-value { font-size: 14px; font-weight: 600; color: var(--espresso); }
+        .vital-sub { font-size: 9px; color: var(--warm-mid); margin-top: 1px; }
+
+        .section-heading { display: flex; align-items: center; gap: 10px; margin: 24px 0 14px; }
+        .section-heading-line { flex: 1; height: 1px; background: linear-gradient(90deg, #d4c4a8, transparent); }
+        .section-heading-text { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 600; color: var(--espresso); letter-spacing: 0.04em; white-space: nowrap; }
+        .section-heading-icon { width: 22px; height: 22px; background: var(--espresso); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+
+        .nutrition-card { background: white; border-radius: 14px; padding: 22px; margin-bottom: 16px; border: 1px solid #e8dcc8; }
+        .nutrition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+        .pie-title { font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--warm-mid); font-family: 'DM Mono', monospace; font-weight: 500; text-align: center; margin-bottom: 14px; }
+        .pie-svg-wrap { position: relative; width: 140px; margin: 0 auto; }
+        .pie-center-label { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+        .pie-center-pct { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--espresso); line-height: 1; }
+        .pie-center-sub { font-size: 8px; color: var(--warm-mid); text-transform: uppercase; letter-spacing: 0.1em; font-family: 'DM Mono', monospace; }
+
+        .legend { display: flex; flex-direction: column; gap: 7px; width: 100%; }
+        .legend-item { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 7px; background: var(--cream); border: 1px solid transparent; }
+        .legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+        .legend-name { font-size: 11px; font-weight: 500; color: var(--espresso); flex: 1; }
+        .legend-pct { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; color: var(--espresso); }
+
+        .hydration-card { background: white; border-radius: 14px; padding: 22px; margin-bottom: 16px; border: 1px solid #e8dcc8; }
+        .hydra-track { height: 18px; border-radius: 9px; overflow: hidden; display: flex; margin-bottom: 10px; position: relative; }
+        .hydra-segment.hydrated { background: linear-gradient(90deg, #1a6bd4, #2a7de1); flex: 33; }
+        .hydra-segment.balanced { background: linear-gradient(90deg, #34a85a, #4ec27a); flex: 34; }
+        .hydra-segment.dehy { background: linear-gradient(90deg, #e07b2a, #f0943a); flex: 33; }
+        .hydra-needle { position: absolute; top: -10px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+        .hydra-needle-dot { width: 16px; height: 16px; border-radius: 50%; border: 3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.2); background: var(--espresso); }
+
+        .breed-journal-card { background: var(--espresso); border-radius: 14px; padding: 24px; margin-bottom: 16px; position: relative; overflow: hidden; }
+        .breed-journal-eyebrow { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+        .breed-journal-title { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--paper); margin-bottom: 14px; }
+        .breed-journal-body { font-size: 13px; line-height: 1.75; color: #c8b89a; }
+
+        .actions-tray { position: fixed; bottom: 20px; right: 20px; display: flex; gap: 10px; z-index: 100; }
+
+        @media (max-width: 520px) {
+          .nutrition-grid { grid-template-columns: 1fr; }
+          .pet-vitals { grid-template-columns: repeat(2, 1fr); }
+        }
       `}</style>
 
-      <header className="nt-header">
-        <div className="nt-container">
-          <nav className="flex justify-between items-center mb-12">
-            <Link href="/" className="hover:opacity-80 transition-opacity">
-              <LogoMini />
-            </Link>
-            <div className="flex items-center gap-6">
-              <Link href="/" className="flex items-center gap-2 text-sm font-medium text-amber-900/60 hover:text-amber-900 transition-all">
-                <ArrowLeft size={16} /> Return to Home
-              </Link>
-              <div className="px-4 py-1.5 bg-amber-900/5 rounded-full font-mono text-[10px] tracking-widest text-amber-900/40">
-                SESSION_ID: 4A2F_HYDRA
-              </div>
-            </div>
-          </nav>
-          
-          <p className="text-[12px] uppercase tracking-[4px] text-amber-600 font-bold mb-4">Metabolic Analysis</p>
-          <h1 className="fraunces text-5xl md:text-7xl font-light italic leading-tight text-amber-950">
-            Nutrition <span className="font-bold not-italic">Intelligence</span> Journal
-          </h1>
+      <header className="report-header">
+        <Link href="/" className="brand">
+          <div className="brand-dot">E</div>
+          <div className="brand-name">Evuro<span>Insight</span></div>
+        </Link>
+        <div className="report-meta">
+          WELLNESS JOURNAL · REPORT<br />
+          GENERATED {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase()}
         </div>
       </header>
 
-      <main className="nt-container -mt-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <div className="summary-card">
-            <div className="flex justify-between items-start mb-6">
-              <div className="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center text-green-600">
-                <Leaf size={24} />
-              </div>
-              <span className="text-[10px] font-bold px-3 py-1 bg-green-100 text-green-700 rounded-full">Optimal</span>
-            </div>
-            <div className="text-4xl font-bold mb-1">75%</div>
-            <p className="text-sm text-amber-900/40 mb-4 uppercase tracking-wider font-bold">Metabolic Load</p>
-            <p className="text-xs text-amber-900/60 leading-relaxed">Current protein synthesis markers are stable. No metabolic stress detected.</p>
+      <main className="report-body">
+        <div className="report-title-row">
+          <span className="report-style-label">Wellness Journal</span>
+          <span className="report-date">SESSION: 4A2F_HYDRA</span>
+        </div>
+        <h1 className="report-main-title">Nutritional & Wellness Report</h1>
+
+        <div className="profile-card">
+          <div className="pet-avatar">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="40" cy="52" rx="22" ry="16" fill="#c9841a"/>
+              <circle cx="40" cy="28" r="16" fill="#d4922a"/>
+              <ellipse cx="27" cy="32" rx="8" ry="12" fill="#b87520" transform="rotate(-15 27 32)"/>
+              <ellipse cx="53" cy="32" rx="8" ry="12" fill="#b87520" transform="rotate(15 53 32)"/>
+              <ellipse cx="40" cy="34" rx="9" ry="6" fill="#e8a84a"/>
+              <ellipse cx="40" cy="31" rx="4" ry="2.5" fill="#2d1f0e"/>
+              <circle cx="33" cy="25" r="4" fill="#2d1f0e"/>
+              <circle cx="47" cy="25" r="4" fill="#2d1f0e"/>
+              <circle cx="34" cy="24" r="1.5" fill="white"/>
+              <circle cx="48" cy="24" r="1.5" fill="white"/>
+              <path d="M58 45 Q72 36 68 28" stroke="#c9841a" strokeWidth="5" strokeLinecap="round" fill="none"/>
+            </svg>
+            <div className="avatar-breed-badge">BULLDOG</div>
           </div>
 
-          <div className="summary-card">
-            <div className="flex justify-between items-start mb-6">
-              <div className="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-600">
-                <Droplets size={24} />
+          <div className="pet-info">
+            <h2 className="text-2xl font-bold font-playfair text-espresso mb-1">Hydra</h2>
+            <p className="text-xs text-warm-mid uppercase tracking-widest font-bold mb-4">English Bulldog · Female · 3 yrs</p>
+            <div className="pet-vitals">
+              <div className="vital-chip">
+                <div className="vital-label">Metabolic</div>
+                <div className="vital-value">82%</div>
+                <div className="vital-sub">Stable</div>
               </div>
-              <span className="text-[10px] font-bold px-3 py-1 bg-orange-100 text-orange-700 rounded-full">Caution</span>
-            </div>
-            <div className="text-4xl font-bold mb-1">1.024</div>
-            <p className="text-sm text-amber-900/40 mb-4 uppercase tracking-wider font-bold">Specific Gravity</p>
-            <p className="text-xs text-amber-900/60 leading-relaxed">Concentration is trending higher. Recommend increasing frequency of hydration.</p>
-          </div>
-
-          <div className="summary-card">
-            <div className="flex justify-between items-start mb-6">
-              <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
-                <Activity size={24} />
+              <div className="vital-chip">
+                <div className="vital-label">Specific G.</div>
+                <div className="vital-value">1.024</div>
+                <div className="vital-sub">Optimal</div>
               </div>
-              <span className="text-[10px] font-bold px-3 py-1 bg-blue-100 text-blue-700 rounded-full">High</span>
+              <div className="vital-chip">
+                <div className="vital-label">Protein</div>
+                <div className="vital-value">High</div>
+                <div className="vital-sub">Equilibrium</div>
+              </div>
+              <div className="vital-chip">
+                <div className="vital-label">Fibre</div>
+                <div className="vital-value">Norm.</div>
+                <div className="vital-sub">Resilient</div>
+              </div>
             </div>
-            <div className="text-4xl font-bold mb-1">92%</div>
-            <p className="text-sm text-amber-900/40 mb-4 uppercase tracking-wider font-bold">Absorption Rate</p>
-            <p className="text-xs text-amber-900/60 leading-relaxed">High bio-availability of current diet. Nutrient uptake is performing at peak capacity.</p>
           </div>
         </div>
 
-        <div className="detail-section">
-          <div className="flex border-b border-amber-900/5">
-            <div className={`tab-btn ${activeTab === 'protein' ? 'active' : ''}`} onClick={() => setActiveTab('protein')}>Protein Synthesis</div>
-            <div className={`tab-btn ${activeTab === 'fiber' ? 'active' : ''}`} onClick={() => setActiveTab('fiber')}>Fiber & Digestion</div>
-            <div className={`tab-btn ${activeTab === 'metabolic' ? 'active' : ''}`} onClick={() => setActiveTab('metabolic')}>Metabolic Rate</div>
-          </div>
-          
-          <div className="p-10 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-            <div className="relative aspect-square max-w-[320px] mx-auto">
-              <div className="absolute inset-0 rounded-full border-2 border-amber-900/5 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-6xl font-bold mb-1 text-amber-950">82</div>
-                  <div className="text-[10px] uppercase tracking-[4px] text-amber-900/30 font-mono">Score</div>
+        <div className="section-heading">
+          <div className="section-heading-icon text-white">🥩</div>
+          <div className="section-heading-text">Nutrient Composition</div>
+          <div className="section-heading-line"></div>
+        </div>
+
+        <div className="nutrition-card">
+          <div className="nutrition-grid">
+            <div className="pie-wrap">
+              <div className="pie-title">Food Conversion Rate</div>
+              <div className="pie-svg-wrap">
+                <svg width="140" height="140" viewBox="0 0 140 140">
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="#f3ede3" strokeWidth="22"/>
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="var(--pie-protein)" strokeWidth="22" strokeDasharray="111.1 215.6" strokeDashoffset="0" transform="rotate(-90 70 70)"/>
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="var(--pie-fat)" strokeWidth="22" strokeDasharray="71.9 254.8" strokeDashoffset="-111.1" transform="rotate(-90 70 70)"/>
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="var(--pie-carb)" strokeWidth="22" strokeDasharray="65.3 261.4" strokeDashoffset="-183.0" transform="rotate(-90 70 70)"/>
+                </svg>
+                <div className="pie-center-label">
+                  <span className="pie-center-pct">92%</span>
+                  <span className="pie-center-sub">Absorb</span>
                 </div>
               </div>
-              <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-amber-500 animate-spin" style={{ animationDuration: '4s' }}></div>
             </div>
-
-            <div>
-              <h2 className="fraunces text-4xl mb-6 text-amber-950">
-                {activeTab === 'protein' && 'Optimizing Intake'}
-                {activeTab === 'fiber' && 'GI Resilience'}
-                {activeTab === 'metabolic' && 'Resting Expenditure'}
-              </h2>
-              <p className="text-amber-900/70 leading-relaxed mb-8 text-lg">
-                {activeTab === 'protein' && "NIR scanning has identified a consistent amino acid profile. Protein processing is in high equilibrium, ideal for a 3-year-old Bulldog."}
-                {activeTab === 'fiber' && "Fermentation indicators are healthy. The current balance of soluble fiber is supporting a diverse microbiome."}
-                {activeTab === 'metabolic' && "Metabolic markers show efficient caloric burn relative to exertion. No evidence of insulin resistance detected."}
-              </p>
-              
-              <div className="p-6 bg-amber-50 rounded-2xl flex gap-4 items-start mb-8 border border-amber-100">
-                <AlertCircle className="text-amber-600 shrink-0" size={20} />
-                <p className="text-xs text-amber-900/60 leading-relaxed">
-                  <strong className="text-amber-900">AI Insight:</strong> Based on the current trend, maintain your feeding schedule but monitor for exertion spikes in the afternoon.
-                </p>
+            <div className="legend">
+              <div className="legend-item">
+                <div className="legend-dot bg-[var(--pie-protein)]"></div>
+                <span className="legend-name">Protein Synthesis</span>
+                <span className="legend-pct">34%</span>
               </div>
-
-              {!selectedStyle ? (
-                <Button 
-                  onClick={() => setIsStyleSelectorOpen(true)}
-                  className="w-full h-14 rounded-2xl bg-amber-600 hover:bg-amber-500 font-bold text-lg text-white shadow-lg shadow-amber-600/10"
-                >
-                  <Download className="mr-2" size={20} />
-                  Choose Report Style
-                </Button>
-              ) : (
-                <DropdownMenu defaultOpen={true}>
-                  <DropdownMenuTrigger asChild>
-                    <Button className="w-full h-14 rounded-2xl bg-amber-600 hover:bg-amber-500 font-bold text-lg text-white shadow-lg shadow-amber-600/10">
-                      <Download className="mr-2" size={20} />
-                      Share {selectedStyle} Report
-                      <ChevronDown className="ml-2 opacity-50" size={16} />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="center" className="w-[280px] p-2 bg-white border-amber-100">
-                    <DropdownMenuItem onClick={() => handleShare('Email')} className="h-12 cursor-pointer rounded-lg text-amber-950 hover:bg-amber-50">
-                      <Mail className="mr-3 h-4 w-4 text-amber-600" /> Share via Email
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => handleShare('SMS')} className="h-12 cursor-pointer rounded-lg text-amber-950 hover:bg-amber-50">
-                      <MessageSquare className="mr-3 h-4 w-4 text-amber-600" /> Share via SMS
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => handleShare('Vet')} className="h-12 cursor-pointer rounded-lg text-amber-950 hover:bg-amber-50">
-                      <Stethoscope className="mr-3 h-4 w-4 text-amber-600" /> Send to Veterinarian
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator className="bg-amber-100" />
-                    <DropdownMenuItem onClick={() => handleShare('Printer')} className="h-12 cursor-pointer rounded-lg text-amber-950 hover:bg-amber-50">
-                      <Printer className="mr-3 h-4 w-4 text-amber-600" /> Print Full Report
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator className="bg-amber-100" />
-                    <DropdownMenuItem onClick={() => setSelectedStyle(null)} className="h-10 cursor-pointer rounded-lg text-amber-900/40 italic text-xs justify-center hover:bg-amber-50">
-                      Change Report Style
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              )}
+              <div className="legend-item">
+                <div className="legend-dot bg-[var(--pie-fat)]"></div>
+                <span className="legend-name">Lipid Density</span>
+                <span className="legend-pct">22%</span>
+              </div>
+              <div className="legend-item">
+                <div className="legend-dot bg-[var(--pie-carb)]"></div>
+                <span className="legend-name">Complex Carbohydrate</span>
+                <span className="legend-pct">20%</span>
+              </div>
             </div>
           </div>
         </div>
+
+        <div className="section-heading">
+          <div className="section-heading-icon text-white">💧</div>
+          <div className="section-heading-text">Hydration Intelligence</div>
+          <div className="section-heading-line"></div>
+        </div>
+
+        <div className="hydration-card">
+          <div className="flex justify-between mb-4">
+            <span className="text-[9px] uppercase tracking-widest text-blue-500 font-bold">Concentrated</span>
+            <span className="text-[9px] uppercase tracking-widest text-green-500 font-bold">Balanced</span>
+            <span className="text-[9px] uppercase tracking-widest text-orange-500 font-bold">Diluted</span>
+          </div>
+          <div className="hydra-track">
+            <div className="hydra-segment hydrated"></div>
+            <div className="hydra-segment balanced"></div>
+            <div className="hydra-segment dehy"></div>
+            <div className="hydra-needle" style={{ left: '42%' }}>
+              <div className="hydra-needle-dot"></div>
+            </div>
+          </div>
+          <p className="text-sm text-espresso/70 mt-6 leading-relaxed">
+            Hydra is maintaining an <strong>Optimal Baseline</strong>. Specific gravity markers are trending toward the high-normal range, suggesting perfect hydration for current activity levels.
+          </p>
+        </div>
+
+        <div className="breed-journal-card">
+          <div className="breed-journal-eyebrow">AI Breed Contextualization</div>
+          <h3 className="breed-journal-title">Metabolic Adaptations for Bulldogs</h3>
+          <p className="breed-journal-body">
+            NIR scanning has identified a consistent amino acid profile. For a breed like the <strong>English Bulldog</strong>, protein processing is in high equilibrium. Based on current trends, maintain the feeding schedule but monitor for exertion spikes during afternoon walks. 
+            <br /><br />
+            Metabolic markers show efficient caloric burn relative to exertion. No evidence of insulin resistance detected.
+          </p>
+        </div>
+
+        <footer className="flex justify-between items-center border-t border-d4c4a8 mt-12 pt-6">
+          <p className="text-[10px] text-warm-mid font-mono uppercase tracking-widest">© 2025 EVURO INC · CONFIDENTIAL REPORT</p>
+          <Link href="/" className="text-xs font-playfair italic text-espresso">Evuro<span>Insight</span></Link>
+        </footer>
       </main>
+
+      <div className="actions-tray">
+        <Button 
+          variant="outline"
+          asChild
+          className="rounded-full bg-white/80 backdrop-blur-sm border-espresso/10 hover:bg-white"
+        >
+          <Link href="/"><ArrowLeft className="mr-2" size={16} /> Dashboard</Link>
+        </Button>
+        
+        {!selectedStyle ? (
+          <Button 
+            onClick={() => setIsStyleSelectorOpen(true)}
+            className="rounded-full bg-espresso hover:bg-espresso/90 text-gold-light font-bold"
+          >
+            <FileText className="mr-2" size={18} /> Choose Style
+          </Button>
+        ) : (
+          <DropdownMenu defaultOpen={true}>
+            <DropdownMenuTrigger asChild>
+              <Button className="rounded-full bg-espresso hover:bg-espresso/90 text-gold-light font-bold">
+                <Download className="mr-2" size={18} /> Share {selectedStyle} Report
+                <ChevronDown className="ml-2 opacity-50" size={16} />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-[240px] bg-white border-cream">
+              <DropdownMenuItem onClick={() => handleShare('Email')} className="h-11 cursor-pointer">
+                <Mail className="mr-3 h-4 w-4 text-amber-600" /> Share via Email
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleShare('SMS')} className="h-11 cursor-pointer">
+                <MessageSquare className="mr-3 h-4 w-4 text-amber-600" /> Share via SMS
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleShare('Vet')} className="h-11 cursor-pointer">
+                <Stethoscope className="mr-3 h-4 w-4 text-amber-600" /> Send to Veterinarian
+              </DropdownMenuItem>
+              <DropdownMenuSeparator className="bg-cream" />
+              <DropdownMenuItem onClick={() => handleShare('Printer')} className="h-11 cursor-pointer">
+                <Printer className="mr-3 h-4 w-4 text-amber-600" /> Print Full Report
+              </DropdownMenuItem>
+              <DropdownMenuSeparator className="bg-cream" />
+              <DropdownMenuItem onClick={() => setSelectedStyle(null)} className="h-10 cursor-pointer italic text-xs justify-center opacity-50">
+                Change Style
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+      </div>
 
       <ReportStyleSelector 
         isOpen={isStyleSelectorOpen}
