@@ -2,256 +2,371 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Check, Lock, ShieldCheck, Zap, BookOpen, Activity, ArrowRight, ArrowLeft } from 'lucide-react';
 
 export default function PlansArchitecturePage() {
   return (
     <div className="plans-page-wrapper">
       <style jsx global>{`
         :root {
-          --parchment:   #f5ede0;
-          --cream:       #faf4ec;
-          --sand:        #e8d9c2;
-          --tan:         #c9a87c;
-          --gold:        #b08850;
-          --amber:       #9a6f3a;
-          --espresso:    #4a2e14;
-          --ink:         #2e1f0e;
-          --warm-white:  #fdf8f2;
-          --rule:        rgba(176,136,80,0.28);
-          --chain:       #3a7fa0;
-          --chain-light: rgba(58,127,160,0.10);
-          --chain-mid:   rgba(58,127,160,0.25);
-          --web2:        #4a7a4a;
-          --web2-light:  rgba(74,122,74,0.10);
-          --bridge:      #8a5a9a;
-          --bridge-light:rgba(138,90,154,0.10);
-          --tier0:       #7a8a7a;
-          --tier1:       #3a7fa0;
-          --tier2:       #8a5a9a;
+          --sunny: #fffcf0;
+          --sunny-dark: #fef3c7;
+          --ink: #0f172a;
+          --gold: #d97706;
+          --gold-light: #fbbf24;
+          --primary-blue: #3b82f6;
+          --success-green: #22c55e;
+          --accent-purple: #a855f7;
+          --glass: rgba(255, 255, 255, 0.7);
         }
 
         .plans-page-wrapper {
-          background: var(--cream);
+          background: var(--sunny);
           color: var(--ink);
-          font-family: 'Jost', sans-serif;
-          font-weight: 300;
-          font-size: 14px;
-          line-height: 1.75;
+          font-family: 'Inter', sans-serif;
           min-height: 100vh;
           position: relative;
+          overflow-x: hidden;
         }
 
         .plans-page-wrapper::before {
           content: '';
           position: fixed; inset: 0;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-          pointer-events: none; z-index: 999;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+          pointer-events: none; z-index: 10;
         }
 
-        .page-container { max-width: 1040px; margin: 0 auto; padding: 56px 48px 100px; }
+        .hero-gradient {
+          position: absolute; top: -10%; right: -10%;
+          width: 60%; height: 60%;
+          background: radial-gradient(circle, rgba(251, 191, 36, 0.15) 0%, transparent 70%);
+          filter: blur(80px);
+          z-index: 0;
+        }
+
+        .page-container { 
+          max-width: 1140px; 
+          margin: 0 auto; 
+          padding: 40px 24px 100px;
+          position: relative;
+          z-index: 1;
+        }
 
         .masthead {
-          display: flex; justify-content: space-between; align-items: flex-start;
-          gap: 32px; padding-bottom: 32px; border-bottom: 1px solid var(--rule);
-          margin-bottom: 40px;
+          display: flex; justify-content: space-between; align-items: center;
+          margin-bottom: 60px;
         }
-        .brand-name { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 300; letter-spacing: -1px; color: var(--espresso); line-height: 1; text-decoration: none; }
-        .brand-name span { color: var(--gold); font-style: italic; }
-        .brand-tagline { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); margin-top: 6px; }
-        
-        .subject-band {
-          background: var(--espresso); color: var(--parchment);
-          padding: 16px 28px; margin-bottom: 48px;
+        .brand-link { text-decoration: none; }
+        .brand-logo {
+          font-family: 'Playfair Display', serif;
+          font-size: 32px;
+          font-weight: 700;
+          color: var(--ink);
+          letter-spacing: -0.02em;
         }
-        .subject-label { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--tan); margin-bottom: 3px; font-weight: 500; }
-        .subject-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; line-height: 1.4; }
+        .brand-logo span { color: var(--gold); }
 
-        .section { margin-bottom: 56px; }
-        .section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 22px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
-        .section-num { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; color: var(--sand); line-height: 1; min-width: 40px; }
-        .section-title { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 500; color: var(--espresso); }
-
-        .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
-        .tier-card { background: var(--warm-white); padding: 24px; border-top: 4px solid; border-radius: 4px; box-shadow: 0 4px 20px rgba(74,46,20,0.03); }
-        .tier-card-free    { border-color: var(--tier0); }
-        .tier-card-basic   { border-color: var(--tier1); }
-        .tier-card-premium { border-color: var(--tier2); }
-
-        .tier-eyebrow { font-size: 9px; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 600; margin-bottom: 6px; }
-        .tier-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--espresso); margin-bottom: 4px; }
-        .tier-price { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--amber); margin-bottom: 16px; border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
-        
-        .tier-features { list-style: none; padding: 0; }
-        .tier-features li { position: relative; padding-left: 18px; margin-bottom: 8px; font-size: 13px; color: #3a2410; }
-        .tier-features li::before { content: '—'; position: absolute; left: 0; color: var(--tan); }
-        .tier-features li.locked { color: var(--tan); opacity: 0.6; }
-
-        .arch-stack { display: flex; flex-direction: column; gap: 4px; margin-top: 32px; }
-        .arch-layer {
-          display: grid; grid-template-columns: 140px 1fr;
-          min-height: 60px; border: 1px solid var(--rule); overflow: hidden;
-          background: var(--warm-white);
+        .title-section { text-align: center; margin-bottom: 60px; }
+        .title-eyebrow {
+          font-family: 'IBM Plex Mono', monospace;
+          font-size: 12px;
+          text-transform: uppercase;
+          letter-spacing: 0.3em;
+          color: var(--gold);
+          margin-bottom: 16px;
         }
-        .layer-label {
-          display: flex; flex-direction: column; justify-content: center;
-          padding: 12px 16px; font-size: 9px; letter-spacing: 0.18em;
-          text-transform: uppercase; font-weight: 600;
+        .main-title {
+          font-family: 'Playfair Display', serif;
+          font-size: clamp(32px, 5vw, 56px);
+          font-weight: 800;
+          line-height: 1.1;
+          margin-bottom: 20px;
         }
-        .layer-content {
-          padding: 12px 20px; border-left: 1px solid var(--rule);
-          display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+        .main-sub {
+          max-width: 600px;
+          margin: 0 auto;
+          font-size: 18px;
+          color: #64748b;
+          line-height: 1.6;
         }
-        
-        .chip {
-          padding: 4px 10px; border-radius: 2px; font-size: 11px;
-          font-family: 'IBM Plex Mono', monospace; border: 1px solid rgba(0,0,0,0.1);
-        }
-        .chip-web2 { background: var(--web2-light); color: var(--web2); }
-        .chip-web3 { background: var(--chain-light); color: var(--chain); }
-        .chip-bridge { background: var(--bridge-light); color: var(--bridge); }
 
-        .note { background: var(--warm-white); border-left: 4px solid var(--gold); padding: 16px 24px; margin-bottom: 32px; }
-        .note-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+        .tier-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 24px;
+          margin-bottom: 80px;
+        }
 
-        @media (max-width: 768px) {
-          .tier-grid { grid-template-columns: 1fr; }
-          .masthead { flex-direction: column; gap: 16px; }
-          .arch-layer { grid-template-columns: 100px 1fr; }
+        .tier-card {
+          background: white;
+          border: 1px solid rgba(0,0,0,0.05);
+          border-radius: 24px;
+          padding: 40px 32px;
+          display: flex;
+          flex-direction: column;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
+          position: relative;
+        }
+        .tier-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 20px 60px -15px rgba(217, 119, 6, 0.1);
+          border-color: var(--gold-light);
+        }
+        .tier-card.featured {
+          border: 2px solid var(--gold);
+          transform: scale(1.05);
+          z-index: 2;
+        }
+        .tier-card.featured:hover {
+          transform: translateY(-8px) scale(1.05);
+        }
+
+        .featured-badge {
+          position: absolute;
+          top: -12px; left: 50%;
+          transform: translateX(-50%);
+          background: var(--gold);
+          color: white;
+          padding: 4px 16px;
+          border-radius: 20px;
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+        }
+
+        .tier-icon-wrap {
+          width: 48px; height: 48px;
+          border-radius: 12px;
+          display: flex; align-items: center; justify-content: center;
+          margin-bottom: 24px;
+        }
+        .tier-icon-scout { background: #f1f5f9; color: #64748b; }
+        .tier-icon-guardian { background: #eff6ff; color: var(--primary-blue); }
+        .tier-icon-elite { background: #fffbeb; color: var(--gold); }
+
+        .tier-name { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+        .tier-price { font-size: 36px; font-weight: 800; margin-bottom: 20px; display: flex; align-items: baseline; gap: 4px; }
+        .tier-price span { font-size: 14px; color: #64748b; font-weight: 400; }
+
+        .tier-report-badge {
+          background: var(--sunny-dark);
+          color: var(--gold);
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 0.05em;
+          padding: 6px 12px;
+          border-radius: 8px;
+          margin-bottom: 24px;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          text-transform: uppercase;
+        }
+
+        .feature-list { list-style: none; padding: 0; margin-bottom: 32px; flex-grow: 1; }
+        .feature-item {
+          display: flex; align-items: center; gap: 12px;
+          font-size: 14px;
+          margin-bottom: 12px;
+          color: #475569;
+        }
+        .feature-item.locked { color: #94a3b8; opacity: 0.7; }
+        .feature-icon { flex-shrink: 0; }
+
+        .arch-section {
+          background: white;
+          border-radius: 32px;
+          padding: 60px;
+          border: 1px solid rgba(217, 119, 6, 0.1);
+          box-shadow: 0 40px 100px -20px rgba(0,0,0,0.03);
+        }
+        .arch-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 60px;
+          align-items: center;
+        }
+
+        .stack-item {
+          padding: 24px;
+          background: var(--sunny);
+          border-radius: 20px;
+          margin-bottom: 16px;
+          border: 1px solid transparent;
+          transition: all 0.3s;
+        }
+        .stack-item:hover {
+          border-color: var(--gold-light);
+          background: white;
+          transform: translateX(8px);
+        }
+
+        @media (max-width: 1024px) {
+          .tier-grid { grid-template-columns: 1fr; max-width: 500px; margin-left: auto; margin-right: auto; }
+          .arch-grid { grid-template-columns: 1fr; gap: 40px; }
+          .arch-section { padding: 40px 24px; }
         }
       `}</style>
 
+      <div className="hero-gradient"></div>
+
       <div className="page-container">
         <header className="masthead">
-          <div>
-            <Link href="/" className="brand-name"><span>ScooperLeash</span>™</Link>
-            <div className="brand-tagline">Evuro · Transactional Architecture · Hybrid Engine</div>
-          </div>
-          <div className="text-right text-[11px] uppercase tracking-widest text-tan leading-relaxed">
-            <div><strong>Document</strong> TX-ARCH-2025</div>
-            <div><strong>Layer</strong> Web2 × Web3 Hybrid</div>
-            <div><strong>Status</strong> Operational</div>
-          </div>
+          <Link href="/" className="brand-link">
+            <div className="brand-logo">EVURO<span>PET</span></div>
+          </Link>
+          <Button variant="ghost" asChild className="hover:bg-amber-50">
+            <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Link>
+          </Button>
         </header>
 
-        <div className="subject-band">
-          <p className="subject-label">Architecture Brief</p>
-          <h1 className="subject-text">Blending fiat subscription rails with a Web3 device ownership spine — serving both daily dog walkers and crypto-native users without exposing complexity.</h1>
+        <section className="title-section">
+          <p className="title-eyebrow">Transactional Architecture v2.0</p>
+          <h1 className="main-title">The Wellness Economy</h1>
+          <p className="main-sub">
+            Bridging clinical precision with Web3 provenance. Choose the health intelligence package that fits your walk.
+          </p>
+        </section>
+
+        <div className="tier-grid">
+          {/* TIER 0: SCOUT */}
+          <div className="tier-card">
+            <div className="tier-icon-wrap tier-icon-scout">
+              <Zap size={24} />
+            </div>
+            <h3 className="tier-name">Scout</h3>
+            <div className="tier-price">$0 <span>/ month</span></div>
+            
+            <div className="tier-report-badge">
+              <Zap size={12} /> Format: Quick Snapshot
+            </div>
+
+            <ul className="feature-list">
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Daily Scoop Counter</li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Basic Bio-Sync</li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Device Ownership Proof</li>
+              <li className="feature-item locked"><Lock size={14} className="feature-icon" /> Hydration Intelligence</li>
+              <li className="feature-item locked"><Lock size={14} className="feature-icon" /> Narrative Wellness Journal</li>
+              <li className="feature-item locked"><Lock size={14} className="feature-icon" /> Clinical Biometrics</li>
+            </ul>
+
+            <Button variant="outline" className="w-full h-12 rounded-xl border-slate-200">Current Plan</Button>
+          </div>
+
+          {/* TIER 1: GUARDIAN */}
+          <div className="tier-card featured">
+            <div className="featured-badge">Most Popular</div>
+            <div className="tier-icon-wrap tier-icon-guardian">
+              <BookOpen size={24} />
+            </div>
+            <h3 className="tier-name">Guardian</h3>
+            <div className="tier-price">$9 <span>/ month</span></div>
+
+            <div className="tier-report-badge" style={{ background: '#eff6ff', color: 'var(--primary-blue)' }}>
+              <BookOpen size={12} /> Format: Wellness Journal
+            </div>
+
+            <ul className="feature-list">
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> <strong>All Scout Features</strong></li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> AI Narrative Summary</li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Hydration Scale</li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Lifestyle Trend Analysis</li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Shareable PDF Journal</li>
+              <li className="feature-item locked"><Lock size={14} className="feature-icon" /> Raw Spectral Data</li>
+            </ul>
+
+            <Button className="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200">Upgrade to Guardian</Button>
+          </div>
+
+          {/* TIER 2: ELITE */}
+          <div className="tier-card">
+            <div className="tier-icon-wrap tier-icon-elite">
+              <Activity size={24} />
+            </div>
+            <h3 className="tier-name">Elite</h3>
+            <div className="tier-price">$29 <span>/ month</span></div>
+
+            <div className="tier-report-badge" style={{ background: '#fef3c7', color: 'var(--gold)' }}>
+              <Activity size={12} /> Format: Clinical Precision
+            </div>
+
+            <ul className="feature-list">
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> <strong>All Guardian Features</strong></li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Raw NIR Spectral Data</li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Metabolic Marker Ledger</li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Soulbound Health SBT</li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Direct Vet Dashboard Link</li>
+              <li className="feature-item"><Check size={16} className="text-success-green feature-icon" /> Priority AI Ingestion</li>
+            </ul>
+
+            <Button variant="outline" className="w-full h-12 rounded-xl border-amber-200 hover:bg-amber-50">Upgrade to Elite</Button>
+          </div>
         </div>
 
-        <section className="section">
-          <div className="section-header">
-            <span className="section-num">01</span>
-            <h2 className="section-title">Design Philosophy — The Invisible Chain</h2>
-          </div>
-          <div className="note">
-            <p className="note-label">Core Principle</p>
-            <p className="text-sm italic">"A dog walker buying a ScooperLeash should never see a wallet, token, or gas fee. Web3 runs silently underneath handling provenance, while Web2 rails handle everything the user actually touches."</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-6 bg-white/40 border border-rule">
-              <h3 className="text-[10px] uppercase tracking-widest font-bold text-web2 mb-4">Web2 Layer (User Experience)</h3>
-              <ul className="tier-features">
-                <li><strong>Auth</strong> — Email, Phone, SSO</li>
-                <li><strong>Billing</strong> — Stripe Fiat Rails ($9 / $29)</li>
-                <li><strong>Delivery</strong> — ScooperInsight Dashboard</li>
-                <li><strong>Reports</strong> — Editorial PDF Journals</li>
-              </ul>
-            </div>
-            <div className="p-6 bg-white/40 border border-rule">
-              <h3 className="text-[10px] uppercase tracking-widest font-bold text-chain mb-4">Web3 Layer (Data Spine)</h3>
-              <ul className="tier-features">
-                <li><strong>Device NFT</strong> — Portable Ownership Proof</li>
-                <li><strong>Health SBT</strong> — Soulbound Dog Credentials</li>
-                <li><strong>Provenance</strong> — Scan Hashes On-Chain</li>
-                <li><strong>Crypto Path</strong> — USDC / ETH Optionality</li>
-              </ul>
-            </div>
-          </div>
-        </section>
+        <div className="arch-section">
+          <div className="arch-grid">
+            <div>
+              <Badge variant="outline" className="mb-4 border-gold text-gold uppercase tracking-widest font-mono text-[10px]">Technical Protocol</Badge>
+              <h2 className="text-3xl font-bold mb-6">The Invisible Chain Architecture</h2>
+              <p className="text-slate-500 mb-8 leading-relaxed">
+                We believe a dog walker should never have to manage a wallet. Our bridge layer handles the transition between fiat rails and on-chain health provenance automatically.
+              </p>
+              
+              <div className="space-y-4">
+                <div className="stack-item">
+                  <div className="flex items-center gap-4 mb-2">
+                    <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-xs">01</div>
+                    <h4 className="font-bold text-sm uppercase tracking-wide">Web2 Experience</h4>
+                  </div>
+                  <p className="text-xs text-slate-500 pl-12">User pays via Stripe/Apple Pay. The app serves the ScooperInsight dashboard with low-latency Redis caching.</p>
+                </div>
+                
+                <div className="stack-item">
+                  <div className="flex items-center gap-4 mb-2">
+                    <div className="w-8 h-8 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xs">02</div>
+                    <h4 className="font-bold text-sm uppercase tracking-wide">The Bridge</h4>
+                  </div>
+                  <p className="text-xs text-slate-500 pl-12">Silently creates an embedded EOA wallet. Suffixes scan data with SHA-256 hashes and sponsors gas via Paymasters.</p>
+                </div>
 
-        <section className="section">
-          <div className="section-header">
-            <span className="section-num">02</span>
-            <h2 className="section-title">Subscription Tiers — Access Model</h2>
-          </div>
-          <div className="tier-grid">
-            <div className="tier-card tier-card-free">
-              <p className="tier-eyebrow text-tier0">Tier 0 — Free</p>
-              <h3 className="tier-name">Scout</h3>
-              <p className="tier-price">$0 / mo · Active Device</p>
-              <ul className="tier-features">
-                <li><strong>Scoop counter</strong> — Weekly totals</li>
-                <li><strong>Device identity</strong> — Digital link</li>
-                <li><strong>Dog profile</strong> — Basic vitals</li>
-                <li className="locked">Hydration Intelligence — Locked</li>
-                <li className="locked">Metabolic Journal — Locked</li>
-              </ul>
-            </div>
-            <div className="tier-card tier-card-basic">
-              <p className="tier-eyebrow text-tier1">Tier 1 — Plus</p>
-              <h3 className="tier-name">Guardian</h3>
-              <p className="tier-price">$9 / mo · Pro Features</p>
-              <ul className="tier-features">
-                <li><strong>Live Vitals</strong> — Real-time sync</li>
-                <li><strong>Trend Analysis</strong> — 30-day graphs</li>
-                <li><strong>Alert System</strong> — Health spikes</li>
-                <li><strong>Cloud Sync</strong> — Multi-device access</li>
-                <li className="locked">PDF Wellness Journal — Locked</li>
-              </ul>
-            </div>
-            <div className="tier-card tier-card-premium">
-              <p className="tier-eyebrow text-tier2">Tier 2 — Pro</p>
-              <h3 className="tier-name">Elite</h3>
-              <p className="tier-price">$29 / mo · Full Suite</p>
-              <ul className="tier-features">
-                <li><strong>AI Insights</strong> — Breed-aware notes</li>
-                <li><strong>Wellness Journal</strong> — PDF Exports</li>
-                <li><strong>Vet Sharing</strong> — Direct digital link</li>
-                <li><strong>NFT Credential</strong> — On-chain history</li>
-                <li><strong>Early Access</strong> — New sensor tools</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="section-header">
-            <span className="section-num">03</span>
-            <h2 className="section-title">The Architecture Stack</h2>
-          </div>
-          <div className="arch-stack">
-            <div className="arch-layer">
-              <div className="layer-label text-web2">Application</div>
-              <div className="layer-content">
-                <span className="chip chip-web2">Next.js 15</span>
-                <span className="chip chip-web2">Tailwind CSS</span>
-                <span className="chip chip-web2">ShadCN UI</span>
+                <div className="stack-item">
+                  <div className="flex items-center gap-4 mb-2">
+                    <div className="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center font-bold text-xs">03</div>
+                    <h4 className="font-bold text-sm uppercase tracking-wide">Web3 Provenance</h4>
+                  </div>
+                  <p className="text-xs text-slate-500 pl-12">Health data is anchored to a Soulbound Token (SBT). Hardware ownership is verified via ERC-721 credentials on Base.</p>
+                </div>
               </div>
             </div>
-            <div className="arch-layer">
-              <div className="layer-label text-bridge">Bridge</div>
-              <div className="layer-content">
-                <span className="chip chip-bridge">Stripe Connect</span>
-                <span className="chip chip-bridge">Embedded Wallets</span>
-                <span className="chip chip-bridge">Gas Relayers</span>
+            
+            <div className="relative">
+              <div className="aspect-square bg-slate-50 rounded-full flex items-center justify-center border-2 border-dashed border-slate-200">
+                <div className="text-center p-12">
+                   <ShieldCheck size={80} className="mx-auto text-gold mb-6 opacity-20" />
+                   <p className="font-mono text-[10px] text-slate-400 uppercase tracking-widest leading-loose">
+                     NIR_SCAN_HASH: 0x4a...f29<br />
+                     SBT_CREDENTIAL: VALID<br />
+                     PAYMASTER_STATUS: ACTIVE<br />
+                     NETWORK: BASE_MAINNET
+                   </p>
+                </div>
               </div>
-            </div>
-            <div className="arch-layer">
-              <div className="layer-label text-chain">Network</div>
-              <div className="layer-content">
-                <span className="chip chip-web3">Polygon / Base</span>
-                <span className="chip chip-web3">IPFS Data Storage</span>
-                <span className="chip chip-web3">ERC-721 / ERC-5192</span>
-              </div>
+              <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/10 rounded-full blur-2xl animate-pulse"></div>
+              <div className="absolute bottom-0 left-0 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl animate-pulse [animation-delay:1s]"></div>
             </div>
           </div>
-        </section>
+        </div>
 
-        <footer className="mt-12 pt-8 border-t border-rule flex justify-between items-center text-[10px] uppercase tracking-widest text-tan">
+        <footer className="mt-20 pt-8 border-t border-slate-200 flex justify-between items-center text-[10px] uppercase tracking-widest text-slate-400">
           <p>© 2025 EVURO INC · INTERNAL SPEC TX-002</p>
-          <div className="flex gap-4">
-            <Link href="/" className="hover:text-espresso transition-colors">Return to Dashboard</Link>
-            <Link href="/science" className="hover:text-espresso transition-colors">Sensor Science</Link>
+          <div className="flex gap-6">
+            <Link href="/" className="hover:text-gold transition-colors">Return home</Link>
+            <Link href="/science" className="hover:text-gold transition-colors">Sensor Science</Link>
           </div>
         </footer>
       </div>
