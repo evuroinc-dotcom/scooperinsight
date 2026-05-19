@@ -22,7 +22,7 @@ const Logo = () => (
     <span className="text-[9px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-4">
       Daily Wellness Index
     </span>
-    <span className="text-[7px] uppercase tracking-[0.2em] text-white/40 mt-6 font-mono">
+    <span className="text-[7px] uppercase tracking-[0.2em] text-[#39FF14] mt-6 font-mono">
       Design by Maximuseneca
     </span>
   </div>

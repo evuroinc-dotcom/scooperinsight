@@ -21,6 +21,7 @@ export default function PlansArchitecturePage() {
           --success-green: #22c55e;
           --accent-purple: #a855f7;
           --glass: rgba(255, 255, 255, 0.7);
+          --neon-green: #39FF14;
         }
 
         .plans-page-wrapper {
@@ -78,8 +79,7 @@ export default function PlansArchitecturePage() {
           font-size: 7px;
           text-transform: uppercase;
           letter-spacing: 0.25em;
-          color: var(--ink);
-          opacity: 0.4;
+          color: var(--neon-green);
           margin-top: 20px;
           margin-left: 2px;
         }
@@ -384,7 +384,7 @@ export default function PlansArchitecturePage() {
         <footer className="mt-20 pt-8 border-t border-slate-200 flex justify-between items-center text-[10px] uppercase tracking-widest text-slate-400">
           <p>© 2025 EVURO INC · INTERNAL SPEC TX-002</p>
           <div className="flex gap-6">
-            <Link href="/" className="hover:text-gold transition-colors font-bold text-[8px] uppercase tracking-widest opacity-60">Design by Maximuseneca</Link>
+            <Link href="/" className="hover:text-gold transition-colors font-bold text-[8px] uppercase tracking-widest text-[#39FF14]">Design by Maximuseneca</Link>
             <Link href="/" className="hover:text-gold transition-colors">Return home</Link>
             <Link href="/science" className="hover:text-gold transition-colors">Sensor Science</Link>
           </div>

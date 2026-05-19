@@ -119,7 +119,7 @@ export function AppFlow() {
                   <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-bold mb-6">
                     Daily Wellness Index
                   </span>
-                  <span className="text-[8px] uppercase tracking-[0.3em] text-white/30 font-mono mb-10 group-hover:text-white/50 transition-colors">
+                  <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono mb-10 transition-colors">
                     Design by Maximuseneca
                   </span>
                 </Link>
@@ -145,7 +145,7 @@ export function AppFlow() {
                         Scooper<span className="font-normal not-italic opacity-70">Insight</span>
                     </CardTitle>
                     <p className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-6">Daily Wellness Index</p>
-                    <p className="text-amber-900/60 mt-6 text-sm font-medium uppercase tracking-[0.1em]">Design by Maximuseneca</p>
+                    <p className="text-[#39FF14] mt-6 text-sm font-medium uppercase tracking-[0.1em]">Design by Maximuseneca</p>
                     <div className="mt-8 relative max-w-md mx-auto">
                         <BreedSearchAutocomplete
                           breeds={allBreeds}
@@ -172,7 +172,7 @@ export function AppFlow() {
                 </CardContent>
             </Card>
             <div className="mt-6 text-center">
-                <span className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground/60 font-mono">
+                <span className="text-[9px] uppercase tracking-[0.3em] text-[#39FF14] font-mono">
                     Design by Maximuseneca
                 </span>
             </div>

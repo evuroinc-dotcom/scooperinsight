@@ -63,6 +63,7 @@ export default function EnhancedReportPage() {
           --pie-moisture: #2a7de1;
           --pie-ash: #9b8fa0;
           --pie-carb: #d4a953;
+          --neon-green: #39FF14;
         }
 
         .report-page-container {
@@ -103,8 +104,7 @@ export default function EnhancedReportPage() {
           font-size: 7px;
           text-transform: uppercase;
           letter-spacing: 0.2em;
-          color: var(--gold-light);
-          opacity: 0.4;
+          color: var(--neon-green);
           margin-top: 20px;
         }
         .report-meta {
@@ -356,7 +356,7 @@ export default function EnhancedReportPage() {
             <p className="text-[10px] text-warm-mid font-mono uppercase tracking-widest">© 2025 EVURO INC · CONFIDENTIAL REPORT</p>
             <Link href="/" className="text-xs font-playfair italic text-espresso">Evuro<span>Insight</span></Link>
           </div>
-          <p className="text-[7px] text-warm-mid font-mono uppercase tracking-[0.2em] mt-10 opacity-30">Design by Maximuseneca</p>
+          <p className="text-[7px] text-[#39FF14] font-mono uppercase tracking-[0.2em] mt-10">Design by Maximuseneca</p>
         </footer>
       </main>
 

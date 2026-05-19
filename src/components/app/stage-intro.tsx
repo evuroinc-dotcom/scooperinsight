@@ -149,7 +149,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             />
           </svg>
         </div>
-        <span className="text-[8px] uppercase tracking-[0.3em] text-muted-foreground/40 font-mono mb-6 group-hover:text-primary transition-colors">
+        <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono mb-6 transition-colors">
           Design by Maximuseneca
         </span>
       </Link>
