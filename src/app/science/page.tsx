@@ -21,6 +21,7 @@ export default function SciencePage() {
           --text-muted: #3d7a92;
           --gold: #ffd54f;
           --green-bio: #69f0ae;
+          --wellness-yellow: #facc15;
         }
 
         .science-page-wrapper {
@@ -40,7 +41,7 @@ export default function SciencePage() {
           border-bottom: 1px solid rgba(0,229,255,0.08);
         }
 
-        .brand-container { display: flex; flex-direction: column; }
+        .brand-container { display: flex; flex-direction: column; gap: 4px; }
         .nav-brand {
           font-family: 'Space Mono', monospace;
           font-size: 13px;
@@ -49,6 +50,9 @@ export default function SciencePage() {
           text-decoration: none;
           line-height: 1;
         }
+        .nav-wellness-index {
+          font-size: 10px; font-weight: 700; color: var(--wellness-yellow); letter-spacing: 0.15em; text-transform: uppercase;
+        }
         .nav-attribution {
           font-family: 'IBM Plex Mono', monospace;
           font-size: 7px;
@@ -56,7 +60,7 @@ export default function SciencePage() {
           letter-spacing: 0.3em;
           color: var(--cyan);
           opacity: 0.3;
-          margin-top: 40px;
+          margin-top: 20px;
         }
 
         .nav-links { display: flex; gap: 36px; }
@@ -136,6 +140,7 @@ export default function SciencePage() {
       <nav className="sci-nav">
         <Link href="/" className="brand-container">
           <span className="nav-brand">EVURO · SCOOPERLEASH™</span>
+          <span className="nav-wellness-index">Daily Wellness Index</span>
           <span className="nav-attribution">Design by Maximuseneca</span>
         </Link>
         <div className="nav-links">

@@ -60,15 +60,19 @@ export default function PlansArchitecturePage() {
           margin-bottom: 60px;
         }
         .brand-link { text-decoration: none; }
-        .brand-logo-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+        .brand-logo-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
         .brand-logo {
           font-family: 'Playfair Display', serif;
           font-size: 32px;
           font-weight: 700;
           color: var(--ink);
           letter-spacing: -0.02em;
+          line-height: 1;
         }
         .brand-logo span { color: var(--gold); }
+        .wellness-index-label {
+          font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--gold); letter-spacing: 0.15em; margin-top: 4px;
+        }
         .brand-attribution {
           font-family: 'IBM Plex Mono', monospace;
           font-size: 7px;
@@ -76,7 +80,7 @@ export default function PlansArchitecturePage() {
           letter-spacing: 0.25em;
           color: var(--ink);
           opacity: 0.4;
-          margin-top: 40px;
+          margin-top: 20px;
           margin-left: 2px;
         }
 
@@ -231,6 +235,7 @@ export default function PlansArchitecturePage() {
           <Link href="/" className="brand-link">
             <div className="brand-logo-wrap">
               <div className="brand-logo">EVURO<span>PET</span></div>
+              <div className="wellness-index-label">Daily Wellness Index</div>
               <div className="brand-attribution">Design by Maximuseneca</div>
             </div>
           </Link>

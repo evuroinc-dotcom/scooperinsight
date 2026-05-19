@@ -80,7 +80,7 @@ export default function EnhancedReportPage() {
           justify-content: space-between;
           border-bottom: 3px solid var(--gold);
         }
-        .brand { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+        .brand { display: flex; flex-direction: column; align-items: center; text-decoration: none; gap: 4px; }
         .brand-main { display: flex; align-items: center; gap: 10px; }
         .brand-dot {
           width: 28px; height: 28px; border-radius: 50%;
@@ -95,6 +95,9 @@ export default function EnhancedReportPage() {
           letter-spacing: 0.02em;
         }
         .brand-name span { color: var(--gold-light); }
+        .brand-wellness-index {
+          font-size: 9px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.15em;
+        }
         .brand-attribution {
           font-family: 'DM Mono', monospace;
           font-size: 7px;
@@ -102,7 +105,7 @@ export default function EnhancedReportPage() {
           letter-spacing: 0.2em;
           color: var(--gold-light);
           opacity: 0.4;
-          margin-top: 40px;
+          margin-top: 20px;
         }
         .report-meta {
           text-align: right;
@@ -208,6 +211,7 @@ export default function EnhancedReportPage() {
             <div className="brand-dot">E</div>
             <div className="brand-name">Evuro<span>Insight</span></div>
           </div>
+          <span className="brand-wellness-index">Daily Wellness Index</span>
           <span className="brand-attribution">Design by Maximuseneca</span>
         </Link>
         <div className="report-meta">

@@ -108,7 +108,7 @@ export function AppFlow() {
         return (
             <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center">
                 <Link href="/" className="group flex flex-col items-center">
-                  <div className="w-24 h-24 mx-auto mb-10 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+                  <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
                       <svg width="48" height="48" viewBox="0 0 250 80" className="text-primary-foreground" fill="currentColor">
                           <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
                               <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
@@ -116,7 +116,10 @@ export function AppFlow() {
                           <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
                       </svg>
                   </div>
-                  <span className="text-[8px] uppercase tracking-[0.3em] text-white/30 font-mono mb-6 group-hover:text-white/50 transition-colors">
+                  <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-bold mb-6">
+                    Daily Wellness Index
+                  </span>
+                  <span className="text-[8px] uppercase tracking-[0.3em] text-white/30 font-mono mb-10 group-hover:text-white/50 transition-colors">
                     Design by Maximuseneca
                   </span>
                 </Link>
@@ -141,7 +144,8 @@ export function AppFlow() {
                     <CardTitle className="text-4xl font-bold font-playfair text-espresso italic">
                         Scooper<span className="font-normal not-italic opacity-70">Insight</span>
                     </CardTitle>
-                    <p className="text-amber-900/60 mt-10 text-sm font-medium uppercase tracking-[0.1em]">Design by Maximuseneca</p>
+                    <p className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-6">Daily Wellness Index</p>
+                    <p className="text-amber-900/60 mt-6 text-sm font-medium uppercase tracking-[0.1em]">Design by Maximuseneca</p>
                     <div className="mt-8 relative max-w-md mx-auto">
                         <BreedSearchAutocomplete
                           breeds={allBreeds}
