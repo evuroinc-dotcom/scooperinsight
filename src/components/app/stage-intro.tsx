@@ -117,7 +117,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
   return (
     <div className="text-center py-12 animate-fade-in">
       <Link href="/" className="group flex flex-col items-center">
-        <div className="w-24 h-24 mx-auto mb-2 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+        <div className="w-24 h-24 mx-auto mb-10 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
           <svg
             width="48"
             height="48"

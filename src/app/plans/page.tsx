@@ -76,7 +76,7 @@ export default function PlansArchitecturePage() {
           letter-spacing: 0.25em;
           color: var(--ink);
           opacity: 0.4;
-          margin-top: -2px;
+          margin-top: 40px;
           margin-left: 2px;
         }
 

@@ -108,7 +108,7 @@ export function AppFlow() {
         return (
             <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center">
                 <Link href="/" className="group flex flex-col items-center">
-                  <div className="w-24 h-24 mx-auto mb-2 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+                  <div className="w-24 h-24 mx-auto mb-10 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
                       <svg width="48" height="48" viewBox="0 0 250 80" className="text-primary-foreground" fill="currentColor">
                           <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
                               <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
@@ -141,7 +141,7 @@ export function AppFlow() {
                     <CardTitle className="text-4xl font-bold font-playfair text-espresso italic">
                         Scooper<span className="font-normal not-italic opacity-70">Insight</span>
                     </CardTitle>
-                    <p className="text-amber-900/60 mt-3 text-sm font-medium uppercase tracking-[0.1em]">Identify Your Breed Profile</p>
+                    <p className="text-amber-900/60 mt-10 text-sm font-medium uppercase tracking-[0.1em]">Design by Maximuseneca</p>
                     <div className="mt-8 relative max-w-md mx-auto">
                         <BreedSearchAutocomplete
                           breeds={allBreeds}

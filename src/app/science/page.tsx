@@ -56,7 +56,7 @@ export default function SciencePage() {
           letter-spacing: 0.3em;
           color: var(--cyan);
           opacity: 0.3;
-          margin-top: 2px;
+          margin-top: 40px;
         }
 
         .nav-links { display: flex; gap: 36px; }
@@ -248,7 +248,7 @@ export default function SciencePage() {
       <footer className="p-12 border-t border-cyan/10 flex justify-between items-center text-[10px] font-mono tracking-widest text-text-muted uppercase">
         <div className="flex flex-col">
           <span>© 2025 EVURO INC · INTERNAL SPEC TX-004</span>
-          <span className="text-[8px] opacity-30 mt-1">Design by Maximuseneca</span>
+          <span className="text-[8px] opacity-30 mt-10">Design by Maximuseneca</span>
         </div>
         <div className="flex gap-6">
           <Link href="/" className="hover:text-cyan transition-colors">Return home</Link>

@@ -102,7 +102,7 @@ export default function EnhancedReportPage() {
           letter-spacing: 0.2em;
           color: var(--gold-light);
           opacity: 0.4;
-          margin-top: 2px;
+          margin-top: 40px;
         }
         .report-meta {
           text-align: right;
@@ -352,7 +352,7 @@ export default function EnhancedReportPage() {
             <p className="text-[10px] text-warm-mid font-mono uppercase tracking-widest">© 2025 EVURO INC · CONFIDENTIAL REPORT</p>
             <Link href="/" className="text-xs font-playfair italic text-espresso">Evuro<span>Insight</span></Link>
           </div>
-          <p className="text-[7px] text-warm-mid font-mono uppercase tracking-[0.2em] mt-2 opacity-30">Design by Maximuseneca</p>
+          <p className="text-[7px] text-warm-mid font-mono uppercase tracking-[0.2em] mt-10 opacity-30">Design by Maximuseneca</p>
         </footer>
       </main>
 

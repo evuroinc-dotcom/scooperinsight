@@ -19,7 +19,7 @@ const Logo = () => (
       </text>
       <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
     </svg>
-    <span className="text-[7px] uppercase tracking-[0.2em] text-white/40 mt-[-5px] font-mono">
+    <span className="text-[7px] uppercase tracking-[0.2em] text-white/40 mt-10 font-mono">
       Design by Maximuseneca
     </span>
   </div>
