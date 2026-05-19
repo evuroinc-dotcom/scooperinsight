@@ -137,15 +137,17 @@ export function AppFlow() {
       return (
         <div className="w-full max-w-4xl mx-auto p-4">
             <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden">
-                <CardHeader className="bg-gradient-to-r from-rose-100 to-pink-50 p-8 text-center border-b border-rose-200/30">
-                    <CardTitle className="text-3xl font-bold text-rose-900">Select Your Breed</CardTitle>
-                    <p className="text-rose-700/60 mt-2">Personalize your ScooperLeash™ experience.</p>
+                <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-8 text-center border-b border-amber-200/30">
+                    <CardTitle className="text-4xl font-bold font-playfair text-espresso italic">
+                        Scooper<span className="font-normal not-italic opacity-70">Insight</span>
+                    </CardTitle>
+                    <p className="text-amber-900/60 mt-3 text-sm font-medium uppercase tracking-[0.1em]">Identify Your Breed Profile</p>
                     <div className="mt-8 relative max-w-md mx-auto">
                         <BreedSearchAutocomplete
                           breeds={allBreeds}
                           value={breedSearch}
                           onValueChange={setBreedSearch}
-                          placeholder="Type breed name to search..."
+                          placeholder="Search 200+ breeds..."
                         />
                     </div>
                 </CardHeader>
@@ -165,6 +167,11 @@ export function AppFlow() {
                     </ScrollArea>
                 </CardContent>
             </Card>
+            <div className="mt-6 text-center">
+                <span className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground/60 font-mono">
+                    Design by Maximuseneca
+                </span>
+            </div>
         </div>
       );
     }
@@ -186,7 +193,7 @@ export function AppFlow() {
   const backgroundClass = !user
     ? 'bg-gradient-to-br from-gray-900 to-black'
     : user && !pet
-    ? 'bg-gradient-to-br from-rose-50 via-[#fdf2f2] to-amber-50'
+    ? 'bg-[#fffcf0]'
     : 'bg-background';
 
   return (
