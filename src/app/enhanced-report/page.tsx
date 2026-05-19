@@ -80,7 +80,8 @@ export default function EnhancedReportPage() {
           justify-content: space-between;
           border-bottom: 3px solid var(--gold);
         }
-        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+        .brand-main { display: flex; align-items: center; gap: 10px; }
         .brand-dot {
           width: 28px; height: 28px; border-radius: 50%;
           background: var(--gold);
@@ -94,6 +95,15 @@ export default function EnhancedReportPage() {
           letter-spacing: 0.02em;
         }
         .brand-name span { color: var(--gold-light); }
+        .brand-attribution {
+          font-family: 'DM Mono', monospace;
+          font-size: 7px;
+          text-transform: uppercase;
+          letter-spacing: 0.2em;
+          color: var(--gold-light);
+          opacity: 0.4;
+          margin-top: 2px;
+        }
         .report-meta {
           text-align: right;
           color: var(--gold-light);
@@ -194,8 +204,11 @@ export default function EnhancedReportPage() {
 
       <header className="report-header">
         <Link href="/" className="brand">
-          <div className="brand-dot">E</div>
-          <div className="brand-name">Evuro<span>Insight</span></div>
+          <div className="brand-main">
+            <div className="brand-dot">E</div>
+            <div className="brand-name">Evuro<span>Insight</span></div>
+          </div>
+          <span className="brand-attribution">Design by Maximuseneca</span>
         </Link>
         <div className="report-meta">
           WELLNESS JOURNAL · REPORT<br />
@@ -334,9 +347,12 @@ export default function EnhancedReportPage() {
           </p>
         </div>
 
-        <footer className="flex justify-between items-center border-t border-d4c4a8 mt-12 pt-6">
-          <p className="text-[10px] text-warm-mid font-mono uppercase tracking-widest">© 2025 EVURO INC · CONFIDENTIAL REPORT</p>
-          <Link href="/" className="text-xs font-playfair italic text-espresso">Evuro<span>Insight</span></Link>
+        <footer className="flex flex-col border-t border-d4c4a8 mt-12 pt-6">
+          <div className="flex justify-between items-center w-full">
+            <p className="text-[10px] text-warm-mid font-mono uppercase tracking-widest">© 2025 EVURO INC · CONFIDENTIAL REPORT</p>
+            <Link href="/" className="text-xs font-playfair italic text-espresso">Evuro<span>Insight</span></Link>
+          </div>
+          <p className="text-[7px] text-warm-mid font-mono uppercase tracking-[0.2em] mt-2 opacity-30">Design by Maximuseneca</p>
         </footer>
       </main>
 

@@ -60,6 +60,7 @@ export default function PlansArchitecturePage() {
           margin-bottom: 60px;
         }
         .brand-link { text-decoration: none; }
+        .brand-logo-wrap { display: flex; flex-direction: column; align-items: flex-start; }
         .brand-logo {
           font-family: 'Playfair Display', serif;
           font-size: 32px;
@@ -68,6 +69,16 @@ export default function PlansArchitecturePage() {
           letter-spacing: -0.02em;
         }
         .brand-logo span { color: var(--gold); }
+        .brand-attribution {
+          font-family: 'IBM Plex Mono', monospace;
+          font-size: 7px;
+          text-transform: uppercase;
+          letter-spacing: 0.25em;
+          color: var(--ink);
+          opacity: 0.4;
+          margin-top: -2px;
+          margin-left: 2px;
+        }
 
         .title-section { text-align: center; margin-bottom: 60px; }
         .title-eyebrow {
@@ -218,7 +229,10 @@ export default function PlansArchitecturePage() {
       <div className="page-container">
         <header className="masthead">
           <Link href="/" className="brand-link">
-            <div className="brand-logo">EVURO<span>PET</span></div>
+            <div className="brand-logo-wrap">
+              <div className="brand-logo">EVURO<span>PET</span></div>
+              <div className="brand-attribution">Design by Maximuseneca</div>
+            </div>
           </Link>
           <Button variant="ghost" asChild className="hover:bg-amber-50">
             <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Link>
@@ -365,6 +379,7 @@ export default function PlansArchitecturePage() {
         <footer className="mt-20 pt-8 border-t border-slate-200 flex justify-between items-center text-[10px] uppercase tracking-widest text-slate-400">
           <p>© 2025 EVURO INC · INTERNAL SPEC TX-002</p>
           <div className="flex gap-6">
+            <Link href="/" className="hover:text-gold transition-colors font-bold text-[8px] uppercase tracking-widest opacity-60">Design by Maximuseneca</Link>
             <Link href="/" className="hover:text-gold transition-colors">Return home</Link>
             <Link href="/science" className="hover:text-gold transition-colors">Sensor Science</Link>
           </div>

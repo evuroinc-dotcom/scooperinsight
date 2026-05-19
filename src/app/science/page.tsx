@@ -40,12 +40,23 @@ export default function SciencePage() {
           border-bottom: 1px solid rgba(0,229,255,0.08);
         }
 
+        .brand-container { display: flex; flex-direction: column; }
         .nav-brand {
           font-family: 'Space Mono', monospace;
           font-size: 13px;
           letter-spacing: 0.2em;
           color: var(--cyan);
           text-decoration: none;
+          line-height: 1;
+        }
+        .nav-attribution {
+          font-family: 'IBM Plex Mono', monospace;
+          font-size: 7px;
+          text-transform: uppercase;
+          letter-spacing: 0.3em;
+          color: var(--cyan);
+          opacity: 0.3;
+          margin-top: 2px;
         }
 
         .nav-links { display: flex; gap: 36px; }
@@ -123,7 +134,10 @@ export default function SciencePage() {
       `}</style>
 
       <nav className="sci-nav">
-        <Link href="/" className="nav-brand">EVURO · SCOOPERLEASH™</Link>
+        <Link href="/" className="brand-container">
+          <span className="nav-brand">EVURO · SCOOPERLEASH™</span>
+          <span className="nav-attribution">Design by Maximuseneca</span>
+        </Link>
         <div className="nav-links">
           <a href="#how">Operation</a>
           <a href="#nir">Sensors</a>
@@ -232,7 +246,10 @@ export default function SciencePage() {
       </section>
 
       <footer className="p-12 border-t border-cyan/10 flex justify-between items-center text-[10px] font-mono tracking-widest text-text-muted uppercase">
-        <div>© 2025 EVURO INC · INTERNAL SPEC TX-004</div>
+        <div className="flex flex-col">
+          <span>© 2025 EVURO INC · INTERNAL SPEC TX-004</span>
+          <span className="text-[8px] opacity-30 mt-1">Design by Maximuseneca</span>
+        </div>
         <div className="flex gap-6">
           <Link href="/" className="hover:text-cyan transition-colors">Return home</Link>
           <a href="#" className="hover:text-cyan transition-colors">Firmware Docs</a>

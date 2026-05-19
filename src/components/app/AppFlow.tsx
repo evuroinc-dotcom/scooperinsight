@@ -71,7 +71,7 @@ export function AppFlow() {
     'Papillon', 'Weimaraner', 'Saint Bernard', 'Vizsla', 'Portuguese Water Dog',
     'Soft Coated Wheaten Terrier', 'Chinese Shar-Pei', 'Chesapeake Bay Retriever',
     'Alaskan Malamute', 'Scottish Terrier', 'Australian Cattle Dog', 'Cairn Terrier',
-    'Airedale Terrier', 'Samoyed', 'Giant Schnauzer', 'Irish Setter', 'Lhasa Apso',
+    'Airedale Terrier', 'Samoyed', 'Giant Schnauzer', 'Irish Setter', 'Lhasa Aprso',
     'Old English Sheepdog', 'Great Pyrenees', 'Wirehaired Pointing Griffon', 'Basenji',
     'English Springer Spaniel', 'Staffordshire Bull Terrier', 'Whippet', 'Italian Greyhound',
     'Brussels Griffon', 'Chow Chow', 'Greyhound', 'Jack Russell Terrier', 'Afghan Hound',
@@ -107,8 +107,8 @@ export function AppFlow() {
     if (!user) {
         return (
             <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center">
-                <Link href="/" className="group">
-                  <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+                <Link href="/" className="group flex flex-col items-center">
+                  <div className="w-24 h-24 mx-auto mb-2 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
                       <svg width="48" height="48" viewBox="0 0 250 80" className="text-primary-foreground" fill="currentColor">
                           <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
                               <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
@@ -116,6 +116,9 @@ export function AppFlow() {
                           <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
                       </svg>
                   </div>
+                  <span className="text-[8px] uppercase tracking-[0.3em] text-white/30 font-mono mb-6 group-hover:text-white/50 transition-colors">
+                    Design by Maximuseneca
+                  </span>
                 </Link>
                 <h2 className="text-4xl font-extrabold text-white mb-4 font-headline tracking-tight text-center">
                     Health Insights in Every Scoop

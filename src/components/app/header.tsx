@@ -12,12 +12,17 @@ import {
 import { Button } from '@/components/ui/button';
 
 const Logo = () => (
-  <svg width="120" height="40" viewBox="0 0 250 80" className="text-white" fill="currentColor">
-    <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
-      <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
-    </text>
-    <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
-  </svg>
+  <div className="flex flex-col items-center">
+    <svg width="120" height="40" viewBox="0 0 250 80" className="text-white" fill="currentColor">
+      <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
+        <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
+      </text>
+      <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
+    </svg>
+    <span className="text-[7px] uppercase tracking-[0.2em] text-white/40 mt-[-5px] font-mono">
+      Design by Maximuseneca
+    </span>
+  </div>
 );
 
 export default function Header() {

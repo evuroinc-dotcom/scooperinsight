@@ -116,8 +116,8 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
 
   return (
     <div className="text-center py-12 animate-fade-in">
-      <Link href="/" className="group">
-        <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+      <Link href="/" className="group flex flex-col items-center">
+        <div className="w-24 h-24 mx-auto mb-2 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
           <svg
             width="48"
             height="48"
@@ -149,6 +149,9 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             />
           </svg>
         </div>
+        <span className="text-[8px] uppercase tracking-[0.3em] text-muted-foreground/40 font-mono mb-6 group-hover:text-primary transition-colors">
+          Design by Maximuseneca
+        </span>
       </Link>
       <h2 className="text-4xl font-extrabold text-foreground mb-4 font-headline tracking-tight">
         Health Insights in Every Scoop
@@ -212,7 +215,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
                         <Image
                           src={image.imageUrl}
                           alt={breed}
-                          layout="fill"
+                          fill
                           objectFit="cover"
                           data-ai-hint={image.imageHint}
                         />
