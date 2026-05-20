@@ -1,3 +1,4 @@
+
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -82,16 +83,6 @@ export default function CheckDataPage() {
               .steps-fill { height: 100%; background: linear-gradient(90deg, #ff6b6b, #ff9f43); transition: width 1s ease; }
               .steps-labels { display: flex; justify-content: space-between; font-size: 9px; color: rgba(255,255,255,0.2); margin-top: 6px; font-family: 'Space Mono', monospace; }
 
-              .nav-attribution {
-                font-family: 'IBM Plex Mono', monospace;
-                font-size: 7px;
-                text-transform: uppercase;
-                letter-spacing: 0.3em;
-                color: var(--neon-green);
-                margin-top: 20px;
-                display: block;
-              }
-
               @media (max-width: 900px) {
                 .sync-layout { grid-template-columns: 1fr; }
                 .pet-module { order: -1; }
@@ -101,8 +92,10 @@ export default function CheckDataPage() {
             <nav className="sci-nav">
               <div className="flex flex-col items-center">
                 <Link href="/" className="sci-brand">EVURO</Link>
-                <span className="text-[9px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-4">Daily Wellness Index</span>
-                <span className="nav-attribution">Design by Maximuseneca</span>
+                <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
+                  <span className="text-[9px] uppercase tracking-[0.2em] text-amber-400 font-bold">Daily Wellness Index</span>
+                  <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono">Design by Maximuseneca</span>
+                </div>
               </div>
               <Link href="/" className="flex items-center gap-2 text-xs text-white/40 hover:text-white transition-colors">
                 <ArrowLeft size={14} /> Back to Dashboard

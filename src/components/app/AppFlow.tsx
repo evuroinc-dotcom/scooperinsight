@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -107,7 +108,7 @@ export function AppFlow() {
     if (!user) {
         return (
             <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center">
-                <Link href="/" className="group flex flex-col items-center">
+                <a href="/" className="group flex flex-col items-center">
                   <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
                       <svg width="48" height="48" viewBox="0 0 250 80" className="text-primary-foreground" fill="currentColor">
                           <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
@@ -116,14 +117,16 @@ export function AppFlow() {
                           <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
                       </svg>
                   </div>
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-bold mb-6">
-                    Daily Wellness Index
-                  </span>
-                  <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono mb-10 transition-colors">
-                    Design by Maximuseneca
-                  </span>
-                </Link>
-                <h2 className="text-4xl font-extrabold text-white mb-4 font-headline tracking-tight text-center">
+                  <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
+                    <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-bold">
+                      Daily Wellness Index
+                    </span>
+                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono transition-colors">
+                      Design by Maximuseneca
+                    </span>
+                  </div>
+                </a>
+                <h2 className="text-4xl font-extrabold text-white mt-12 mb-4 font-headline tracking-tight text-center">
                     Health Insights in Every Scoop
                 </h2>
                 <p className="text-xl text-green-200/80 mb-8 max-w-2xl mx-auto text-center">
@@ -140,13 +143,15 @@ export function AppFlow() {
       return (
         <div className="w-full max-w-4xl mx-auto p-4">
             <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden">
-                <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-8 text-center border-b border-amber-200/30">
-                    <CardTitle className="text-4xl font-bold font-playfair text-espresso italic">
+                <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-10 text-center border-b border-amber-200/30">
+                    <div className="text-4xl font-bold font-playfair text-espresso italic mb-10">
                         Scooper<span className="font-normal not-italic opacity-70">Insight</span>
-                    </CardTitle>
-                    <p className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-6">Daily Wellness Index</p>
-                    <p className="text-[#39FF14] mt-6 text-sm font-medium uppercase tracking-[0.1em]">Design by Maximuseneca</p>
-                    <div className="mt-8 relative max-w-md mx-auto">
+                    </div>
+                    <div className="flex flex-col items-center">
+                        <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em]">Daily Wellness Index</span>
+                        <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono mt-[20px]">Design by Maximuseneca</span>
+                    </div>
+                    <div className="mt-12 relative max-w-md mx-auto">
                         <BreedSearchAutocomplete
                           breeds={allBreeds}
                           value={breedSearch}
@@ -171,11 +176,6 @@ export function AppFlow() {
                     </ScrollArea>
                 </CardContent>
             </Card>
-            <div className="mt-6 text-center">
-                <span className="text-[9px] uppercase tracking-[0.3em] text-[#39FF14] font-mono">
-                    Design by Maximuseneca
-                </span>
-            </div>
         </div>
       );
     }

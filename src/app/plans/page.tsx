@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -61,17 +62,10 @@ export default function PlansArchitecturePage() {
           line-height: 1;
         }
         .brand-logo span { color: var(--gold); }
-        .wellness-index-label {
-          font-size: 10px; font-weight: 700; text-transform: uppercase; color: #fbbf24; letter-spacing: 0.15em; margin-top: 40px;
-        }
-        .brand-attribution {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 7px;
-          text-transform: uppercase;
-          letter-spacing: 0.25em;
-          color: var(--neon-green);
-          margin-top: 40px;
-        }
+        
+        .branding-meta { display: flex; flex-direction: column; align-items: flex-start; margin-top: 20px; }
+        .wellness-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #fbbf24; letter-spacing: 0.15em; }
+        .attribution-label { font-family: 'IBM Plex Mono', monospace; font-size: 7px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--neon-green); margin-top: 20px; }
 
         .title-section { text-align: center; margin-bottom: 60px; }
         .main-title {
@@ -186,8 +180,10 @@ export default function PlansArchitecturePage() {
         <header className="masthead">
           <Link href="/" className="brand-logo-wrap">
             <div className="brand-logo">EVURO<span>PET</span></div>
-            <div className="wellness-index-label">Daily Wellness Index</div>
-            <div className="brand-attribution">Design by Maximuseneca</div>
+            <div className="branding-meta">
+              <div className="wellness-label">Daily Wellness Index</div>
+              <div className="attribution-label">Design by Maximuseneca</div>
+            </div>
           </Link>
           <Button variant="ghost" asChild className="hover:bg-amber-50">
             <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Link>
@@ -280,7 +276,10 @@ export default function PlansArchitecturePage() {
 
         <footer className="mt-20 pt-8 border-t border-slate-200 flex justify-between items-center text-[10px] uppercase tracking-widest text-slate-400">
           <p>© 2025 EVURO INC</p>
-          <Link href="/" className="font-bold text-[#39FF14]">Design by Maximuseneca</Link>
+          <div className="flex flex-col items-end">
+            <span className="text-amber-400 font-bold mb-1">Daily Wellness Index</span>
+            <Link href="/" className="font-bold text-[#39FF14]">Design by Maximuseneca</Link>
+          </div>
         </footer>
       </div>
     </div>

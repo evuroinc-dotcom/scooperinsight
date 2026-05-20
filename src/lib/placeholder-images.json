@@ -75,7 +75,7 @@
     {
       "id": "dog-13",
       "description": "A boxer with a playful expression.",
-      "imageUrl": "https://images.unsplash.com/photo-1608396175621-3aadd2c1b598?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxib3hlciUyMGRvZ3xlbnwwfHx8fDE3NjMxNjkyODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1608396175621-3aadd2c1b598?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxib3hlciUyMGRvZ3xlbnwwfHx8fDE3NjMxNjkyODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "boxer dog"
     },
     {
@@ -92,21 +92,21 @@
     },
     {
       "id": "device-1",
-      "description": "The standard ScooperLeash in charcoal.",
-      "imageUrl": "https://images.unsplash.com/photo-1587204212959-543394a50891?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXQlMjBsZWFzaHxlbnwwfHx8fDE3NjM4NjA0ODR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "smart leash"
+      "description": "Premium high-density nylon leash rope in onyx black.",
+      "imageUrl": "https://images.unsplash.com/photo-1591768575198-88dac53fbd0a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsZWFzaCUyMHJvcGV8ZW58MHx8fHwxNzYzODkzNjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "leash rope"
     },
     {
       "id": "device-2",
-      "description": "The ScooperLeash Pro with extended battery in white.",
-      "imageUrl": "https://images.unsplash.com/photo-1611252399242-2868da8c2a55?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3aGl0ZSUyMGRldmljZXxlbnwwfHx8fDE3NjM4NjA1MjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "white device"
+      "description": "Professional mountain-grade climbing rope leash in arctic white.",
+      "imageUrl": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyb3BlJTIwbGVhc2h8ZW58MHx8fHwxNzYzODkzNjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "climbing rope"
     },
     {
       "id": "device-3",
-      "description": "A limited edition ScooperLeash in vibrant blue.",
-      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxibHVlJTIwZ2FkZ2V0fGVufDB8fHx8MTc2Mzg2MDU2NHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "blue gadget"
+      "description": "Dynamic multi-filament tactical rope leash in deep cobalt.",
+      "imageUrl": "https://images.unsplash.com/photo-1544568100-847a948585b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkb2clMjBsZWFzaHxlbnwwfHx8fDE3NjM4OTM2MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "nylon rope"
     }
   ]
 }

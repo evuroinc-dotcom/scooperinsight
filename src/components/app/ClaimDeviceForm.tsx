@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -29,33 +30,33 @@ interface HardwareOption {
 const hardwareOptions: HardwareOption[] = [
   {
     name: 'Omaxy',
-    description: 'The original smart leash for everyday use. Features NIR BLE spectrophotometry.',
+    description: 'The original smart rope for everyday use. Features high-density nylon construction and NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-STD',
     imageId: 'device-1',
   },
   {
     name: 'Omaxy NIR BLE',
-    description: 'Extended battery life and premium NIR sensors for high-fidelity signals. NIR BLE enabled.',
+    description: 'Premium mountain-grade climbing rope with extended battery life and high-fidelity NIR sensors.',
     deviceIdPrefix: 'SL-PRO',
     imageId: 'device-2',
   },
   {
     name: 'BADU55',
-    description: 'A lighter, more compact version for smaller breeds. Features NIR BLE spectrophotometry.',
+    description: 'A lighter, dynamic rope leash for smaller breeds. Features precision NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-MINI',
     imageId: 'device-3',
     recommendation: 'Smaller Breeds',
   },
   {
     name: 'Crawl',
-    description: 'Balanced design for dog breeds 60 lbs to 90 lbs. Includes NIR BLE spectrophotometry.',
+    description: 'Tactical balanced rope leash for breeds 60 lbs to 90 lbs. Includes advanced NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-CRAWL',
     imageId: 'device-2',
     recommendation: '60 - 90 lbs',
   },
   {
     name: 'Rwal',
-    description: 'Heavy-duty construction perfect for breeds 80 lbs and up. Features NIR BLE spectrophotometry.',
+    description: 'Heavy-duty multi-filament rope leash perfect for breeds 80 lbs and up. Features full-spectrum NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-RWAL',
     imageId: 'device-1',
     recommendation: '80+ lbs',
