@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import ScooperHydration from '@/components/app/ScooperHydration';
-import { ArrowLeft, User, Activity, Zap, Maximize2, Minimize2, X } from 'lucide-react';
+import { ArrowLeft, User, Activity, Zap, Maximize2, Minimize2, X, Search } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -14,6 +14,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi
 } from "@/components/ui/carousel";
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
@@ -29,6 +30,7 @@ export default function CheckDataPage() {
     const [steps, setSteps] = useState(4832);
     const { mode, setMode } = useLayout();
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const [api, setApi] = useState<CarouselApi>();
 
     useEffect(() => {
         const bpmInterval = setInterval(() => {
@@ -127,9 +129,9 @@ export default function CheckDataPage() {
             </nav>
 
             <div className="bg-black/40 border-b border-white/10 overflow-hidden relative group">
-              <Carousel className="w-full" opts={{ loop: true }}>
+              <Carousel className="w-full" opts={{ loop: true }} setApi={setApi}>
                 <CarouselContent className="-ml-4 p-4">
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => setSelectedImage(HERO_FRONT_URL)}>
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => api?.scrollNext()}>
                     <div className="flex flex-col items-center">
                       <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
                         <Image 
@@ -139,11 +141,17 @@ export default function CheckDataPage() {
                           className="object-cover scale-125 group-hover:scale-150 transition-transform duration-700 pointer-events-none" 
                           priority 
                         />
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_FRONT_URL); }}
+                          className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
+                        >
+                          <Search size={18} />
+                        </button>
                       </div>
                       <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Primary (Enlarged)</span>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => setSelectedImage(HERO_REAR_URL)}>
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => api?.scrollNext()}>
                     <div className="flex flex-col items-center">
                       <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
                         <Image 
@@ -152,11 +160,17 @@ export default function CheckDataPage() {
                           fill 
                           className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                         />
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_REAR_URL); }}
+                          className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
+                        >
+                          <Search size={18} />
+                        </button>
                       </div>
                       <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Secondary View</span>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => setSelectedImage(HERO_MARKETING_URL)}>
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => api?.scrollNext()}>
                     <div className="flex flex-col items-center">
                       <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
                         <Image 
@@ -165,11 +179,17 @@ export default function CheckDataPage() {
                           fill 
                           className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                         />
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_MARKETING_URL); }}
+                          className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
+                        >
+                          <Search size={18} />
+                        </button>
                       </div>
                       <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra Chassis</span>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => setSelectedImage(HERO_LIFESTYLE_URL)}>
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => api?.scrollNext()}>
                     <div className="flex flex-col items-center">
                       <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
                         <Image 
@@ -178,6 +198,12 @@ export default function CheckDataPage() {
                           fill 
                           className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                         />
+                        <button 
+                          onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_LIFESTYLE_URL); }}
+                          className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
+                        >
+                          <Search size={18} />
+                        </button>
                       </div>
                       <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Lifestyle Verification</span>
                     </div>
@@ -322,3 +348,4 @@ export default function CheckDataPage() {
         </div>
     );
 }
+

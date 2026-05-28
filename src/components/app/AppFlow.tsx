@@ -22,8 +22,9 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi
 } from "@/components/ui/carousel";
-import { Maximize2, Minimize2, X } from 'lucide-react';
+import { Maximize2, Minimize2, X, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
@@ -42,6 +43,7 @@ export function AppFlow() {
   const [demoStage, setDemoStage] = useState(0);
   const { mode, setMode } = useLayout();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [api, setApi] = useState<CarouselApi>();
 
   useEffect(() => {
     const accountId = localStorage.getItem('si_accountId');
@@ -126,9 +128,9 @@ export function AppFlow() {
               mode === 'compact' ? "max-w-md" : "max-w-5xl"
             )}>
                 <div className="w-full mb-8 relative group">
-                  <Carousel className="w-full" opts={{ loop: true }}>
+                  <Carousel className="w-full" opts={{ loop: true }} setApi={setApi}>
                     <CarouselContent>
-                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_FRONT_URL)}>
+                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => api?.scrollNext()}>
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_FRONT_URL} 
@@ -137,10 +139,16 @@ export function AppFlow() {
                             className="object-cover scale-125 group-hover:scale-150 transition-transform duration-700 pointer-events-none" 
                             priority 
                           />
+                          <button 
+                            onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_FRONT_URL); }}
+                            className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
+                          >
+                            <Search size={18} />
+                          </button>
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Perspective 01 (Enlarged)</span>
                       </CarouselItem>
-                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_REAR_URL)}>
+                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => api?.scrollNext()}>
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_REAR_URL} 
@@ -148,10 +156,16 @@ export function AppFlow() {
                             fill 
                             className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                           />
+                          <button 
+                            onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_REAR_URL); }}
+                            className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
+                          >
+                            <Search size={18} />
+                          </button>
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Perspective 02</span>
                       </CarouselItem>
-                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_MARKETING_URL)}>
+                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => api?.scrollNext()}>
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_MARKETING_URL} 
@@ -159,10 +173,16 @@ export function AppFlow() {
                             fill 
                             className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                           />
+                          <button 
+                            onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_MARKETING_URL); }}
+                            className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
+                          >
+                            <Search size={18} />
+                          </button>
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra Series</span>
                       </CarouselItem>
-                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_LIFESTYLE_URL)}>
+                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => api?.scrollNext()}>
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_LIFESTYLE_URL} 
@@ -170,6 +190,12 @@ export function AppFlow() {
                             fill 
                             className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                           />
+                          <button 
+                            onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_LIFESTYLE_URL); }}
+                            className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
+                          >
+                            <Search size={18} />
+                          </button>
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Hardware in Motion</span>
                       </CarouselItem>
@@ -329,3 +355,4 @@ export function AppFlow() {
     </div>
   );
 }
+
