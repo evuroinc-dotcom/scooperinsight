@@ -151,7 +151,7 @@ export default function CheckDataPage() {
                             fill 
                             className={cn(
                               "object-cover transition-transform duration-700 pointer-events-none",
-                              idx === 0 ? "scale-125 group-hover:scale-150" : "scale-110 group-hover:scale-125"
+                              idx === 0 ? "scale-[1.85] group-hover:scale-[2.15]" : "scale-110 group-hover:scale-125"
                             )}
                             priority={idx === 0} 
                           />
