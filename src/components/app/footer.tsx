@@ -5,12 +5,12 @@ import Link from 'next/link';
 export default function Footer() {
   return (
     <footer className="text-center text-muted-foreground text-sm p-8 border-t bg-slate-50/50 mt-auto">
-      <div className="max-w-4xl mx-auto flex flex-col items-center gap-6">
+      <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
         <div className="flex flex-col items-center">
           <div className="font-playfair text-xl text-slate-900 font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
-          <div className="flex flex-col items-center">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[16px]">Daily Wellness Index</span>
-            <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] mt-[40px] font-mono">Design by Maximuseneca</span>
+          <div className="flex flex-col items-center relative h-[60px] justify-start">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px]">Daily Wellness Index</span>
+            <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px]">Design by Maximuseneca</span>
           </div>
         </div>
         

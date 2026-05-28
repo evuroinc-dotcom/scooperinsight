@@ -4,10 +4,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import ScooperHydration from '@/components/app/ScooperHydration';
 import { ArrowLeft, User, Activity, Zap } from 'lucide-react';
+import { useLayout } from '@/app/layout';
+import { cn } from '@/lib/utils';
 
 export default function CheckDataPage() {
     const [bpm, setBpm] = useState(127);
     const [steps, setSteps] = useState(4832);
+    const { mode } = useLayout();
 
     useEffect(() => {
         const bpmInterval = setInterval(() => {
@@ -31,7 +34,10 @@ export default function CheckDataPage() {
     const stepsPercentage = (steps / stepsGoal) * 100;
 
     return (
-        <div className="check-data-page-wrapper">
+        <div className={cn(
+          "check-data-page-wrapper transition-all duration-500",
+          mode === 'compact' ? "mx-auto" : "w-full"
+        )}>
             <style jsx global>{`
               :root {
                   --bg: #04060d;
@@ -91,9 +97,9 @@ export default function CheckDataPage() {
             <nav className="sci-nav">
               <div className="flex flex-col items-center">
                 <Link href="/" className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></Link>
-                <div className="flex flex-col items-center">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[16px]">Daily Wellness Index</span>
-                  <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] mt-[40px] font-mono transition-colors">
+                <div className="flex flex-col items-center relative h-[60px] justify-start">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px]">Daily Wellness Index</span>
+                  <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
                     Design by Maximuseneca
                   </span>
                 </div>
@@ -103,7 +109,10 @@ export default function CheckDataPage() {
               </Link>
             </nav>
 
-            <div className="relative w-full aspect-[9/16] border-b border-white/10 overflow-hidden shadow-2xl bg-black">
+            <div className={cn(
+              "relative w-full aspect-[9/16] border-b border-white/10 overflow-hidden shadow-2xl bg-black transition-all duration-500",
+              mode === 'compact' ? "max-h-none" : "max-h-[60vh]"
+            )}>
                 <Image 
                     src="https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/1769975684753.jpg?alt=media&token=871ef6fc-804b-4f0f-a33e-c9b014f52dea" 
                     alt="ScooperInsight Premium Hardware" 
@@ -113,7 +122,10 @@ export default function CheckDataPage() {
                 />
             </div>
 
-            <main className="sync-layout">
+            <main className={cn(
+              "sync-layout",
+              mode === 'full' && "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto items-start"
+            )}>
                 <div className="telemetry-column">
                     <div className="telemetry-card">
                         <div className="tc-header">
@@ -173,13 +185,28 @@ export default function CheckDataPage() {
                     </div>
                 </div>
 
-                <div className="pet-module flex justify-center">
+                <div className={cn(
+                  "pet-module flex justify-center",
+                  mode === 'full' && "lg:col-span-2"
+                )}>
                     <ScooperHydration />
                 </div>
             </main>
             
-            <footer className="text-center text-muted-foreground text-[11px] font-bold uppercase tracking-widest p-8 border-t bg-slate-50/50">
-              Powered by EVURO (c) 2026
+            <footer className="text-center text-muted-foreground text-sm p-8 border-t bg-slate-50/50 mt-auto">
+              <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
+                <div className="flex flex-col items-center">
+                  <div className="font-playfair text-xl text-slate-900 font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
+                  <div className="flex flex-col items-center relative h-[60px] justify-start">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px]">Daily Wellness Index</span>
+                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px]">Design by Maximuseneca</span>
+                  </div>
+                </div>
+                
+                <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mt-4">
+                  Powered by EVURO (c) 2026
+                </div>
+              </div>
             </footer>
         </div>
     );

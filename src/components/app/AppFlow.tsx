@@ -14,6 +14,8 @@ import StageScan from './stage-scan';
 import StageUpload from './stage-upload';
 import StageAnalysis from './stage-analysis';
 import { BreedSearchAutocomplete } from './BreedSearchAutocomplete';
+import { useLayout } from '@/app/layout';
+import { cn } from '@/lib/utils';
 
 const HERO_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/1769975684753.jpg?alt=media&token=871ef6fc-804b-4f0f-a33e-c9b014f52dea";
 
@@ -23,6 +25,7 @@ export function AppFlow() {
   const [device, setDevice] = useState<any | null>(null);
   const [breedSearch, setBreedSearch] = useState('');
   const [demoStage, setDemoStage] = useState(0);
+  const { mode } = useLayout();
 
   useEffect(() => {
     const accountId = localStorage.getItem('si_accountId');
@@ -108,8 +111,11 @@ export function AppFlow() {
 
     if (!user) {
         return (
-            <div className="w-full max-w-md mx-auto p-6 flex flex-col items-center flex-grow">
-                <div className="relative w-full aspect-[9/16] mb-8 rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+            <div className={cn(
+              "w-full mx-auto p-6 flex flex-col items-center flex-grow",
+              mode === 'compact' ? "max-w-md" : "max-w-4xl"
+            )}>
+                <div className="relative w-full aspect-[9/16] max-h-[70vh] mb-8 rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                   <Image 
                     src={HERO_IMAGE_URL} 
                     alt="ScooperInsight Premium Hardware" 
@@ -121,9 +127,9 @@ export function AppFlow() {
                 
                 <div className="flex flex-col items-center text-center">
                   <div className="font-playfair text-3xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
-                  <div className="flex flex-col items-center">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[16px]">Daily Wellness Index</span>
-                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] mt-[40px] font-mono transition-colors">
+                  <div className="flex flex-col items-center relative h-[60px] justify-start">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px]">Daily Wellness Index</span>
+                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px]">
                       Design by Maximuseneca
                     </span>
                   </div>
@@ -134,7 +140,7 @@ export function AppFlow() {
                 <p className="text-base text-green-200/80 mb-8 max-w-sm mx-auto text-center">
                     Revolutionary NIR technology analyzes your dog's waste in seconds, providing veterinary-grade health insights.
                 </p>
-                <div className="w-full">
+                <div className="w-full max-w-md">
                     <AuthForm onAuth={handleAuth} />
                 </div>
             </div>
@@ -143,16 +149,19 @@ export function AppFlow() {
   
     if (!pet) {
       return (
-        <div className="w-full max-w-md mx-auto p-4 flex-grow flex flex-col">
+        <div className={cn(
+          "w-full mx-auto p-4 flex-grow flex flex-col",
+          mode === 'compact' ? "max-w-md" : "max-w-6xl"
+        )}>
             <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden flex-grow flex flex-col">
                 <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-8 text-center border-b border-amber-200/30">
                     <div className="flex flex-col items-center">
                         <div className="font-playfair text-2xl text-espresso font-bold italic">
                             Scooper<span className="font-normal not-italic opacity-70">Insight</span>
                         </div>
-                        <div className="flex flex-col items-center">
-                          <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-[16px]">Daily Wellness Index</span>
-                          <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono mt-[40px]">Design by Maximuseneca</span>
+                        <div className="flex flex-col items-center relative h-[60px] justify-start">
+                          <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-[12px]">Daily Wellness Index</span>
+                          <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px]">Design by Maximuseneca</span>
                         </div>
                     </div>
                     <div className="mt-8 relative max-w-xs mx-auto">
@@ -166,7 +175,10 @@ export function AppFlow() {
                 </CardHeader>
                 <CardContent className="p-4 flex-grow">
                     <ScrollArea className="h-[50vh]">
-                      <div className="grid grid-cols-1 gap-4">
+                      <div className={cn(
+                        "grid gap-4",
+                        mode === 'compact' ? "grid-cols-1" : "grid-cols-2 lg:grid-cols-3"
+                      )}>
                           {breedsInGrid.map(breed => (
                               <BreedCard
                                   key={breed}
@@ -186,7 +198,10 @@ export function AppFlow() {
   
     if (!device) {
       return (
-        <div className="w-full max-w-md mx-auto flex-grow">
+        <div className={cn(
+          "w-full mx-auto flex-grow",
+          mode === 'compact' ? "max-w-md" : "max-w-4xl"
+        )}>
           <ClaimDeviceForm
             accountId={user.accountId}
             pet={pet}
@@ -207,7 +222,10 @@ export function AppFlow() {
     : 'bg-background';
 
   return (
-    <div className={`flex flex-col flex-grow w-full min-h-full ${backgroundClass}`}>
+    <div className={cn(
+      "flex flex-col flex-grow w-full min-h-full transition-colors duration-500",
+      backgroundClass
+    )}>
         {renderContent()}
     </div>
   );
