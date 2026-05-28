@@ -2,15 +2,28 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
 
 export default function GalleryPage() {
   const { mode } = useLayout();
+
+  // Create an array of 10 media items for the thumbnails
+  const thumbnails = Array.from({ length: 10 }).map((_, i) => {
+    const placeholder = PlaceHolderImages[i % PlaceHolderImages.length];
+    return {
+      id: `thumb-${i}`,
+      url: placeholder.imageUrl,
+      hint: placeholder.imageHint,
+      title: `Observation ${(i + 1).toString().padStart(2, '0')}`
+    };
+  });
 
   return (
     <div className={cn(
@@ -40,6 +53,7 @@ export default function GalleryPage() {
           <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-mono">NIR Spectrum Visual Documentation</p>
         </div>
 
+        {/* Main Video Section */}
         <div className={cn(
           "relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black",
           mode === 'compact' ? "aspect-[9/16]" : "max-w-4xl aspect-video"
@@ -55,6 +69,41 @@ export default function GalleryPage() {
           />
         </div>
 
+        {/* Thumbnails Grid Section */}
+        <div className="w-full max-w-5xl">
+          <div className="flex items-center justify-between mb-6 px-2">
+            <span className="text-[10px] uppercase tracking-[0.4em] text-amber-400/60 font-mono">Archive Spec_Packets</span>
+            <span className="text-[9px] text-white/20 font-mono">10 ITEMS DETECTED</span>
+          </div>
+          
+          <div className={cn(
+            "grid gap-4",
+            mode === 'compact' ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3 md:grid-cols-5"
+          )}>
+            {thumbnails.map((thumb) => (
+              <div key={thumb.id} className="group relative aspect-[9/16] rounded-xl overflow-hidden border border-white/5 bg-black/40 cursor-pointer transition-all hover:border-amber-400/50">
+                <Image 
+                  src={thumb.url} 
+                  alt={thumb.title} 
+                  fill 
+                  className="object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500"
+                  data-ai-hint={thumb.hint}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute bottom-3 left-3 right-3 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                  <span className="text-[8px] uppercase tracking-widest text-amber-400 font-bold block mb-1">{thumb.title}</span>
+                  <div className="h-[1px] w-full bg-amber-400/30 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+                </div>
+                {/* Technical Overlay */}
+                <div className="absolute top-2 left-2 flex gap-1">
+                  <div className="w-1 h-1 rounded-full bg-cyan-400 opacity-40 group-hover:animate-pulse" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* System Documentation Text */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl">
            <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
               <span className="text-[9px] uppercase tracking-widest text-amber-400 font-bold mb-2 block">Hardware Proof</span>
