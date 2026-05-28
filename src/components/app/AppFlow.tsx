@@ -81,7 +81,7 @@ export function AppFlow() {
     'American Staffordshire Terrier', 'Anatolian Shepherd', 'Bearded Collie',
     'Bouvier des Flandres', 'Cardigan Welsh Corgi', 'English Cocker Spaniel', 'English Setter',
     'Field Spaniel', 'Finnish Spitz', 'Flat-Coated Retriever', 'Gordon Setter',
-    'Irish Wolfhound', 'Keeshond', 'Norwegian Elkhound', 'Pointer', 'Saluki',
+    'Irish Wolfhound', 'K Keeshond', 'Norwegian Elkhound', 'Pointer', 'Saluki',
     'Standard Schnauzer', 'Welsh Springer Spaniel', 'Welsh Terrier'
   ];
 
@@ -109,8 +109,8 @@ export function AppFlow() {
 
     if (!user) {
         return (
-            <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center">
-                <div className="relative w-full h-[33vh] mb-8 rounded-2xl overflow-hidden shadow-2xl border border-white/5">
+            <div className="w-full max-w-md mx-auto p-6 flex flex-col items-center flex-grow">
+                <div className="relative w-full aspect-[9/16] mb-8 rounded-3xl overflow-hidden shadow-2xl border border-white/10">
                   <Image 
                     src={HERO_IMAGE_URL} 
                     alt="ScooperInsight Premium Hardware" 
@@ -121,7 +121,7 @@ export function AppFlow() {
                 </div>
                 
                 <a href="/" className="group flex flex-col items-center">
-                  <div className="flex flex-col items-center">
+                  <div className="flex flex-col items-center text-center">
                     <div className="font-playfair text-4xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
                     <span className="text-[12px] uppercase tracking-[0.25em] text-amber-400 font-bold mt-[20px]">
                       Daily Wellness Index
@@ -131,13 +131,13 @@ export function AppFlow() {
                     </span>
                   </div>
                 </a>
-                <h2 className="text-4xl font-extrabold text-white mt-12 mb-4 font-headline tracking-tight text-center">
+                <h2 className="text-3xl font-extrabold text-white mt-12 mb-4 font-headline tracking-tight text-center">
                     Health Insights in Every Scoop
                 </h2>
-                <p className="text-xl text-green-200/80 mb-8 max-w-2xl mx-auto text-center">
-                    Revolutionary NIR technology analyzes your dog's waste in seconds, providing veterinary-grade health insights right from your daily walk.
+                <p className="text-base text-green-200/80 mb-8 max-w-sm mx-auto text-center">
+                    Revolutionary NIR technology analyzes your dog's waste in seconds, providing veterinary-grade health insights.
                 </p>
-                <div className="w-full max-w-md">
+                <div className="w-full">
                     <AuthForm onAuth={handleAuth} />
                 </div>
             </div>
@@ -146,17 +146,17 @@ export function AppFlow() {
   
     if (!pet) {
       return (
-        <div className="w-full max-w-4xl mx-auto p-4">
-            <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden">
-                <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-10 text-center border-b border-amber-200/30">
+        <div className="w-full max-w-md mx-auto p-4 flex-grow flex flex-col">
+            <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden flex-grow flex flex-col">
+                <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-8 text-center border-b border-amber-200/30">
                     <div className="flex flex-col items-center">
-                        <div className="font-playfair text-3xl text-espresso font-bold italic">
+                        <div className="font-playfair text-2xl text-espresso font-bold italic">
                             Scooper<span className="font-normal not-italic opacity-70">Insight</span>
                         </div>
-                        <span className="text-amber-500 text-[11px] font-bold uppercase tracking-[0.2em] mt-[20px]">Daily Wellness Index</span>
-                        <span className="text-[#39FF14] text-[9px] uppercase tracking-[0.3em] font-mono mt-[20px]">Design by Maximuseneca</span>
+                        <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-[20px]">Daily Wellness Index</span>
+                        <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono mt-[20px]">Design by Maximuseneca</span>
                     </div>
-                    <div className="mt-12 relative max-w-md mx-auto">
+                    <div className="mt-8 relative max-w-xs mx-auto">
                         <BreedSearchAutocomplete
                           breeds={allBreeds}
                           value={breedSearch}
@@ -165,9 +165,9 @@ export function AppFlow() {
                         />
                     </div>
                 </CardHeader>
-                <CardContent className="p-8">
+                <CardContent className="p-4 flex-grow">
                     <ScrollArea className="h-[50vh]">
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                      <div className="grid grid-cols-1 gap-4">
                           {breedsInGrid.map(breed => (
                               <BreedCard
                                   key={breed}
@@ -187,12 +187,14 @@ export function AppFlow() {
   
     if (!device) {
       return (
-        <ClaimDeviceForm
-          accountId={user.accountId}
-          pet={pet}
-          onClaimed={handleDeviceClaimed}
-          onResetPet={handleResetPet}
-        />
+        <div className="w-full max-w-md mx-auto flex-grow">
+          <ClaimDeviceForm
+            accountId={user.accountId}
+            pet={pet}
+            onClaimed={handleDeviceClaimed}
+            onResetPet={handleResetPet}
+          />
+        </div>
       );
     }
   
@@ -206,7 +208,7 @@ export function AppFlow() {
     : 'bg-background';
 
   return (
-    <div className={`flex flex-grow items-center justify-center w-full min-h-full ${backgroundClass}`}>
+    <div className={`flex flex-col flex-grow w-full min-h-full ${backgroundClass}`}>
         {renderContent()}
     </div>
   );

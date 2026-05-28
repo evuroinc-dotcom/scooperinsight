@@ -31,15 +31,11 @@ const Logo = () => (
 export default function Header() {
   return (
     <header className="bg-gradient-to-b from-[#1a1f2e] to-[#0d0f14] text-gray-200 border-b border-white/5 shadow-xl sticky top-0 z-50">
-      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         <a href="/" className="hover:opacity-80 transition-opacity">
           <Logo />
         </a>
-        <div className="flex items-center space-x-6">
-          <div className="text-right hidden sm:block">
-            <p className="text-xs font-mono uppercase tracking-widest text-cyan-400/80">Active Device</p>
-            <p className="text-sm font-bold text-white">Rwal NIR BLE</p>
-          </div>
+        <div className="flex items-center space-x-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon" className="rounded-full bg-white/5 hover:bg-white/10 text-white">
