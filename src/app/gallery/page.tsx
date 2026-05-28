@@ -1,0 +1,86 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
+import { useLayout } from '@/app/layout';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+
+const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
+
+export default function GalleryPage() {
+  const { mode } = useLayout();
+
+  return (
+    <div className={cn(
+      "min-h-screen bg-[#0d0f14] flex flex-col transition-all duration-500",
+      mode === 'compact' ? "mx-auto w-full max-w-[450px]" : "w-full"
+    )}>
+      <header className="p-6 border-b border-white/5 flex items-center justify-between bg-black/40 backdrop-blur-md sticky top-0 z-50">
+        <div className="flex flex-col items-center">
+          <Link href="/" className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></Link>
+          <div className="flex flex-col items-center relative h-[60px] justify-start">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
+            <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+              Design by Maximuseneca
+            </span>
+          </div>
+        </div>
+        <Link href="/">
+          <Button variant="ghost" size="icon" className="text-white/40 hover:text-white">
+            <ArrowLeft size={18} />
+          </Button>
+        </Link>
+      </header>
+
+      <main className="flex-grow p-4 sm:p-8 flex flex-col items-center gap-12">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-white mb-2 font-playfair italic">Motion & Perception</h1>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-mono">NIR Spectrum Visual Documentation</p>
+        </div>
+
+        <div className={cn(
+          "relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black",
+          mode === 'compact' ? "aspect-[9/16]" : "max-w-4xl aspect-video"
+        )}>
+          <video 
+            src={VIDEO_URL} 
+            className="w-full h-full object-cover" 
+            controls 
+            autoPlay 
+            muted 
+            loop 
+            playsInline
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl">
+           <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
+              <span className="text-[9px] uppercase tracking-widest text-amber-400 font-bold mb-2 block">Hardware Proof</span>
+              <p className="text-sm text-white/60 leading-relaxed">Demonstration of the Omaxy hardware interface performing real-time spectral analysis during activity.</p>
+           </div>
+           <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
+              <span className="text-[9px] uppercase tracking-widest text-[#39FF14] font-bold mb-2 block">System Pulse</span>
+              <p className="text-sm text-white/60 leading-relaxed">Internal deconvolution logic packaging 18-band absorbance data for clinical wellness scoring.</p>
+           </div>
+        </div>
+      </main>
+
+      <footer className="text-center text-muted-foreground text-sm p-8 border-t border-white/5 bg-black/40 mt-auto">
+        <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
+          <div className="flex flex-col items-center">
+            <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
+            <div className="flex flex-col items-center relative h-[60px] justify-start">
+              <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">Daily Wellness Index</span>
+              <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
+            </div>
+          </div>
+          <div className="text-[11px] font-bold uppercase tracking-widest text-white/20 mt-4">
+            Powered by EVURO (c) 2026
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

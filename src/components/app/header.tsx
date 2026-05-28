@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
 import { useLayout } from '@/app/layout';
+import Link from 'next/link';
 
 const Logo = () => (
   <div className="flex flex-col items-center">
@@ -34,9 +35,9 @@ export default function Header() {
   return (
     <header className="bg-gradient-to-b from-[#1a1f2e] to-[#0d0f14] text-gray-200 border-b border-white/5 shadow-xl sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
-        <a href="/" className="hover:opacity-80 transition-opacity">
+        <Link href="/" className="hover:opacity-80 transition-opacity">
           <Logo />
-        </a>
+        </Link>
         <div className="flex items-center space-x-2">
           <Button 
             variant="ghost" 
@@ -56,20 +57,23 @@ export default function Header() {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-[240px] bg-[#1a1f2e] border-white/10 text-white">
               <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
-                <a href="/">Dashboard Control</a>
+                <Link href="/">Dashboard Control</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
-                <a href="/check-data">Live Data Sync</a>
+                <Link href="/gallery">Media Gallery</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
-                <a href="/enhanced-report">Wellness Journal</a>
+                <Link href="/check-data">Live Data Sync</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
-                <a href="/plans">Plans & Billing</a>
+                <Link href="/enhanced-report">Wellness Journal</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
+                <Link href="/plans">Plans & Billing</Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-white/5" />
               <DropdownMenuItem asChild className="cursor-pointer py-3 text-rose-400 hover:bg-rose-500/10">
-                <a href="/">Sign Out Session</a>
+                <Link href="/">Sign Out Session</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
