@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -42,12 +43,12 @@ export default function SciencePage() {
           border-bottom: 1px solid rgba(0,229,255,0.08);
         }
 
-        .brand-container { display: flex; flex-direction: column; gap: 4px; }
+        .brand-container { display: flex; flex-direction: column; gap: 4px; align-items: center; }
         .nav-brand {
           font-family: 'Space Mono', monospace;
           font-size: 13px;
           letter-spacing: 0.2em;
-          color: var(--cyan);
+          color: #fff;
           text-decoration: none;
           line-height: 1;
         }
