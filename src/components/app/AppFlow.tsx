@@ -34,7 +34,7 @@ const HERO_IMAGES = [
   PlaceHolderImages[3].imageUrl,
   PlaceHolderImages[4].imageUrl,
   PlaceHolderImages[5].imageUrl,
-  PlaceHolderImages[8].imageUrl
+  PlaceHolderImages[7].imageUrl
 ];
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[130] pointer-events-auto";
@@ -129,11 +129,17 @@ export function AppFlow() {
   const popularBreeds = ['Labrador Retriever', 'French Bulldog', 'Golden Retriever'];
 
   const getBreedImage = (breedName: string): ImagePlaceholder => {
-    const breedKeywords = breedName.toLowerCase().split(' ');
-    const image = PlaceHolderImages.find(img => 
-      breedKeywords.some(keyword => img.imageHint.includes(keyword))
-    );
-    return image || PlaceHolderImages[0];
+    const breed = breedName.toLowerCase();
+    // Smaller breeds get the BaDu-55 or V7
+    if (breed.includes('french') || breed.includes('bulldog') || breed.includes('chihuahua') || breed.includes('maltese') || breed.includes('pug') || breed.includes('yorkshire')) {
+      return PlaceHolderImages.find(img => img.id === 'badu-55') || PlaceHolderImages[0];
+    }
+    // Large/Heavy breeds get the Rwal
+    if (breed.includes('mastiff') || breed.includes('dane') || breed.includes('newfoundland') || breed.includes('saint bernard') || breed.includes('shepherd')) {
+      return PlaceHolderImages.find(img => img.id === 'rwal') || PlaceHolderImages[0];
+    }
+    // Default Omaxy Primary for standard breeds
+    return PlaceHolderImages[0];
   };
   
   const renderContent = () => {

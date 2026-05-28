@@ -1,3 +1,4 @@
+
 'use client';
 
 import { BatteryFull, Cloud, TrendingUp, Bot, AlertCircle } from 'lucide-react';
@@ -48,12 +49,15 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
     'Poodle', 'Bulldog', 'Beagle', 'Rottweiler', 'Dachshund', 'Corgi', 'Australian Shepherd', 'Boxer'
   ];
 
-  const getBreedImage = (breedName: string): ImagePlaceholder => {
-    const breedKeywords = breedName.toLowerCase().split(' ');
-    const image = PlaceHolderImages.find(img => 
-      breedKeywords.some(keyword => img.imageHint.includes(keyword))
-    );
-    return image || PlaceHolderImages[0];
+  const getBreedHardwareImage = (breedName: string): ImagePlaceholder => {
+    const breed = breedName.toLowerCase();
+    if (breed.includes('french') || breed.includes('bulldog') || breed.includes('beagle') || breed.includes('corgi')) {
+      return PlaceHolderImages.find(img => img.id === 'badu-55') || PlaceHolderImages[0];
+    }
+    if (breed.includes('shepherd') || breed.includes('rottweiler') || breed.includes('boxer')) {
+      return PlaceHolderImages.find(img => img.id === 'rwal') || PlaceHolderImages[0];
+    }
+    return PlaceHolderImages[0];
   };
 
   const allBreeds = [
@@ -80,6 +84,22 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
     'Standard Schnauzer', 'Welsh Springer Spaniel', 'Welsh Terrier'
   ];
 
+  const BrandingBlock = () => (
+    <div className="flex flex-col items-center">
+      <div className="font-playfair text-3xl text-foreground font-bold tracking-tight leading-none">
+        Scooper<span className="text-amber-400 font-normal italic">Insight</span>
+      </div>
+      <div className="flex flex-col items-center relative h-[60px] w-full">
+        <span className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[12px] whitespace-nowrap">
+          Daily Wellness Index
+        </span>
+        <span className="text-[9px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+          Design by Maximuseneca
+        </span>
+      </div>
+    </div>
+  );
+
   return (
     <div className={cn(
       "text-center py-12 animate-fade-in w-full mx-auto px-4 flex flex-col items-center",
@@ -88,7 +108,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
       <div className="w-full mb-12">
         <ScrollArea className="w-full whitespace-nowrap">
           <div className="flex gap-6 p-2">
-            <div className="flex-shrink-0 w-[90%] sm:w-[400px] relative aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black group">
+            <div className="flex-shrink-0 w-[90%] sm:w-[400px] relative aspect-[1.58/1] rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black group">
               <Image 
                 src={HERO_FRONT_URL} 
                 alt="ScooperInsight Premium Hardware Front" 
@@ -100,7 +120,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
                 <span className="text-[10px] text-amber-400 font-mono font-bold tracking-widest uppercase">Omaxy Front Perspective</span>
               </div>
             </div>
-            <div className="flex-shrink-0 w-[90%] sm:w-[400px] relative aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black group">
+            <div className="flex-shrink-0 w-[90%] sm:w-[400px] relative aspect-[1.58/1] rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black group">
               <Image 
                 src={HERO_REAR_URL} 
                 alt="ScooperInsight Premium Hardware Rear" 
@@ -117,15 +137,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         </ScrollArea>
       </div>
 
-      <div className="flex flex-col items-center">
-        <div className="font-playfair text-3xl text-foreground font-bold tracking-tight">Scooper<span>Insight</span></div>
-        <div className="flex flex-col items-center relative h-[60px] justify-start">
-          <span className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px]">Daily Wellness Index</span>
-          <span className="text-[9px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px]">
-            Design by Maximuseneca
-          </span>
-        </div>
-      </div>
+      <BrandingBlock />
       
       <h2 className="text-4xl font-extrabold text-foreground mt-12 mb-4 font-headline tracking-tight">
         Health Insights in Every Scoop
@@ -180,7 +192,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
        <div className={cn("mx-auto mt-16 w-full", mode === 'compact' ? "" : "max-w-4xl")}>
         <Card>
           <CardHeader>
-            <CardTitle className="text-center text-2xl font-bold text-foreground">Popular Breeds</CardTitle>
+            <CardTitle className="text-center text-2xl font-bold text-foreground">Recommended Hardware for Breeds</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className={cn(
@@ -188,7 +200,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
               mode === 'compact' ? "grid-cols-2" : "grid-cols-3 md:grid-cols-4"
             )}>
               {popularBreeds.map((breed) => {
-                  const image = getBreedImage(breed);
+                  const image = getBreedHardwareImage(breed);
                   return (
                     <li key={breed} className="text-center p-2 rounded-md hover:bg-secondary transition-colors">
                       <div className="w-24 h-24 mx-auto mb-2 rounded-full overflow-hidden relative">
@@ -200,7 +212,8 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
                           data-ai-hint={image.imageHint}
                         />
                       </div>
-                      {breed}
+                      <span className="text-[10px] block mb-1 font-bold uppercase tracking-widest text-primary">{image.id}</span>
+                      <span className="text-xs">{breed}</span>
                     </li>
                   )
                 })}

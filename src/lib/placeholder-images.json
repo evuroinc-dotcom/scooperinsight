@@ -19,13 +19,13 @@
       "imageHint": "smart leash"
     },
     {
-      "id": "omaxy-scoop-alt",
+      "id": "omaxy-scoop",
       "description": "ScooperInsight Omaxy Scoop Perspective - NIR BLE activation.",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/Omaxy%20scoop%20.jpg?alt=media&token=5d45121b-98d5-452a-a7fc-bf25434870d4",
       "imageHint": "omaxy scoop"
     },
     {
-      "id": "omaxy-ref-screenshot",
+      "id": "omaxy-ref",
       "description": "High-fidelity Omaxy Hardware Reference Perspective.",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/Screenshot%202026-05-28%204.37.04%20AM.png?alt=media&token=8817751e-e275-473a-a710-dd507f57f716",
       "imageHint": "hardware reference"
@@ -35,12 +35,6 @@
       "description": "BaDu-55 NIR BLE - Dynamic rope leash for smaller breeds.",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/badu55.png?alt=media&token=d0c9439e-2756-4fea-9ecb-2238e4966a0d",
       "imageHint": "badu leash"
-    },
-    {
-      "id": "ovure",
-      "description": "Omaxy Scoop Perspective - NIR BLE activation visualization.",
-      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/Omaxy%20scoop%20.jpg?alt=media&token=5d45121b-98d5-452a-a7fc-bf25434870d4",
-      "imageHint": "omaxy scoop"
     },
     {
       "id": "rwal",
@@ -53,12 +47,6 @@
       "description": "V7 Hardware Perspective.",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/V7.jpg?alt=media&token=8bde96eb-7cfb-4c81-a83b-f0fdbc1b9f63",
       "imageHint": "v7 leash"
-    },
-    {
-      "id": "arctic-pro",
-      "description": "Arctic White Pro Hardware Perspective.",
-      "imageUrl": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyb3BlJTIwbGVhc2h8ZW58MHx8fHwxNzYzODkzNjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "climbing rope"
     }
   ]
 }
