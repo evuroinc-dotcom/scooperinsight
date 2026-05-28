@@ -8,7 +8,6 @@ import { BreedCard } from '@/components/app/BreedCard';
 import { ClaimDeviceForm } from '@/components/app/ClaimDeviceForm';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import StageIntro from './stage-intro';
 import StageScoop from './stage-scoop';
 import StageScan from './stage-scan';
@@ -17,6 +16,15 @@ import StageAnalysis from './stage-analysis';
 import { BreedSearchAutocomplete } from './BreedSearchAutocomplete';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { Maximize2, Minimize2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
 const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
@@ -28,7 +36,7 @@ export function AppFlow() {
   const [device, setDevice] = useState<any | null>(null);
   const [breedSearch, setBreedSearch] = useState('');
   const [demoStage, setDemoStage] = useState(0);
-  const { mode } = useLayout();
+  const { mode, setMode } = useLayout();
 
   useEffect(() => {
     const accountId = localStorage.getItem('si_accountId');
@@ -92,12 +100,6 @@ export function AppFlow() {
 
   const popularBreeds = ['Labrador Retriever', 'French Bulldog', 'Golden Retriever'];
 
-  const searchSuggestions = breedSearch
-    ? allBreeds.filter(breed => breed.toLowerCase().includes(breedSearch.toLowerCase()))
-    : [];
-
-  const breedsInGrid = breedSearch ? searchSuggestions : popularBreeds;
-
   const getBreedImage = (breedName: string): ImagePlaceholder => {
     const breedKeywords = breedName.toLowerCase().split(' ');
     const image = PlaceHolderImages.find(img => 
@@ -118,49 +120,62 @@ export function AppFlow() {
               "w-full mx-auto p-6 flex flex-col items-center flex-grow",
               mode === 'compact' ? "max-w-md" : "max-w-5xl"
             )}>
-                {/* Horizontal Scrolling Hero Section */}
-                <div className="w-full mb-8 overflow-hidden rounded-2xl">
-                  <ScrollArea className="w-full whitespace-nowrap">
-                    <div className="flex gap-4 p-1">
-                      <div className="flex-shrink-0 w-[85%] sm:w-[300px] flex flex-col items-center group">
+                {/* Hardware Carousel with navigation and zoom */}
+                <div className="w-full mb-8 relative group">
+                  <Carousel className="w-full">
+                    <CarouselContent>
+                      <CarouselItem className="flex flex-col items-center">
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_FRONT_URL} 
                             alt="Omaxy Front View" 
                             fill 
-                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
+                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                             priority 
                           />
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
-                      </div>
-                      <div className="flex-shrink-0 w-[85%] sm:w-[300px] flex flex-col items-center group">
+                      </CarouselItem>
+                      <CarouselItem className="flex flex-col items-center">
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_REAR_URL} 
                             alt="Omaxy Rear View" 
                             fill 
-                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
-                            priority 
+                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                           />
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
-                      </div>
-                      <div className="flex-shrink-0 w-[85%] sm:w-[300px] flex flex-col items-center group">
+                      </CarouselItem>
+                      <CarouselItem className="flex flex-col items-center">
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_MARKETING_URL} 
                             alt="Omaxy Ultra View" 
                             fill 
-                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
-                            priority 
+                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                           />
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra View</span>
-                      </div>
+                      </CarouselItem>
+                    </CarouselContent>
+                    
+                    {/* Navigation Buttons for Left/Right clicking */}
+                    <div className="hidden group-hover:flex">
+                      <CarouselPrevious className="left-4 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
+                      <CarouselNext className="right-4 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
                     </div>
-                    <ScrollBar orientation="horizontal" className="h-1 bg-white/5" />
-                  </ScrollArea>
+                  </Carousel>
+
+                  {/* Full Screen Layout Toggle Button */}
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    onClick={() => setMode(mode === 'compact' ? 'full' : 'compact')}
+                    className="absolute top-4 right-4 z-10 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/10 hover:bg-black/60"
+                  >
+                    {mode === 'compact' ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
+                  </Button>
                 </div>
                 
                 <div className="flex flex-col items-center text-center">
@@ -212,12 +227,12 @@ export function AppFlow() {
                     </div>
                 </CardHeader>
                 <CardContent className="p-4 flex-grow">
-                    <ScrollArea className="h-[50vh]">
+                    <div className="h-[50vh] overflow-y-auto">
                       <div className={cn(
                         "grid gap-4",
                         mode === 'compact' ? "grid-cols-1" : "grid-cols-2 lg:grid-cols-3"
                       )}>
-                          {breedsInGrid.map(breed => (
+                          {(breedSearch ? allBreeds.filter(b => b.toLowerCase().includes(breedSearch.toLowerCase())) : popularBreeds).map(breed => (
                               <BreedCard
                                   key={breed}
                                   breed={breed}
@@ -227,7 +242,7 @@ export function AppFlow() {
                               />
                           ))}
                       </div>
-                    </ScrollArea>
+                    </div>
                 </CardContent>
             </Card>
         </div>

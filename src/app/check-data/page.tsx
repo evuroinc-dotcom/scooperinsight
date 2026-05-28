@@ -4,10 +4,17 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import ScooperHydration from '@/components/app/ScooperHydration';
-import { ArrowLeft, User, Activity, Zap } from 'lucide-react';
+import { ArrowLeft, User, Activity, Zap, Maximize2, Minimize2 } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
-import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { Button } from '@/components/ui/button';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
 const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
@@ -16,7 +23,7 @@ const HERO_MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9
 export default function CheckDataPage() {
     const [bpm, setBpm] = useState(127);
     const [steps, setSteps] = useState(4832);
-    const { mode } = useLayout();
+    const { mode, setMode } = useLayout();
 
     useEffect(() => {
         const bpmInterval = setInterval(() => {
@@ -114,48 +121,67 @@ export default function CheckDataPage() {
               </Link>
             </nav>
 
-            <div className="bg-black/40 border-b border-white/10 overflow-hidden">
-              <ScrollArea className="w-full whitespace-nowrap">
-                <div className="flex gap-4 p-4">
-                  <div className="flex-shrink-0 w-[240px] flex flex-col items-center group">
-                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                      <Image 
-                        src={HERO_FRONT_URL} 
-                        alt="Omaxy Front View" 
-                        fill 
-                        className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
-                        priority 
-                      />
+            <div className="bg-black/40 border-b border-white/10 overflow-hidden relative group">
+              <Carousel className="w-full">
+                <CarouselContent className="-ml-4 p-4">
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                    <div className="flex flex-col items-center">
+                      <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                        <Image 
+                          src={HERO_FRONT_URL} 
+                          alt="Omaxy Front View" 
+                          fill 
+                          className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
+                          priority 
+                        />
+                      </div>
+                      <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
                     </div>
-                    <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
-                  </div>
-                  <div className="flex-shrink-0 w-[240px] flex flex-col items-center group">
-                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                      <Image 
-                        src={HERO_REAR_URL} 
-                        alt="Omaxy Rear View" 
-                        fill 
-                        className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
-                        priority 
-                      />
+                  </CarouselItem>
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                    <div className="flex flex-col items-center">
+                      <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                        <Image 
+                          src={HERO_REAR_URL} 
+                          alt="Omaxy Rear View" 
+                          fill 
+                          className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
+                        />
+                      </div>
+                      <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
                     </div>
-                    <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
-                  </div>
-                  <div className="flex-shrink-0 w-[240px] flex flex-col items-center group">
-                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                      <Image 
-                        src={HERO_MARKETING_URL} 
-                        alt="Omaxy Ultra View" 
-                        fill 
-                        className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
-                        priority 
-                      />
+                  </CarouselItem>
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                    <div className="flex flex-col items-center">
+                      <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                        <Image 
+                          src={HERO_MARKETING_URL} 
+                          alt="Omaxy Ultra View" 
+                          fill 
+                          className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
+                        />
+                      </div>
+                      <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra View</span>
                     </div>
-                    <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra View</span>
-                  </div>
+                  </CarouselItem>
+                </CarouselContent>
+                
+                {/* Carousel Controls for Left/Right Clicking */}
+                <div className="hidden group-hover:flex">
+                  <CarouselPrevious className="left-8 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
+                  <CarouselNext className="right-8 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
                 </div>
-                <ScrollBar orientation="horizontal" className="h-1 bg-white/5" />
-              </ScrollArea>
+              </Carousel>
+
+              {/* Layout Mode / Full Screen Switcher */}
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                onClick={() => setMode(mode === 'compact' ? 'full' : 'compact')}
+                className="absolute top-6 right-6 z-20 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/10 hover:bg-black/60"
+              >
+                {mode === 'compact' ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
+              </Button>
             </div>
 
             <main className={cn(
