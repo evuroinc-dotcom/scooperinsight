@@ -30,9 +30,13 @@ const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md bo
 
 const BrandingBlock = () => (
   <div className="flex flex-col items-center">
-    <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
-    <div className="flex flex-col items-center relative h-[60px] justify-start">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
+    <div className="font-playfair text-xl text-white font-bold tracking-tight leading-none">
+      Scooper<span className="text-amber-400 font-normal italic">Insight</span>
+    </div>
+    <div className="flex flex-col items-center relative h-[50px] w-full">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[8px] whitespace-nowrap">
+        Daily Wellness Index
+      </span>
       <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
         Design by Maximuseneca
       </span>
@@ -70,7 +74,7 @@ export default function CheckDataPage() {
     const stepsPercentage = (steps / stepsGoal) * 100;
 
     return (
-        <div className="check-data-page-wrapper transition-all duration-500 w-full">
+        <div className="check-data-page-wrapper transition-all duration-500 w-full overflow-y-auto">
             <style jsx global>{`
               :root {
                   --bg: #04060d;
@@ -83,7 +87,6 @@ export default function CheckDataPage() {
                   background: var(--bg);
                   min-height: 100vh;
                   font-family: 'DM Sans', sans-serif;
-                  overflow-x: hidden;
                   color: var(--text);
                   padding-bottom: 60px;
                   display: flex;
@@ -128,8 +131,8 @@ export default function CheckDataPage() {
 
             <nav className="sci-nav">
               <BrandingBlock />
-              <Link href="/" className="text-white/40 hover:text-white transition-colors">
-                <ArrowLeft size={18} />
+              <Link href="/" className="text-white/40 hover:text-white transition-colors h-10 w-10 flex items-center justify-center rounded-full hover:bg-white/5">
+                <ArrowLeft size={24} />
               </Link>
             </nav>
 
@@ -164,6 +167,13 @@ export default function CheckDataPage() {
                     </CarouselItem>
                   ))}
                 </CarouselContent>
+                
+                <div className="absolute inset-y-0 left-8 flex items-center">
+                  <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "static translate-y-0")} />
+                </div>
+                <div className="absolute inset-y-0 right-8 flex items-center">
+                  <CarouselNext className={cn(GLOSSY_BTN_CLASS, "static translate-y-0")} />
+                </div>
               </Carousel>
             </div>
 
@@ -232,7 +242,7 @@ export default function CheckDataPage() {
                 </div>
             </main>
             
-            <footer className="text-center text-muted-foreground text-sm p-8 border-t bg-slate-50/50 mt-auto">
+            <footer className="text-center text-muted-foreground text-sm p-12 border-t bg-slate-50/50 mt-auto">
               <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
                 <BrandingBlock />
                 <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mt-4">
@@ -242,24 +252,24 @@ export default function CheckDataPage() {
             </footer>
 
             <Dialog open={selectedImageIndex !== null} onOpenChange={() => setSelectedImageIndex(null)}>
-              <DialogContent className="max-w-4xl w-[95vw] h-[90vh] bg-[#0d0f14] border-white/10 p-0 flex flex-col items-center overflow-hidden gap-0">
+              <DialogContent className="max-w-4xl w-[95vw] h-[90vh] bg-[#0d0f14]/95 border-white/10 p-0 flex flex-col items-center overflow-y-auto gap-0 shadow-2xl backdrop-blur-xl">
                 <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
-                <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-[60]">
+                <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-[60] shrink-0">
                   <BrandingBlock />
-                  <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white">
-                    <X size={24} />
+                  <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
+                    <X size={28} />
                   </Button>
                 </div>
-                <div className="flex-grow relative w-full group overflow-hidden">
+                <div className="flex-grow relative w-full group overflow-hidden flex flex-col items-center justify-center p-4">
                   <Carousel 
-                    className="w-full h-full" 
+                    className="w-full h-full flex flex-col items-center justify-center" 
                     opts={{ loop: true, startIndex: selectedImageIndex ?? 0 }} 
                     setApi={setModalApi}
                   >
-                    <CarouselContent className="h-full">
+                    <CarouselContent className="h-full items-center">
                       {HERO_IMAGES.map((url, idx) => (
-                        <CarouselItem key={idx} className="h-full flex items-center justify-center p-4">
-                          <div className="relative w-full h-full aspect-square">
+                        <CarouselItem key={idx} className="h-full flex items-center justify-center">
+                          <div className="relative w-full h-full max-h-[70vh] aspect-square">
                             <Image 
                               src={url} 
                               alt={`Standalone Inspection ${idx + 1}`} 
@@ -271,9 +281,11 @@ export default function CheckDataPage() {
                       ))}
                     </CarouselContent>
                     
-                    <div className="flex">
-                      <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "left-8")} />
-                      <CarouselNext className={cn(GLOSSY_BTN_CLASS, "right-8")} />
+                    <div className="absolute inset-y-0 left-8 flex items-center">
+                      <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "static translate-y-0")} />
+                    </div>
+                    <div className="absolute inset-y-0 right-8 flex items-center">
+                      <CarouselNext className={cn(GLOSSY_BTN_CLASS, "static translate-y-0")} />
                     </div>
                   </Carousel>
                 </div>
