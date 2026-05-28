@@ -17,11 +17,11 @@ const Logo = () => (
       <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center font-playfair font-bold text-slate-900 text-sm">S</div>
       <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
     </div>
-    <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
-      <span className="text-[9px] uppercase tracking-[0.2em] text-amber-400 font-bold">
+    <div className="flex flex-col items-center">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[20px]">
         Daily Wellness Index
       </span>
-      <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono">
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono">
         Design by Maximuseneca
       </span>
     </div>

@@ -13,6 +13,8 @@ import ReactMarkdown from 'react-markdown';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import Link from 'next/link';
 
+const HERO_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/1769975684753.jpg?alt=media&token=871ef6fc-804b-4f0f-a33e-c9b014f52dea";
+
 type StageIntroProps = {
   nextStage: () => void;
 };
@@ -76,15 +78,22 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
   ];
 
   return (
-    <div className="text-center py-12 animate-fade-in">
+    <div className="text-center py-12 animate-fade-in w-full max-w-6xl mx-auto px-4">
+      <div className="relative w-full h-[33vh] mb-12 rounded-3xl overflow-hidden shadow-2xl border border-white/5">
+        <Image 
+          src={HERO_IMAGE_URL} 
+          alt="ScooperInsight Premium Hardware" 
+          fill 
+          className="object-cover"
+          priority
+        />
+      </div>
+
       <Link href="/" className="group flex flex-col items-center">
-        <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
-          <div className="font-playfair text-4xl text-white font-bold">S</div>
-        </div>
-        <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
-          <div className="font-playfair text-2xl text-foreground font-bold tracking-tight">Scooper<span>Insight</span></div>
-          <span className="text-[9px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[20px]">Daily Wellness Index</span>
-          <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono transition-colors">
+        <div className="flex flex-col items-center">
+          <div className="font-playfair text-3xl text-foreground font-bold tracking-tight">Scooper<span>Insight</span></div>
+          <span className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[20px]">Daily Wellness Index</span>
+          <span className="text-[9px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono transition-colors">
             Design by Maximuseneca
           </span>
         </div>

@@ -2,6 +2,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import { AuthForm } from '@/components/app/AuthForm';
 import { BreedCard } from '@/components/app/BreedCard';
 import { ClaimDeviceForm } from '@/components/app/ClaimDeviceForm';
@@ -14,6 +15,8 @@ import StageScan from './stage-scan';
 import StageUpload from './stage-upload';
 import StageAnalysis from './stage-analysis';
 import { BreedSearchAutocomplete } from './BreedSearchAutocomplete';
+
+const HERO_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/1769975684753.jpg?alt=media&token=871ef6fc-804b-4f0f-a33e-c9b014f52dea";
 
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
@@ -107,16 +110,23 @@ export function AppFlow() {
     if (!user) {
         return (
             <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center">
+                <div className="relative w-full h-[33vh] mb-8 rounded-2xl overflow-hidden shadow-2xl border border-white/5">
+                  <Image 
+                    src={HERO_IMAGE_URL} 
+                    alt="ScooperInsight Premium Hardware" 
+                    fill 
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+                
                 <a href="/" className="group flex flex-col items-center">
-                  <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
-                      <div className="font-playfair text-4xl text-white font-bold">S</div>
-                  </div>
-                  <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
-                    <div className="font-playfair text-2xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-bold mt-[20px]">
+                  <div className="flex flex-col items-center">
+                    <div className="font-playfair text-4xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
+                    <span className="text-[12px] uppercase tracking-[0.25em] text-amber-400 font-bold mt-[20px]">
                       Daily Wellness Index
                     </span>
-                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono transition-colors">
+                    <span className="text-[10px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono transition-colors">
                       Design by Maximuseneca
                     </span>
                   </div>
@@ -139,12 +149,12 @@ export function AppFlow() {
         <div className="w-full max-w-4xl mx-auto p-4">
             <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden">
                 <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-10 text-center border-b border-amber-200/30">
-                    <div className="text-4xl font-bold font-playfair text-espresso italic">
-                        Scooper<span className="font-normal not-italic opacity-70">Insight</span>
-                    </div>
-                    <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
-                        <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em]">Daily Wellness Index</span>
-                        <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono mt-[20px]">Design by Maximuseneca</span>
+                    <div className="flex flex-col items-center">
+                        <div className="font-playfair text-3xl text-espresso font-bold italic">
+                            Scooper<span className="font-normal not-italic opacity-70">Insight</span>
+                        </div>
+                        <span className="text-amber-500 text-[11px] font-bold uppercase tracking-[0.2em] mt-[20px]">Daily Wellness Index</span>
+                        <span className="text-[#39FF14] text-[9px] uppercase tracking-[0.3em] font-mono mt-[20px]">Design by Maximuseneca</span>
                     </div>
                     <div className="mt-12 relative max-w-md mx-auto">
                         <BreedSearchAutocomplete
