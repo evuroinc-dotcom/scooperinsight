@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -9,8 +10,8 @@ export default function Footer() {
         <div className="flex flex-col items-center">
           <div className="font-playfair text-xl text-slate-900 font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
           <div className="flex flex-col items-center relative h-[60px] justify-start">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px]">Daily Wellness Index</span>
-            <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px]">Design by Maximuseneca</span>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">Daily Wellness Index</span>
+            <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
           </div>
         </div>
         

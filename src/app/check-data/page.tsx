@@ -28,6 +28,18 @@ const HERO_IMAGES = [
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[100]";
 
+const BrandingBlock = () => (
+  <div className="flex flex-col items-center">
+    <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
+    <div className="flex flex-col items-center relative h-[60px] justify-start">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+        Design by Maximuseneca
+      </span>
+    </div>
+  </div>
+);
+
 export default function CheckDataPage() {
     const [bpm, setBpm] = useState(127);
     const [steps, setSteps] = useState(4832);
@@ -115,15 +127,7 @@ export default function CheckDataPage() {
             `}</style>
 
             <nav className="sci-nav">
-              <div className="flex flex-col items-center">
-                <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
-                <div className="flex flex-col items-center relative h-[60px] justify-start">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
-                  <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-                    Design by Maximuseneca
-                  </span>
-                </div>
-              </div>
+              <BrandingBlock />
               <Link href="/" className="text-white/40 hover:text-white transition-colors">
                 <ArrowLeft size={18} />
               </Link>
@@ -230,14 +234,7 @@ export default function CheckDataPage() {
             
             <footer className="text-center text-muted-foreground text-sm p-8 border-t bg-slate-50/50 mt-auto">
               <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
-                <div className="flex flex-col items-center">
-                  <div className="font-playfair text-xl text-slate-900 font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
-                  <div className="flex flex-col items-center relative h-[60px] justify-start">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">Daily Wellness Index</span>
-                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
-                  </div>
-                </div>
-                
+                <BrandingBlock />
                 <div className="text-[11px] font-bold uppercase tracking-widest text-slate-400 mt-4">
                   Powered by EVURO (c) 2026
                 </div>
@@ -248,15 +245,7 @@ export default function CheckDataPage() {
               <DialogContent className="max-w-4xl w-[95vw] h-[90vh] bg-[#0d0f14] border-white/10 p-0 flex flex-col items-center overflow-hidden gap-0">
                 <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
                 <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-[60]">
-                  <div className="flex flex-col items-center">
-                    <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
-                    <div className="flex flex-col items-center relative h-[40px] justify-start">
-                      <span className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[8px]">Daily Wellness Index</span>
-                      <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[28px] whitespace-nowrap">
-                        Design by Maximuseneca
-                      </span>
-                    </div>
-                  </div>
+                  <BrandingBlock />
                   <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white">
                     <X size={24} />
                   </Button>

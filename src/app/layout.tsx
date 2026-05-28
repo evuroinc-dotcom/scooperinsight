@@ -53,7 +53,7 @@ export default function RootLayout({
   };
 
   const isSpecialPage = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans' || pathname === '/gallery';
-  const forceFullWidth = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans';
+  const forceFullWidth = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans' || pathname === '/gallery';
 
   return (
     <html lang="en" suppressHydrationWarning>

@@ -38,6 +38,18 @@ const HERO_IMAGES = [
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[100]";
 
+const BrandingBlock = () => (
+  <div className="flex flex-col items-center">
+    <div className="font-playfair text-3xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
+    <div className="flex flex-col items-center relative h-[60px] justify-start">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+        Design by Maximuseneca
+      </span>
+    </div>
+  </div>
+);
+
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
   const [pet, setPet] = useState<any | null>(null);
@@ -175,15 +187,8 @@ export function AppFlow() {
                   </Button>
                 </div>
                 
-                <div className="flex flex-col items-center text-center">
-                  <div className="font-playfair text-3xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
-                  <div className="flex flex-col items-center relative h-[60px] justify-start">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
-                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-                      Design by Maximuseneca
-                    </span>
-                  </div>
-                </div>
+                <BrandingBlock />
+                
                 <h2 className="text-3xl font-extrabold text-white mt-12 mb-4 font-headline tracking-tight text-center">
                     Health Insights in Every Scoop
                 </h2>
@@ -284,9 +289,9 @@ export function AppFlow() {
             <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-[60]">
               <div className="flex flex-col items-center">
                 <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
-                <div className="flex flex-col items-center relative h-[40px] justify-start">
-                  <span className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[8px]">Daily Wellness Index</span>
-                  <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[28px] whitespace-nowrap">
+                <div className="flex flex-col items-center relative h-[60px] justify-start">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
+                  <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
                     Design by Maximuseneca
                   </span>
                 </div>

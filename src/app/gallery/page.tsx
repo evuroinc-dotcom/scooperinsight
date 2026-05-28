@@ -32,36 +32,37 @@ const OMAXY_POST_URL = "https://firebasestorage.googleapis.com/v0/b/studio-98933
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[100]";
 
+const BrandingBlock = () => (
+  <div className="flex flex-col items-center">
+    <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
+    <div className="flex flex-col items-center relative h-[60px] justify-start">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+        Design by Maximuseneca
+      </span>
+    </div>
+  </div>
+);
+
 export default function GalleryPage() {
   const { mode } = useLayout();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
 
   const thumbnails = [
+    { id: 'leash-primary', url: PlaceHolderImages[0].imageUrl, hint: PlaceHolderImages[0].imageHint, title: 'Omaxy Primary' },
     { id: 'badu-55', url: BADU_55_URL, hint: 'badu leash', title: 'BaDu-55' },
     { id: 'ovure', url: OVURE_URL, hint: 'ovure leash', title: 'Ovure' },
     { id: 'rwal', url: RWAL_URL, hint: 'rwal leash', title: 'Rwal' },
     { id: 'v7', url: V7_URL, hint: 'v7 leash', title: 'V7' },
     { id: 'marketing', url: MARKETING_URL, hint: 'omaxy vision', title: 'Omaxy Ultra' },
     { id: 'lifestyle-walker', url: LIFESTYLE_WALKER_URL, hint: 'dog walker', title: 'Omaxy Lifestyle' },
-    { id: 'omaxy-post', url: OMAXY_POST_URL, hint: 'omaxy post', title: 'Omaxy Social' },
-    { id: 'observation-07', url: PlaceHolderImages[0].imageUrl, hint: PlaceHolderImages[0].imageHint, title: 'Observation 07' }
+    { id: 'omaxy-post', url: OMAXY_POST_URL, hint: 'omaxy post', title: 'Omaxy Social' }
   ];
 
   return (
-    <div className={cn(
-      "min-h-screen bg-[#0d0f14] flex flex-col transition-all duration-500",
-      mode === 'compact' ? "mx-auto w-full max-w-[450px]" : "w-full"
-    )}>
+    <div className="min-h-screen bg-[#0d0f14] flex flex-col transition-all duration-500 w-full">
       <header className="p-6 border-b border-white/5 flex items-center justify-between bg-black/40 backdrop-blur-md sticky top-0 z-50">
-        <div className="flex flex-col items-center">
-          <Link href="/" className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></Link>
-          <div className="flex flex-col items-center relative h-[60px] justify-start">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
-            <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-              Design by Maximuseneca
-            </span>
-          </div>
-        </div>
+        <BrandingBlock />
         <Link href="/">
           <Button variant="ghost" size="icon" className="text-white/40 hover:text-white">
             <ArrowLeft size={18} />
@@ -69,21 +70,18 @@ export default function GalleryPage() {
         </Link>
       </header>
 
-      <main className="flex-grow p-4 sm:p-8 flex flex-col items-center gap-12">
+      <main className="flex-grow p-4 sm:p-8 flex flex-col items-center gap-12 max-w-7xl mx-auto w-full">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white mb-2 font-playfair italic">Motion & Perception</h1>
           <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-mono">NIR Spectrum Visual Documentation</p>
         </div>
 
-        <div className="w-full max-w-4xl flex flex-col gap-4">
+        <div className="w-full flex flex-col gap-4">
            <div className="flex items-center gap-2 mb-2">
               <Play size={12} className="text-amber-400" />
               <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Protocol_Motion_Ref: EVURO_01</span>
            </div>
-           <div className={cn(
-             "relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black aspect-[9/16] mx-auto",
-             mode === 'compact' ? "max-w-full" : "max-w-[400px]"
-           )}>
+           <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black aspect-[9/16] mx-auto max-w-[400px]">
               <iframe 
                 src={`https://www.youtube.com/embed/${YOUTUBE_SHORT_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_SHORT_ID}`}
                 className="absolute inset-0 w-full h-full"
@@ -93,15 +91,12 @@ export default function GalleryPage() {
            </div>
         </div>
 
-        <div className="w-full max-w-4xl flex flex-col gap-4 mt-8">
+        <div className="w-full flex flex-col gap-4 mt-8">
            <div className="flex items-center gap-2 mb-2">
               <Info size={12} className="text-cyan-400" />
               <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Auxiliary_Spectral_Feed</span>
            </div>
-           <div className={cn(
-             "relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black",
-             mode === 'compact' ? "aspect-square" : "aspect-video"
-           )}>
+           <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black aspect-video max-w-4xl mx-auto">
               <video 
                 src={VIDEO_URL} 
                 className="w-full h-full object-cover" 
@@ -114,16 +109,13 @@ export default function GalleryPage() {
            </div>
         </div>
 
-        <div className="w-full max-w-5xl">
+        <div className="w-full">
           <div className="flex items-center justify-between mb-6 px-2">
             <span className="text-[10px] uppercase tracking-[0.4em] text-amber-400/60 font-mono">Archive Spec_Packets</span>
             <span className="text-[9px] text-white/20 font-mono">{thumbnails.length} ITEMS DETECTED</span>
           </div>
           
-          <div className={cn(
-            "grid gap-4",
-            mode === 'compact' ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3 md:grid-cols-5"
-          )}>
+          <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
             {thumbnails.map((thumb, idx) => (
               <div 
                 key={thumb.id} 
@@ -142,9 +134,6 @@ export default function GalleryPage() {
                   <span className="text-[8px] uppercase tracking-widest text-amber-400 font-bold block mb-1">{thumb.title}</span>
                   <div className="h-[1px] w-full bg-amber-400/30 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                 </div>
-                <div className="absolute top-2 left-2 flex gap-1">
-                  <div className="w-1 h-1 rounded-full bg-cyan-400 opacity-40 group-hover:animate-pulse" />
-                </div>
               </div>
             ))}
           </div>
@@ -153,13 +142,7 @@ export default function GalleryPage() {
 
       <footer className="text-center text-muted-foreground text-sm p-8 border-t border-white/5 bg-black/40 mt-auto">
         <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
-          <div className="flex flex-col items-center">
-            <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
-            <div className="flex flex-col items-center relative h-[60px] justify-start">
-              <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">Daily Wellness Index</span>
-              <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
-            </div>
-          </div>
+          <BrandingBlock />
           <div className="text-[11px] font-bold uppercase tracking-widest text-white/20 mt-4">
             Powered by EVURO (c) 2026
           </div>
@@ -170,15 +153,7 @@ export default function GalleryPage() {
         <DialogContent className="max-w-4xl w-[95vw] h-[90vh] bg-[#0d0f14] border-white/10 p-0 flex flex-col items-center overflow-hidden gap-0">
           <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
           <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-[60]">
-            <div className="flex flex-col items-center">
-              <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
-              <div className="flex flex-col items-center relative h-[40px] justify-start">
-                <span className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[8px]">Daily Wellness Index</span>
-                <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[28px] whitespace-nowrap">
-                  Design by Maximuseneca
-                </span>
-              </div>
-            </div>
+            <BrandingBlock />
             <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white">
               <X size={24} />
             </Button>

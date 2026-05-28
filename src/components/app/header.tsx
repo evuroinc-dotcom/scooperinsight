@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { useLayout } from '@/app/layout';
 import Link from 'next/link';
 
-const Logo = () => (
+const LogoBranding = () => (
   <div className="flex flex-col items-center">
     <div className="flex items-center gap-2">
       <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center font-playfair font-bold text-slate-900 text-sm">S</div>
@@ -37,7 +37,7 @@ export default function Header() {
     <header className="bg-gradient-to-b from-[#1a1f2e] to-[#0d0f14] text-gray-200 border-b border-white/5 shadow-xl sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         <Link href="/" className="hover:opacity-80 transition-opacity">
-          <Logo />
+          <LogoBranding />
         </Link>
         <div className="flex items-center space-x-2">
           <Button 
