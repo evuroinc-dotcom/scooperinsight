@@ -4,12 +4,20 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, X, Play, Info } from 'lucide-react';
+import { ArrowLeft, X, Play, Info, Search } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi
+} from "@/components/ui/carousel";
 
 const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
 const YOUTUBE_SHORT_ID = "pjLxG9KawF0";
@@ -22,9 +30,11 @@ const MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-989330
 const LIFESTYLE_WALKER_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0";
 const OMAXY_POST_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/o_maxy%20post%20.jpg?alt=media&token=49c619ef-6b8d-4dc6-ad5e-b3baee99322f";
 
+const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[100]";
+
 export default function GalleryPage() {
   const { mode } = useLayout();
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
 
   const thumbnails = [
     { id: 'badu-55', url: BADU_55_URL, hint: 'badu leash', title: 'BaDu-55' },
@@ -34,16 +44,7 @@ export default function GalleryPage() {
     { id: 'marketing', url: MARKETING_URL, hint: 'omaxy vision', title: 'Omaxy Ultra' },
     { id: 'lifestyle-walker', url: LIFESTYLE_WALKER_URL, hint: 'dog walker', title: 'Omaxy Lifestyle' },
     { id: 'omaxy-post', url: OMAXY_POST_URL, hint: 'omaxy post', title: 'Omaxy Social' },
-    { id: 'observation-07', url: PlaceHolderImages[0].imageUrl, hint: PlaceHolderImages[0].imageHint, title: 'Observation 07' },
-    ...Array.from({ length: 2 }).map((_, i) => {
-      const placeholder = PlaceHolderImages[i + 2 % PlaceHolderImages.length];
-      return {
-        id: `thumb-${i + 8}`,
-        url: placeholder.imageUrl,
-        hint: placeholder.imageHint,
-        title: `Observation ${(i + 9).toString().padStart(2, '0')}`
-      };
-    })
+    { id: 'observation-07', url: PlaceHolderImages[0].imageUrl, hint: PlaceHolderImages[0].imageHint, title: 'Observation 07' }
   ];
 
   return (
@@ -123,11 +124,11 @@ export default function GalleryPage() {
             "grid gap-4",
             mode === 'compact' ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3 md:grid-cols-5"
           )}>
-            {thumbnails.map((thumb) => (
+            {thumbnails.map((thumb, idx) => (
               <div 
                 key={thumb.id} 
                 className="group relative aspect-square rounded-xl overflow-hidden border border-white/5 bg-black/40 cursor-pointer transition-all hover:border-amber-400/50"
-                onClick={() => setSelectedImage(thumb.url)}
+                onClick={() => setSelectedImageIndex(idx)}
               >
                 <Image 
                   src={thumb.url} 
@@ -165,10 +166,10 @@ export default function GalleryPage() {
         </div>
       </footer>
 
-      <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+      <Dialog open={selectedImageIndex !== null} onOpenChange={() => setSelectedImageIndex(null)}>
         <DialogContent className="max-w-4xl w-[95vw] h-[90vh] bg-[#0d0f14] border-white/10 p-0 flex flex-col items-center overflow-hidden gap-0">
           <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
-          <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-10">
+          <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-[60]">
             <div className="flex flex-col items-center">
               <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
               <div className="flex flex-col items-center relative h-[40px] justify-start">
@@ -178,19 +179,35 @@ export default function GalleryPage() {
                 </span>
               </div>
             </div>
-            <Button variant="ghost" size="icon" onClick={() => setSelectedImage(null)} className="text-white/40 hover:text-white">
+            <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white">
               <X size={24} />
             </Button>
           </div>
-          <div className="flex-grow relative w-full p-4">
-            {selectedImage && (
-              <Image 
-                src={selectedImage} 
-                alt="Full hardware visual" 
-                fill 
-                className="object-contain pointer-events-none" 
-              />
-            )}
+          <div className="flex-grow relative w-full overflow-hidden">
+            <Carousel 
+              className="w-full h-full" 
+              opts={{ loop: true, startIndex: selectedImageIndex ?? 0 }} 
+            >
+              <CarouselContent className="h-full">
+                {thumbnails.map((thumb, idx) => (
+                  <CarouselItem key={idx} className="h-full flex items-center justify-center p-4">
+                    <div className="relative w-full h-full aspect-square">
+                      <Image 
+                        src={thumb.url} 
+                        alt={thumb.title} 
+                        fill 
+                        className="object-contain pointer-events-none" 
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              
+              <div className="flex">
+                <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "left-8")} />
+                <CarouselNext className={cn(GLOSSY_BTN_CLASS, "right-8")} />
+              </div>
+            </Carousel>
           </div>
         </DialogContent>
       </Dialog>

@@ -22,10 +22,11 @@ const HERO_IMAGES = [
   "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243",
   "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75",
   "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990",
-  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0"
+  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0",
+  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/badu55.png?alt=media&token=d0c9439e-2756-4fea-9ecb-2238e4966a0d"
 ];
 
-const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-50";
+const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[100]";
 
 export default function CheckDataPage() {
     const [bpm, setBpm] = useState(127);
@@ -132,7 +133,7 @@ export default function CheckDataPage() {
               <Carousel className="w-full" opts={{ loop: true }} setApi={setApi}>
                 <CarouselContent className="-ml-4 p-4">
                   {HERO_IMAGES.map((url, idx) => (
-                    <CarouselItem key={idx} className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => api?.scrollNext()}>
+                    <CarouselItem key={idx} className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => setSelectedImageIndex(idx)}>
                       <div className="flex flex-col items-center">
                         <div className={cn(
                           "relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black",
@@ -148,12 +149,9 @@ export default function CheckDataPage() {
                             )}
                             priority={idx === 0} 
                           />
-                          <button 
-                            onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(idx); }}
-                            className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all z-20"
-                          >
+                          <div className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all z-20">
                             <Search size={18} />
-                          </button>
+                          </div>
                         </div>
                         <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">
                           Omaxy Perspective 0{idx + 1} {idx === 0 && "(Primary)"}
@@ -162,11 +160,6 @@ export default function CheckDataPage() {
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                
-                <div className="flex">
-                  <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "left-8")} />
-                  <CarouselNext className={cn(GLOSSY_BTN_CLASS, "right-8")} />
-                </div>
               </Carousel>
             </div>
 
@@ -268,7 +261,7 @@ export default function CheckDataPage() {
                     <X size={24} />
                   </Button>
                 </div>
-                <div className="flex-grow relative w-full group">
+                <div className="flex-grow relative w-full group overflow-hidden">
                   <Carousel 
                     className="w-full h-full" 
                     opts={{ loop: true, startIndex: selectedImageIndex ?? 0 }} 
@@ -277,7 +270,7 @@ export default function CheckDataPage() {
                     <CarouselContent className="h-full">
                       {HERO_IMAGES.map((url, idx) => (
                         <CarouselItem key={idx} className="h-full flex items-center justify-center p-4">
-                          <div className="relative w-full h-full">
+                          <div className="relative w-full h-full aspect-square">
                             <Image 
                               src={url} 
                               alt={`Standalone Inspection ${idx + 1}`} 
