@@ -1,28 +1,16 @@
 {
   "placeholderImages": [
     {
+      "id": "leash-primary",
+      "description": "High-fidelity NIR BLE integrated leash rope handle.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/1769975684753.jpg?alt=media&token=871ef6fc-804b-4f0f-a33e-c9b014f52dea",
+      "imageHint": "leash rope"
+    },
+    {
       "id": "dog-1",
       "description": "A golden retriever puppy playing in a field of flowers.",
       "imageUrl": "https://images.unsplash.com/photo-1633722715463-d30f4f325e24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnb2xkZW4lMjByZXRyaWV2ZXJ8ZW58MHx8fHwxNzYzMjQ0ODczfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "golden retriever"
-    },
-    {
-      "id": "dog-2",
-      "description": "A fluffy samoyed smiling at the camera.",
-      "imageUrl": "https://images.unsplash.com/photo-1738597431031-acaf8b34513a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzYW1veWVkJTIwZG9nfGVufDB8fHx8MTc2MzIwNDA0NXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "samoyed dog"
-    },
-    {
-      "id": "dog-3",
-      "description": "A german shepherd sitting majestically in a forest.",
-      "imageUrl": "https://images.unsplash.com/photo-1605725657590-b2cf0d31b1a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnZXJtYW4lMjBzaGVwaGVyZHxlbnwwfHx8fDE3NjMxNTA5MTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "german shepherd"
-    },
-    {
-      "id": "device-1",
-      "description": "Premium high-density nylon leash rope in onyx black.",
-      "imageUrl": "https://images.unsplash.com/photo-1591768575198-88dac53fbd0a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsZWFzaCUyMHJvcGV8ZW58MHx8fHwxNzYzODkzNjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "leash rope"
     },
     {
       "id": "device-2",

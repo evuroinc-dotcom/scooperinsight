@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -32,13 +31,13 @@ const hardwareOptions: HardwareOption[] = [
     name: 'Omaxy',
     description: 'The original smart rope for everyday use. Features high-density nylon construction and NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-STD',
-    imageId: 'device-1',
+    imageId: 'leash-primary',
   },
   {
     name: 'Omaxy NIR BLE',
     description: 'Premium mountain-grade climbing rope with extended battery life and high-fidelity NIR sensors.',
     deviceIdPrefix: 'SL-PRO',
-    imageId: 'device-2',
+    imageId: 'leash-primary',
   },
   {
     name: 'BADU55',
@@ -51,14 +50,14 @@ const hardwareOptions: HardwareOption[] = [
     name: 'Crawl',
     description: 'Tactical balanced rope leash for breeds 60 lbs to 90 lbs. Includes advanced NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-CRAWL',
-    imageId: 'device-2',
+    imageId: 'leash-primary',
     recommendation: '60 - 90 lbs',
   },
   {
     name: 'Rwal',
     description: 'Heavy-duty multi-filament rope leash perfect for breeds 80 lbs and up. Features full-spectrum NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-RWAL',
-    imageId: 'device-1',
+    imageId: 'leash-primary',
     recommendation: '80+ lbs',
   },
 ];
