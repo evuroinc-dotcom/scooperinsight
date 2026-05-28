@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -23,8 +22,9 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Maximize2, Minimize2 } from 'lucide-react';
+import { Maximize2, Minimize2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
 const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
@@ -38,6 +38,7 @@ export function AppFlow() {
   const [breedSearch, setBreedSearch] = useState('');
   const [demoStage, setDemoStage] = useState(0);
   const { mode, setMode } = useLayout();
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   useEffect(() => {
     const accountId = localStorage.getItem('si_accountId');
@@ -121,11 +122,10 @@ export function AppFlow() {
               "w-full mx-auto p-6 flex flex-col items-center flex-grow",
               mode === 'compact' ? "max-w-md" : "max-w-5xl"
             )}>
-                {/* Hardware Carousel with navigation and zoom */}
                 <div className="w-full mb-8 relative group">
                   <Carousel className="w-full">
                     <CarouselContent>
-                      <CarouselItem className="flex flex-col items-center">
+                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_FRONT_URL)}>
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_FRONT_URL} 
@@ -137,7 +137,7 @@ export function AppFlow() {
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
                       </CarouselItem>
-                      <CarouselItem className="flex flex-col items-center">
+                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_REAR_URL)}>
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_REAR_URL} 
@@ -148,7 +148,7 @@ export function AppFlow() {
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
                       </CarouselItem>
-                      <CarouselItem className="flex flex-col items-center">
+                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_MARKETING_URL)}>
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_MARKETING_URL} 
@@ -159,7 +159,7 @@ export function AppFlow() {
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra View</span>
                       </CarouselItem>
-                      <CarouselItem className="flex flex-col items-center">
+                      <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_LIFESTYLE_URL)}>
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_LIFESTYLE_URL} 
@@ -172,18 +172,19 @@ export function AppFlow() {
                       </CarouselItem>
                     </CarouselContent>
                     
-                    {/* Navigation Buttons for Left/Right clicking */}
                     <div className="hidden group-hover:flex">
                       <CarouselPrevious className="left-4 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
                       <CarouselNext className="right-4 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
                     </div>
                   </Carousel>
 
-                  {/* Full Screen Layout Toggle Button */}
                   <Button 
                     variant="ghost" 
                     size="icon" 
-                    onClick={() => setMode(mode === 'compact' ? 'full' : 'compact')}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setMode(mode === 'compact' ? 'full' : 'compact');
+                    }}
                     className="absolute top-4 right-4 z-10 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/10 hover:bg-black/60"
                   >
                     {mode === 'compact' ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
@@ -292,6 +293,36 @@ export function AppFlow() {
       backgroundClass
     )}>
         {renderContent()}
+
+        <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+          <DialogContent className="max-w-4xl w-[95vw] h-[90vh] bg-[#0d0f14] border-white/10 p-0 flex flex-col items-center overflow-hidden gap-0">
+            <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
+            <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-10">
+              <div className="flex flex-col items-center">
+                <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
+                <div className="flex flex-col items-center relative h-[40px] justify-start">
+                  <span className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[8px]">Daily Wellness Index</span>
+                  <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[28px] whitespace-nowrap">
+                    Design by Maximuseneca
+                  </span>
+                </div>
+              </div>
+              <Button variant="ghost" size="icon" onClick={() => setSelectedImage(null)} className="text-white/40 hover:text-white">
+                <X size={24} />
+              </Button>
+            </div>
+            <div className="flex-grow relative w-full p-4">
+              {selectedImage && (
+                <Image 
+                  src={selectedImage} 
+                  alt="Full hardware visual" 
+                  fill 
+                  className="object-contain pointer-events-none" 
+                />
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
     </div>
   );
 }

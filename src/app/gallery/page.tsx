@@ -1,18 +1,18 @@
-
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, X } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
 const BADU_55_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/badu55.png?alt=media&token=d0c9439e-2756-4fea-9ecb-2238e4966a0d";
-const OVURE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/msgllc%20leash.jpg?alt=media&token=c6c6938c-ddca-461c-a6a1-7e62524a8af1";
+const OVURE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/msgllc%20leash.jpg?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
 const RWAL_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/rwal%20mkt.jpg?alt=media&token=d23412c4-4169-4ff7-b817-5da734b26fc9";
 const V7_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/V7.jpg?alt=media&token=8bde96eb-7cfb-4c81-a83b-f0fdbc1b9f63";
 const MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990";
@@ -20,8 +20,8 @@ const LIFESTYLE_WALKER_URL = "https://firebasestorage.googleapis.com/v0/b/studio
 
 export default function GalleryPage() {
   const { mode } = useLayout();
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-  // Create an array of 10 media items for the thumbnails
   const thumbnails = [
     { id: 'badu-55', url: BADU_55_URL, hint: 'badu leash', title: 'Badu 55th' },
     { id: 'ovure', url: OVURE_URL, hint: 'ovure leash', title: 'Ovure' },
@@ -68,7 +68,6 @@ export default function GalleryPage() {
           <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-mono">NIR Spectrum Visual Documentation</p>
         </div>
 
-        {/* Main Video Section */}
         <div className={cn(
           "relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black",
           mode === 'compact' ? "aspect-[9/16]" : "max-w-4xl aspect-video"
@@ -84,7 +83,6 @@ export default function GalleryPage() {
           />
         </div>
 
-        {/* Thumbnails Grid Section */}
         <div className="w-full max-w-5xl">
           <div className="flex items-center justify-between mb-6 px-2">
             <span className="text-[10px] uppercase tracking-[0.4em] text-amber-400/60 font-mono">Archive Spec_Packets</span>
@@ -96,7 +94,11 @@ export default function GalleryPage() {
             mode === 'compact' ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3 md:grid-cols-5"
           )}>
             {thumbnails.map((thumb) => (
-              <div key={thumb.id} className="group relative aspect-[9/16] rounded-xl overflow-hidden border border-white/5 bg-black/40 cursor-pointer transition-all hover:border-amber-400/50">
+              <div 
+                key={thumb.id} 
+                className="group relative aspect-[9/16] rounded-xl overflow-hidden border border-white/5 bg-black/40 cursor-pointer transition-all hover:border-amber-400/50"
+                onClick={() => setSelectedImage(thumb.url)}
+              >
                 <Image 
                   src={thumb.url} 
                   alt={thumb.title} 
@@ -109,7 +111,6 @@ export default function GalleryPage() {
                   <span className="text-[8px] uppercase tracking-widest text-amber-400 font-bold block mb-1">{thumb.title}</span>
                   <div className="h-[1px] w-full bg-amber-400/30 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
                 </div>
-                {/* Technical Overlay */}
                 <div className="absolute top-2 left-2 flex gap-1">
                   <div className="w-1 h-1 rounded-full bg-cyan-400 opacity-40 group-hover:animate-pulse" />
                 </div>
@@ -118,7 +119,6 @@ export default function GalleryPage() {
           </div>
         </div>
 
-        {/* System Documentation Text */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl">
            <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
               <span className="text-[9px] uppercase tracking-widest text-amber-400 font-bold mb-2 block">Hardware Proof</span>
@@ -145,6 +145,36 @@ export default function GalleryPage() {
           </div>
         </div>
       </footer>
+
+      <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+        <DialogContent className="max-w-4xl w-[95vw] h-[90vh] bg-[#0d0f14] border-white/10 p-0 flex flex-col items-center overflow-hidden gap-0">
+          <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
+          <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-10">
+            <div className="flex flex-col items-center">
+              <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
+              <div className="flex flex-col items-center relative h-[40px] justify-start">
+                <span className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[8px]">Daily Wellness Index</span>
+                <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[28px] whitespace-nowrap">
+                  Design by Maximuseneca
+                </span>
+              </div>
+            </div>
+            <Button variant="ghost" size="icon" onClick={() => setSelectedImage(null)} className="text-white/40 hover:text-white">
+              <X size={24} />
+            </Button>
+          </div>
+          <div className="flex-grow relative w-full p-4">
+            {selectedImage && (
+              <Image 
+                src={selectedImage} 
+                alt="Full hardware visual" 
+                fill 
+                className="object-contain pointer-events-none" 
+              />
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -1,10 +1,9 @@
-
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import ScooperHydration from '@/components/app/ScooperHydration';
-import { ArrowLeft, User, Activity, Zap, Maximize2, Minimize2 } from 'lucide-react';
+import { ArrowLeft, User, Activity, Zap, Maximize2, Minimize2, X } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -15,6 +14,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
 const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
@@ -25,6 +25,7 @@ export default function CheckDataPage() {
     const [bpm, setBpm] = useState(127);
     const [steps, setSteps] = useState(4832);
     const { mode, setMode } = useLayout();
+    const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
     useEffect(() => {
         const bpmInterval = setInterval(() => {
@@ -125,7 +126,7 @@ export default function CheckDataPage() {
             <div className="bg-black/40 border-b border-white/10 overflow-hidden relative group">
               <Carousel className="w-full">
                 <CarouselContent className="-ml-4 p-4">
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => setSelectedImage(HERO_FRONT_URL)}>
                     <div className="flex flex-col items-center">
                       <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
                         <Image 
@@ -139,7 +140,7 @@ export default function CheckDataPage() {
                       <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => setSelectedImage(HERO_REAR_URL)}>
                     <div className="flex flex-col items-center">
                       <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
                         <Image 
@@ -152,7 +153,7 @@ export default function CheckDataPage() {
                       <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => setSelectedImage(HERO_MARKETING_URL)}>
                     <div className="flex flex-col items-center">
                       <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
                         <Image 
@@ -165,7 +166,7 @@ export default function CheckDataPage() {
                       <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra View</span>
                     </div>
                   </CarouselItem>
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => setSelectedImage(HERO_LIFESTYLE_URL)}>
                     <div className="flex flex-col items-center">
                       <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
                         <Image 
@@ -180,18 +181,19 @@ export default function CheckDataPage() {
                   </CarouselItem>
                 </CarouselContent>
                 
-                {/* Carousel Controls for Left/Right Clicking */}
                 <div className="hidden group-hover:flex">
                   <CarouselPrevious className="left-8 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
                   <CarouselNext className="right-8 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
                 </div>
               </Carousel>
 
-              {/* Layout Mode / Full Screen Switcher */}
               <Button 
                 variant="ghost" 
                 size="icon" 
-                onClick={() => setMode(mode === 'compact' ? 'full' : 'compact')}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setMode(mode === 'compact' ? 'full' : 'compact');
+                }}
                 className="absolute top-6 right-6 z-20 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/10 hover:bg-black/60"
               >
                 {mode === 'compact' ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
@@ -284,6 +286,36 @@ export default function CheckDataPage() {
                 </div>
               </div>
             </footer>
+
+            <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+              <DialogContent className="max-w-4xl w-[95vw] h-[90vh] bg-[#0d0f14] border-white/10 p-0 flex flex-col items-center overflow-hidden gap-0">
+                <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
+                <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-10">
+                  <div className="flex flex-col items-center">
+                    <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
+                    <div className="flex flex-col items-center relative h-[40px] justify-start">
+                      <span className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[8px]">Daily Wellness Index</span>
+                      <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[28px] whitespace-nowrap">
+                        Design by Maximuseneca
+                      </span>
+                    </div>
+                  </div>
+                  <Button variant="ghost" size="icon" onClick={() => setSelectedImage(null)} className="text-white/40 hover:text-white">
+                    <X size={24} />
+                  </Button>
+                </div>
+                <div className="flex-grow relative w-full p-4">
+                  {selectedImage && (
+                    <Image 
+                      src={selectedImage} 
+                      alt="Full hardware visual" 
+                      fill 
+                      className="object-contain pointer-events-none" 
+                    />
+                  )}
+                </div>
+              </DialogContent>
+            </Dialog>
         </div>
     );
 }
