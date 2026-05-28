@@ -28,8 +28,8 @@ const HERO_IMAGES = [
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[100]";
 
-const BrandingBlock = () => (
-  <div className="flex flex-col items-center">
+const BrandingBlock = ({ className }: { className?: string }) => (
+  <div className={cn("flex flex-col items-center", className)}>
     <div className="font-playfair text-xl text-white font-bold tracking-tight leading-none">
       Scooper<span className="text-amber-400 font-normal italic">Insight</span>
     </div>
@@ -252,42 +252,63 @@ export default function CheckDataPage() {
             </footer>
 
             <Dialog open={selectedImageIndex !== null} onOpenChange={() => setSelectedImageIndex(null)}>
-              <DialogContent className="max-w-4xl w-[95vw] h-[90vh] bg-[#0d0f14]/95 border-white/10 p-0 flex flex-col items-center overflow-y-auto gap-0 shadow-2xl backdrop-blur-xl">
+              <DialogContent className="max-w-4xl w-[95vw] h-[95vh] bg-[#0d0f14]/98 border-white/10 p-0 flex flex-col items-center overflow-y-auto gap-0 shadow-2xl backdrop-blur-xl scrollbar-hide">
                 <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
-                <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-[60] shrink-0">
+                
+                <div className="sticky top-0 p-6 w-full flex justify-between items-center bg-black/60 backdrop-blur-xl z-[100] border-b border-white/5">
                   <BrandingBlock />
                   <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
                     <X size={28} />
                   </Button>
                 </div>
-                <div className="flex-grow relative w-full group overflow-hidden flex flex-col items-center justify-center p-4">
-                  <Carousel 
-                    className="w-full h-full flex flex-col items-center justify-center" 
-                    opts={{ loop: true, startIndex: selectedImageIndex ?? 0 }} 
-                    setApi={setModalApi}
-                  >
-                    <CarouselContent className="h-full items-center">
-                      {HERO_IMAGES.map((url, idx) => (
-                        <CarouselItem key={idx} className="h-full flex items-center justify-center">
-                          <div className="relative w-full h-full max-h-[70vh] aspect-square">
-                            <Image 
-                              src={url} 
-                              alt={`Standalone Inspection ${idx + 1}`} 
-                              fill 
-                              className="object-contain pointer-events-none" 
-                            />
-                          </div>
-                        </CarouselItem>
-                      ))}
-                    </CarouselContent>
-                    
-                    <div className="absolute inset-y-0 left-8 flex items-center">
-                      <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "static translate-y-0")} />
-                    </div>
-                    <div className="absolute inset-y-0 right-8 flex items-center">
-                      <CarouselNext className={cn(GLOSSY_BTN_CLASS, "static translate-y-0")} />
-                    </div>
-                  </Carousel>
+
+                <div className="w-full flex flex-col items-center pb-24">
+                  <div className="relative w-full aspect-square md:aspect-[4/3] flex items-center justify-center p-4">
+                    <Carousel 
+                      className="w-full h-full" 
+                      opts={{ loop: true, startIndex: selectedImageIndex ?? 0 }} 
+                      setApi={setModalApi}
+                    >
+                      <CarouselContent className="h-full items-center">
+                        {HERO_IMAGES.map((url, idx) => (
+                          <CarouselItem key={idx} className="h-full flex items-center justify-center">
+                            <div className="relative w-full h-full max-h-[70vh] aspect-square">
+                              <Image 
+                                src={url} 
+                                alt={`Standalone Inspection ${idx + 1}`} 
+                                fill 
+                                className="object-contain pointer-events-none" 
+                              />
+                            </div>
+                          </CarouselItem>
+                        ))}
+                      </CarouselContent>
+                      
+                      <div className="absolute inset-y-0 left-8 flex items-center">
+                        <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "static translate-y-0 hover:scale-110 active:scale-95")} />
+                      </div>
+                      <div className="absolute inset-y-0 right-8 flex items-center">
+                        <CarouselNext className={cn(GLOSSY_BTN_CLASS, "static translate-y-0 hover:scale-110 active:scale-95")} />
+                      </div>
+                    </Carousel>
+                  </div>
+
+                  <div className="mt-8 flex gap-4 overflow-x-auto p-4 scrollbar-hide max-w-full justify-center">
+                    {HERO_IMAGES.map((url, idx) => (
+                      <button 
+                        key={idx}
+                        onClick={() => modalApi?.scrollTo(idx)}
+                        className={cn(
+                          "relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0",
+                          selectedImageIndex === idx ? "border-amber-400 scale-110 shadow-xl shadow-amber-400/30" : "border-white/5 opacity-30 hover:opacity-100"
+                        )}
+                      >
+                        <Image src={url} alt={`Thumbnail ${idx}`} fill className="object-cover" />
+                      </button>
+                    ))}
+                  </div>
+
+                  <BrandingBlock className="mt-12 opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500" />
                 </div>
               </DialogContent>
             </Dialog>
