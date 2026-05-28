@@ -54,10 +54,7 @@ export default function CheckDataPage() {
     const stepsPercentage = (steps / stepsGoal) * 100;
 
     return (
-        <div className={cn(
-          "check-data-page-wrapper transition-all duration-500",
-          mode === 'compact' ? "mx-auto" : "w-full"
-        )}>
+        <div className="check-data-page-wrapper transition-all duration-500 w-full">
             <style jsx global>{`
               :root {
                   --bg: #04060d;
@@ -215,24 +212,9 @@ export default function CheckDataPage() {
                   <CarouselNext className={cn(GLOSSY_BTN_CLASS, "right-8")} />
                 </div>
               </Carousel>
-
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setMode(mode === 'compact' ? 'full' : 'compact');
-                }}
-                className="absolute top-6 right-20 z-20 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/10 hover:bg-black/60 h-10 w-10 flex items-center justify-center"
-              >
-                {mode === 'compact' ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
-              </Button>
             </div>
 
-            <main className={cn(
-              "sync-layout",
-              mode === 'full' && "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto items-start"
-            )}>
+            <main className="sync-layout grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto items-start">
                 <div className="telemetry-column">
                     <div className="telemetry-card">
                         <div className="tc-header">
@@ -292,10 +274,7 @@ export default function CheckDataPage() {
                     </div>
                 </div>
 
-                <div className={cn(
-                  "pet-module flex justify-center",
-                  mode === 'full' && "lg:col-span-2"
-                )}>
+                <div className="pet-module flex justify-center lg:col-span-2">
                     <ScooperHydration />
                 </div>
             </main>
@@ -348,4 +327,3 @@ export default function CheckDataPage() {
         </div>
     );
 }
-

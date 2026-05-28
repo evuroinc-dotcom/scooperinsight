@@ -33,12 +33,10 @@ export default function RootLayout({
   const pathname = usePathname();
   const [mode, setMode] = useState<LayoutMode>('compact');
   
-  // Persist layout preference and add image protections
   useEffect(() => {
     const saved = localStorage.getItem('si_layout_mode') as LayoutMode;
     if (saved) setMode(saved);
 
-    // Global listener to prevent right-click on images specifically
     const handleContextMenu = (e: MouseEvent) => {
       if ((e.target as HTMLElement).tagName === 'IMG') {
         e.preventDefault();
@@ -55,6 +53,7 @@ export default function RootLayout({
   };
 
   const isSpecialPage = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans' || pathname === '/gallery';
+  const forceFullWidth = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans';
 
   return (
     <html lang="en" suppressHydrationWarning>
@@ -68,7 +67,7 @@ export default function RootLayout({
         <LayoutContext.Provider value={{ mode, setMode: handleSetMode }}>
           <div className={cn(
             "w-full min-h-screen bg-background border-white/10 shadow-2xl relative flex flex-col transition-all duration-500 ease-in-out overflow-x-hidden",
-            mode === 'compact' ? "max-w-[450px] border-x" : "max-w-none border-none"
+            (mode === 'compact' && !forceFullWidth) ? "max-w-[450px] border-x" : "max-w-none border-none"
           )}>
             <FirebaseClientProvider>
               {!isSpecialPage && <Header />}

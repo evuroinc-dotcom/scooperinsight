@@ -43,7 +43,7 @@ export default function EnhancedReportPage() {
   };
 
   return (
-    <div className={`report-page-container ${selectedStyle || 'journal'}`}>
+    <div className={`report-page-container ${selectedStyle || 'journal'} w-full`}>
       <style jsx global>{`
         :root {
           --ink: #1a1208;
@@ -100,8 +100,10 @@ export default function EnhancedReportPage() {
           font-size: 17px;
           letter-spacing: 0.02em;
         }
+        
         .brand-wellness-index {
-          font-size: 9px; font-weight: 700; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.15em; margin-top: 40px;
+          font-size: 9px; font-weight: 700; color: #fbbf24; text-transform: uppercase; letter-spacing: 0.15em; 
+          margin-top: 12px; z-index: 10;
         }
         .brand-attribution {
           font-family: 'DM Mono', monospace;
@@ -109,7 +111,7 @@ export default function EnhancedReportPage() {
           text-transform: uppercase;
           letter-spacing: 0.2em;
           color: var(--neon-green);
-          margin-top: 40px;
+          position: absolute; top: 40px; white-space: nowrap;
         }
 
         .report-body { max-width: 780px; margin: 0 auto; padding: 28px 20px 100px; }
@@ -150,8 +152,10 @@ export default function EnhancedReportPage() {
       <header className="report-header">
         <Link href="/" className="brand">
           <div className="brand-name">Scooper<span>Insight</span></div>
-          <span className="brand-wellness-index">Daily Wellness Index</span>
-          <span className="brand-attribution">Design by Maximuseneca</span>
+          <div className="flex flex-col items-center relative h-[60px] justify-start">
+            <span className="brand-wellness-index">Daily Wellness Index</span>
+            <span className="brand-attribution">Design by Maximuseneca</span>
+          </div>
         </Link>
         <div className="hidden sm:block text-right opacity-60 font-mono text-[10px] uppercase tracking-widest">
           Report ID: TX-4A2F-NIR<br />

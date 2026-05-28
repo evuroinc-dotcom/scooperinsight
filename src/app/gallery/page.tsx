@@ -74,7 +74,6 @@ export default function GalleryPage() {
           <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-mono">NIR Spectrum Visual Documentation</p>
         </div>
 
-        {/* PRIMARY MOTION: YOUTUBE SHORT EMBED */}
         <div className="w-full max-w-4xl flex flex-col gap-4">
            <div className="flex items-center gap-2 mb-2">
               <Play size={12} className="text-amber-400" />
@@ -93,7 +92,6 @@ export default function GalleryPage() {
            </div>
         </div>
 
-        {/* SECONDARY MOTION: LOCAL FILE */}
         <div className="w-full max-w-4xl flex flex-col gap-4 mt-8">
            <div className="flex items-center gap-2 mb-2">
               <Info size={12} className="text-cyan-400" />

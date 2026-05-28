@@ -43,17 +43,19 @@ export default function SciencePage() {
           border-bottom: 1px solid rgba(0,229,255,0.08);
         }
 
-        .brand-container { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+        .brand-container { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
         .nav-brand {
           font-family: 'Space Mono', monospace;
           font-size: 13px;
           letter-spacing: 0.2em;
           color: #fff;
-          text-decoration: none;
           line-height: 1;
         }
+        
+        .branding-labels { display: flex; flex-col items-center relative h-[60px] justify-start; }
         .nav-wellness-index {
           font-size: 10px; font-weight: 700; color: var(--wellness-yellow); letter-spacing: 0.15em; text-transform: uppercase;
+          margin-top: 12px; z-index: 10;
         }
         .nav-attribution {
           font-family: 'IBM Plex Mono', monospace;
@@ -61,7 +63,7 @@ export default function SciencePage() {
           text-transform: uppercase;
           letter-spacing: 0.3em;
           color: var(--neon-green);
-          margin-top: 20px;
+          position: absolute; top: 40px; white-space: nowrap;
         }
 
         .nav-links { display: flex; gap: 36px; }
@@ -141,8 +143,10 @@ export default function SciencePage() {
       <nav className="sci-nav">
         <Link href="/" className="brand-container">
           <span className="nav-brand">SCOOPERINSIGHT · SPEC TX-004</span>
-          <span className="nav-wellness-index">Daily Wellness Index</span>
-          <span className="nav-attribution">Design by Maximuseneca</span>
+          <div className="flex flex-col items-center relative h-[60px] justify-start">
+            <span className="nav-wellness-index">Daily Wellness Index</span>
+            <span className="nav-attribution">Design by Maximuseneca</span>
+          </div>
         </Link>
         <div className="nav-links">
           <a href="#how">Operation</a>
@@ -252,9 +256,14 @@ export default function SciencePage() {
       </section>
 
       <footer className="p-12 border-t border-cyan/10 flex justify-between items-center text-[10px] font-mono tracking-widest text-text-muted uppercase">
-        <div className="flex flex-col">
-          <span>© 2025 SCOOPERINSIGHT INC · INTERNAL SPEC TX-004</span>
-          <span className="text-[8px] mt-10 text-[#39FF14]">Design by Maximuseneca</span>
+        <div className="flex flex-col items-center">
+          <div className="flex flex-col items-center">
+            <span className="text-white text-xs mb-1">© 2025 SCOOPERINSIGHT INC · INTERNAL SPEC TX-004</span>
+            <div className="flex flex-col items-center relative h-[60px] justify-start">
+              <span className="text-amber-400 font-bold uppercase tracking-widest text-[10px] mt-[12px] z-10">Daily Wellness Index</span>
+              <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
+            </div>
+          </div>
         </div>
         <div className="flex gap-6">
           <Link href="/" className="hover:text-cyan transition-colors">Return home</Link>

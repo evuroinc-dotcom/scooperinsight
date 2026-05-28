@@ -52,7 +52,7 @@ export default function PlansArchitecturePage() {
           margin-bottom: 60px;
         }
         
-        .brand-logo-wrap { display: flex; flex-direction: column; align-items: center; }
+        .brand-logo-wrap { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
         .brand-logo {
           font-family: 'Playfair Display', serif;
           font-size: 32px;
@@ -63,9 +63,15 @@ export default function PlansArchitecturePage() {
         }
         .brand-logo span { color: var(--gold); }
         
-        .branding-meta { display: flex; flex-direction: column; align-items: center; margin-top: 20px; }
-        .wellness-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #fbbf24; letter-spacing: 0.15em; }
-        .attribution-label { font-family: 'IBM Plex Mono', monospace; font-size: 7px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--neon-green); margin-top: 40px; }
+        .branding-meta { display: flex; flex-direction: column; items-center; }
+        .wellness-label { 
+          font-size: 10px; font-weight: 700; text-transform: uppercase; color: #fbbf24; letter-spacing: 0.15em; 
+          margin-top: 12px; z-index: 10;
+        }
+        .attribution-label { 
+          font-family: 'IBM Plex Mono', monospace; font-size: 7px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--neon-green); 
+          position: absolute; top: 40px; white-space: nowrap;
+        }
 
         .title-section { text-align: center; margin-bottom: 60px; }
         .main-title {
@@ -180,7 +186,7 @@ export default function PlansArchitecturePage() {
         <header className="masthead">
           <Link href="/" className="brand-logo-wrap">
             <div className="brand-logo">SCOOPER<span>INSIGHT</span></div>
-            <div className="branding-meta">
+            <div className="flex flex-col items-center relative h-[60px] justify-start">
               <div className="wellness-label">Daily Wellness Index</div>
               <div className="attribution-label">Design by Maximuseneca</div>
             </div>
@@ -276,9 +282,11 @@ export default function PlansArchitecturePage() {
 
         <footer className="mt-20 pt-8 border-t border-slate-200 flex justify-between items-center text-[10px] uppercase tracking-widest text-slate-400">
           <p>© 2025 SCOOPERINSIGHT INC</p>
-          <div className="flex flex-col items-end">
-            <span className="text-amber-400 font-bold mb-1">Daily Wellness Index</span>
-            <Link href="/" className="font-bold text-[#39FF14] mt-[40px]">Design by Maximuseneca</Link>
+          <div className="flex flex-col items-center">
+            <div className="flex flex-col items-center relative h-[60px] justify-start">
+              <span className="text-amber-400 font-bold uppercase tracking-widest text-[10px] mt-[12px] z-10">Daily Wellness Index</span>
+              <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
+            </div>
           </div>
         </footer>
       </div>
