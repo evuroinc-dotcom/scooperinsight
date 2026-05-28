@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -10,12 +11,21 @@ import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
+const BADU_55_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/BaDu-55%20.jpg?alt=media&token=eca0496d-66a6-4f77-9268-ea6dcc6c40be";
 
 export default function GalleryPage() {
   const { mode } = useLayout();
 
   // Create an array of 10 media items for the thumbnails
   const thumbnails = Array.from({ length: 10 }).map((_, i) => {
+    if (i === 0) {
+      return {
+        id: 'badu-55',
+        url: BADU_55_URL,
+        hint: 'badu leash',
+        title: 'Badu 55th'
+      };
+    }
     const placeholder = PlaceHolderImages[i % PlaceHolderImages.length];
     return {
       id: `thumb-${i}`,

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -37,13 +38,13 @@ const hardwareOptions: HardwareOption[] = [
     name: 'Omaxy NIR BLE',
     description: 'Premium mountain-grade climbing rope with extended battery life and high-fidelity NIR sensors.',
     deviceIdPrefix: 'SL-PRO',
-    imageId: 'leash-primary',
+    imageId: 'leash-hero',
   },
   {
     name: 'BADU55',
     description: 'A lighter, dynamic rope leash for smaller breeds. Features precision NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-MINI',
-    imageId: 'device-3',
+    imageId: 'badu-55',
     recommendation: 'Smaller Breeds',
   },
   {
