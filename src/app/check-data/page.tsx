@@ -1,9 +1,9 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
+import Link from 'next/navigation';
 import Image from 'next/image';
 import ScooperHydration from '@/components/app/ScooperHydration';
-import { ArrowLeft, User, Activity, Zap, Maximize2, Minimize2, X } from 'lucide-react';
+import { ArrowLeft, User, Activity, Zap, Maximize2, Minimize2, X, ChevronRight, ChevronLeft } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -20,6 +20,8 @@ const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-98933
 const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
 const HERO_MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990";
 const HERO_LIFESTYLE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0";
+
+const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-20";
 
 export default function CheckDataPage() {
     const [bpm, setBpm] = useState(127);
@@ -110,7 +112,7 @@ export default function CheckDataPage() {
 
             <nav className="sci-nav">
               <div className="flex flex-col items-center">
-                <Link href="/" className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></Link>
+                <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
                 <div className="flex flex-col items-center relative h-[60px] justify-start">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
                   <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
@@ -181,9 +183,9 @@ export default function CheckDataPage() {
                   </CarouselItem>
                 </CarouselContent>
                 
-                <div className="hidden group-hover:flex">
-                  <CarouselPrevious className="left-8 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
-                  <CarouselNext className="right-8 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
+                <div className="flex">
+                  <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "left-8")} />
+                  <CarouselNext className={cn(GLOSSY_BTN_CLASS, "right-8")} />
                 </div>
               </Carousel>
 
@@ -194,7 +196,7 @@ export default function CheckDataPage() {
                   e.stopPropagation();
                   setMode(mode === 'compact' ? 'full' : 'compact');
                 }}
-                className="absolute top-6 right-6 z-20 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/10 hover:bg-black/60"
+                className="absolute top-6 right-20 z-20 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/10 hover:bg-black/60 h-10 w-10 flex items-center justify-center"
               >
                 {mode === 'compact' ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
               </Button>

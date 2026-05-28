@@ -22,7 +22,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Maximize2, Minimize2, X } from 'lucide-react';
+import { Maximize2, Minimize2, X, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
@@ -30,6 +30,8 @@ const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-98933
 const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
 const HERO_MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990";
 const HERO_LIFESTYLE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0";
+
+const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-20";
 
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
@@ -172,9 +174,9 @@ export function AppFlow() {
                       </CarouselItem>
                     </CarouselContent>
                     
-                    <div className="hidden group-hover:flex">
-                      <CarouselPrevious className="left-4 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
-                      <CarouselNext className="right-4 bg-black/50 border-white/10 hover:bg-black/80 text-white" />
+                    <div className="flex">
+                      <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "left-4")} />
+                      <CarouselNext className={cn(GLOSSY_BTN_CLASS, "right-4")} />
                     </div>
                   </Carousel>
 
@@ -185,7 +187,7 @@ export function AppFlow() {
                       e.stopPropagation();
                       setMode(mode === 'compact' ? 'full' : 'compact');
                     }}
-                    className="absolute top-4 right-4 z-10 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/10 hover:bg-black/60"
+                    className="absolute top-4 right-16 z-10 rounded-full bg-black/40 backdrop-blur-md text-white border border-white/10 hover:bg-black/60 h-10 w-10 flex items-center justify-center"
                   >
                     {mode === 'compact' ? <Maximize2 size={16} /> : <Minimize2 size={16} />}
                   </Button>
