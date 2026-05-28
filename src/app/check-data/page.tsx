@@ -1,3 +1,4 @@
+
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -6,6 +7,8 @@ import ScooperHydration from '@/components/app/ScooperHydration';
 import { ArrowLeft, User, Activity, Zap } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
+
+const HERO_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
 
 export default function CheckDataPage() {
     const [bpm, setBpm] = useState(127);
@@ -63,7 +66,6 @@ export default function CheckDataPage() {
                 background: rgba(4,6,13,0.8); backdrop-filter: blur(10px);
                 position: sticky; top: 0; z-index: 100;
               }
-              .sci-brand { font-family: 'Playfair Display', serif; font-weight: 900; letter-spacing: 2px; color: #fff; text-decoration: none; font-size: 14px; }
               
               .sync-layout {
                 padding: 20px;
@@ -98,7 +100,7 @@ export default function CheckDataPage() {
               <div className="flex flex-col items-center">
                 <Link href="/" className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></Link>
                 <div className="flex flex-col items-center relative h-[60px] justify-start">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px]">Daily Wellness Index</span>
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
                   <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
                     Design by Maximuseneca
                   </span>
@@ -114,7 +116,7 @@ export default function CheckDataPage() {
               mode === 'compact' ? "max-h-none" : "max-h-[60vh]"
             )}>
                 <Image 
-                    src="https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/1769975684753.jpg?alt=media&token=871ef6fc-804b-4f0f-a33e-c9b014f52dea" 
+                    src={HERO_IMAGE_URL} 
                     alt="ScooperInsight Premium Hardware" 
                     fill 
                     className="object-contain"
@@ -198,8 +200,8 @@ export default function CheckDataPage() {
                 <div className="flex flex-col items-center">
                   <div className="font-playfair text-xl text-slate-900 font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
                   <div className="flex flex-col items-center relative h-[60px] justify-start">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px]">Daily Wellness Index</span>
-                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px]">Design by Maximuseneca</span>
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">Daily Wellness Index</span>
+                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
                   </div>
                 </div>
                 

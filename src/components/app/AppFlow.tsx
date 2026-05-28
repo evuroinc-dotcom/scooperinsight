@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -17,7 +18,7 @@ import { BreedSearchAutocomplete } from './BreedSearchAutocomplete';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 
-const HERO_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/1769975684753.jpg?alt=media&token=871ef6fc-804b-4f0f-a33e-c9b014f52dea";
+const HERO_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
 
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
@@ -128,8 +129,8 @@ export function AppFlow() {
                 <div className="flex flex-col items-center text-center">
                   <div className="font-playfair text-3xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
                   <div className="flex flex-col items-center relative h-[60px] justify-start">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px]">Daily Wellness Index</span>
-                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px]">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">Daily Wellness Index</span>
+                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
                       Design by Maximuseneca
                     </span>
                   </div>
@@ -156,12 +157,12 @@ export function AppFlow() {
             <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden flex-grow flex flex-col">
                 <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-8 text-center border-b border-amber-200/30">
                     <div className="flex flex-col items-center">
-                        <div className="font-playfair text-2xl text-espresso font-bold italic">
+                        <div className="font-playfair text-2xl text-slate-900 font-bold italic">
                             Scooper<span className="font-normal not-italic opacity-70">Insight</span>
                         </div>
                         <div className="flex flex-col items-center relative h-[60px] justify-start">
-                          <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-[12px]">Daily Wellness Index</span>
-                          <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px]">Design by Maximuseneca</span>
+                          <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-[12px] z-10">Daily Wellness Index</span>
+                          <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
                         </div>
                     </div>
                     <div className="mt-8 relative max-w-xs mx-auto">
