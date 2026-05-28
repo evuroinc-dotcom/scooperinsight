@@ -1,4 +1,3 @@
-
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -8,7 +7,8 @@ import { ArrowLeft, User, Activity, Zap } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 
-const HERO_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
+const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
+const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
 
 export default function CheckDataPage() {
     const [bpm, setBpm] = useState(127);
@@ -111,17 +111,19 @@ export default function CheckDataPage() {
               </Link>
             </nav>
 
-            <div className={cn(
-              "relative w-full aspect-[9/16] border-b border-white/10 overflow-hidden shadow-2xl bg-black transition-all duration-500",
-              mode === 'compact' ? "max-h-none" : "max-h-[60vh]"
-            )}>
-                <Image 
-                    src={HERO_IMAGE_URL} 
-                    alt="ScooperInsight Premium Hardware" 
-                    fill 
-                    className="object-contain"
-                    priority
-                />
+            <div className="flex gap-4 p-4 bg-black/40 border-b border-white/10">
+              <div className="flex-1 flex flex-col items-center">
+                <div className="relative w-full aspect-[9/16] max-h-[40vh] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                  <Image src={HERO_FRONT_URL} alt="Omaxy Front View" fill className="object-contain" priority />
+                </div>
+                <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
+              </div>
+              <div className="flex-1 flex flex-col items-center">
+                <div className="relative w-full aspect-[9/16] max-h-[40vh] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                  <Image src={HERO_REAR_URL} alt="Omaxy Rear View" fill className="object-contain" priority />
+                </div>
+                <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
+              </div>
             </div>
 
             <main className={cn(

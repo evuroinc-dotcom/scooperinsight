@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -18,7 +17,8 @@ import { BreedSearchAutocomplete } from './BreedSearchAutocomplete';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 
-const HERO_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
+const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
+const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
 
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
@@ -114,16 +114,21 @@ export function AppFlow() {
         return (
             <div className={cn(
               "w-full mx-auto p-6 flex flex-col items-center flex-grow",
-              mode === 'compact' ? "max-w-md" : "max-w-4xl"
+              mode === 'compact' ? "max-w-md" : "max-w-5xl"
             )}>
-                <div className="relative w-full aspect-[9/16] max-h-[70vh] mb-8 rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black">
-                  <Image 
-                    src={HERO_IMAGE_URL} 
-                    alt="ScooperInsight Premium Hardware" 
-                    fill 
-                    className="object-contain"
-                    priority
-                  />
+                <div className="flex gap-4 w-full mb-8">
+                  <div className="flex-1 flex flex-col items-center">
+                    <div className="relative w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                      <Image src={HERO_FRONT_URL} alt="Omaxy Front View" fill className="object-contain" priority />
+                    </div>
+                    <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
+                  </div>
+                  <div className="flex-1 flex flex-col items-center">
+                    <div className="relative w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                      <Image src={HERO_REAR_URL} alt="Omaxy Rear View" fill className="object-contain" priority />
+                    </div>
+                    <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
+                  </div>
                 </div>
                 
                 <div className="flex flex-col items-center text-center">

@@ -18,8 +18,6 @@ const Logo = () => (
       <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
     </div>
     <div className="flex flex-col items-center relative h-[60px] justify-start">
-      {/* 10mm (40px) vertical gap between logo and Design by Maximuseneca */}
-      {/* Yellow Index centered between them */}
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">
         Daily Wellness Index
       </span>
