@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -48,11 +47,11 @@ export default function PlansArchitecturePage() {
         }
 
         .masthead {
-          display: flex; justify-content: space-between; align-items: center;
+          display: flex; justify-content: space-between; align-items: flex-start;
           margin-bottom: 60px;
         }
         
-        .brand-logo-wrap { display: flex; flex-direction: column; align-items: flex-start; }
+        .brand-logo-wrap { display: flex; flex-direction: column; align-items: center; }
         .brand-logo {
           font-family: 'Playfair Display', serif;
           font-size: 32px;
@@ -63,7 +62,7 @@ export default function PlansArchitecturePage() {
         }
         .brand-logo span { color: var(--gold); }
         
-        .branding-meta { display: flex; flex-direction: column; align-items: flex-start; margin-top: 20px; }
+        .branding-meta { display: flex; flex-direction: column; align-items: center; margin-top: 20px; }
         .wellness-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #fbbf24; letter-spacing: 0.15em; }
         .attribution-label { font-family: 'IBM Plex Mono', monospace; font-size: 7px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--neon-green); margin-top: 20px; }
 
@@ -179,7 +178,7 @@ export default function PlansArchitecturePage() {
       <div className="page-container">
         <header className="masthead">
           <Link href="/" className="brand-logo-wrap">
-            <div className="brand-logo">EVURO<span>PET</span></div>
+            <div className="brand-logo">SCOOPER<span>INSIGHT</span></div>
             <div className="branding-meta">
               <div className="wellness-label">Daily Wellness Index</div>
               <div className="attribution-label">Design by Maximuseneca</div>
@@ -191,7 +190,7 @@ export default function PlansArchitecturePage() {
         </header>
 
         <section className="title-section">
-          <h1 className="main-title">Transactional Architecture</h1>
+          <h1 className="main-title">Data Access Architecture</h1>
           <p className="main-sub">
             The wellness economy for dogs. Choose the health intelligence format that fits your journey.
           </p>
@@ -256,7 +255,7 @@ export default function PlansArchitecturePage() {
           <h2 className="text-3xl font-bold mb-6">The Invisible Chain Architecture</h2>
           <p className="text-slate-500 mb-8">
             Our hybrid architecture bridges fiat subscription rails with a Web3 device ownership spine. 
-            The dog walker sees only health results; we handle the provenance silently on-chain.
+            The owner sees only health results; we handle the provenance silently on-chain.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 bg-slate-50 rounded-2xl">
@@ -275,7 +274,7 @@ export default function PlansArchitecturePage() {
         </div>
 
         <footer className="mt-20 pt-8 border-t border-slate-200 flex justify-between items-center text-[10px] uppercase tracking-widest text-slate-400">
-          <p>© 2025 EVURO INC</p>
+          <p>© 2025 SCOOPERINSIGHT INC</p>
           <div className="flex flex-col items-end">
             <span className="text-amber-400 font-bold mb-1">Daily Wellness Index</span>
             <Link href="/" className="font-bold text-[#39FF14]">Design by Maximuseneca</Link>

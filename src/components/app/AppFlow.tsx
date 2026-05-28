@@ -1,13 +1,11 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import { AuthForm } from '@/components/app/AuthForm';
 import { BreedCard } from '@/components/app/BreedCard';
 import { ClaimDeviceForm } from '@/components/app/ClaimDeviceForm';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import StageIntro from './stage-intro';
 import StageScoop from './stage-scoop';
@@ -110,14 +108,10 @@ export function AppFlow() {
             <div className="w-full max-w-4xl mx-auto p-4 flex flex-col items-center">
                 <a href="/" className="group flex flex-col items-center">
                   <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
-                      <svg width="48" height="48" viewBox="0 0 250 80" className="text-primary-foreground" fill="currentColor">
-                          <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
-                              <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
-                          </text>
-                          <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
-                      </svg>
+                      <div className="font-playfair text-4xl text-white font-bold">S</div>
                   </div>
                   <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
+                    <div className="font-playfair text-2xl text-white font-bold tracking-tight mb-2">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
                     <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-bold">
                       Daily Wellness Index
                     </span>

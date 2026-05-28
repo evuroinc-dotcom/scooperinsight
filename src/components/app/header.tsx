@@ -1,8 +1,6 @@
-
 'use client';
 
 import { LayoutGrid } from 'lucide-react';
-import Link from 'next/navigation';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,17 +12,15 @@ import { Button } from '@/components/ui/button';
 
 const Logo = () => (
   <div className="flex flex-col items-center">
-    <svg width="120" height="40" viewBox="0 0 250 80" className="text-white" fill="currentColor">
-      <text x="10" y="55" fontFamily="serif" fontSize="35" fontWeight="bold" letterSpacing="1">
-        <tspan>E</tspan><tspan>V</tspan><tspan>U</tspan><tspan>R</tspan><tspan>O</tspan>
-      </text>
-      <line x1="10" y1="65" x2="140" y2="65" stroke="currentColor" strokeWidth="1" />
-    </svg>
+    <div className="flex items-center gap-2">
+      <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center font-playfair font-bold text-slate-900 text-sm">S</div>
+      <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
+    </div>
     <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
       <span className="text-[9px] uppercase tracking-[0.2em] text-amber-400 font-bold">
         Daily Wellness Index
       </span>
-      <span className="text-[7px] uppercase tracking-[0.2em] text-[#39FF14] mt-[20px] font-mono">
+      <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono">
         Design by Maximuseneca
       </span>
     </div>
@@ -41,7 +37,7 @@ export default function Header() {
         <div className="flex items-center space-x-6">
           <div className="text-right hidden sm:block">
             <p className="text-xs font-mono uppercase tracking-widest text-cyan-400/80">Active Device</p>
-            <p className="text-sm font-bold text-white">Omaxy NIR BLE</p>
+            <p className="text-sm font-bold text-white">Rwal NIR BLE</p>
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -58,6 +54,9 @@ export default function Header() {
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
                 <a href="/enhanced-report">Wellness Journal</a>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
+                <a href="/plans">Plans & Billing</a>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-white/5" />
               <DropdownMenuItem asChild className="cursor-pointer py-3 text-rose-400 hover:bg-rose-500/10">
