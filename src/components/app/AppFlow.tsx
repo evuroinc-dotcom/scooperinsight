@@ -128,19 +128,19 @@ export function AppFlow() {
                   <Carousel className="w-full">
                     <CarouselContent>
                       <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_FRONT_URL)}>
-                        <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                        <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_FRONT_URL} 
                             alt="Omaxy Front View" 
                             fill 
-                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
+                            className="object-cover scale-125 group-hover:scale-150 transition-transform duration-700 pointer-events-none" 
                             priority 
                           />
                         </div>
-                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
+                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Perspective 01 (Enlarged)</span>
                       </CarouselItem>
                       <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_REAR_URL)}>
-                        <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                        <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_REAR_URL} 
                             alt="Omaxy Rear View" 
@@ -148,10 +148,10 @@ export function AppFlow() {
                             className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                           />
                         </div>
-                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
+                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Perspective 02</span>
                       </CarouselItem>
                       <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_MARKETING_URL)}>
-                        <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                        <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_MARKETING_URL} 
                             alt="Omaxy Ultra View" 
@@ -159,10 +159,10 @@ export function AppFlow() {
                             className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                           />
                         </div>
-                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra View</span>
+                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra Series</span>
                       </CarouselItem>
                       <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_LIFESTYLE_URL)}>
-                        <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                        <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                           <Image 
                             src={HERO_LIFESTYLE_URL} 
                             alt="Dog Walker Lifestyle" 
@@ -170,7 +170,7 @@ export function AppFlow() {
                             className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
                           />
                         </div>
-                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Dog Walker Lifestyle</span>
+                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Hardware in Motion</span>
                       </CarouselItem>
                     </CarouselContent>
                     
