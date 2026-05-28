@@ -91,7 +91,7 @@ export default function CheckDataPage() {
 
             <nav className="sci-nav">
               <div className="flex flex-col items-center">
-                <Link href="/" className="sci-brand">EVURO</Link>
+                <Link href="/" className="sci-brand">SCOOPERINSIGHT</Link>
                 <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
                   <span className="text-[9px] uppercase tracking-[0.2em] text-amber-400 font-bold">Daily Wellness Index</span>
                   <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono">Design by Maximuseneca</span>

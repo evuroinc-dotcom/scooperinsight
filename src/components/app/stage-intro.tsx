@@ -1,3 +1,4 @@
+
 'use client';
 
 import { BatteryFull, Cloud, TrendingUp, Bot, AlertCircle } from 'lucide-react';
@@ -51,109 +52,44 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
   };
 
   const allBreeds = [
-    'Affenpinscher', 'Afghan Hound', 'Aidi', 'Airedale Terrier', 'Akbash', 'Akita', 'Alano Español', 
-    'Alapaha Blue Blood Bulldog', 'Alaskan Klee Kai', 'Alaskan Malamute', 'Alopekis', 'Alpine Dachsbracke', 
-    'American Bulldog', 'American Bully', 'American Cocker Spaniel', 'American English Coonhound', 'American Eskimo Dog', 
-    'American Foxhound', 'American Hairless Terrier', 'American Leopard Hound', 'American Pit Bull Terrier', 
-    'American Staffordshire Terrier', 'American Water Spaniel', 'Appenzeller Sennenhund', 'Argentine Dogo', 'Ariegeois', 'Armant', 'Armenian Gampr dog', 'Artois Hound', 'Australian Cattle Dog', 'Australian Kelpie', 
-    'Australian Shepherd', 'Australian Silky Terrier', 'Australian Stumpy Tail Cattle Dog', 'Australian Terrier', 
-    'Austrian Black and Tan Hound', 'Austrian Pinscher', 'Azawakh', 'Bakharwal dog', 'Banjara Hound', 'Barbet', 
-    'Basenji', 'Basset Artésien Normand', 'Basset Bleu de Gascogne', 'Basset Fauve de Bretagne', 'Basset Hound', 
-    'Bavarian Mountain Hound', 'Beagle', 'Beagle-Harrier', 'Bearded Collie', 'Beauceron', 'Bedlington Terrier', 
-    'Belgian Shepherd', 'Bergamasco Sheepdog', 'Berger Picard', 'Bernese Mountain Dog', 'Bichon Frise', 
-    'Biewer Terrier', 'Billy', 'Black and Tan Coonhound', 'Black Norwegian Elkhound', 'Black Russian Terrier', 
-    'Bleu de Gascogne', 'Bloodhound', 'Blue Lacy', 'Bluetick Coonhound', 'Boerboel', 'Bohemian Shepherd', 
-    'Bolognese', 'Border Collie', 'Border Terrier', 'Borzoi', 'Boston Terrier', 'Bouvier des Flandres', 'Boxer', 
-    'Boykin Spaniel', 'Bracco Italiano', 'Braque d\'Auvergne', 'Braque du Bourbonnais', 'Braque Francais', 
-    'Braque Saint-Germain', 'Briard', 'Briquet Griffon Vendéen', 'Brittany', 'Broholmer', 'Brussels Griffon', 
-    'Bucovina Shepherd Dog', 'Bull Arab', 'Bull Terrier', 'Bulldog', 'Bullmastiff', 'Cairn Terrier', 
-    'Canaan Dog', 'Canadian Eskimo Dog', 'Cane Corso', 'Cardigan Welsh Corgi', 'Carolina Dog', 'Carpathian Shepherd Dog', 
-    'Catahoula Leopard Dog', 'Catalan Sheepdog', 'Caucasian Shepherd Dog', 'Cavalier King Charles Spaniel', 
-    'Central Asian Shepherd Dog', 'Cesky Fousek', 'Cesky Terrier', 'Chesapeake Bay Retriever', 'Chien Français Blanc et Noir', 
-    'Chien Français Blanc et Orange', 'Chien Français Tricolore', 'Chihuahua', 'Chinese Crested', 'Chinese Imperial Dog', 
-    'Chinook', 'Chippiparai', 'Chow Chow', 'Cirneco dell\'Etna', 'Clumber Spaniel', 'Cocker Spaniel', 'Collie',
-    'Coton de Tulear', 'Cretan Hound', 'Croatian Sheepdog', 'Curly-Coated Retriever', 'Cursinu', 'Czechoslovakian Wolfdog', 
-    'Dachshund', 'Dalmatian', 'Dandie Dinmont Terrier', 'Danish-Swedish Farmdog', 'Doberman Pinscher', 'Dogo Argentino', 
-    'Dogue de Bordeaux', 'Drentse Patrijshond', 'Drever', 'Dunker', 'Dutch Shepherd', 'Dutch Smoushond', 'East Siberian Laika', 
-    'East-European Shepherd', 'English Cocker Spaniel', 'English Foxhound', 'English Setter', 'English Shepherd', 
-    'English Springer Spaniel', 'English Toy Terrier', 'Entlebucher Mountain Dog', 'Estonian Hound', 'Estrela Mountain Dog', 
-    'Eurasier', 'Field Spaniel', 'Fila Brasileiro', 'Finnish Hound', 'Finnish Lapphund', 'Finnish Spitz', 'Flat-Coated Retriever', 
-    'Fox Terrier', 'French Bulldog', 'French Spaniel', 'Galgo Español', 'Gascon Saintongeois', 'German Hound', 'German Longhaired Pointer', 
-    'German Pinscher', 'German Shepherd', 'German Shorthaired Pointer', 'German Spaniel', 'German Spitz', 'German Wirehaired Pointer', 
-    'Giant Schnauzer', 'Glen of Imaal Terrier', 'Golden Retriever', 'Gordon Setter', 'Grand Anglo-Français Blanc et Noir', 
-    'Grand Anglo-Français Blanc et Orange', 'Grand Anglo-Français Tricolore', 'Grand Basset Griffon Vendéen', 'Grand Bleu de Gascogne', 
-    'Grand Griffon Vendéen', 'Great Dane', 'Great Pyrenees', 'Greater Swiss Mountain Dog', 'Greek Harehound', 'Greenland Dog', 
-    'Greyhound', 'Griffon Bleu de Gascogne', 'Griffon Fauve de Bretagne', 'Griffon Nivernais', 'Halden Hound', 'Hamiltonstovare', 'Hanover Hound', 'Harrier', 'Havanese', 'Hokkaido', 'Hovawart', 'Hygen Hound', 'Ibizan Hound', 'Icelandic Sheepdog', 'Indian Spitz', 
-    'Irish Red and White Setter', 'Irish Setter', 'Irish Terrier', 'Irish Water Spaniel', 'Irish Wolfhound', 'Italian Greyhound', 
-    'Jack Russell Terrier', 'Jagdterrier', 'Japanese Chin', 'Japanese Spitz', 'Japanese Terrier', 'Jindo', 'Kai Ken', 'Kangal Shepherd Dog', 
-    'Kanni', 'Karelian Bear Dog', 'Karst Shepherd', 'Keeshond', 'Kerry Blue Terrier', 'King Charles Spaniel', 'King Shepherd', 'Kishu', 
-    'Komondor', 'Kooikerhondje', 'Koolie', 'Korean Mastiff', 'Kromfohrländer', 'Kuchi', 'Kuvasz', 'Labrador Retriever', 'Lagotto Romagnolo', 
-    'Lakeland Terrier', 'Lancashire Heeler', 'Landseer', 'Lapponian Herder', 'Leonberger', 'Lhasa Apso', 'Lithuanian Hound', 'Löwchen', 
-    'Lurcher', 'Maltese', 'Manchester Terrier', 'Maremma Sheepdog', 'McNab dog', 'Mexican Hairless Dog', 'Miniature American Shepherd', 
-    'Miniature Bull Terrier', 'Miniature Pinscher', 'Miniature Poodle', 'Miniature Schnauzer', 'Mountain Cur', 'Mountain Feist', 
-    'Mudhol Hound', 'Mudi', 'Neapolitan Mastiff', 'Newfoundland', 'Norfolk Terrier', 'Norrbottenspets', 'North American Indian Dog', 
-    'Norwegian Buhund', 'Norwegian Elkhound', 'Norwegian Lundehund', 'Norwich Terrier', 'Nova Scotia Duck Tolling Retriever', 
-    'Olde English Bulldogge', 'Otterhound', 'Pachon Navarro', 'Papillon', 'Parson Russell Terrier', 'Patterdale Terrier', 'Pekingese', 
-    'Pembroke Welsh Corgi', 'Perro de Presa Canario', 'Peruvian Inca Orchid', 'Petit Basset Griffon Vendéen', 'Petit Bleu de Gascogne', 
-    'Pharaoh Hound', 'Picardy Spaniel', 'Plott Hound', 'Pointer', 'Poitevin', 'Polish Greyhound', 'Polish Hound', 'Polish Lowland Sheepdog', 
-    'Polish Tatra Sheepdog', 'Pomeranian', 'Pont-Audemer Spaniel', 'Poodle', 'Porcelaine', 'Portuguese Podengo', 'Portuguese Pointer', 
-    'Portuguese Water Dog', 'Posavac Hound', 'Pudelpointer', 'Pug', 'Puli', 'Pumi', 'Pyrenean Mastiff', 'Pyrenean Shepherd', 'Rafeiro do Alentejo', 
-    'Rajapalayam', 'Rat Terrier', 'Ratonero Bodeguero Andaluz', 'Redbone Coonhound', 'Rhodesian Ridgeback', 'Rottweiler', 'Rough Collie', 
-    'Russian Toy', 'Russian Tsvetnaya Bolonka', 'Russo-European Laika', 'Saarloos Wolfdog', 'Sabueso Español', 'Saint Bernard', 
-    'Saint-Usuge Spaniel', 'Saluki', 'Samoyed', 'Sapsali', 'Sarplaninac', 'Schapendoes', 'Schillerstövare', 'Schipperke', 'Schnauzer', 
-    'Scottish Deerhound', 'Scottish Terrier', 'Sealyham Terrier', 'Segugio Italiano', 'Serbian Hound', 'Serbian Tricolour Hound', 
-    'Shetland Sheepdog', 'Shiba Inu', 'Shih Tzu', 'Shikoku', 'Siberian Husky', 'Silken Windhound', 'Skye Terrier', 'Sloughi', 
-    'Slovakian Wirehaired Pointer', 'Slovenský Cuvac', 'Slovenský Kopov', 'Small Münsterländer', 'Smooth Collie', 'Smooth Fox Terrier', 
-    'Soft-Coated Wheaten Terrier', 'Spanish Mastiff', 'Spanish Water Dog', 'Spinone Italiano', 'Stabyhoun', 'Staffordshire Bull Terrier', 
-    'Standard Poodle', 'Standard Schnauzer', 'Stephens Cur', 'Styrian Coarse-haired Hound', 'Sussex Spaniel', 'Swedish Lapphund', 
-    'Swedish Vallhund', 'Swiss Hound', 'Taigan', 'Taiwan Dog', 'Tamaskan Dog', 'Tenterfield Terrier', 'Thai Bangkaew Dog', 
-    'Thai Ridgeback', 'Tibetan Mastiff', 'Tibetan Spaniel', 'Tibetan Terrier', 'Tornjak', 'Tosa', 'Toy Fox Terrier', 
-    'Toy Manchester Terrier', 'Toy Poodle', 'Transylvanian Hound', 'Treeing Cur', 'Treeing Tennessee Brindle', 'Treeing Walker Coonhound', 
-    'Tyrolean Hound', 'Vizsla', 'Volpino Italiano', 'Weimaraner', 'Welsh Springer Spaniel', 'Welsh Terrier', 'West Highland White Terrier', 
-    'West Siberian Laika', 'Westphalian Dachsbracke', 'Wetterhoun', 'Whippet', 'White Shepherd', 'Wire Fox Terrier', 'Wirehaired Pointing Griffon', 
-    'Wirehaired Vizsla', 'Xoloitzcuintli', 'Yakutian Laika', 'Yorkshire Terrier'
-  ].filter((v, i, a) => a.indexOf(v) === i).sort();
+    'Labrador Retriever', 'French Bulldog', 'German Shepherd', 'Golden Retriever', 'Bulldog',
+    'Poodle', 'Beagle', 'Rottweiler', 'German Shorthaired Pointer', 'Dachshund',
+    'Pembroke Welsh Corgi', 'Australian Shepherd', 'Yorkshire Terrier', 'Boxer', 'Great Dane',
+    'Siberian Husky', 'Cavalier King Charles Spaniel', 'Doberman Pinscher', 'Miniature Schnauzer',
+    'Shih Tzu', 'Boston Terrier', 'Bernese Mountain Dog', 'Pomeranian', 'Havanese',
+    'Shetland Sheepdog', 'Brittany', 'Springer Spaniel', 'Pug', 'Cocker Spaniel',
+    'Border Collie', 'Mastiff', 'Chihuahua', 'Basset Hound', 'Newfoundland', 'Belgian Malinois',
+    'Rhodesian Ridgeback', 'West Highland White Terrier', 'Maltese', 'Shiba Inu',
+    'Bloodhound', 'Bull Terrier', 'Dalmatian', 'Bichon Frise', 'Akita', 'Collie',
+    'Papillon', 'Weimaraner', 'Saint Bernard', 'Vizsla', 'Portuguese Water Dog',
+    'Soft Coated Wheaten Terrier', 'Chinese Shar-Pei', 'Chesapeake Bay Retriever',
+    'Alaskan Malamute', 'Scottish Terrier', 'Australian Cattle Dog', 'Cairn Terrier',
+    'Airedale Terrier', 'Samoyed', 'Giant Schnauzer', 'Irish Setter', 'Lhasa Aprso',
+    'Old English Sheepdog', 'Great Pyrenees', 'Wirehaired Pointing Griffon', 'Basenji',
+    'English Springer Spaniel', 'Staffordshire Bull Terrier', 'Whippet', 'Italian Greyhound',
+    'Brussels Griffon', 'Chow Chow', 'Greyhound', 'Jack Russell Terrier', 'Afghan Hound',
+    'American Staffordshire Terrier', 'Anatolian Shepherd', 'Bearded Collie',
+    'Bouvier des Flandres', 'Cardigan Welsh Corgi', 'English Cocker Spaniel', 'English Setter',
+    'Field Spaniel', 'Finnish Spitz', 'Flat-Coated Retriever', 'Gordon Setter',
+    'Irish Wolfhound', 'Keeshond', 'Norwegian Elkhound', 'Pointer', 'Saluki',
+    'Standard Schnauzer', 'Welsh Springer Spaniel', 'Welsh Terrier'
+  ];
 
   return (
     <div className="text-center py-12 animate-fade-in">
       <Link href="/" className="group flex flex-col items-center">
-        <div className="w-24 h-24 mx-auto mb-10 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
-          <svg
-            width="48"
-            height="48"
-            viewBox="0 0 250 80"
-            className="text-primary-foreground"
-            fill="currentColor"
-          >
-            <text
-              x="10"
-              y="55"
-              fontFamily="serif"
-              fontSize="35"
-              fontWeight="bold"
-              letterSpacing="1"
-            >
-              <tspan>E</tspan>
-              <tspan>V</tspan>
-              <tspan>U</tspan>
-              <tspan>R</tspan>
-              <tspan>O</tspan>
-            </text>
-            <line
-              x1="10"
-              y1="65"
-              x2="140"
-              y2="65"
-              stroke="currentColor"
-              strokeWidth="1"
-            />
-          </svg>
+        <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-primary to-success rounded-full flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform duration-300">
+          <div className="font-playfair text-4xl text-white font-bold">S</div>
         </div>
-        <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono mb-6 transition-colors">
-          Design by Maximuseneca
-        </span>
+        <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
+          <div className="font-playfair text-2xl text-foreground font-bold tracking-tight">Scooper<span>Insight</span></div>
+          <span className="text-[9px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[20px]">Daily Wellness Index</span>
+          <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono transition-colors">
+            Design by Maximuseneca
+          </span>
+        </div>
       </Link>
-      <h2 className="text-4xl font-extrabold text-foreground mb-4 font-headline tracking-tight">
+      <h2 className="text-4xl font-extrabold text-foreground mt-12 mb-4 font-headline tracking-tight">
         Health Insights in Every Scoop
       </h2>
       <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
@@ -187,7 +123,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             <p className="text-sm text-muted-foreground">Sync data automatically</p>
           </CardContent>
         </Card>
-        <Link href="/report/demo-walk?plan=pro" className="block rounded-lg transition-all transform hover:scale-105 hover:shadow-xl">
+        <Link href="/enhanced-report" className="block rounded-lg transition-all transform hover:scale-105 hover:shadow-xl">
           <Card className="h-full">
             <CardContent className="p-6 text-center">
               <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3">
@@ -203,7 +139,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
        <div className="max-w-4xl mx-auto mt-16">
         <Card>
           <CardHeader>
-            <CardTitle className="text-center text-2xl font-bold text-foreground">EVURODOG Breeds</CardTitle>
+            <CardTitle className="text-center text-2xl font-bold text-foreground">Popular Breeds</CardTitle>
           </CardHeader>
           <CardContent>
             <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-muted-foreground">
@@ -225,20 +161,6 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
                   )
                 })}
             </ul>
-            <div className="mt-6 flex justify-center">
-              <Select onValueChange={setSelectedBreed} value={selectedBreed || undefined}>
-                <SelectTrigger className="w-full md:w-auto">
-                  <SelectValue placeholder={`View All ${allBreeds.length} Breeds...`} />
-                </SelectTrigger>
-                <SelectContent>
-                  <ScrollArea className="h-72">
-                    {allBreeds.map(breed => (
-                      <SelectItem key={breed} value={breed}>{breed}</SelectItem>
-                    ))}
-                  </ScrollArea>
-                </SelectContent>
-              </Select>
-            </div>
           </CardContent>
         </Card>
       </div>

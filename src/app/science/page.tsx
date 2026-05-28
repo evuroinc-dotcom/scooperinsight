@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -139,7 +140,7 @@ export default function SciencePage() {
 
       <nav className="sci-nav">
         <Link href="/" className="brand-container">
-          <span className="nav-brand">EVURO · SCOOPERLEASH™</span>
+          <span className="nav-brand">SCOOPERINSIGHT · SPEC TX-004</span>
           <span className="nav-wellness-index">Daily Wellness Index</span>
           <span className="nav-attribution">Design by Maximuseneca</span>
         </Link>
@@ -232,7 +233,7 @@ export default function SciencePage() {
 
       <section id="connectivity">
         <div className="section-label">04 // Connectivity</div>
-        <h2>The <span>Evuro</span> Mobile SDK</h2>
+        <h2>The <span>ScooperInsight</span> Mobile SDK</h2>
         <div className="code-block">
           <span className="code-comment">// React Native — react-native-ble-plx or expo-ble</span> <br />
           <span className="code-keyword">import</span> {"{ BleManager }"} <span className="code-keyword">from</span> <span className="code-type">'react-native-ble-plx'</span>; <br /><br />
@@ -252,7 +253,7 @@ export default function SciencePage() {
 
       <footer className="p-12 border-t border-cyan/10 flex justify-between items-center text-[10px] font-mono tracking-widest text-text-muted uppercase">
         <div className="flex flex-col">
-          <span>© 2025 EVURO INC · INTERNAL SPEC TX-004</span>
+          <span>© 2025 SCOOPERINSIGHT INC · INTERNAL SPEC TX-004</span>
           <span className="text-[8px] mt-10 text-[#39FF14]">Design by Maximuseneca</span>
         </div>
         <div className="flex gap-6">

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -64,7 +65,7 @@ export default function PlansArchitecturePage() {
         
         .branding-meta { display: flex; flex-direction: column; align-items: center; margin-top: 20px; }
         .wellness-label { font-size: 10px; font-weight: 700; text-transform: uppercase; color: #fbbf24; letter-spacing: 0.15em; }
-        .attribution-label { font-family: 'IBM Plex Mono', monospace; font-size: 7px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--neon-green); margin-top: 20px; }
+        .attribution-label { font-family: 'IBM Plex Mono', monospace; font-size: 7px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--neon-green); margin-top: 40px; }
 
         .title-section { text-align: center; margin-bottom: 60px; }
         .main-title {
