@@ -21,6 +21,7 @@ import {
 const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
 const YOUTUBE_SHORT_ID = "pjLxG9KawF0";
 
+const OMAXY_BACK_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
 const BADU_55_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/badu55.png?alt=media&token=d0c9439e-2756-4fea-9ecb-2238e4966a0d";
 const OVURE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/msgllc%20leash.jpg?alt=media&token=c6c6938c-ddca-461c-a6a1-7e62524a8af1";
 const RWAL_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/rwal%20mkt.jpg?alt=media&token=d23412c4-4169-4ff7-b817-5da734b26fc9";
@@ -28,6 +29,7 @@ const V7_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-89
 const MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990";
 const LIFESTYLE_WALKER_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0";
 const OMAXY_POST_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/o_maxy%20post%20.jpg?alt=media&token=49c619ef-6b8d-4dc6-ad5e-b3baee99322f";
+const ARCTIC_PRO_URL = "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyb3BlJTIwbGVhc2h8ZW58MHx8fHwxNzYzODkzNjA5fDA&ixlib=rb-4.1.0&q=80&w=1080";
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[120] pointer-events-auto";
 
@@ -36,11 +38,11 @@ const BrandingBlock = ({ className }: { className?: string }) => (
     <div className="font-playfair text-xl text-white font-bold tracking-tight leading-none">
       Scooper<span className="text-amber-400 font-normal italic">Insight</span>
     </div>
-    <div className="flex flex-col items-center relative h-[50px] w-full">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[8px] whitespace-nowrap">
+    <div className="flex flex-col items-center relative h-[60px] w-full">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[12px] whitespace-nowrap">
         Daily Wellness Index
       </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[52px] whitespace-nowrap">
         Design by Maximuseneca
       </span>
     </div>
@@ -54,13 +56,15 @@ export default function GalleryPage() {
 
   const thumbnails = [
     { id: 'leash-primary', url: PlaceHolderImages[0].imageUrl, hint: PlaceHolderImages[0].imageHint, title: 'Omaxy Primary' },
+    { id: 'leash-back', url: OMAXY_BACK_URL, hint: 'smart leash', title: 'Omaxy Rear' },
     { id: 'badu-55', url: BADU_55_URL, hint: 'badu leash', title: 'BaDu-55' },
     { id: 'ovure', url: OVURE_URL, hint: 'ovure leash', title: 'Ovure' },
     { id: 'rwal', url: RWAL_URL, hint: 'rwal leash', title: 'Rwal' },
     { id: 'v7', url: V7_URL, hint: 'v7 leash', title: 'V7' },
     { id: 'marketing', url: MARKETING_URL, hint: 'omaxy vision', title: 'Omaxy Ultra' },
     { id: 'lifestyle-walker', url: LIFESTYLE_WALKER_URL, hint: 'dog walker', title: 'Omaxy Lifestyle' },
-    { id: 'omaxy-post', url: OMAXY_POST_URL, hint: 'omaxy post', title: 'Omaxy Social' }
+    { id: 'omaxy-post', url: OMAXY_POST_URL, hint: 'omaxy post', title: 'Omaxy Social' },
+    { id: 'arctic-pro', url: ARCTIC_PRO_URL, hint: 'climbing rope', title: 'Arctic Pro' }
   ];
 
   return (
@@ -130,7 +134,10 @@ export default function GalleryPage() {
                   src={thumb.url} 
                   alt={thumb.title} 
                   fill 
-                  className="object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 pointer-events-none"
+                  className={cn(
+                    "object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 pointer-events-none",
+                    idx === 0 && "scale-[1.85] group-hover:scale-[2.15]"
+                  )}
                   data-ai-hint={thumb.hint}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />

@@ -25,18 +25,18 @@ const HERO_IMAGES = [
   "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/badu55.png?alt=media&token=d0c9439e-2756-4fea-9ecb-2238e4966a0d"
 ];
 
-const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[120] pointer-events-auto";
+const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[130] pointer-events-auto";
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
     <div className="font-playfair text-xl text-white font-bold tracking-tight leading-none">
       Scooper<span className="text-amber-400 font-normal italic">Insight</span>
     </div>
-    <div className="flex flex-col items-center relative h-[50px] w-full">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[8px] whitespace-nowrap">
+    <div className="flex flex-col items-center relative h-[60px] w-full">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[12px] whitespace-nowrap">
         Daily Wellness Index
       </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[52px] whitespace-nowrap">
         Design by Maximuseneca
       </span>
     </div>
