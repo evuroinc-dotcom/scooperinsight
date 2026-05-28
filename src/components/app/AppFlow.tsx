@@ -23,7 +23,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Maximize2, Minimize2, X, ChevronRight, ChevronLeft } from 'lucide-react';
+import { Maximize2, Minimize2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
@@ -126,7 +126,7 @@ export function AppFlow() {
               mode === 'compact' ? "max-w-md" : "max-w-5xl"
             )}>
                 <div className="w-full mb-8 relative group">
-                  <Carousel className="w-full">
+                  <Carousel className="w-full" opts={{ loop: true }}>
                     <CarouselContent>
                       <CarouselItem className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImage(HERO_FRONT_URL)}>
                         <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">

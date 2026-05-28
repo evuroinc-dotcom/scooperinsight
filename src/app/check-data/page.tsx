@@ -1,9 +1,10 @@
+
 'use client';
 import React, { useState, useEffect } from 'react';
-import Link from 'next/navigation';
+import Link from 'next/link';
 import Image from 'next/image';
 import ScooperHydration from '@/components/app/ScooperHydration';
-import { ArrowLeft, User, Activity, Zap, Maximize2, Minimize2, X, ChevronRight, ChevronLeft } from 'lucide-react';
+import { ArrowLeft, User, Activity, Zap, Maximize2, Minimize2, X } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -126,7 +127,7 @@ export default function CheckDataPage() {
             </nav>
 
             <div className="bg-black/40 border-b border-white/10 overflow-hidden relative group">
-              <Carousel className="w-full">
+              <Carousel className="w-full" opts={{ loop: true }}>
                 <CarouselContent className="-ml-4 p-4">
                   <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => setSelectedImage(HERO_FRONT_URL)}>
                     <div className="flex flex-col items-center">
