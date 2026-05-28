@@ -1,9 +1,10 @@
+
 'use client';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, X, Play, Info, Search, ChevronLeft, ChevronRight, Grid } from 'lucide-react';
+import { ArrowLeft, X, Play, Info, Search, Grid } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -51,7 +52,7 @@ export default function GalleryPage() {
     { id: 'ovure', url: PlaceHolderImages[6].imageUrl, hint: 'omaxy scoop', title: 'Omaxy Scoop' },
     { id: 'rwal', url: PlaceHolderImages[7].imageUrl, hint: 'rwal leash', title: 'Rwal' },
     { id: 'v7', url: PlaceHolderImages[8].imageUrl, hint: 'v7 leash', title: 'V7' },
-    { id: 'marketing', url: PlaceHolderImages[3].imageUrl, hint: 'omaxy vision', title: 'Omaxy Ultra' },
+    { id: 'marketing-scoop', url: PlaceHolderImages[3].imageUrl, hint: 'omaxy scoop', title: 'Omaxy Scoop Arch' }, // Corrected 7th position
     { id: 'omaxy-ref', url: PlaceHolderImages[4].imageUrl, hint: 'hardware reference', title: 'Omaxy Reference' },
     { id: 'omaxy-post', url: PlaceHolderImages[1].imageUrl, hint: 'omaxy post', title: 'Omaxy Social' },
     { id: 'lifestyle-walker', url: PlaceHolderImages[9].imageUrl, hint: 'chewy walker', title: 'Omaxy Lifestyle' },
