@@ -2,6 +2,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import ScooperHydration from '@/components/app/ScooperHydration';
 import { ArrowLeft, User, Activity, Zap } from 'lucide-react';
 
@@ -101,6 +102,16 @@ export default function CheckDataPage() {
                 <ArrowLeft size={14} /> Back to Dashboard
               </Link>
             </nav>
+
+            <div className="relative w-full h-[33vh] border-b border-white/10 overflow-hidden">
+                <Image 
+                    src="https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/1769975684753.jpg?alt=media&token=871ef6fc-804b-4f0f-a33e-c9b014f52dea" 
+                    alt="ScooperInsight Premium Hardware" 
+                    fill 
+                    className="object-cover"
+                    priority
+                />
+            </div>
 
             <main className="sync-layout">
                 <div className="telemetry-column">
