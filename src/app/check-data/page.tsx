@@ -1,4 +1,3 @@
-
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
@@ -26,7 +25,7 @@ const HERO_IMAGES = [
   "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/badu55.png?alt=media&token=d0c9439e-2756-4fea-9ecb-2238e4966a0d"
 ];
 
-const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[100]";
+const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[120] pointer-events-auto";
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
@@ -168,10 +167,10 @@ export default function CheckDataPage() {
                   ))}
                 </CarouselContent>
                 
-                <div className="absolute inset-y-0 left-8 flex items-center">
+                <div className="absolute inset-y-0 left-8 flex items-center z-50 pointer-events-none">
                   <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "static translate-y-0")} />
                 </div>
-                <div className="absolute inset-y-0 right-8 flex items-center">
+                <div className="absolute inset-y-0 right-8 flex items-center z-50 pointer-events-none">
                   <CarouselNext className={cn(GLOSSY_BTN_CLASS, "static translate-y-0")} />
                 </div>
               </Carousel>
@@ -255,7 +254,7 @@ export default function CheckDataPage() {
               <DialogContent className="max-w-4xl w-[95vw] h-[95vh] bg-[#0d0f14]/98 border-white/10 p-0 flex flex-col items-center overflow-y-auto gap-0 shadow-2xl backdrop-blur-xl scrollbar-hide">
                 <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
                 
-                <div className="sticky top-0 p-6 w-full flex justify-between items-center bg-black/60 backdrop-blur-xl z-[100] border-b border-white/5">
+                <div className="sticky top-0 p-6 w-full flex justify-between items-center bg-black/60 backdrop-blur-xl z-[150] border-b border-white/5">
                   <BrandingBlock />
                   <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
                     <X size={28} />
@@ -272,7 +271,7 @@ export default function CheckDataPage() {
                       <CarouselContent className="h-full items-center">
                         {HERO_IMAGES.map((url, idx) => (
                           <CarouselItem key={idx} className="h-full flex items-center justify-center">
-                            <div className="relative w-full h-full max-h-[70vh] aspect-square">
+                            <div className="relative w-full h-full max-h-[70vh] aspect-square cursor-pointer" onClick={() => modalApi?.scrollNext()}>
                               <Image 
                                 src={url} 
                                 alt={`Standalone Inspection ${idx + 1}`} 
@@ -284,10 +283,10 @@ export default function CheckDataPage() {
                         ))}
                       </CarouselContent>
                       
-                      <div className="absolute inset-y-0 left-8 flex items-center">
+                      <div className="absolute inset-y-0 left-8 flex items-center z-[130] pointer-events-none">
                         <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "static translate-y-0 hover:scale-110 active:scale-95")} />
                       </div>
-                      <div className="absolute inset-y-0 right-8 flex items-center">
+                      <div className="absolute inset-y-0 right-8 flex items-center z-[130] pointer-events-none">
                         <CarouselNext className={cn(GLOSSY_BTN_CLASS, "static translate-y-0 hover:scale-110 active:scale-95")} />
                       </div>
                     </Carousel>

@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -30,7 +29,7 @@ const MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-989330
 const LIFESTYLE_WALKER_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0";
 const OMAXY_POST_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/o_maxy%20post%20.jpg?alt=media&token=49c619ef-6b8d-4dc6-ad5e-b3baee99322f";
 
-const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[100]";
+const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[120] pointer-events-auto";
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
@@ -158,7 +157,7 @@ export default function GalleryPage() {
         <DialogContent className="max-w-4xl w-[95vw] h-[95vh] bg-[#0d0f14]/98 border-white/10 p-0 flex flex-col items-center overflow-y-auto gap-0 shadow-2xl backdrop-blur-xl scrollbar-hide">
           <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
           
-          <div className="sticky top-0 p-6 w-full flex justify-between items-center bg-black/60 backdrop-blur-xl z-[100] border-b border-white/5">
+          <div className="sticky top-0 p-6 w-full flex justify-between items-center bg-black/60 backdrop-blur-xl z-[150] border-b border-white/5">
             <BrandingBlock />
             <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
               <X size={28} />
@@ -175,7 +174,7 @@ export default function GalleryPage() {
                 <CarouselContent className="h-full items-center">
                   {thumbnails.map((thumb, idx) => (
                     <CarouselItem key={idx} className="h-full flex items-center justify-center">
-                      <div className="relative w-full h-full max-h-[70vh] aspect-square">
+                      <div className="relative w-full h-full max-h-[70vh] aspect-square cursor-pointer" onClick={() => modalApi?.scrollNext()}>
                         <Image 
                           src={thumb.url} 
                           alt={thumb.title} 
@@ -187,10 +186,10 @@ export default function GalleryPage() {
                   ))}
                 </CarouselContent>
                 
-                <div className="absolute inset-y-0 left-8 flex items-center">
+                <div className="absolute inset-y-0 left-8 flex items-center z-[130] pointer-events-none">
                   <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "static translate-y-0 hover:scale-110 active:scale-95")} />
                 </div>
-                <div className="absolute inset-y-0 right-8 flex items-center">
+                <div className="absolute inset-y-0 right-8 flex items-center z-[130] pointer-events-none">
                   <CarouselNext className={cn(GLOSSY_BTN_CLASS, "static translate-y-0 hover:scale-110 active:scale-95")} />
                 </div>
               </Carousel>
