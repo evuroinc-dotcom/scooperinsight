@@ -152,8 +152,7 @@ export function AppFlow() {
                       {HERO_IMAGES.map((url, idx) => (
                         <CarouselItem key={idx} className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImageIndex(idx)}>
                           <div className={cn(
-                            "relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black",
-                            idx === 0 ? "aspect-[4/5]" : "aspect-square"
+                            "relative w-full aspect-[1.58/1] rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black"
                           )}>
                             <Image 
                               src={url} 
@@ -305,7 +304,7 @@ export function AppFlow() {
             </div>
 
             <div className="w-full flex flex-col items-center pb-32">
-              <div className="relative w-full aspect-square md:aspect-[4/3] flex items-center justify-center p-4">
+              <div className="relative w-full aspect-[1.58/1] md:aspect-[1.58/1] flex items-center justify-center p-4">
                 <Carousel 
                   className="w-full h-full" 
                   opts={{ loop: true, startIndex: selectedImageIndex ?? 0 }} 
@@ -314,7 +313,7 @@ export function AppFlow() {
                   <CarouselContent className="h-full items-center">
                     {HERO_IMAGES.map((url, idx) => (
                       <CarouselItem key={idx} className="h-full flex items-center justify-center">
-                        <div className="relative w-full h-full max-h-[70vh] aspect-square cursor-pointer" onClick={() => modalApi?.scrollNext()}>
+                        <div className="relative w-full h-full max-h-[70vh] aspect-[1.58/1] cursor-pointer" onClick={() => modalApi?.scrollNext()}>
                           <Image 
                             src={url} 
                             alt={`Standalone Inspection ${idx + 1}`} 
@@ -341,7 +340,7 @@ export function AppFlow() {
                     key={idx}
                     onClick={() => modalApi?.scrollTo(idx)}
                     className={cn(
-                      "relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0",
+                      "relative w-28 h-[17.7px] rounded-xl overflow-hidden border-2 transition-all shrink-0 aspect-[1.58/1]",
                       selectedImageIndex === idx ? "border-amber-400 scale-110 shadow-xl shadow-amber-400/30" : "border-white/5 opacity-30 hover:opacity-100"
                     )}
                   >

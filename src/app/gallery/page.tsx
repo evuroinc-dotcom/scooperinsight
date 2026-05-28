@@ -123,11 +123,11 @@ export default function GalleryPage() {
             <span className="text-[9px] text-white/20 font-mono">{thumbnails.length} ITEMS DETECTED</span>
           </div>
           
-          <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {thumbnails.map((thumb, idx) => (
               <div 
                 key={thumb.id} 
-                className="group relative aspect-square rounded-xl overflow-hidden border border-white/5 bg-black/40 cursor-pointer transition-all hover:border-amber-400/50"
+                className="group relative aspect-[1.58/1] rounded-xl overflow-hidden border border-white/5 bg-black/40 cursor-pointer transition-all hover:border-amber-400/50"
                 onClick={() => setSelectedImageIndex(idx)}
               >
                 <Image 
@@ -172,7 +172,7 @@ export default function GalleryPage() {
           </div>
 
           <div className="w-full flex flex-col items-center pb-32">
-            <div className="relative w-full aspect-square md:aspect-[4/3] flex items-center justify-center p-4">
+            <div className="relative w-full aspect-[1.58/1] md:aspect-[1.58/1] flex items-center justify-center p-4">
               <Carousel 
                 className="w-full h-full" 
                 opts={{ loop: true, startIndex: selectedImageIndex ?? 0 }} 
@@ -181,7 +181,7 @@ export default function GalleryPage() {
                 <CarouselContent className="h-full items-center">
                   {thumbnails.map((thumb, idx) => (
                     <CarouselItem key={idx} className="h-full flex items-center justify-center">
-                      <div className="relative w-full h-full max-h-[70vh] aspect-square cursor-pointer" onClick={() => modalApi?.scrollNext()}>
+                      <div className="relative w-full h-full max-h-[70vh] aspect-[1.58/1] cursor-pointer" onClick={() => modalApi?.scrollNext()}>
                         <Image 
                           src={thumb.url} 
                           alt={thumb.title} 
@@ -208,7 +208,7 @@ export default function GalleryPage() {
                   key={idx}
                   onClick={() => modalApi?.scrollTo(idx)}
                   className={cn(
-                    "relative w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0",
+                    "relative w-28 h-[17.7px] rounded-xl overflow-hidden border-2 transition-all shrink-0 aspect-[1.58/1]",
                     selectedImageIndex === idx ? "border-amber-400 scale-110 shadow-xl shadow-amber-400/30" : "border-white/5 opacity-30 hover:opacity-100"
                   )}
                 >
