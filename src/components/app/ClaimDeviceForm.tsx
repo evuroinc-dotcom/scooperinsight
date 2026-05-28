@@ -206,7 +206,7 @@ export function ClaimDeviceForm({ accountId, pet, onClaimed, onResetPet }: Claim
             return (
               <Card key={hw.name} className="flex flex-col group hover:border-primary transition-all cursor-pointer" onClick={() => handleSelectHardware(hw)}>
                 <CardContent className="p-0 flex flex-col flex-grow">
-                  <div className="relative w-full h-48 overflow-hidden rounded-t-lg">
+                  <div className="relative w-full aspect-square overflow-hidden rounded-t-lg">
                     <Image
                       src={image.imageUrl}
                       alt={hw.name}
@@ -277,7 +277,7 @@ export function ClaimDeviceForm({ accountId, pet, onClaimed, onResetPet }: Claim
               </div>
             </div>
             
-            <div className="relative aspect-video rounded-xl bg-black overflow-hidden border border-white/10 shadow-inner group">
+            <div className="relative aspect-square rounded-xl bg-black overflow-hidden border border-white/10 shadow-inner group">
               {!isUsingProductImage ? (
                 <>
                   {isCameraRequested ? (
