@@ -24,7 +24,7 @@ import {
   CarouselPrevious,
   type CarouselApi
 } from "@/components/ui/carousel";
-import { Maximize2, Minimize2, X, Search, ChevronLeft, ChevronRight, Grid } from 'lucide-react';
+import { Maximize2, Minimize2, X, Search, Grid } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
@@ -33,7 +33,8 @@ const HERO_IMAGES = [
   PlaceHolderImages[2].imageUrl,
   PlaceHolderImages[3].imageUrl,
   PlaceHolderImages[4].imageUrl,
-  PlaceHolderImages[5].imageUrl
+  PlaceHolderImages[5].imageUrl,
+  PlaceHolderImages[8].imageUrl
 ];
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[130] pointer-events-auto";
@@ -148,7 +149,7 @@ export function AppFlow() {
               mode === 'compact' ? "max-w-md" : "max-w-5xl"
             )}>
                 <div className="w-full mb-8 relative group">
-                  <Carousel className="w-full" opts={{ loop: true }} setApi={api => setApi(api)}>
+                  <Carousel className="w-full" opts={{ loop: true }} setApi={setApi}>
                     <CarouselContent>
                       {HERO_IMAGES.map((url, idx) => (
                         <CarouselItem key={idx} className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImageIndex(idx)}>
@@ -309,7 +310,7 @@ export function AppFlow() {
                 <Carousel 
                   className="w-full h-full" 
                   opts={{ loop: true, startIndex: selectedImageIndex ?? 0 }} 
-                  setApi={modalApi => setModalApi(modalApi)}
+                  setApi={setModalApi}
                 >
                   <CarouselContent className="h-full items-center">
                     {HERO_IMAGES.map((url, idx) => (
