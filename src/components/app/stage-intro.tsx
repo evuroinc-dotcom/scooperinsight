@@ -14,8 +14,8 @@ import Link from 'next/link';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 
-const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
-const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
+const HERO_FRONT_URL = PlaceHolderImages[0].imageUrl;
+const HERO_REAR_URL = PlaceHolderImages[2].imageUrl;
 
 type StageIntroProps = {
   nextStage: () => void;

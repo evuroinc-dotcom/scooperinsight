@@ -28,11 +28,11 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const HERO_IMAGES = [
-  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243",
-  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75",
-  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990",
-  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0",
-  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/badu55.png?alt=media&token=d0c9439e-2756-4fea-9ecb-2238e4966a0d"
+  PlaceHolderImages[0].imageUrl,
+  PlaceHolderImages[2].imageUrl,
+  PlaceHolderImages[3].imageUrl,
+  PlaceHolderImages[9].imageUrl,
+  PlaceHolderImages[5].imageUrl
 ];
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[130] pointer-events-auto";
@@ -147,7 +147,7 @@ export function AppFlow() {
               mode === 'compact' ? "max-w-md" : "max-w-5xl"
             )}>
                 <div className="w-full mb-8 relative group">
-                  <Carousel className="w-full" opts={{ loop: true }} setApi={setApi}>
+                  <Carousel className="w-full" opts={{ loop: true }} setApi={api => setApi(api)}>
                     <CarouselContent>
                       {HERO_IMAGES.map((url, idx) => (
                         <CarouselItem key={idx} className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImageIndex(idx)}>
@@ -308,7 +308,7 @@ export function AppFlow() {
                 <Carousel 
                   className="w-full h-full" 
                   opts={{ loop: true, startIndex: selectedImageIndex ?? 0 }} 
-                  setApi={setModalApi}
+                  setApi={modalApi => setModalApi(modalApi)}
                 >
                   <CarouselContent className="h-full items-center">
                     {HERO_IMAGES.map((url, idx) => (
