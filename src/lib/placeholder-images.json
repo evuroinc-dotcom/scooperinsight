@@ -31,6 +31,12 @@
       "imageHint": "ovure leash"
     },
     {
+      "id": "rwal",
+      "description": "Rwal Heavy-Duty Hardware - Multi-filament NIR BLE architecture.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/rwal%20mkt.jpg?alt=media&token=d23412c4-4169-4ff7-b817-5da734b26fc9",
+      "imageHint": "rwal leash"
+    },
+    {
       "id": "dog-1",
       "description": "A golden retriever puppy playing in a field of flowers.",
       "imageUrl": "https://images.unsplash.com/photo-1633722715463-d30f4f325e24?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnb2xkZW4lMjByZXRyaWV2ZXJ8ZW58MHx8fHwxNzYzMjQ0ODczfDA&ixlib=rb-4.1.0&q=80&w=1080",

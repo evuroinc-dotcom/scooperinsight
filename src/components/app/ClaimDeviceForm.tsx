@@ -58,7 +58,7 @@ const hardwareOptions: HardwareOption[] = [
     name: 'Rwal',
     description: 'Heavy-duty multi-filament rope leash perfect for breeds 80 lbs and up. Features full-spectrum NIR BLE spectrophotometry.',
     deviceIdPrefix: 'SL-RWAL',
-    imageId: 'leash-primary',
+    imageId: 'rwal',
     recommendation: '80+ lbs',
   },
 ];
