@@ -43,7 +43,7 @@ export default function RootLayout({
     localStorage.setItem('si_layout_mode', newMode);
   };
 
-  const isSpecialPage = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans';
+  const isSpecialPage = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans' || pathname === '/gallery';
 
   return (
     <html lang="en" suppressHydrationWarning>
