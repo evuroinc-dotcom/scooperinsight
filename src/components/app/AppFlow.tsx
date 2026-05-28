@@ -23,7 +23,7 @@ import {
   CarouselPrevious,
   type CarouselApi
 } from "@/components/ui/carousel";
-import { Maximize2, Minimize2, X, Search, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Maximize2, Minimize2, X, Search, ChevronLeft, ChevronRight, Grid } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
@@ -304,7 +304,7 @@ export function AppFlow() {
               </Button>
             </div>
 
-            <div className="w-full flex flex-col items-center pb-24">
+            <div className="w-full flex flex-col items-center pb-32">
               <div className="relative w-full aspect-square md:aspect-[4/3] flex items-center justify-center p-4">
                 <Carousel 
                   className="w-full h-full" 
@@ -349,6 +349,14 @@ export function AppFlow() {
                   </button>
                 ))}
               </div>
+
+              <Button 
+                variant="outline" 
+                onClick={() => setSelectedImageIndex(null)}
+                className="mt-12 rounded-full border-white/10 bg-white/5 text-white hover:bg-white/10 hover:border-white/20 px-8"
+              >
+                <Grid className="mr-2 h-4 w-4" /> Return to Dashboard
+              </Button>
 
               <BrandingBlock className="mt-12 opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500" />
             </div>
