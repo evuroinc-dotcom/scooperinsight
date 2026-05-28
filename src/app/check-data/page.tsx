@@ -18,19 +18,22 @@ import {
 } from "@/components/ui/carousel";
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
-const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
-const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
-const HERO_MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990";
-const HERO_LIFESTYLE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0";
+const HERO_IMAGES = [
+  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243",
+  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75",
+  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990",
+  "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0"
+];
 
-const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-20";
+const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-50";
 
 export default function CheckDataPage() {
     const [bpm, setBpm] = useState(127);
     const [steps, setSteps] = useState(4832);
     const { mode, setMode } = useLayout();
-    const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
     const [api, setApi] = useState<CarouselApi>();
+    const [modalApi, setModalApi] = useState<CarouselApi>();
 
     useEffect(() => {
         const bpmInterval = setInterval(() => {
@@ -128,83 +131,36 @@ export default function CheckDataPage() {
             <div className="bg-black/40 border-b border-white/10 overflow-hidden relative group">
               <Carousel className="w-full" opts={{ loop: true }} setApi={setApi}>
                 <CarouselContent className="-ml-4 p-4">
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => api?.scrollNext()}>
-                    <div className="flex flex-col items-center">
-                      <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                        <Image 
-                          src={HERO_FRONT_URL} 
-                          alt="Omaxy Front View" 
-                          fill 
-                          className="object-cover scale-125 group-hover:scale-150 transition-transform duration-700 pointer-events-none" 
-                          priority 
-                        />
-                        <button 
-                          onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_FRONT_URL); }}
-                          className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
-                        >
-                          <Search size={18} />
-                        </button>
+                  {HERO_IMAGES.map((url, idx) => (
+                    <CarouselItem key={idx} className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => api?.scrollNext()}>
+                      <div className="flex flex-col items-center">
+                        <div className={cn(
+                          "relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black",
+                          idx === 0 ? "aspect-[4/5]" : "aspect-square"
+                        )}>
+                          <Image 
+                            src={url} 
+                            alt={`Hardware Perspective ${idx + 1}`} 
+                            fill 
+                            className={cn(
+                              "object-cover transition-transform duration-700 pointer-events-none",
+                              idx === 0 ? "scale-125 group-hover:scale-150" : "scale-110 group-hover:scale-125"
+                            )}
+                            priority={idx === 0} 
+                          />
+                          <button 
+                            onClick={(e) => { e.stopPropagation(); setSelectedImageIndex(idx); }}
+                            className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all z-20"
+                          >
+                            <Search size={18} />
+                          </button>
+                        </div>
+                        <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">
+                          Omaxy Perspective 0{idx + 1} {idx === 0 && "(Primary)"}
+                        </span>
                       </div>
-                      <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Primary (Enlarged)</span>
-                    </div>
-                  </CarouselItem>
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => api?.scrollNext()}>
-                    <div className="flex flex-col items-center">
-                      <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                        <Image 
-                          src={HERO_REAR_URL} 
-                          alt="Omaxy Rear View" 
-                          fill 
-                          className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
-                        />
-                        <button 
-                          onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_REAR_URL); }}
-                          className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
-                        >
-                          <Search size={18} />
-                        </button>
-                      </div>
-                      <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Secondary View</span>
-                    </div>
-                  </CarouselItem>
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => api?.scrollNext()}>
-                    <div className="flex flex-col items-center">
-                      <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                        <Image 
-                          src={HERO_MARKETING_URL} 
-                          alt="Omaxy Ultra View" 
-                          fill 
-                          className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
-                        />
-                        <button 
-                          onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_MARKETING_URL); }}
-                          className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
-                        >
-                          <Search size={18} />
-                        </button>
-                      </div>
-                      <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra Chassis</span>
-                    </div>
-                  </CarouselItem>
-                  <CarouselItem className="pl-4 basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 cursor-pointer" onClick={() => api?.scrollNext()}>
-                    <div className="flex flex-col items-center">
-                      <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                        <Image 
-                          src={HERO_LIFESTYLE_URL} 
-                          alt="Dog Walker Lifestyle" 
-                          fill 
-                          className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
-                        />
-                        <button 
-                          onClick={(e) => { e.stopPropagation(); setSelectedImage(HERO_LIFESTYLE_URL); }}
-                          className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md p-3 rounded-full border border-white/20 text-white hover:bg-white/30 transition-all"
-                        >
-                          <Search size={18} />
-                        </button>
-                      </div>
-                      <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Lifestyle Verification</span>
-                    </div>
-                  </CarouselItem>
+                    </CarouselItem>
+                  ))}
                 </CarouselContent>
                 
                 <div className="flex">
@@ -295,10 +251,10 @@ export default function CheckDataPage() {
               </div>
             </footer>
 
-            <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+            <Dialog open={selectedImageIndex !== null} onOpenChange={() => setSelectedImageIndex(null)}>
               <DialogContent className="max-w-4xl w-[95vw] h-[90vh] bg-[#0d0f14] border-white/10 p-0 flex flex-col items-center overflow-hidden gap-0">
                 <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
-                <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-10">
+                <div className="p-6 w-full flex justify-between items-center bg-black/40 backdrop-blur-md z-[60]">
                   <div className="flex flex-col items-center">
                     <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
                     <div className="flex flex-col items-center relative h-[40px] justify-start">
@@ -308,19 +264,36 @@ export default function CheckDataPage() {
                       </span>
                     </div>
                   </div>
-                  <Button variant="ghost" size="icon" onClick={() => setSelectedImage(null)} className="text-white/40 hover:text-white">
+                  <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white">
                     <X size={24} />
                   </Button>
                 </div>
-                <div className="flex-grow relative w-full p-4">
-                  {selectedImage && (
-                    <Image 
-                      src={selectedImage} 
-                      alt="Full hardware visual" 
-                      fill 
-                      className="object-contain pointer-events-none" 
-                    />
-                  )}
+                <div className="flex-grow relative w-full group">
+                  <Carousel 
+                    className="w-full h-full" 
+                    opts={{ loop: true, startIndex: selectedImageIndex ?? 0 }} 
+                    setApi={setModalApi}
+                  >
+                    <CarouselContent className="h-full">
+                      {HERO_IMAGES.map((url, idx) => (
+                        <CarouselItem key={idx} className="h-full flex items-center justify-center p-4">
+                          <div className="relative w-full h-full">
+                            <Image 
+                              src={url} 
+                              alt={`Standalone Inspection ${idx + 1}`} 
+                              fill 
+                              className="object-contain pointer-events-none" 
+                            />
+                          </div>
+                        </CarouselItem>
+                      ))}
+                    </CarouselContent>
+                    
+                    <div className="flex">
+                      <CarouselPrevious className={cn(GLOSSY_BTN_CLASS, "left-8")} />
+                      <CarouselNext className={cn(GLOSSY_BTN_CLASS, "right-8")} />
+                    </div>
+                  </Carousel>
                 </div>
               </DialogContent>
             </Dialog>
