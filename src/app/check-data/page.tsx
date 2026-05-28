@@ -6,6 +6,7 @@ import ScooperHydration from '@/components/app/ScooperHydration';
 import { ArrowLeft, User, Activity, Zap } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
 const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
@@ -111,31 +112,36 @@ export default function CheckDataPage() {
               </Link>
             </nav>
 
-            <div className="flex gap-4 p-4 bg-black/40 border-b border-white/10">
-              <div className="flex-1 flex flex-col items-center">
-                <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                  <Image 
-                    src={HERO_FRONT_URL} 
-                    alt="Omaxy Front View" 
-                    fill 
-                    className="object-cover scale-110" 
-                    priority 
-                  />
+            <div className="bg-black/40 border-b border-white/10 overflow-hidden">
+              <ScrollArea className="w-full whitespace-nowrap">
+                <div className="flex gap-4 p-4">
+                  <div className="flex-shrink-0 w-[240px] flex flex-col items-center group">
+                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                      <Image 
+                        src={HERO_FRONT_URL} 
+                        alt="Omaxy Front View" 
+                        fill 
+                        className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
+                        priority 
+                      />
+                    </div>
+                    <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
+                  </div>
+                  <div className="flex-shrink-0 w-[240px] flex flex-col items-center group">
+                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                      <Image 
+                        src={HERO_REAR_URL} 
+                        alt="Omaxy Rear View" 
+                        fill 
+                        className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
+                        priority 
+                      />
+                    </div>
+                    <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
+                  </div>
                 </div>
-                <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
-              </div>
-              <div className="flex-1 flex flex-col items-center">
-                <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                  <Image 
-                    src={HERO_REAR_URL} 
-                    alt="Omaxy Rear View" 
-                    fill 
-                    className="object-cover scale-110" 
-                    priority 
-                  />
-                </div>
-                <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
-              </div>
+                <ScrollBar orientation="horizontal" className="h-1 bg-white/5" />
+              </ScrollArea>
             </div>
 
             <main className={cn(

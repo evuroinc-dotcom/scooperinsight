@@ -1,10 +1,9 @@
-
 'use client';
 
 import { BatteryFull, Cloud, TrendingUp, Bot, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Image from 'next/image';
 import { useState } from 'react';
@@ -15,7 +14,8 @@ import Link from 'next/link';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 
-const HERO_IMAGE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
+const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
+const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
 
 type StageIntroProps = {
   nextStage: () => void;
@@ -85,14 +85,36 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
       "text-center py-12 animate-fade-in w-full mx-auto px-4 flex flex-col items-center",
       mode === 'compact' ? "max-w-md" : "max-w-6xl"
     )}>
-      <div className="relative w-full aspect-[9/16] max-h-[70vh] mb-12 rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black">
-        <Image 
-          src={HERO_IMAGE_URL} 
-          alt="ScooperInsight Premium Hardware" 
-          fill 
-          className="object-contain"
-          priority
-        />
+      <div className="w-full mb-12">
+        <ScrollArea className="w-full whitespace-nowrap">
+          <div className="flex gap-6 p-2">
+            <div className="flex-shrink-0 w-[90%] sm:w-[400px] relative aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black group">
+              <Image 
+                src={HERO_FRONT_URL} 
+                alt="ScooperInsight Premium Hardware Front" 
+                fill 
+                className="object-contain group-hover:scale-105 transition-transform duration-700"
+                priority
+              />
+              <div className="absolute bottom-6 left-6 right-6 p-4 bg-black/60 backdrop-blur-md rounded-xl border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="text-[10px] text-amber-400 font-mono font-bold tracking-widest uppercase">Omaxy Front Perspective</span>
+              </div>
+            </div>
+            <div className="flex-shrink-0 w-[90%] sm:w-[400px] relative aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black group">
+              <Image 
+                src={HERO_REAR_URL} 
+                alt="ScooperInsight Premium Hardware Rear" 
+                fill 
+                className="object-contain group-hover:scale-105 transition-transform duration-700"
+                priority
+              />
+              <div className="absolute bottom-6 left-6 right-6 p-4 bg-black/60 backdrop-blur-md rounded-xl border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="text-[10px] text-amber-400 font-mono font-bold tracking-widest uppercase">Omaxy Rear Perspective</span>
+              </div>
+            </div>
+          </div>
+          <ScrollBar orientation="horizontal" className="h-1.5 bg-white/5" />
+        </ScrollArea>
       </div>
 
       <div className="flex flex-col items-center">

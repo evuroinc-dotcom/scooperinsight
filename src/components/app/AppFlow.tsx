@@ -7,7 +7,7 @@ import { BreedCard } from '@/components/app/BreedCard';
 import { ClaimDeviceForm } from '@/components/app/ClaimDeviceForm';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import StageIntro from './stage-intro';
 import StageScoop from './stage-scoop';
 import StageScan from './stage-scan';
@@ -116,31 +116,37 @@ export function AppFlow() {
               "w-full mx-auto p-6 flex flex-col items-center flex-grow",
               mode === 'compact' ? "max-w-md" : "max-w-5xl"
             )}>
-                <div className="flex gap-4 w-full mb-8">
-                  <div className="flex-1 flex flex-col items-center">
-                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
-                      <Image 
-                        src={HERO_FRONT_URL} 
-                        alt="Omaxy Front View" 
-                        fill 
-                        className="object-cover scale-110" 
-                        priority 
-                      />
+                {/* Horizontal Scrolling Hero Section */}
+                <div className="w-full mb-8 overflow-hidden rounded-2xl">
+                  <ScrollArea className="w-full whitespace-nowrap">
+                    <div className="flex gap-4 p-1">
+                      <div className="flex-shrink-0 w-[85%] sm:w-[300px] flex flex-col items-center group">
+                        <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                          <Image 
+                            src={HERO_FRONT_URL} 
+                            alt="Omaxy Front View" 
+                            fill 
+                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
+                            priority 
+                          />
+                        </div>
+                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
+                      </div>
+                      <div className="flex-shrink-0 w-[85%] sm:w-[300px] flex flex-col items-center group">
+                        <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                          <Image 
+                            src={HERO_REAR_URL} 
+                            alt="Omaxy Rear View" 
+                            fill 
+                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
+                            priority 
+                          />
+                        </div>
+                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
+                      </div>
                     </div>
-                    <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
-                  </div>
-                  <div className="flex-1 flex flex-col items-center">
-                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
-                      <Image 
-                        src={HERO_REAR_URL} 
-                        alt="Omaxy Rear View" 
-                        fill 
-                        className="object-cover scale-110" 
-                        priority 
-                      />
-                    </div>
-                    <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
-                  </div>
+                    <ScrollBar orientation="horizontal" className="h-1 bg-white/5" />
+                  </ScrollArea>
                 </div>
                 
                 <div className="flex flex-col items-center text-center">
