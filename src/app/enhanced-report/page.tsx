@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -149,7 +148,7 @@ export default function EnhancedReportPage() {
 
       <header className="report-header">
         <Link href="/" className="brand">
-          <div className="brand-name">Evuro<span>Insight</span></div>
+          <div className="brand-name">Scooper<span>Insight</span></div>
           <span className="brand-wellness-index">Daily Wellness Index</span>
           <span className="brand-attribution">Design by Maximuseneca</span>
         </Link>
