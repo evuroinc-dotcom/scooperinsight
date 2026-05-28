@@ -81,7 +81,7 @@ export function AppFlow() {
     'American Staffordshire Terrier', 'Anatolian Shepherd', 'Bearded Collie',
     'Bouvier des Flandres', 'Cardigan Welsh Corgi', 'English Cocker Spaniel', 'English Setter',
     'Field Spaniel', 'Finnish Spitz', 'Flat-Coated Retriever', 'Gordon Setter',
-    'Irish Wolfhound', 'K Keeshond', 'Norwegian Elkhound', 'Pointer', 'Saluki',
+    'Irish Wolfhound', 'Keeshond', 'Norwegian Elkhound', 'Pointer', 'Saluki',
     'Standard Schnauzer', 'Welsh Springer Spaniel', 'Welsh Terrier'
   ];
 
@@ -110,27 +110,25 @@ export function AppFlow() {
     if (!user) {
         return (
             <div className="w-full max-w-md mx-auto p-6 flex flex-col items-center flex-grow">
-                <div className="relative w-full aspect-[9/16] mb-8 rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+                <div className="relative w-full aspect-[9/16] mb-8 rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black">
                   <Image 
                     src={HERO_IMAGE_URL} 
                     alt="ScooperInsight Premium Hardware" 
                     fill 
-                    className="object-cover"
+                    className="object-contain"
                     priority
                   />
                 </div>
                 
-                <a href="/" className="group flex flex-col items-center">
-                  <div className="flex flex-col items-center text-center">
-                    <div className="font-playfair text-4xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
-                    <span className="text-[12px] uppercase tracking-[0.25em] text-amber-400 font-bold mt-[20px]">
-                      Daily Wellness Index
-                    </span>
-                    <span className="text-[10px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono transition-colors">
+                <div className="flex flex-col items-center text-center">
+                  <div className="font-playfair text-3xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
+                  <div className="flex flex-col items-center">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[16px]">Daily Wellness Index</span>
+                    <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] mt-[40px] font-mono transition-colors">
                       Design by Maximuseneca
                     </span>
                   </div>
-                </a>
+                </div>
                 <h2 className="text-3xl font-extrabold text-white mt-12 mb-4 font-headline tracking-tight text-center">
                     Health Insights in Every Scoop
                 </h2>
@@ -153,8 +151,10 @@ export function AppFlow() {
                         <div className="font-playfair text-2xl text-espresso font-bold italic">
                             Scooper<span className="font-normal not-italic opacity-70">Insight</span>
                         </div>
-                        <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-[20px]">Daily Wellness Index</span>
-                        <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono mt-[20px]">Design by Maximuseneca</span>
+                        <div className="flex flex-col items-center">
+                          <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] mt-[16px]">Daily Wellness Index</span>
+                          <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono mt-[40px]">Design by Maximuseneca</span>
+                        </div>
                     </div>
                     <div className="mt-8 relative max-w-xs mx-auto">
                         <BreedSearchAutocomplete

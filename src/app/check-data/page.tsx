@@ -58,7 +58,7 @@ export default function CheckDataPage() {
                 background: rgba(4,6,13,0.8); backdrop-filter: blur(10px);
                 position: sticky; top: 0; z-index: 100;
               }
-              .sci-brand { font-family: 'Exo 2', sans-serif; font-weight: 900; letter-spacing: 2px; color: #fff; text-decoration: none; font-size: 14px; }
+              .sci-brand { font-family: 'Playfair Display', serif; font-weight: 900; letter-spacing: 2px; color: #fff; text-decoration: none; font-size: 14px; }
               
               .sync-layout {
                 padding: 20px;
@@ -91,10 +91,12 @@ export default function CheckDataPage() {
 
             <nav className="sci-nav">
               <div className="flex flex-col items-center">
-                <Link href="/" className="sci-brand">SCOOPERINSIGHT</Link>
-                <div className="flex flex-col items-center" style={{ marginTop: '16px' }}>
-                  <span className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold">Daily Wellness Index</span>
-                  <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] mt-[16px] font-mono">Design by Maximuseneca</span>
+                <Link href="/" className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></Link>
+                <div className="flex flex-col items-center">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[16px]">Daily Wellness Index</span>
+                  <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] mt-[40px] font-mono transition-colors">
+                    Design by Maximuseneca
+                  </span>
                 </div>
               </div>
               <Link href="/" className="text-white/40 hover:text-white transition-colors">
@@ -102,12 +104,12 @@ export default function CheckDataPage() {
               </Link>
             </nav>
 
-            <div className="relative w-full aspect-[9/16] border-b border-white/10 overflow-hidden shadow-2xl">
+            <div className="relative w-full aspect-[9/16] border-b border-white/10 overflow-hidden shadow-2xl bg-black">
                 <Image 
                     src="https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/1769975684753.jpg?alt=media&token=871ef6fc-804b-4f0f-a33e-c9b014f52dea" 
                     alt="ScooperInsight Premium Hardware" 
                     fill 
-                    className="object-contain bg-black"
+                    className="object-contain"
                     priority
                 />
             </div>
@@ -176,6 +178,10 @@ export default function CheckDataPage() {
                     <ScooperHydration />
                 </div>
             </main>
+            
+            <footer className="text-center text-muted-foreground text-[11px] font-bold uppercase tracking-widest p-8 border-t bg-slate-50/50">
+              Powered by EVURO (c) 2026
+            </footer>
         </div>
     );
 }

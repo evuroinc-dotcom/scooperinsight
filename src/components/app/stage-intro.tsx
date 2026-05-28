@@ -78,26 +78,27 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
   ];
 
   return (
-    <div className="text-center py-12 animate-fade-in w-full max-w-6xl mx-auto px-4">
-      <div className="relative w-full h-[33vh] mb-12 rounded-3xl overflow-hidden shadow-2xl border border-white/5">
+    <div className="text-center py-12 animate-fade-in w-full max-w-6xl mx-auto px-4 flex flex-col items-center">
+      <div className="relative w-full aspect-[9/16] mb-12 rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black">
         <Image 
           src={HERO_IMAGE_URL} 
           alt="ScooperInsight Premium Hardware" 
           fill 
-          className="object-cover"
+          className="object-contain"
           priority
         />
       </div>
 
-      <Link href="/" className="group flex flex-col items-center">
+      <div className="flex flex-col items-center">
+        <div className="font-playfair text-3xl text-foreground font-bold tracking-tight">Scooper<span>Insight</span></div>
         <div className="flex flex-col items-center">
-          <div className="font-playfair text-3xl text-foreground font-bold tracking-tight">Scooper<span>Insight</span></div>
-          <span className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[20px]">Daily Wellness Index</span>
-          <span className="text-[9px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono transition-colors">
+          <span className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[16px]">Daily Wellness Index</span>
+          <span className="text-[9px] uppercase tracking-[0.3em] text-[#39FF14] mt-[40px] font-mono transition-colors">
             Design by Maximuseneca
           </span>
         </div>
-      </Link>
+      </div>
+      
       <h2 className="text-4xl font-extrabold text-foreground mt-12 mb-4 font-headline tracking-tight">
         Health Insights in Every Scoop
       </h2>
@@ -113,7 +114,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         See How It Works
       </Button>
       
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 max-w-4xl mx-auto w-full">
         <Card>
           <CardContent className="p-6 text-center">
             <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3">
@@ -145,7 +146,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         </Link>
       </div>
 
-       <div className="max-w-4xl mx-auto mt-16">
+       <div className="max-w-4xl mx-auto mt-16 w-full">
         <Card>
           <CardHeader>
             <CardTitle className="text-center text-2xl font-bold text-foreground">Popular Breeds</CardTitle>
@@ -174,7 +175,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         </Card>
       </div>
 
-      <div className="max-w-4xl mx-auto mt-16">
+      <div className="max-w-4xl mx-auto mt-16 w-full mb-12">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center justify-center text-2xl font-bold text-foreground">
@@ -215,7 +216,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
             {aiResponse && (
                <Card className="bg-secondary/50">
                  <CardContent className="p-6">
-                    <div className="prose prose-sm dark:prose-invert max-w-none">
+                    <div className="prose prose-sm dark:prose-invert max-w-none text-left">
                       <ReactMarkdown>{aiResponse}</ReactMarkdown>
                     </div>
                  </CardContent>
