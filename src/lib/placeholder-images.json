@@ -3,12 +3,18 @@
     {
       "id": "leash-primary",
       "description": "High-fidelity NIR BLE integrated leash rope handle - Front View.",
-      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/1769975684753.jpg?alt=media&token=871ef6fc-804b-4f0f-a33e-c9b014f52dea",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243",
       "imageHint": "leash rope"
     },
     {
       "id": "leash-hero",
-      "description": "Premium ScooperInsight Omaxy Hardware - Cinematic Back View.",
+      "description": "Premium ScooperInsight Omaxy Hardware - Cinematic Front View.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243",
+      "imageHint": "smart leash"
+    },
+    {
+      "id": "leash-back",
+      "description": "Premium ScooperInsight Omaxy Hardware - Back View.",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75",
       "imageHint": "smart leash"
     },
