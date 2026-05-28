@@ -19,6 +19,12 @@
       "imageHint": "smart leash"
     },
     {
+      "id": "omaxy-marketing",
+      "description": "ScooperInsight Omaxy Marketing Vision.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990",
+      "imageHint": "omaxy vision"
+    },
+    {
       "id": "badu-55",
       "description": "BaDu-55 NIR BLE - Dynamic rope leash for smaller breeds.",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/badu55.png?alt=media&token=d0c9439e-2756-4fea-9ecb-2238e4966a0d",
@@ -53,12 +59,6 @@
       "description": "Professional mountain-grade climbing rope leash in arctic white.",
       "imageUrl": "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyb3BlJTIwbGVhc2h8ZW58MHx8fHwxNzYzODkzNjA5fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "climbing rope"
-    },
-    {
-      "id": "device-3",
-      "description": "Dynamic multi-filament tactical rope leash in deep cobalt.",
-      "imageUrl": "https://images.unsplash.com/photo-1544568100-847a948585b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkb2clMjBsZWFzaHxlbnwwfHx8fDE3NjM4OTM2MDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "nylon rope"
     }
   ]
 }

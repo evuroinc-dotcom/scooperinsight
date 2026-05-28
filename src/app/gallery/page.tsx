@@ -15,6 +15,7 @@ const BADU_55_URL = "https://firebasestorage.googleapis.com/v0/b/studio-98933002
 const OVURE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/msgllc%20leash.jpg?alt=media&token=c6c6938c-ddca-461c-a6a1-7e62524a8af1";
 const RWAL_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/rwal%20mkt.jpg?alt=media&token=d23412c4-4169-4ff7-b817-5da734b26fc9";
 const V7_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/V7.jpg?alt=media&token=8bde96eb-7cfb-4c81-a83b-f0fdbc1b9f63";
+const MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990";
 
 export default function GalleryPage() {
   const { mode } = useLayout();
@@ -51,6 +52,14 @@ export default function GalleryPage() {
         url: V7_URL,
         hint: 'v7 leash',
         title: 'V7'
+      };
+    }
+    if (i === 4) {
+      return {
+        id: 'marketing',
+        url: MARKETING_URL,
+        hint: 'omaxy vision',
+        title: 'Omaxy Ultra'
       };
     }
     const placeholder = PlaceHolderImages[i % PlaceHolderImages.length];

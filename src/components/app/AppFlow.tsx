@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -19,6 +20,7 @@ import { cn } from '@/lib/utils';
 
 const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
 const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
+const HERO_MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990";
 
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
@@ -143,6 +145,18 @@ export function AppFlow() {
                           />
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
+                      </div>
+                      <div className="flex-shrink-0 w-[85%] sm:w-[300px] flex flex-col items-center group">
+                        <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                          <Image 
+                            src={HERO_MARKETING_URL} 
+                            alt="Omaxy Ultra View" 
+                            fill 
+                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700" 
+                            priority 
+                          />
+                        </div>
+                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra View</span>
                       </div>
                     </div>
                     <ScrollBar orientation="horizontal" className="h-1 bg-white/5" />
