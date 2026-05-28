@@ -18,25 +18,28 @@ const RWAL_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-
 const V7_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/V7.jpg?alt=media&token=8bde96eb-7cfb-4c81-a83b-f0fdbc1b9f63";
 const MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990";
 const LIFESTYLE_WALKER_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0";
+const OMAXY_POST_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/o_maxy%20post%20.jpg?alt=media&token=49c619ef-6b8d-4dc6-ad5e-b3baee99322f";
 
 export default function GalleryPage() {
   const { mode } = useLayout();
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const thumbnails = [
-    { id: 'badu-55', url: BADU_55_URL, hint: 'badu leash', title: 'Badu 55th' },
+    { id: 'badu-55', url: BADU_55_URL, hint: 'badu leash', title: 'BaDu-55' },
     { id: 'ovure', url: OVURE_URL, hint: 'ovure leash', title: 'Ovure' },
     { id: 'rwal', url: RWAL_URL, hint: 'rwal leash', title: 'Rwal' },
     { id: 'v7', url: V7_URL, hint: 'v7 leash', title: 'V7' },
     { id: 'marketing', url: MARKETING_URL, hint: 'omaxy vision', title: 'Omaxy Ultra' },
     { id: 'lifestyle-walker', url: LIFESTYLE_WALKER_URL, hint: 'dog walker', title: 'Omaxy Lifestyle' },
-    ...Array.from({ length: 4 }).map((_, i) => {
-      const placeholder = PlaceHolderImages[i % PlaceHolderImages.length];
+    { id: 'observation-07', url: PlaceHolderImages[0].imageUrl, hint: PlaceHolderImages[0].imageHint, title: 'Observation 07' },
+    { id: 'omaxy-post', url: OMAXY_POST_URL, hint: 'omaxy post', title: 'Omaxy Social' }, // PHOTO 8
+    ...Array.from({ length: 2 }).map((_, i) => {
+      const placeholder = PlaceHolderImages[i + 2 % PlaceHolderImages.length];
       return {
-        id: `thumb-${i + 6}`,
+        id: `thumb-${i + 8}`,
         url: placeholder.imageUrl,
         hint: placeholder.imageHint,
-        title: `Observation ${(i + 7).toString().padStart(2, '0')}`
+        title: `Observation ${(i + 9).toString().padStart(2, '0')}`
       };
     })
   ];
