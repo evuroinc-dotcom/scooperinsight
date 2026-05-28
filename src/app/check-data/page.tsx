@@ -113,14 +113,26 @@ export default function CheckDataPage() {
 
             <div className="flex gap-4 p-4 bg-black/40 border-b border-white/10">
               <div className="flex-1 flex flex-col items-center">
-                <div className="relative w-full aspect-[9/16] max-h-[40vh] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                  <Image src={HERO_FRONT_URL} alt="Omaxy Front View" fill className="object-contain" priority />
+                <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                  <Image 
+                    src={HERO_FRONT_URL} 
+                    alt="Omaxy Front View" 
+                    fill 
+                    className="object-cover scale-110" 
+                    priority 
+                  />
                 </div>
                 <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
               </div>
               <div className="flex-1 flex flex-col items-center">
-                <div className="relative w-full aspect-[9/16] max-h-[40vh] rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
-                  <Image src={HERO_REAR_URL} alt="Omaxy Rear View" fill className="object-contain" priority />
+                <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-black">
+                  <Image 
+                    src={HERO_REAR_URL} 
+                    alt="Omaxy Rear View" 
+                    fill 
+                    className="object-cover scale-110" 
+                    priority 
+                  />
                 </div>
                 <span className="mt-2 text-[8px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
               </div>

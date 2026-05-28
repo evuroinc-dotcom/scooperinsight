@@ -118,14 +118,26 @@ export function AppFlow() {
             )}>
                 <div className="flex gap-4 w-full mb-8">
                   <div className="flex-1 flex flex-col items-center">
-                    <div className="relative w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black">
-                      <Image src={HERO_FRONT_URL} alt="Omaxy Front View" fill className="object-contain" priority />
+                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                      <Image 
+                        src={HERO_FRONT_URL} 
+                        alt="Omaxy Front View" 
+                        fill 
+                        className="object-cover scale-110" 
+                        priority 
+                      />
                     </div>
                     <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Front View</span>
                   </div>
                   <div className="flex-1 flex flex-col items-center">
-                    <div className="relative w-full aspect-[9/16] rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black">
-                      <Image src={HERO_REAR_URL} alt="Omaxy Rear View" fill className="object-contain" priority />
+                    <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                      <Image 
+                        src={HERO_REAR_URL} 
+                        alt="Omaxy Rear View" 
+                        fill 
+                        className="object-cover scale-110" 
+                        priority 
+                      />
                     </div>
                     <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Rear View</span>
                   </div>
