@@ -25,8 +25,7 @@ const HERO_IMAGES = [
   PlaceHolderImages[3].imageUrl,
   PlaceHolderImages[4].imageUrl,
   PlaceHolderImages[1].imageUrl,
-  PlaceHolderImages[9].imageUrl,
-  PlaceHolderImages[10].imageUrl
+  PlaceHolderImages[9].imageUrl
 ];
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[130] pointer-events-auto";
@@ -40,7 +39,7 @@ const BrandingBlock = ({ className }: { className?: string }) => (
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[12px] whitespace-nowrap">
         Daily Wellness Index
       </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[52px] whitespace-nowrap">
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
         Design by Maximuseneca
       </span>
     </div>

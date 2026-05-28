@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -31,7 +32,7 @@ const HERO_IMAGES = [
   PlaceHolderImages[0].imageUrl,
   PlaceHolderImages[2].imageUrl,
   PlaceHolderImages[3].imageUrl,
-  PlaceHolderImages[9].imageUrl,
+  PlaceHolderImages[4].imageUrl,
   PlaceHolderImages[5].imageUrl
 ];
 
@@ -46,7 +47,7 @@ const BrandingBlock = ({ className }: { className?: string }) => (
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[12px] whitespace-nowrap">
         Daily Wellness Index
       </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[52px] whitespace-nowrap">
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
         Design by Maximuseneca
       </span>
     </div>
@@ -225,7 +226,7 @@ export function AppFlow() {
                         </div>
                         <div className="flex flex-col items-center relative h-[60px] w-full">
                           <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] absolute top-[12px] whitespace-nowrap">Daily Wellness Index</span>
-                          <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[52px] whitespace-nowrap">Design by Maximuseneca</span>
+                          <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
                         </div>
                     </div>
                     <div className="mt-8 relative max-w-xs mx-auto">

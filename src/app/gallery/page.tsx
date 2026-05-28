@@ -33,7 +33,7 @@ const BrandingBlock = ({ className }: { className?: string }) => (
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[12px] whitespace-nowrap">
         Daily Wellness Index
       </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[52px] whitespace-nowrap">
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
         Design by Maximuseneca
       </span>
     </div>
@@ -52,11 +52,9 @@ export default function GalleryPage() {
     { id: 'ovure', url: PlaceHolderImages[6].imageUrl, hint: 'omaxy scoop', title: 'Omaxy Scoop' },
     { id: 'rwal', url: PlaceHolderImages[7].imageUrl, hint: 'rwal leash', title: 'Rwal' },
     { id: 'v7', url: PlaceHolderImages[8].imageUrl, hint: 'v7 leash', title: 'V7' },
-    { id: 'marketing-scoop', url: PlaceHolderImages[3].imageUrl, hint: 'omaxy scoop', title: 'Omaxy Scoop Arch' }, // Corrected 7th position
     { id: 'omaxy-ref', url: PlaceHolderImages[4].imageUrl, hint: 'hardware reference', title: 'Omaxy Reference' },
     { id: 'omaxy-post', url: PlaceHolderImages[1].imageUrl, hint: 'omaxy post', title: 'Omaxy Social' },
-    { id: 'lifestyle-walker', url: PlaceHolderImages[9].imageUrl, hint: 'chewy walker', title: 'Omaxy Lifestyle' },
-    { id: 'arctic-pro', url: PlaceHolderImages[10].imageUrl, hint: 'climbing rope', title: 'Arctic Pro' }
+    { id: 'arctic-pro', url: PlaceHolderImages[9].imageUrl, hint: 'climbing rope', title: 'Arctic Pro' }
   ];
 
   return (
