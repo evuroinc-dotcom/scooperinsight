@@ -1,4 +1,3 @@
-
 'use client';
 
 import { BatteryFull, Cloud, TrendingUp, Bot, AlertCircle } from 'lucide-react';
