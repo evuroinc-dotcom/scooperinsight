@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, X } from 'lucide-react';
+import { ArrowLeft, X, Play, Info } from 'lucide-react';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
+const YOUTUBE_SHORT_ID = "pjLxG9KawF0";
+
 const BADU_55_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/badu55.png?alt=media&token=d0c9439e-2756-4fea-9ecb-2238e4966a0d";
 const OVURE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/msgllc%20leash.jpg?alt=media&token=c6c6938c-ddca-461c-a6a1-7e62524a8af1";
 const RWAL_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/rwal%20mkt.jpg?alt=media&token=d23412c4-4169-4ff7-b817-5da734b26fc9";
@@ -31,8 +33,8 @@ export default function GalleryPage() {
     { id: 'v7', url: V7_URL, hint: 'v7 leash', title: 'V7' },
     { id: 'marketing', url: MARKETING_URL, hint: 'omaxy vision', title: 'Omaxy Ultra' },
     { id: 'lifestyle-walker', url: LIFESTYLE_WALKER_URL, hint: 'dog walker', title: 'Omaxy Lifestyle' },
+    { id: 'omaxy-post', url: OMAXY_POST_URL, hint: 'omaxy post', title: 'Omaxy Social' },
     { id: 'observation-07', url: PlaceHolderImages[0].imageUrl, hint: PlaceHolderImages[0].imageHint, title: 'Observation 07' },
-    { id: 'omaxy-post', url: OMAXY_POST_URL, hint: 'omaxy post', title: 'Omaxy Social' }, // PHOTO 8
     ...Array.from({ length: 2 }).map((_, i) => {
       const placeholder = PlaceHolderImages[i + 2 % PlaceHolderImages.length];
       return {
@@ -72,25 +74,51 @@ export default function GalleryPage() {
           <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-mono">NIR Spectrum Visual Documentation</p>
         </div>
 
-        <div className={cn(
-          "relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black",
-          mode === 'compact' ? "aspect-square" : "max-w-4xl aspect-video"
-        )}>
-          <video 
-            src={VIDEO_URL} 
-            className="w-full h-full object-cover" 
-            controls 
-            autoPlay 
-            muted 
-            loop 
-            playsInline
-          />
+        {/* PRIMARY MOTION: YOUTUBE SHORT EMBED */}
+        <div className="w-full max-w-4xl flex flex-col gap-4">
+           <div className="flex items-center gap-2 mb-2">
+              <Play size={12} className="text-amber-400" />
+              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Protocol_Motion_Ref: EVURO_01</span>
+           </div>
+           <div className={cn(
+             "relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black aspect-[9/16] mx-auto",
+             mode === 'compact' ? "max-w-full" : "max-w-[400px]"
+           )}>
+              <iframe 
+                src={`https://www.youtube.com/embed/${YOUTUBE_SHORT_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_SHORT_ID}`}
+                className="absolute inset-0 w-full h-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+           </div>
+        </div>
+
+        {/* SECONDARY MOTION: LOCAL FILE */}
+        <div className="w-full max-w-4xl flex flex-col gap-4 mt-8">
+           <div className="flex items-center gap-2 mb-2">
+              <Info size={12} className="text-cyan-400" />
+              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Auxiliary_Spectral_Feed</span>
+           </div>
+           <div className={cn(
+             "relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black",
+             mode === 'compact' ? "aspect-square" : "aspect-video"
+           )}>
+              <video 
+                src={VIDEO_URL} 
+                className="w-full h-full object-cover" 
+                controls 
+                autoPlay 
+                muted 
+                loop 
+                playsInline
+              />
+           </div>
         </div>
 
         <div className="w-full max-w-5xl">
           <div className="flex items-center justify-between mb-6 px-2">
             <span className="text-[10px] uppercase tracking-[0.4em] text-amber-400/60 font-mono">Archive Spec_Packets</span>
-            <span className="text-[9px] text-white/20 font-mono">10 ITEMS DETECTED</span>
+            <span className="text-[9px] text-white/20 font-mono">{thumbnails.length} ITEMS DETECTED</span>
           </div>
           
           <div className={cn(
@@ -121,17 +149,6 @@ export default function GalleryPage() {
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-4xl">
-           <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
-              <span className="text-[9px] uppercase tracking-widest text-amber-400 font-bold mb-2 block">Hardware Proof</span>
-              <p className="text-sm text-white/60 leading-relaxed">Demonstration of the Omaxy hardware interface performing real-time spectral analysis during activity.</p>
-           </div>
-           <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
-              <span className="text-[9px] uppercase tracking-widest text-[#39FF14] font-bold mb-2 block">System Pulse</span>
-              <p className="text-sm text-white/60 leading-relaxed">Internal deconvolution logic packaging 18-band absorbance data for clinical wellness scoring.</p>
-           </div>
         </div>
       </main>
 
