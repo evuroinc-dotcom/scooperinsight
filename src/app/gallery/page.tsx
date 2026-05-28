@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -49,13 +48,13 @@ export default function GalleryPage() {
     { id: 'leash-primary', url: PlaceHolderImages[0].imageUrl, hint: PlaceHolderImages[0].imageHint, title: 'Omaxy Primary' },
     { id: 'leash-back', url: PlaceHolderImages[2].imageUrl, hint: 'smart leash', title: 'Omaxy Rear' },
     { id: 'badu-55', url: PlaceHolderImages[5].imageUrl, hint: 'badu leash', title: 'BaDu-55' },
-    { id: 'ovure', url: PlaceHolderImages[6].imageUrl, hint: 'ovure leash', title: 'Ovure' },
+    { id: 'ovure', url: PlaceHolderImages[6].imageUrl, hint: 'omaxy scoop', title: 'Omaxy Scoop' },
     { id: 'rwal', url: PlaceHolderImages[7].imageUrl, hint: 'rwal leash', title: 'Rwal' },
     { id: 'v7', url: PlaceHolderImages[8].imageUrl, hint: 'v7 leash', title: 'V7' },
     { id: 'marketing', url: PlaceHolderImages[3].imageUrl, hint: 'omaxy vision', title: 'Omaxy Ultra' },
     { id: 'omaxy-ref', url: PlaceHolderImages[4].imageUrl, hint: 'hardware reference', title: 'Omaxy Reference' },
     { id: 'omaxy-post', url: PlaceHolderImages[1].imageUrl, hint: 'omaxy post', title: 'Omaxy Social' },
-    { id: 'lifestyle-walker', url: PlaceHolderImages[9].imageUrl, hint: 'dog walker', title: 'Omaxy Lifestyle' },
+    { id: 'lifestyle-walker', url: PlaceHolderImages[9].imageUrl, hint: 'chewy walker', title: 'Omaxy Lifestyle' },
     { id: 'arctic-pro', url: PlaceHolderImages[10].imageUrl, hint: 'climbing rope', title: 'Arctic Pro' }
   ];
 
