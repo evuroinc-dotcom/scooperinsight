@@ -277,7 +277,7 @@ export default function PlansArchitecturePage() {
           <p>© 2025 SCOOPERINSIGHT INC</p>
           <div className="flex flex-col items-end">
             <span className="text-amber-400 font-bold mb-1">Daily Wellness Index</span>
-            <Link href="/" className="font-bold text-[#39FF14]">Design by Maximuseneca</Link>
+            <Link href="/" className="font-bold text-[#39FF14] mt-[40px]">Design by Maximuseneca</Link>
           </div>
         </footer>
       </div>

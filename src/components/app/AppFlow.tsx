@@ -111,8 +111,8 @@ export function AppFlow() {
                       <div className="font-playfair text-4xl text-white font-bold">S</div>
                   </div>
                   <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
-                    <div className="font-playfair text-2xl text-white font-bold tracking-tight mb-2">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-bold">
+                    <div className="font-playfair text-2xl text-white font-bold tracking-tight">Scooper<span className="text-amber-400 font-normal italic">Insight</span></div>
+                    <span className="text-[10px] uppercase tracking-[0.25em] text-amber-400 font-bold mt-[20px]">
                       Daily Wellness Index
                     </span>
                     <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] mt-[20px] font-mono transition-colors">
@@ -138,10 +138,10 @@ export function AppFlow() {
         <div className="w-full max-w-4xl mx-auto p-4">
             <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden">
                 <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-10 text-center border-b border-amber-200/30">
-                    <div className="text-4xl font-bold font-playfair text-espresso italic mb-10">
+                    <div className="text-4xl font-bold font-playfair text-espresso italic">
                         Scooper<span className="font-normal not-italic opacity-70">Insight</span>
                     </div>
-                    <div className="flex flex-col items-center">
+                    <div className="flex flex-col items-center" style={{ marginTop: '20px' }}>
                         <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em]">Daily Wellness Index</span>
                         <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono mt-[20px]">Design by Maximuseneca</span>
                     </div>
