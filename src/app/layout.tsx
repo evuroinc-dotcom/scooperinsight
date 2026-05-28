@@ -1,3 +1,4 @@
+
 'use client';
 
 import './globals.css';
@@ -32,10 +33,20 @@ export default function RootLayout({
   const pathname = usePathname();
   const [mode, setMode] = useState<LayoutMode>('compact');
   
-  // Persist layout preference
+  // Persist layout preference and add image protections
   useEffect(() => {
     const saved = localStorage.getItem('si_layout_mode') as LayoutMode;
     if (saved) setMode(saved);
+
+    // Global listener to prevent right-click on images specifically
+    const handleContextMenu = (e: MouseEvent) => {
+      if ((e.target as HTMLElement).tagName === 'IMG') {
+        e.preventDefault();
+      }
+    };
+
+    document.addEventListener('contextmenu', handleContextMenu);
+    return () => document.removeEventListener('contextmenu', handleContextMenu);
   }, []);
 
   const handleSetMode = (newMode: LayoutMode) => {

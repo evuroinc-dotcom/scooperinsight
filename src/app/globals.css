@@ -1,5 +1,6 @@
 
 @import '../styles/tokens.css';
+@import '../styles/report.css';
 
 @tailwind base;
 @tailwind components;
@@ -15,6 +16,18 @@ body {
   }
   body {
     @apply bg-background text-foreground;
+  }
+  
+  /* Global Image Protection */
+  img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    pointer-events: none;
   }
 }
 
