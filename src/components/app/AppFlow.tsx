@@ -29,6 +29,7 @@ import { Button } from '@/components/ui/button';
 const HERO_FRONT_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243";
 const HERO_REAR_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75";
 const HERO_MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990";
+const HERO_LIFESTYLE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0";
 
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
@@ -157,6 +158,17 @@ export function AppFlow() {
                           />
                         </div>
                         <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Omaxy Ultra View</span>
+                      </CarouselItem>
+                      <CarouselItem className="flex flex-col items-center">
+                        <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+                          <Image 
+                            src={HERO_LIFESTYLE_URL} 
+                            alt="Dog Walker Lifestyle" 
+                            fill 
+                            className="object-cover scale-110 group-hover:scale-125 transition-transform duration-700 pointer-events-none" 
+                          />
+                        </div>
+                        <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">Dog Walker Lifestyle</span>
                       </CarouselItem>
                     </CarouselContent>
                     

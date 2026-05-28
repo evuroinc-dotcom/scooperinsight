@@ -16,60 +16,29 @@ const OVURE_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227
 const RWAL_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/rwal%20mkt.jpg?alt=media&token=d23412c4-4169-4ff7-b817-5da734b26fc9";
 const V7_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/V7.jpg?alt=media&token=8bde96eb-7cfb-4c81-a83b-f0fdbc1b9f63";
 const MARKETING_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/ChatGPT%20Image%20Feb%2019%2C%202026%2C%2001_11_55%20PM.png?alt=media&token=a39a94a8-376c-44e6-a8ef-bc13871b2990";
+const LIFESTYLE_WALKER_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/dog%20walker%20%2Bomaxy.png?alt=media&token=ee940650-6d6b-4fe6-94a3-c792c21134c0";
 
 export default function GalleryPage() {
   const { mode } = useLayout();
 
   // Create an array of 10 media items for the thumbnails
-  const thumbnails = Array.from({ length: 10 }).map((_, i) => {
-    if (i === 0) {
+  const thumbnails = [
+    { id: 'badu-55', url: BADU_55_URL, hint: 'badu leash', title: 'Badu 55th' },
+    { id: 'ovure', url: OVURE_URL, hint: 'ovure leash', title: 'Ovure' },
+    { id: 'rwal', url: RWAL_URL, hint: 'rwal leash', title: 'Rwal' },
+    { id: 'v7', url: V7_URL, hint: 'v7 leash', title: 'V7' },
+    { id: 'marketing', url: MARKETING_URL, hint: 'omaxy vision', title: 'Omaxy Ultra' },
+    { id: 'lifestyle-walker', url: LIFESTYLE_WALKER_URL, hint: 'dog walker', title: 'Omaxy Lifestyle' },
+    ...Array.from({ length: 4 }).map((_, i) => {
+      const placeholder = PlaceHolderImages[i % PlaceHolderImages.length];
       return {
-        id: 'badu-55',
-        url: BADU_55_URL,
-        hint: 'badu leash',
-        title: 'Badu 55th'
+        id: `thumb-${i + 6}`,
+        url: placeholder.imageUrl,
+        hint: placeholder.imageHint,
+        title: `Observation ${(i + 7).toString().padStart(2, '0')}`
       };
-    }
-    if (i === 1) {
-      return {
-        id: 'ovure',
-        url: OVURE_URL,
-        hint: 'ovure leash',
-        title: 'Ovure'
-      };
-    }
-    if (i === 2) {
-      return {
-        id: 'rwal',
-        url: RWAL_URL,
-        hint: 'rwal leash',
-        title: 'Rwal'
-      };
-    }
-    if (i === 3) {
-      return {
-        id: 'v7',
-        url: V7_URL,
-        hint: 'v7 leash',
-        title: 'V7'
-      };
-    }
-    if (i === 4) {
-      return {
-        id: 'marketing',
-        url: MARKETING_URL,
-        hint: 'omaxy vision',
-        title: 'Omaxy Ultra'
-      };
-    }
-    const placeholder = PlaceHolderImages[i % PlaceHolderImages.length];
-    return {
-      id: `thumb-${i}`,
-      url: placeholder.imageUrl,
-      hint: placeholder.imageHint,
-      title: `Observation ${(i + 1).toString().padStart(2, '0')}`
-    };
-  });
+    })
+  ];
 
   return (
     <div className={cn(
