@@ -9,10 +9,6 @@ import { ClaimDeviceForm } from '@/components/app/ClaimDeviceForm';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import StageIntro from './stage-intro';
-import StageScoop from './stage-scoop';
-import StageScan from './stage-scan';
-import StageUpload from './stage-upload';
-import StageAnalysis from './stage-analysis';
 import { BreedSearchAutocomplete } from './BreedSearchAutocomplete';
 import { useLayout } from '@/app/layout';
 import { cn } from '@/lib/utils';
@@ -41,14 +37,14 @@ const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md bo
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
-    <div className="font-playfair text-2xl text-white font-bold tracking-tight leading-none">
-      Scooper<span className="text-amber-400 font-normal italic">Insight</span>
+    <div className="font-syne text-2xl text-white font-extrabold tracking-tight leading-none">
+      SCOOP<span className="text-[#00e5c8]">ER</span>LEASH
     </div>
     <div className="flex flex-col items-center relative h-[60px] w-full">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[12px] whitespace-nowrap">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-[#f5a623] font-bold absolute top-[12px] whitespace-nowrap">
         Daily Wellness Index
       </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39ff7e] font-mono absolute top-[40px] whitespace-nowrap">
         Design by Maximuseneca
       </span>
     </div>
@@ -60,7 +56,6 @@ export function AppFlow() {
   const [pet, setPet] = useState<any | null>(null);
   const [device, setDevice] = useState<any | null>(null);
   const [breedSearch, setBreedSearch] = useState('');
-  const [demoStage, setDemoStage] = useState(0);
   const { mode, setMode } = useLayout();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
   const [api, setApi] = useState<CarouselApi>();
@@ -77,13 +72,6 @@ export function AppFlow() {
     if (deviceData) setDevice(JSON.parse(deviceData));
   }, []);
 
-  useEffect(() => {
-    if (demoStage > 4) {
-        const timer = setTimeout(() => setDemoStage(0), 3000);
-        return () => clearTimeout(timer);
-    }
-  }, [demoStage]);
-
   const handleAuth = (authedUser: any) => setUser(authedUser);
   const handlePetCreated = (createdPet: any) => {
     localStorage.setItem('si_pet', JSON.stringify(createdPet));
@@ -98,9 +86,6 @@ export function AppFlow() {
     localStorage.removeItem('si_pet');
     setPet(null);
   };
-  
-  const startDemo = () => setDemoStage(1);
-  const nextDemoStage = () => setDemoStage(s => s + 1);
 
   const allBreeds = [
     'Labrador Retriever', 'French Bulldog', 'German Shepherd', 'Golden Retriever', 'Bulldog',
@@ -130,24 +115,17 @@ export function AppFlow() {
 
   const getBreedImage = (breedName: string): ImagePlaceholder => {
     const breed = breedName.toLowerCase();
-    // Smaller breeds get the BaDu-55 or V7
+    // Use Omaxy hardware images for all breeds as requested
     if (breed.includes('french') || breed.includes('bulldog') || breed.includes('chihuahua') || breed.includes('maltese') || breed.includes('pug') || breed.includes('yorkshire')) {
       return PlaceHolderImages.find(img => img.id === 'badu-55') || PlaceHolderImages[0];
     }
-    // Large/Heavy breeds get the Rwal
     if (breed.includes('mastiff') || breed.includes('dane') || breed.includes('newfoundland') || breed.includes('saint bernard') || breed.includes('shepherd')) {
       return PlaceHolderImages.find(img => img.id === 'rwal') || PlaceHolderImages[0];
     }
-    // Default Omaxy Primary for standard breeds
     return PlaceHolderImages[0];
   };
   
   const renderContent = () => {
-    if (demoStage === 1) return <StageScoop nextStage={nextDemoStage} />;
-    if (demoStage === 2) return <StageScan nextStage={nextDemoStage} />;
-    if (demoStage === 3) return <StageUpload nextStage={nextDemoStage} />;
-    if (demoStage === 4) return <StageAnalysis nextStage={nextDemoStage} />;
-
     if (!user) {
         return (
             <div className={cn(
@@ -206,10 +184,10 @@ export function AppFlow() {
                 
                 <BrandingBlock className="mb-8" />
                 
-                <h2 className="text-3xl font-extrabold text-white mt-4 mb-4 font-headline tracking-tight text-center">
+                <h2 className="text-3xl font-extrabold text-white mt-4 mb-4 font-syne tracking-tight text-center">
                     Health Insights in Every Scoop
                 </h2>
-                <p className="text-base text-green-200/80 mb-8 max-w-sm mx-auto text-center">
+                <p className="text-base text-green-200/80 mb-8 max-w-sm mx-auto text-center font-mono">
                     Revolutionary NIR technology analyzes your dog's waste in seconds, providing veterinary-grade health insights.
                 </p>
                 <div className="w-full max-w-md">
@@ -228,12 +206,12 @@ export function AppFlow() {
             <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden flex-grow flex flex-col">
                 <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-8 text-center border-b border-amber-200/30">
                     <div className="flex flex-col items-center">
-                        <div className="font-playfair text-2xl text-slate-900 font-bold italic">
-                            Scooper<span className="font-normal not-italic opacity-70">Insight</span>
+                        <div className="font-syne text-2xl text-slate-900 font-extrabold tracking-tight">
+                            SCOOP<span className="text-[#00e5c8]">ER</span>LEASH
                         </div>
                         <div className="flex flex-col items-center relative h-[60px] w-full">
-                          <span className="text-amber-500 text-[10px] font-bold uppercase tracking-[0.2em] absolute top-[12px] whitespace-nowrap">Daily Wellness Index</span>
-                          <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
+                          <span className="text-[#f5a623] text-[10px] font-bold uppercase tracking-[0.2em] absolute top-[12px] whitespace-nowrap">Daily Wellness Index</span>
+                          <span className="text-[#39ff7e] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
                         </div>
                     </div>
                     <div className="mt-8 relative max-w-xs mx-auto">
@@ -284,7 +262,7 @@ export function AppFlow() {
       );
     }
   
-    return <StageIntro nextStage={startDemo} />;
+    return <StageIntro nextStage={() => window.location.href = '/check-data'} />;
   }
   
   const backgroundClass = !user
@@ -349,7 +327,7 @@ export function AppFlow() {
                     onClick={() => modalApi?.scrollTo(idx)}
                     className={cn(
                       "relative w-28 h-[17.7px] rounded-xl overflow-hidden border-2 transition-all shrink-0 aspect-[1.58/1]",
-                      selectedImageIndex === idx ? "border-amber-400 scale-110 shadow-xl shadow-amber-400/30" : "border-white/5 opacity-30 hover:opacity-100"
+                      selectedImageIndex === idx ? "border-[#f5a623] scale-110 shadow-xl shadow-[#f5a623]/30" : "border-white/5 opacity-30 hover:opacity-100"
                     )}
                   >
                     <Image src={url} alt={`Thumbnail ${idx}`} fill className="object-cover" />
