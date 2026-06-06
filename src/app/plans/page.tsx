@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -11,8 +10,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
-    <div className="font-playfair text-xl text-slate-900 font-bold tracking-tight leading-none">
-      Scooper<span className="text-amber-500 font-normal italic">Insight</span>
+    <div className="relative w-12 h-12 mb-1">
+      <Image src="/logo.svg" alt="Logo" fill className="text-slate-900" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] w-full">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold absolute top-[12px] whitespace-nowrap">
@@ -134,7 +133,7 @@ export default function PlansArchitecturePage() {
         .tier-icon-wrap {
           width: 48px; height: 48px;
           border-radius: 12px;
-          display: flex; align-items: center; justify-content: center;
+          display: flex align-items: center; justify-content: center;
           margin-bottom: 24px;
         }
         .tier-icon-scout { background: #f1f5f9; color: #64748b; }
@@ -258,7 +257,7 @@ export default function PlansArchitecturePage() {
            <div className="relative aspect-[16/7] w-full">
              <Image 
                 src={hygieneImage.imageUrl} 
-                alt="Health Narrative Reference" 
+                alt="Archival Registry Reference" 
                 fill 
                 className="object-cover" 
                 data-ai-hint={hygieneImage.imageHint}

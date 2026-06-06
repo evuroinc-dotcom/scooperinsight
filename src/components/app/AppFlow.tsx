@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -37,8 +36,8 @@ const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md bo
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
-    <div className="font-syne text-2xl text-white font-extrabold tracking-tight leading-none">
-      SCOOP<span className="text-[#00e5c8]">ER</span>LEASH
+    <div className="relative w-16 h-16">
+      <Image src="/logo.svg" alt="ScooperLeash Logo" fill className="text-white" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] w-full">
       <span className="text-[10px] uppercase tracking-[0.2em] text-[#f5a623] font-bold absolute top-[12px] whitespace-nowrap">
@@ -115,7 +114,6 @@ export function AppFlow() {
 
   const getBreedImage = (breedName: string): ImagePlaceholder => {
     const breed = breedName.toLowerCase();
-    // Use Omaxy hardware images for all breeds as requested
     if (breed.includes('french') || breed.includes('bulldog') || breed.includes('chihuahua') || breed.includes('maltese') || breed.includes('pug') || breed.includes('yorkshire')) {
       return PlaceHolderImages.find(img => img.id === 'badu-55') || PlaceHolderImages[0];
     }
@@ -206,8 +204,8 @@ export function AppFlow() {
             <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden flex-grow flex flex-col">
                 <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-8 text-center border-b border-amber-200/30">
                     <div className="flex flex-col items-center">
-                        <div className="font-syne text-2xl text-slate-900 font-extrabold tracking-tight">
-                            SCOOP<span className="text-[#00e5c8]">ER</span>LEASH
+                        <div className="relative w-12 h-12 mb-2">
+                           <Image src="/logo.svg" alt="Logo" fill className="opacity-80" />
                         </div>
                         <div className="flex flex-col items-center relative h-[60px] w-full">
                           <span className="text-[#f5a623] text-[10px] font-bold uppercase tracking-[0.2em] absolute top-[12px] whitespace-nowrap">Daily Wellness Index</span>

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { LayoutGrid, Maximize2, Minimize2, Settings } from 'lucide-react';
@@ -12,12 +11,12 @@ import {
 import { Button } from '@/components/ui/button';
 import { useLayout } from '@/app/layout';
 import Link from 'next/link';
+import Image from 'next/image';
 
 const LogoBranding = () => (
   <div className="flex flex-col items-center">
-    <div className="flex items-center gap-2">
-      <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center font-playfair font-bold text-slate-900 text-sm">S</div>
-      <div className="font-playfair text-xl text-white font-bold tracking-tight">Scooper<span className="text-amber-500 font-normal italic">Insight</span></div>
+    <div className="relative w-12 h-12">
+      <Image src="/logo.svg" alt="ScooperLeash Logo" fill className="text-white" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] justify-start">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">

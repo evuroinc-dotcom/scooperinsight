@@ -1,7 +1,7 @@
-
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { ShieldCheck, Cpu, Terminal, Activity, Network, ChevronUp } from 'lucide-react';
 import {
   DropdownMenu,
@@ -77,11 +77,11 @@ const TechnicalSpecContent = () => (
 
 export default function Footer() {
   return (
-    <footer className="text-center text-muted-foreground text-[9px] py-2 px-6 border-t bg-slate-50/50 mt-auto">
+    <footer className="text-center text-muted-foreground text-[9px] py-3 px-6 border-t bg-slate-50/50 mt-auto">
       <div className="max-w-6xl mx-auto flex flex-col items-center gap-0.5">
         <div className="flex flex-col items-center scale-75 origin-bottom -mb-2">
-          <div className="font-playfair text-lg text-slate-900 font-bold tracking-tight leading-none">
-            Scooper<span className="text-amber-500 font-normal italic">Insight</span>
+          <div className="relative w-12 h-12 mb-1">
+            <Image src="/logo.svg" alt="ScooperLeash Logo" fill className="opacity-80" />
           </div>
           <div className="flex flex-col items-center relative h-[45px] justify-start">
             <span className="text-[9px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[8px] z-10">
