@@ -1,8 +1,9 @@
+
 'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { ShieldCheck, Cpu, Terminal, Activity, Network, ChevronUp } from 'lucide-react';
+import { ShieldCheck, Cpu, Terminal, Activity, Network, ChevronUp, Database } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -53,19 +54,29 @@ const TechnicalSpecContent = () => (
 
     <DropdownMenuSeparator className="bg-slate-100" />
 
-    <div className="space-y-2">
+    <div className="space-y-3">
       <div className="flex items-center gap-2">
         <Network size={10} className="text-slate-400" />
         <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Invisible Chain Architecture</span>
       </div>
-      <div className="grid grid-cols-1 gap-1 text-[8px] text-slate-400">
+      
+      <div className="p-2 bg-sky-50 rounded border border-sky-100">
+        <Link 
+          href="/protocol/ledger" 
+          className="flex items-center justify-between group hover:text-sky-600 transition-colors"
+        >
+          <div className="flex items-center gap-2">
+            <Database size={10} className="text-sky-400 group-hover:text-sky-600" />
+            <span className="text-[9px] font-bold text-sky-500 group-hover:text-sky-700 uppercase tracking-widest">Access Technical Ledger</span>
+          </div>
+          <ChevronUp size={10} className="rotate-90 text-sky-300" />
+        </Link>
+      </div>
+
+      <div className="grid grid-cols-1 gap-1 text-[8px] text-slate-400 opacity-60">
         <div className="flex justify-between border-b border-slate-50 pb-1">
           <span>SYS.PROVENANCE.01</span>
           <span className="font-bold">ERC-721 Hardware Proof</span>
-        </div>
-        <div className="flex justify-between border-b border-slate-50 pb-1">
-          <span>SYS.TELEMETRY.02</span>
-          <span className="font-bold">Spectral Packet Hashing</span>
         </div>
         <div className="flex justify-between">
           <span>SYS.PAYMASTER.03</span>
@@ -126,3 +137,4 @@ export default function Footer() {
     </footer>
   );
 }
+
