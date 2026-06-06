@@ -258,7 +258,7 @@ export default function PlansArchitecturePage() {
            <div className="relative aspect-[16/7] w-full">
              <Image 
                 src={hygieneImage.imageUrl} 
-                alt="Visual Documentation" 
+                alt="Health Narrative Reference" 
                 fill 
                 className="object-cover" 
                 data-ai-hint={hygieneImage.imageHint}
@@ -266,7 +266,7 @@ export default function PlansArchitecturePage() {
              />
              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
              <div className="absolute bottom-8 left-12 text-white">
-                <span className="font-mono text-[10px] uppercase tracking-[0.4em] opacity-80 block">Visual Documentation — 2026.06.05</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.4em] opacity-80 block">Archival Registry — 2026.06.05</span>
              </div>
            </div>
         </div>

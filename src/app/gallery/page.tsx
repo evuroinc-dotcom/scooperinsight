@@ -49,12 +49,12 @@ export default function GalleryPage() {
     { id: 'leash-primary', url: PlaceHolderImages[0].imageUrl, hint: PlaceHolderImages[0].imageHint, title: 'Omaxy Primary' },
     { id: 'leash-back', url: PlaceHolderImages[2].imageUrl, hint: 'smart leash', title: 'Omaxy Rear' },
     { id: 'badu-55', url: PlaceHolderImages[5].imageUrl, hint: 'badu leash', title: 'BaDu-55' },
-    { id: 'ovure', url: PlaceHolderImages[6].imageUrl, hint: 'omaxy scoop', title: 'Omaxy Scoop' },
-    { id: 'rwal', url: PlaceHolderImages[7].imageUrl, hint: 'rwal leash', title: 'Rwal' },
-    { id: 'v7', url: PlaceHolderImages[8].imageUrl, hint: 'v7 leash', title: 'V7' },
+    { id: 'omaxy-scoop', url: PlaceHolderImages[3].imageUrl, hint: 'omaxy scoop', title: 'Omaxy Scoop' },
+    { id: 'rwal', url: PlaceHolderImages[6].imageUrl, hint: 'rwal leash', title: 'Rwal' },
+    { id: 'v7', url: PlaceHolderImages[7].imageUrl, hint: 'v7 leash', title: 'V7' },
     { id: 'omaxy-ref', url: PlaceHolderImages[4].imageUrl, hint: 'hardware reference', title: 'Omaxy Reference' },
     { id: 'omaxy-post', url: PlaceHolderImages[1].imageUrl, hint: 'omaxy post', title: 'Omaxy Social' },
-    { id: 'arctic-pro', url: PlaceHolderImages[9].imageUrl, hint: 'climbing rope', title: 'Arctic Pro' }
+    { id: 'arctic-pro', url: PlaceHolderImages[0].imageUrl, hint: 'climbing rope', title: 'Arctic Pro' }
   ];
 
   return (
@@ -71,7 +71,7 @@ export default function GalleryPage() {
       <main className="flex-grow p-4 sm:p-8 flex flex-col items-center gap-12 max-w-7xl mx-auto w-full">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-white mb-2 font-playfair italic">Motion & Perception</h1>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-mono">NIR Spectrum Visual Documentation</p>
+          <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-mono">NIR Spectrum Archive</p>
         </div>
 
         <div className="w-full flex flex-col gap-4">
