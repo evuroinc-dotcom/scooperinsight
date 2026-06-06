@@ -1,7 +1,7 @@
 
 'use client';
 
-import { LayoutGrid, Maximize2, Minimize2 } from 'lucide-react';
+import { LayoutGrid, Maximize2, Minimize2, Settings } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -73,6 +73,12 @@ export default function Header() {
                 <Link href="/plans">Plans & Billing</Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-white/5" />
+              <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
+                <Link href="/settings" className="flex items-center gap-2">
+                  <Settings size={14} className="text-white/40" />
+                  System Settings
+                </Link>
+              </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 text-rose-400 hover:bg-rose-500/10">
                 <Link href="/">Sign Out Session</Link>
               </DropdownMenuItem>
