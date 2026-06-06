@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from "react";
@@ -52,13 +51,19 @@ export function BreedCard({ breed, image, hardwareModel, accountId, onPetCreated
       <Card onClick={() => !isLoading && setIsModalOpen(true)} className="cursor-pointer hover:shadow-lg hover:border-primary transition-all group overflow-hidden bg-white/5 border-white/10">
         <CardContent className="p-0 text-center">
           <div className="relative aspect-[1.58/1] overflow-hidden group-hover:scale-105 transition-transform duration-700 bg-black">
-              <Image
+              {image ? (
+                <Image
                   src={image.imageUrl}
                   alt={breed}
                   fill
                   className="object-cover opacity-80 group-hover:opacity-100"
                   data-ai-hint={image.imageHint}
-              />
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-zinc-900 text-zinc-500 text-[10px] font-mono">
+                  VISUAL_REGISTRY_MISSING
+                </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-3 left-4 text-left">
                 <span className="text-[8px] uppercase tracking-widest text-amber-400 font-bold block opacity-60">Compatible Model</span>

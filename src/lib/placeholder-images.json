@@ -1,6 +1,42 @@
 {
   "placeholderImages": [
     {
+      "id": "breed-labrador",
+      "description": "Labrador Retriever breed profile.",
+      "imageUrl": "https://picsum.photos/seed/lab/600/400",
+      "imageHint": "labrador retriever"
+    },
+    {
+      "id": "breed-frenchie",
+      "description": "French Bulldog breed profile.",
+      "imageUrl": "https://picsum.photos/seed/frenchie/600/400",
+      "imageHint": "french bulldog"
+    },
+    {
+      "id": "breed-golden",
+      "description": "Golden Retriever breed profile.",
+      "imageUrl": "https://picsum.photos/seed/golden/600/400",
+      "imageHint": "golden retriever"
+    },
+    {
+      "id": "breed-shepherd",
+      "description": "German Shepherd breed profile.",
+      "imageUrl": "https://picsum.photos/seed/shep/600/400",
+      "imageHint": "german shepherd"
+    },
+    {
+      "id": "breed-corgi",
+      "description": "Corgi breed profile.",
+      "imageUrl": "https://picsum.photos/seed/corgi/600/400",
+      "imageHint": "corgi dog"
+    },
+    {
+      "id": "breed-generic",
+      "description": "Generic dog breed profile.",
+      "imageUrl": "https://picsum.photos/seed/dog/600/400",
+      "imageHint": "dog breed"
+    },
+    {
       "id": "leash-primary",
       "description": "High-fidelity NIR BLE integrated leash rope handle - Front View.",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243",
