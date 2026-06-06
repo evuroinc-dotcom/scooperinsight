@@ -18,6 +18,7 @@ import {
   type CarouselApi
 } from "@/components/ui/carousel";
 
+const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
 const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
 const YOUTUBE_SHORT_ID = "pjLxG9KawF0";
 
@@ -25,8 +26,8 @@ const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md bo
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-12 h-12 mb-1">
-      <Image src="/logo.svg" alt="Logo" fill className="text-white" />
+    <div className="relative w-12 h-12">
+      <Image src={LOGO_URL} alt="Logo" fill className="object-contain" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] w-full">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[12px] whitespace-nowrap">
@@ -45,15 +46,15 @@ export default function GalleryPage() {
   const [modalApi, setModalApi] = useState<CarouselApi>();
 
   const thumbnails = [
-    { id: 'leash-primary', url: PlaceHolderImages[0].imageUrl, hint: PlaceHolderImages[0].imageHint, title: 'Omaxy Primary' },
-    { id: 'leash-back', url: PlaceHolderImages[2].imageUrl, hint: 'smart leash', title: 'Omaxy Rear' },
-    { id: 'badu-55', url: PlaceHolderImages[5].imageUrl, hint: 'badu leash', title: 'BaDu-55' },
-    { id: 'omaxy-scoop', url: PlaceHolderImages[3].imageUrl, hint: 'omaxy scoop', title: 'Omaxy Scoop' },
-    { id: 'rwal', url: PlaceHolderImages[6].imageUrl, hint: 'rwal leash', title: 'Rwal' },
-    { id: 'v7', url: PlaceHolderImages[7].imageUrl, hint: 'v7 leash', title: 'V7' },
-    { id: 'omaxy-ref', url: PlaceHolderImages[4].imageUrl, hint: 'hardware reference', title: 'Omaxy Reference' },
-    { id: 'omaxy-post', url: PlaceHolderImages[1].imageUrl, hint: 'omaxy post', title: 'Omaxy Social' },
-    { id: 'arctic-pro', url: PlaceHolderImages[0].imageUrl, hint: 'climbing rope', title: 'Arctic Pro' }
+    { id: 'leash-primary', url: PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '', hint: 'leash rope', title: 'Omaxy Primary' },
+    { id: 'leash-back', url: PlaceHolderImages.find(img => img.id === 'leash-back')?.imageUrl || '', hint: 'smart leash', title: 'Omaxy Rear' },
+    { id: 'badu-55', url: PlaceHolderImages.find(img => img.id === 'badu-55')?.imageUrl || '', hint: 'badu leash', title: 'BaDu-55' },
+    { id: 'omaxy-scoop', url: PlaceHolderImages.find(img => img.id === 'omaxy-scoop')?.imageUrl || '', hint: 'omaxy scoop', title: 'Omaxy Scoop' },
+    { id: 'rwal', url: PlaceHolderImages.find(img => img.id === 'rwal')?.imageUrl || '', hint: 'rwal leash', title: 'Rwal' },
+    { id: 'v7', url: PlaceHolderImages.find(img => img.id === 'v7')?.imageUrl || '', hint: 'v7 leash', title: 'V7' },
+    { id: 'omaxy-ref', url: PlaceHolderImages.find(img => img.id === 'omaxy-ref')?.imageUrl || '', hint: 'hardware reference', title: 'Omaxy Reference' },
+    { id: 'omaxy-post', url: PlaceHolderImages.find(img => img.id === 'omaxy-post')?.imageUrl || '', hint: 'omaxy post', title: 'Omaxy Social' },
+    { id: 'arctic-pro', url: PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '', hint: 'climbing rope', title: 'Arctic Pro' }
   ];
 
   return (

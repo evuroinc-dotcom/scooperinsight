@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -6,6 +5,8 @@ import Link from 'next/link';
 import { ArrowLeft, Copy, Check, ExternalLink, ShieldCheck, Cpu, Database, Activity, FileText, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+
+const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
 
 // ── Data ──────────────────────────────────────────────────────────────────────
 
@@ -45,8 +46,8 @@ export default function TechnicalLedgerPage() {
 
   const BrandingBlock = () => (
     <div className="flex flex-col items-center mt-12 mb-8 opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-      <div className="relative w-12 h-12">
-        <img src="/logo.svg" alt="ScooperLeash Logo" className="w-full h-full" />
+      <div className="relative w-16 h-16">
+        <img src={LOGO_URL} alt="ScooperLeash Logo" className="w-full h-full object-contain" />
       </div>
       <div className="flex flex-col items-center relative h-[60px] justify-start">
         <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">
@@ -309,4 +310,3 @@ export default function TechnicalLedgerPage() {
     </div>
   );
 }
-

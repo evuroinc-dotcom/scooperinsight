@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -24,6 +23,8 @@ import { Maximize2, Minimize2, X, Search, Grid } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
+const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
+
 const HERO_IMAGES = [
   PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '',
   PlaceHolderImages.find(img => img.id === 'leash-back')?.imageUrl || '',
@@ -36,7 +37,7 @@ const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md bo
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
     <div className="relative w-20 h-20 mb-2">
-      <Image src="/logo.svg" alt="ScooperLeash Logo" fill className="object-contain" />
+      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-contain" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] w-full">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[4px] whitespace-nowrap">

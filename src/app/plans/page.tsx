@@ -8,10 +8,12 @@ import { Check, Lock, Zap, BookOpen, Activity, ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
+const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
+
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-12 h-12 mb-1">
-      <Image src="/logo.svg" alt="Logo" fill className="text-slate-900" />
+    <div className="relative w-16 h-16">
+      <Image src={LOGO_URL} alt="Logo" fill className="object-contain" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] w-full">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold absolute top-[12px] whitespace-nowrap">
