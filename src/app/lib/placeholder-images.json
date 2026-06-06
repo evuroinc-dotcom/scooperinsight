@@ -1,0 +1,71 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "breed-labrador",
+      "description": "Labrador Retriever breed profile.",
+      "imageUrl": "https://picsum.photos/seed/lab/600/400",
+      "imageHint": "labrador retriever"
+    },
+    {
+      "id": "breed-frenchie",
+      "description": "French Bulldog breed profile.",
+      "imageUrl": "https://picsum.photos/seed/frenchie/600/400",
+      "imageHint": "french bulldog"
+    },
+    {
+      "id": "breed-golden",
+      "description": "Golden Retriever breed profile.",
+      "imageUrl": "https://picsum.photos/seed/golden/600/400",
+      "imageHint": "golden retriever"
+    },
+    {
+      "id": "breed-shepherd",
+      "description": "German Shepherd breed profile.",
+      "imageUrl": "https://picsum.photos/seed/shep/600/400",
+      "imageHint": "german shepherd"
+    },
+    {
+      "id": "breed-corgi",
+      "description": "Corgi breed profile.",
+      "imageUrl": "https://picsum.photos/seed/corgi/600/400",
+      "imageHint": "corgi dog"
+    },
+    {
+      "id": "breed-generic",
+      "description": "Generic dog breed profile.",
+      "imageUrl": "https://picsum.photos/seed/dog/600/400",
+      "imageHint": "dog breed"
+    },
+    {
+      "id": "leash-primary",
+      "description": "High-fidelity NIR BLE integrated leash rope handle - Front View.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxy.JPG?alt=media&token=f9e52831-1ec1-4b47-85aa-1dc122a6e243",
+      "imageHint": "leash rope"
+    },
+    {
+      "id": "leash-back",
+      "description": "Premium ScooperInsight Omaxy Hardware - Back View.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75",
+      "imageHint": "smart leash"
+    },
+    {
+      "id": "badu-55",
+      "description": "BaDu-55 NIR BLE - Dynamic rope leash for smaller breeds.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/badu55.png?alt=media&token=d0c9439e-2756-4fea-9ecb-2238e4966a0d",
+      "imageHint": "badu leash"
+    },
+    {
+      "id": "rwal",
+      "description": "Rwal Heavy-Duty Hardware - Multi-filament NIR BLE architecture.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/rwal%20mkt.jpg?alt=media&token=d23412c4-4169-4ff7-b817-5da734b26fc9",
+      "imageHint": "rwal leash"
+    },
+    {
+      "id": "pet-hygiene",
+      "description": "High-fidelity Pet Hygiene and health documentation visual.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-1948189982-a534a.firebasestorage.app/o/pet%20hygiene.jpg?alt=media&token=bc9d2375-1518-44f6-8e8f-f16df8e02920",
+      "imageHint": "pet hygiene"
+    }
+  ]
+}

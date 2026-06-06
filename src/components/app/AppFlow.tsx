@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -24,26 +25,24 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 
 const HERO_IMAGES = [
-  PlaceHolderImages[0].imageUrl,
-  PlaceHolderImages[2].imageUrl,
-  PlaceHolderImages[3].imageUrl,
-  PlaceHolderImages[4].imageUrl,
-  PlaceHolderImages[5].imageUrl,
-  PlaceHolderImages[7].imageUrl
+  PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '',
+  PlaceHolderImages.find(img => img.id === 'leash-back')?.imageUrl || '',
+  PlaceHolderImages.find(img => img.id === 'badu-55')?.imageUrl || '',
+  PlaceHolderImages.find(img => img.id === 'rwal')?.imageUrl || ''
 ];
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[130] pointer-events-auto";
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-12 h-12">
-      <Image src="/logo.svg" alt="ScooperLeash Logo" fill className="text-white" />
+    <div className="relative w-20 h-20 mb-2">
+      <Image src="/logo.svg" alt="ScooperLeash Logo" fill className="object-contain" />
     </div>
-    <div className="flex flex-col items-center relative h-[60px] justify-start">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">
+    <div className="flex flex-col items-center relative h-[60px] w-full">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[4px] whitespace-nowrap">
         Daily Wellness Index
       </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[30px] whitespace-nowrap">
         Design by Maximuseneca
       </span>
     </div>
@@ -110,17 +109,27 @@ export function AppFlow() {
     'Standard Schnauzer', 'Welsh Springer Spaniel', 'Welsh Terrier'
   ];
 
-  const popularBreeds = ['Labrador Retriever', 'French Bulldog', 'Golden Retriever'];
+  const popularBreeds = ['Labrador Retriever', 'French Bulldog', 'Golden Retriever', 'German Shepherd', 'Pembroke Welsh Corgi'];
 
   const getBreedImage = (breedName: string): ImagePlaceholder => {
     const breed = breedName.toLowerCase();
-    if (breed.includes('french') || breed.includes('bulldog') || breed.includes('chihuahua') || breed.includes('maltese') || breed.includes('pug') || breed.includes('yorkshire')) {
-      return PlaceHolderImages.find(img => img.id === 'badu-55') || PlaceHolderImages[0];
+    if (breed.includes('labrador')) return PlaceHolderImages.find(i => i.id === 'breed-labrador')!;
+    if (breed.includes('french') || breed.includes('bulldog')) return PlaceHolderImages.find(i => i.id === 'breed-frenchie')!;
+    if (breed.includes('golden')) return PlaceHolderImages.find(i => i.id === 'breed-golden')!;
+    if (breed.includes('shepherd')) return PlaceHolderImages.find(i => i.id === 'breed-shepherd')!;
+    if (breed.includes('corgi')) return PlaceHolderImages.find(i => i.id === 'breed-corgi')!;
+    return PlaceHolderImages.find(i => i.id === 'breed-generic')!;
+  };
+
+  const getCompatibleHardware = (breedName: string): string => {
+    const breed = breedName.toLowerCase();
+    if (breed.includes('french') || breed.includes('bulldog') || breed.includes('chihuahua') || breed.includes('corgi') || breed.includes('pug') || breed.includes('yorkshire')) {
+      return 'BaDu-55';
     }
-    if (breed.includes('mastiff') || breed.includes('dane') || breed.includes('newfoundland') || breed.includes('saint bernard') || breed.includes('shepherd')) {
-      return PlaceHolderImages.find(img => img.id === 'rwal') || PlaceHolderImages[0];
+    if (breed.includes('mastiff') || breed.includes('dane') || breed.includes('newfoundland') || breed.includes('shepherd') || breed.includes('rottweiler')) {
+      return 'Rwal';
     }
-    return PlaceHolderImages[0];
+    return 'Omaxy Primary';
   };
   
   const renderContent = () => {
@@ -152,9 +161,6 @@ export function AppFlow() {
                               <Search size={18} />
                             </div>
                           </div>
-                          <span className="mt-2 text-[10px] uppercase tracking-widest text-white/40 font-mono">
-                            Omaxy Perspective 0{idx + 1} {idx === 0 && "(Primary)"}
-                          </span>
                         </CarouselItem>
                       ))}
                     </CarouselContent>
@@ -224,6 +230,7 @@ export function AppFlow() {
                                   key={breed}
                                   breed={breed}
                                   image={getBreedImage(breed)}
+                                  hardwareModel={getCompatibleHardware(breed)}
                                   accountId={user.accountId}
                                   onPetCreated={handlePetCreated}
                               />

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from "react";
@@ -10,11 +11,12 @@ import { NamePetModal } from "./NamePetModal";
 interface BreedCardProps {
   breed: string;
   image: ImagePlaceholder;
+  hardwareModel: string;
   accountId: string;
   onPetCreated: (pet: any) => void;
 }
 
-export function BreedCard({ breed, image, accountId, onPetCreated }: BreedCardProps) {
+export function BreedCard({ breed, image, hardwareModel, accountId, onPetCreated }: BreedCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -60,10 +62,10 @@ export function BreedCard({ breed, image, accountId, onPetCreated }: BreedCardPr
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
               <div className="absolute bottom-3 left-4 text-left">
                 <span className="text-[8px] uppercase tracking-widest text-amber-400 font-bold block opacity-60">Compatible Model</span>
-                <span className="text-[10px] text-white font-mono font-bold">{image.id.toUpperCase()}</span>
+                <span className="text-[10px] text-white font-mono font-bold">{hardwareModel.toUpperCase()}</span>
               </div>
           </div>
-          <div className="p-4">
+          <div className="p-4 bg-white/5">
             <h3 className="font-semibold text-foreground text-sm tracking-tight">{breed}</h3>
           </div>
         </CardContent>
