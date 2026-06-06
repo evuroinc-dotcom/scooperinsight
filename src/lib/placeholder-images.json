@@ -47,6 +47,12 @@
       "description": "V7 Hardware Perspective.",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/V7.jpg?alt=media&token=8bde96eb-7cfb-4c81-a83b-f0fdbc1b9f63",
       "imageHint": "v7 leash"
+    },
+    {
+      "id": "pet-hygiene",
+      "description": "High-fidelity Pet Hygiene and health documentation visual.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-1948189982-a534a.firebasestorage.app/o/pet%20hygiene.jpg?alt=media&token=bc9d2375-1518-44f6-8e8f-f16df8e02920",
+      "imageHint": "pet hygiene"
     }
   ]
 }

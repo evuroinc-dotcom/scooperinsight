@@ -1,11 +1,13 @@
+
 'use client';
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Check, Lock, ShieldCheck, Zap, BookOpen, Activity, ArrowLeft, Cpu, Terminal, Network } from 'lucide-react';
+import { Check, Lock, Zap, BookOpen, Activity, ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
@@ -24,6 +26,8 @@ const BrandingBlock = ({ className }: { className?: string }) => (
 );
 
 export default function PlansArchitecturePage() {
+  const hygieneImage = PlaceHolderImages.find(img => img.id === 'pet-hygiene') || PlaceHolderImages[0];
+
   return (
     <div className="plans-page-wrapper">
       <style jsx global>{`
@@ -165,27 +169,17 @@ export default function PlansArchitecturePage() {
         }
         .feature-item.locked { color: #94a3b8; opacity: 0.7; }
 
-        .protocol-section {
-          background: #f8fafc;
+        .hygiene-documentation {
+          width: 100%;
           border-radius: 32px;
-          padding: 48px;
-          border: 1px solid #e2e8f0;
+          overflow: hidden;
+          box-shadow: 0 32px 80px rgba(0,0,0,0.1);
+          border: 1px solid rgba(0,0,0,0.05);
           position: relative;
-        }
-        
-        .spec-label {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 10px;
-          text-transform: uppercase;
-          letter-spacing: 0.3em;
-          color: #94a3b8;
-          display: block;
-          margin-bottom: 24px;
         }
 
         @media (max-width: 1024px) {
           .tier-grid { grid-template-columns: 1fr; max-width: 500px; margin-left: auto; margin-right: auto; }
-          .protocol-section { padding: 32px 24px; }
         }
       `}</style>
 
@@ -260,62 +254,22 @@ export default function PlansArchitecturePage() {
           </div>
         </div>
 
-        <div className="protocol-section">
-          <span className="spec-label">Internal Documentation — Protocol v4.0</span>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-               <h2 className="text-3xl font-bold text-slate-900 mb-4 flex items-center gap-3">
-                <Cpu className="text-blue-500" />
-                Technical Specification Layer
-              </h2>
-              <p className="text-slate-500 max-w-2xl text-sm leading-relaxed">
-                The technical baseline for ScooperInsight hardware. This layer handles the encrypted transmission of 18-band spectral absorbance packets from the ESP32-NIR sensor to the mobile gateway.
-              </p>
-            </div>
-            <Badge variant="outline" className="h-8 border-slate-300 bg-white font-mono text-[10px] tracking-widest text-slate-500 px-4 uppercase">Status: Live · CAL_SYNC: OK</Badge>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-            <div className="p-5 border border-slate-200 bg-white rounded-xl flex items-start gap-4">
-              <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
-                <Terminal size={16} />
-              </div>
-              <div>
-                <h4 className="font-bold text-xs uppercase tracking-widest text-slate-400 mb-1">Spectral Deconvolution</h4>
-                <p className="text-[13px] text-slate-600">On-device 32-bit floating point processing of NIR absorbance per wavelength (850nm - 1750nm).</p>
-              </div>
-            </div>
-            <div className="p-5 border border-slate-200 bg-white rounded-xl flex items-start gap-4">
-              <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center text-green-600 shrink-0">
-                <Activity size={16} />
-              </div>
-              <div>
-                <h4 className="font-bold text-xs uppercase tracking-widest text-slate-400 mb-1">Drift Correction</h4>
-                <p className="text-[13px] text-slate-600">Integrated thermal monitoring adjusts spectral baseline relative to ambient LED shift (+/- 0.024A).</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-8 pt-8 border-t border-slate-200">
-            <div className="flex items-center gap-2 mb-4">
-              <Network className="text-slate-400 w-4 h-4" />
-              <h3 className="font-bold text-[10px] uppercase tracking-[0.2em] text-slate-400">Implementation Details: Invisible Chain Architecture</h3>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 font-mono text-[10px]">
-              <div className="space-y-1">
-                <span className="text-slate-400 font-bold block">SYS.PROVENANCE.01</span>
-                <p className="text-slate-500 leading-relaxed">ERC-721 Hardware Proof linking physical SN to EOA gateway.</p>
-              </div>
-              <div className="space-y-1">
-                <span className="text-slate-400 font-bold block">SYS.TELEMETRY.02</span>
-                <p className="text-slate-500 leading-relaxed">Metadata hashing of daily 18-band spectral packets for tamper-proof archival verification.</p>
-              </div>
-              <div className="space-y-1">
-                <span className="text-slate-400 font-bold block">SYS.PAYMASTER.03</span>
-                <p className="text-slate-500 leading-relaxed">Hybrid fiat-to-onchain orchestration ensuring seamless background provenance sync.</p>
-              </div>
-            </div>
-          </div>
+        <div className="hygiene-documentation">
+           <div className="relative aspect-[16/7] w-full">
+             <Image 
+                src={hygieneImage.imageUrl} 
+                alt="Pet Hygiene Documentation" 
+                fill 
+                className="object-cover" 
+                data-ai-hint={hygieneImage.imageHint}
+                priority
+             />
+             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+             <div className="absolute bottom-8 left-12 text-white">
+                <span className="font-mono text-[10px] uppercase tracking-[0.4em] opacity-80 mb-2 block">Visual Documentation — 2026.06.05</span>
+                <h2 className="text-3xl font-bold font-playfair italic">Hygiene & Health Interface</h2>
+             </div>
+           </div>
         </div>
 
         <footer className="mt-20 pt-8 border-t border-slate-200 flex flex-col items-center gap-8">
