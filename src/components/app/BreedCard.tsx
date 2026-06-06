@@ -1,11 +1,9 @@
-
 'use client';
 
 import React, { useState } from "react";
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import type { ImagePlaceholder } from "@/lib/placeholder-images";
-import { api } from "@/api";
 import { useToast } from "@/hooks/use-toast";
 import { NamePetModal } from "./NamePetModal";
 
@@ -24,9 +22,6 @@ export function BreedCard({ breed, image, accountId, onPetCreated }: BreedCardPr
   const handleCreatePet = async (name: string, ageYears?: number) => {
     setIsLoading(true);
     try {
-      // In a real app, you would use the api client:
-      // const pet = await api.createPet({ name, breed, ageYears, accountId });
-      
       // Mocking API for demo
       await new Promise(resolve => setTimeout(resolve, 500));
       const mockPet = { id: `pet_${Date.now()}`, name, breed, ageYears };
@@ -37,7 +32,7 @@ export function BreedCard({ breed, image, accountId, onPetCreated }: BreedCardPr
         title: "Pet Created!",
         description: `${name} the ${breed} has been added.`
       });
-      setIsModalOpen(false); // Close modal on success
+      setIsModalOpen(false);
     } catch (error) {
         console.error("Error creating pet:", error);
         toast({
@@ -52,18 +47,25 @@ export function BreedCard({ breed, image, accountId, onPetCreated }: BreedCardPr
 
   return (
     <>
-      <Card onClick={() => !isLoading && setIsModalOpen(true)} className="cursor-pointer hover:shadow-lg hover:border-primary transition-all group">
-        <CardContent className="p-4 text-center">
-          <div className="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden relative group-hover:scale-105 transition-transform">
+      <Card onClick={() => !isLoading && setIsModalOpen(true)} className="cursor-pointer hover:shadow-lg hover:border-primary transition-all group overflow-hidden bg-white/5 border-white/10">
+        <CardContent className="p-0 text-center">
+          <div className="relative aspect-[1.58/1] overflow-hidden group-hover:scale-105 transition-transform duration-700 bg-black">
               <Image
                   src={image.imageUrl}
                   alt={breed}
                   fill
-                  objectFit="cover"
+                  className="object-cover opacity-80 group-hover:opacity-100"
                   data-ai-hint={image.imageHint}
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+              <div className="absolute bottom-3 left-4 text-left">
+                <span className="text-[8px] uppercase tracking-widest text-amber-400 font-bold block opacity-60">Compatible Model</span>
+                <span className="text-[10px] text-white font-mono font-bold">{image.id.toUpperCase()}</span>
+              </div>
           </div>
-          <h3 className="font-semibold text-foreground">{breed}</h3>
+          <div className="p-4">
+            <h3 className="font-semibold text-foreground text-sm tracking-tight">{breed}</h3>
+          </div>
         </CardContent>
       </Card>
       

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head><title>Icon Generator</title></head>
+<body>
+<h2>EVURO Icon Generator</h2>
+<canvas id="c" style="display:none"></canvas>
+<div id="links"></div>
+<script>
+  const sizes = [72, 96, 128, 144, 152, 192, 384, 512];
+  const svgUrl = '/logo.svg';
+  const links = document.getElementById('links');
+
+  sizes.forEach(size => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, size, size);
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `icon-${size}x${size}.png`;
+      a.textContent = `Download ${size}x${size}`;
+      a.style.display = 'block';
+      a.style.margin = '8px';
+      a.style.fontSize = '18px';
+      links.appendChild(a);
+    };
+    img.src = svgUrl;
+  });
+</script>
+</body>
+</html>

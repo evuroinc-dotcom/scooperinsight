@@ -1,4 +1,3 @@
-
 'use client';
 
 import { BatteryFull, Cloud, TrendingUp, Bot, AlertCircle } from 'lucide-react';
@@ -86,14 +85,14 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
 
   const BrandingBlock = () => (
     <div className="flex flex-col items-center">
-      <div className="font-playfair text-3xl text-foreground font-bold tracking-tight leading-none">
-        Scooper<span className="text-amber-400 font-normal italic">Insight</span>
+      <div className="relative w-12 h-12">
+        <Image src="/logo.svg" alt="ScooperLeash Logo" fill className="text-white" />
       </div>
-      <div className="flex flex-col items-center relative h-[60px] w-full">
-        <span className="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[12px] whitespace-nowrap">
+      <div className="flex flex-col items-center relative h-[60px] justify-start">
+        <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">
           Daily Wellness Index
         </span>
-        <span className="text-[9px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+        <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
           Design by Maximuseneca
         </span>
       </div>
@@ -208,7 +207,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
                           src={image.imageUrl}
                           alt={breed}
                           fill
-                          objectFit="cover"
+                          className="object-cover"
                           data-ai-hint={image.imageHint}
                         />
                       </div>

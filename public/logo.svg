@@ -1,31 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="none"/>
-  <circle cx="256" cy="280" r="180" fill="none" stroke="currentColor" stroke-width="14"/>
+  <!-- White background -->
+  <rect width="512" height="512" fill="#ffffff"/>
+  
+  <!-- Outer circle -->
+  <circle cx="256" cy="280" r="180" fill="none" stroke="#111" stroke-width="14"/>
+  
+  <!-- Dog head - black side (right) -->
   <ellipse cx="272" cy="240" rx="130" ry="120" fill="#1a1a1a"/>
+  
+  <!-- Dog head - blue side (left) -->
   <path d="M256 130 C180 130 140 170 130 230 C120 290 150 340 210 360 L256 365 Z" fill="#0047cc"/>
+  
+  <!-- White muzzle -->
   <ellipse cx="248" cy="300" rx="62" ry="52" fill="#f5f5f5"/>
+  
+  <!-- Nose -->
   <ellipse cx="252" cy="295" rx="22" ry="16" fill="#111"/>
   <ellipse cx="246" cy="291" rx="7" ry="5" fill="#444" opacity="0.6"/>
+  
+  <!-- Left eye (blue side) -->
   <circle cx="196" cy="228" r="16" fill="#fff"/>
   <circle cx="198" cy="230" r="10" fill="#111"/>
   <circle cx="202" cy="226" r="3" fill="#fff"/>
+  
+  <!-- Right eye (black side) -->
   <circle cx="300" cy="228" r="16" fill="#fff"/>
   <circle cx="302" cy="230" r="10" fill="#111"/>
   <circle cx="306" cy="226" r="3" fill="#fff"/>
+  
+  <!-- Left ear (blue, fluffy) -->
   <path d="M148 170 C130 110 155 80 175 95 C190 80 210 100 200 140 C185 130 165 145 148 170Z" fill="#0047cc"/>
   <path d="M155 165 C140 115 160 90 178 105 C170 130 162 150 155 165Z" fill="#003aad"/>
+  
+  <!-- Right ear (black) -->
   <path d="M330 155 C345 100 375 90 380 120 C385 90 395 115 375 155 C362 140 345 148 330 155Z" fill="#111"/>
+  
+  <!-- Fur texture left -->
   <path d="M140 200 C130 190 125 175 135 168" fill="none" stroke="#0036a8" stroke-width="4" stroke-linecap="round"/>
   <path d="M145 215 C132 208 128 192 138 185" fill="none" stroke="#0036a8" stroke-width="3" stroke-linecap="round"/>
-  <ellipse cx="248" cy="370" rx="55" ry="38" fill="none" stroke="currentColor" stroke-width="14"/>
+
+  <!-- Leash ring in mouth -->
+  <ellipse cx="248" cy="370" rx="55" ry="38" fill="none" stroke="#111" stroke-width="14"/>
   <ellipse cx="248" cy="370" rx="38" ry="24" fill="none" stroke="#333" stroke-width="6"/>
+  
+  <!-- Water drop -->
   <path d="M215 395 C215 395 200 415 200 428 C200 440 207 448 215 448 C223 448 230 440 230 428 C230 415 215 395 215 395Z" fill="#00b4c8" opacity="0.85"/>
+  
+  <!-- "evuro" text arc top -->
   <path id="topArc" d="M 100 280 A 160 160 0 0 1 412 280" fill="none"/>
   <text font-family="'Georgia', serif" font-size="58" font-weight="700" fill="#0047cc" font-style="italic">
     <textPath href="#topArc" startOffset="12%">evuro</textPath>
   </text>
+  
+  <!-- "scooper leash" text arc bottom -->
   <path id="botArc" d="M 88 300 A 172 172 0 0 0 424 300" fill="none"/>
-  <text font-family="'Georgia', serif" font-size="32" fill="currentColor">
+  <text font-family="'Georgia', serif" font-size="32" fill="#111">
     <textPath href="#botArc" startOffset="8%">scooper leash</textPath>
   </text>
 </svg>

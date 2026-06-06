@@ -10,6 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { cn } from '@/lib/utils';
 
 const TechnicalSpecContent = () => (
   <div className="p-4 w-[320px] sm:w-[400px] space-y-4 font-mono">
@@ -75,22 +76,28 @@ const TechnicalSpecContent = () => (
   </div>
 );
 
+const BrandingBlock = ({ className }: { className?: string }) => (
+  <div className={cn("flex flex-col items-center", className)}>
+    <div className="relative w-12 h-12">
+      <Image src="/logo.svg" alt="ScooperLeash Logo" fill className="opacity-80" />
+    </div>
+    <div className="flex flex-col items-center relative h-[60px] justify-start">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">
+        Daily Wellness Index
+      </span>
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+        Design by Maximuseneca
+      </span>
+    </div>
+  </div>
+);
+
 export default function Footer() {
   return (
     <footer className="text-center text-muted-foreground text-[9px] py-3 px-6 border-t bg-slate-50/50 mt-auto">
       <div className="max-w-6xl mx-auto flex flex-col items-center gap-0.5">
-        <div className="flex flex-col items-center scale-75 origin-bottom -mb-2">
-          <div className="relative w-12 h-12 mb-1">
-            <Image src="/logo.svg" alt="ScooperLeash Logo" fill className="opacity-80" />
-          </div>
-          <div className="flex flex-col items-center relative h-[45px] justify-start">
-            <span className="text-[9px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[8px] z-10">
-              Daily Wellness Index
-            </span>
-            <span className="text-[7px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-              Design by Maximuseneca
-            </span>
-          </div>
+        <div className="scale-75 origin-bottom -mb-2">
+          <BrandingBlock />
         </div>
         
         <div className="flex items-center justify-center gap-3 md:gap-6 uppercase tracking-widest font-bold mt-1 mb-1">

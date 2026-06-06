@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { useLayout } from '@/app/layout';
 import Link from 'next/link';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 const LogoBranding = () => (
   <div className="flex flex-col items-center">

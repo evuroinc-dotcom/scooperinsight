@@ -36,14 +36,14 @@ const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md bo
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-16 h-16">
+    <div className="relative w-12 h-12">
       <Image src="/logo.svg" alt="ScooperLeash Logo" fill className="text-white" />
     </div>
-    <div className="flex flex-col items-center relative h-[60px] w-full">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-[#f5a623] font-bold absolute top-[12px] whitespace-nowrap">
+    <div className="flex flex-col items-center relative h-[60px] justify-start">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">
         Daily Wellness Index
       </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39ff7e] font-mono absolute top-[40px] whitespace-nowrap">
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
         Design by Maximuseneca
       </span>
     </div>
@@ -203,15 +203,7 @@ export function AppFlow() {
         )}>
             <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden flex-grow flex flex-col">
                 <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-8 text-center border-b border-amber-200/30">
-                    <div className="flex flex-col items-center">
-                        <div className="relative w-12 h-12 mb-2">
-                           <Image src="/logo.svg" alt="Logo" fill className="opacity-80" />
-                        </div>
-                        <div className="flex flex-col items-center relative h-[60px] w-full">
-                          <span className="text-[#f5a623] text-[10px] font-bold uppercase tracking-[0.2em] absolute top-[12px] whitespace-nowrap">Daily Wellness Index</span>
-                          <span className="text-[#39ff7e] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
-                        </div>
-                    </div>
+                    <BrandingBlock className="mb-6" />
                     <div className="mt-8 relative max-w-xs mx-auto">
                         <BreedSearchAutocomplete
                           breeds={allBreeds}
