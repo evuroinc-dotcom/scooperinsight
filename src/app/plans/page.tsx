@@ -1,11 +1,10 @@
-
 'use client';
 
 import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Check, Lock, ShieldCheck, Zap, BookOpen, Activity, ArrowLeft, Cpu, Terminal } from 'lucide-react';
+import { Check, Lock, ShieldCheck, Zap, BookOpen, Activity, ArrowLeft, Cpu, Terminal, Network } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const BrandingBlock = ({ className }: { className?: string }) => (
@@ -184,14 +183,6 @@ export default function PlansArchitecturePage() {
           margin-bottom: 24px;
         }
 
-        .invisible-chain-nest {
-          background: white;
-          border: 1px solid #cbd5e1;
-          border-radius: 16px;
-          padding: 32px;
-          margin-top: 32px;
-        }
-
         @media (max-width: 1024px) {
           .tier-grid { grid-template-columns: 1fr; max-width: 500px; margin-left: auto; margin-right: auto; }
           .protocol-section { padding: 32px 24px; }
@@ -275,7 +266,7 @@ export default function PlansArchitecturePage() {
             <div>
                <h2 className="text-3xl font-bold text-slate-900 mb-4 flex items-center gap-3">
                 <Cpu className="text-blue-500" />
-                Technical Protocol Layer
+                Technical Specification Layer
               </h2>
               <p className="text-slate-500 max-w-2xl text-sm leading-relaxed">
                 The technical baseline for ScooperInsight hardware. This layer handles the encrypted transmission of 18-band spectral absorbance packets from the ESP32-NIR sensor to the mobile gateway.
@@ -284,7 +275,7 @@ export default function PlansArchitecturePage() {
             <Badge variant="outline" className="h-8 border-slate-300 bg-white font-mono text-[10px] tracking-widest text-slate-500 px-4 uppercase">Status: Live · CAL_SYNC: OK</Badge>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
             <div className="p-5 border border-slate-200 bg-white rounded-xl flex items-start gap-4">
               <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
                 <Terminal size={16} />
@@ -305,27 +296,23 @@ export default function PlansArchitecturePage() {
             </div>
           </div>
 
-          <div className="invisible-chain-nest">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="w-1.5 h-4 bg-amber-500 rounded-full" />
-              <h3 className="font-bold text-sm uppercase tracking-[0.2em] text-slate-900">Invisible Chain Implementation</h3>
+          <div className="mt-8 pt-8 border-t border-slate-200">
+            <div className="flex items-center gap-2 mb-4">
+              <Network className="text-slate-400 w-4 h-4" />
+              <h3 className="font-bold text-[10px] uppercase tracking-[0.2em] text-slate-400">Implementation Details: Invisible Chain Architecture</h3>
             </div>
-            <p className="text-xs text-slate-500 mb-8 max-w-xl leading-relaxed">
-              Automated blockchain provenance for device telemetry. This layer handles the soulbound credentialing of health records without requiring user-facing wallet interactions.
-            </p>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono text-[11px]">
-              <div className="space-y-2">
-                <span className="text-slate-400 font-bold block">01: HARDWARE PROOF</span>
-                <p className="text-slate-600">ERC-721 Hardware Proof linking the physical ScooperLeash SN to the owner's EOA gateway.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 font-mono text-[10px]">
+              <div className="space-y-1">
+                <span className="text-slate-400 font-bold block">SYS.PROVENANCE.01</span>
+                <p className="text-slate-500 leading-relaxed">ERC-721 Hardware Proof linking physical SN to EOA gateway.</p>
               </div>
-              <div className="space-y-2">
-                <span className="text-slate-400 font-bold block">02: DATA LEDGER</span>
-                <p className="text-slate-600">Metadata hashing of daily 18-band spectral packets for tamper-proof archival verification.</p>
+              <div className="space-y-1">
+                <span className="text-slate-400 font-bold block">SYS.TELEMETRY.02</span>
+                <p className="text-slate-500 leading-relaxed">Metadata hashing of daily 18-band spectral packets for tamper-proof archival verification.</p>
               </div>
-              <div className="space-y-2">
-                <span className="text-slate-400 font-bold block">03: GAS-FREE PAYMASTER</span>
-                <p className="text-slate-600">Hybrid fiat-to-onchain orchestration ensuring seamless background provenance sync.</p>
+              <div className="space-y-1">
+                <span className="text-slate-400 font-bold block">SYS.PAYMASTER.03</span>
+                <p className="text-slate-500 leading-relaxed">Hybrid fiat-to-onchain orchestration ensuring seamless background provenance sync.</p>
               </div>
             </div>
           </div>
