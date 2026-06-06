@@ -5,7 +5,24 @@ import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Check, Lock, ShieldCheck, Zap, BookOpen, Activity, ArrowLeft } from 'lucide-react';
+import { Check, Lock, ShieldCheck, Zap, BookOpen, Activity, ArrowLeft, Cpu, Terminal } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+const BrandingBlock = ({ className }: { className?: string }) => (
+  <div className={cn("flex flex-col items-center", className)}>
+    <div className="font-playfair text-xl text-slate-900 font-bold tracking-tight leading-none">
+      Scooper<span className="text-amber-500 font-normal italic">Insight</span>
+    </div>
+    <div className="flex flex-col items-center relative h-[60px] w-full">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold absolute top-[12px] whitespace-nowrap">
+        Daily Wellness Index
+      </span>
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+        Design by Maximuseneca
+      </span>
+    </div>
+  </div>
+);
 
 export default function PlansArchitecturePage() {
   return (
@@ -50,27 +67,6 @@ export default function PlansArchitecturePage() {
         .masthead {
           display: flex; justify-content: space-between; align-items: flex-start;
           margin-bottom: 60px;
-        }
-        
-        .brand-logo-wrap { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
-        .brand-logo {
-          font-family: 'Playfair Display', serif;
-          font-size: 32px;
-          font-weight: 700;
-          color: var(--ink);
-          letter-spacing: -0.02em;
-          line-height: 1;
-        }
-        .brand-logo span { color: var(--gold); }
-        
-        .branding-meta { display: flex; flex-direction: column; items-center; }
-        .wellness-label { 
-          font-size: 10px; font-weight: 700; text-transform: uppercase; color: #fbbf24; letter-spacing: 0.15em; 
-          margin-top: 12px; z-index: 10;
-        }
-        .attribution-label { 
-          font-family: 'IBM Plex Mono', monospace; font-size: 7px; text-transform: uppercase; letter-spacing: 0.25em; color: var(--neon-green); 
-          position: absolute; top: 40px; white-space: nowrap;
         }
 
         .title-section { text-align: center; margin-bottom: 60px; }
@@ -170,29 +166,45 @@ export default function PlansArchitecturePage() {
         }
         .feature-item.locked { color: #94a3b8; opacity: 0.7; }
 
-        .arch-section {
-          background: white;
+        .protocol-section {
+          background: #f8fafc;
           border-radius: 32px;
-          padding: 60px;
-          border: 1px solid rgba(217, 119, 6, 0.1);
+          padding: 48px;
+          border: 1px solid #e2e8f0;
+          position: relative;
+        }
+        
+        .spec-label {
+          font-family: 'IBM Plex Mono', monospace;
+          font-size: 10px;
+          text-transform: uppercase;
+          letter-spacing: 0.3em;
+          color: #94a3b8;
+          display: block;
+          margin-bottom: 24px;
+        }
+
+        .invisible-chain-nest {
+          background: white;
+          border: 1px solid #cbd5e1;
+          border-radius: 16px;
+          padding: 32px;
+          margin-top: 32px;
         }
 
         @media (max-width: 1024px) {
           .tier-grid { grid-template-columns: 1fr; max-width: 500px; margin-left: auto; margin-right: auto; }
+          .protocol-section { padding: 32px 24px; }
         }
       `}</style>
 
       <div className="page-container">
         <header className="masthead">
-          <Link href="/" className="brand-logo-wrap">
-            <div className="brand-logo">SCOOPER<span>INSIGHT</span></div>
-            <div className="flex flex-col items-center relative h-[60px] justify-start">
-              <div className="wellness-label">Daily Wellness Index</div>
-              <div className="attribution-label">Design by Maximuseneca</div>
-            </div>
+          <Link href="/" className="hover:opacity-80 transition-opacity">
+            <BrandingBlock />
           </Link>
-          <Button variant="ghost" asChild className="hover:bg-amber-50">
-            <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Link>
+          <Button variant="ghost" asChild className="hover:bg-amber-50 rounded-full h-12 px-6">
+            <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" /> Dashboard</Link>
           </Button>
         </header>
 
@@ -218,7 +230,7 @@ export default function PlansArchitecturePage() {
               <li className="feature-item locked"><Lock size={14} /> Narrative Wellness Journal</li>
               <li className="feature-item locked"><Lock size={14} /> Raw spectral data</li>
             </ul>
-            <Button variant="outline" className="w-full rounded-xl">Current Tier</Button>
+            <Button variant="outline" className="w-full h-12 rounded-xl border-slate-200">Current Tier</Button>
           </div>
 
           {/* GUARDIAN */}
@@ -236,7 +248,7 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Shareable PDF Reports</li>
               <li className="feature-item locked"><Lock size={14} /> Vet-Grade Biometrics</li>
             </ul>
-            <Button className="w-full rounded-xl bg-blue-600 hover:bg-blue-700">Upgrade to Guardian</Button>
+            <Button className="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all active:scale-[0.98]">Upgrade to Guardian</Button>
           </div>
 
           {/* ELITE */}
@@ -253,41 +265,81 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Metabolic Marker Ledger</li>
               <li className="feature-item"><Check size={16} className="text-success-green" /> Soulbound Health SBT</li>
             </ul>
-            <Button variant="outline" className="w-full rounded-xl border-amber-200">Upgrade to Elite</Button>
+            <Button variant="outline" className="w-full h-12 rounded-xl border-amber-200 text-amber-700 hover:bg-amber-50">Upgrade to Elite</Button>
           </div>
         </div>
 
-        <div className="arch-section">
-          <Badge variant="outline" className="mb-4 border-gold text-gold uppercase tracking-widest font-mono text-[10px]">Protocol Layer</Badge>
-          <h2 className="text-3xl font-bold mb-6">The Invisible Chain Architecture</h2>
-          <p className="text-slate-500 mb-8">
-            Our hybrid architecture bridges fiat subscription rails with a Web3 device ownership spine. 
-            The owner sees only health results; we handle the provenance silently on-chain.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-6 bg-slate-50 rounded-2xl">
-              <h4 className="font-bold text-sm mb-2">Web2 Interface</h4>
-              <p className="text-xs text-slate-500">Stripe Billing, QR Activation, and ScooperInsight Dashboard.</p>
+        <div className="protocol-section">
+          <span className="spec-label">Internal Documentation — Protocol v4.0</span>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+               <h2 className="text-3xl font-bold text-slate-900 mb-4 flex items-center gap-3">
+                <Cpu className="text-blue-500" />
+                Technical Protocol Layer
+              </h2>
+              <p className="text-slate-500 max-w-2xl text-sm leading-relaxed">
+                The technical baseline for ScooperInsight hardware. This layer handles the encrypted transmission of 18-band spectral absorbance packets from the ESP32-NIR sensor to the mobile gateway.
+              </p>
             </div>
-            <div className="p-6 bg-slate-50 rounded-2xl">
-              <h4 className="font-bold text-sm mb-2">The Bridge</h4>
-              <p className="text-xs text-slate-500">Embedded EOA Wallets and Gas-free Paymaster orchestration.</p>
+            <Badge variant="outline" className="h-8 border-slate-300 bg-white font-mono text-[10px] tracking-widest text-slate-500 px-4 uppercase">Status: Live · CAL_SYNC: OK</Badge>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <div className="p-5 border border-slate-200 bg-white rounded-xl flex items-start gap-4">
+              <div className="w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 shrink-0">
+                <Terminal size={16} />
+              </div>
+              <div>
+                <h4 className="font-bold text-xs uppercase tracking-widest text-slate-400 mb-1">Spectral Deconvolution</h4>
+                <p className="text-[13px] text-slate-600">On-device 32-bit floating point processing of NIR absorbance per wavelength (850nm - 1750nm).</p>
+              </div>
             </div>
-            <div className="p-6 bg-slate-50 rounded-2xl">
-              <h4 className="font-bold text-sm mb-2">Web3 Core</h4>
-              <p className="text-xs text-slate-500">Soulbound Credentials (SBT) and ERC-721 Hardware Proof.</p>
+            <div className="p-5 border border-slate-200 bg-white rounded-xl flex items-start gap-4">
+              <div className="w-8 h-8 rounded-lg bg-green-50 flex items-center justify-center text-green-600 shrink-0">
+                <Activity size={16} />
+              </div>
+              <div>
+                <h4 className="font-bold text-xs uppercase tracking-widest text-slate-400 mb-1">Drift Correction</h4>
+                <p className="text-[13px] text-slate-600">Integrated thermal monitoring adjusts spectral baseline relative to ambient LED shift (+/- 0.024A).</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="invisible-chain-nest">
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-1.5 h-4 bg-amber-500 rounded-full" />
+              <h3 className="font-bold text-sm uppercase tracking-[0.2em] text-slate-900">Invisible Chain Implementation</h3>
+            </div>
+            <p className="text-xs text-slate-500 mb-8 max-w-xl leading-relaxed">
+              Automated blockchain provenance for device telemetry. This layer handles the soulbound credentialing of health records without requiring user-facing wallet interactions.
+            </p>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 font-mono text-[11px]">
+              <div className="space-y-2">
+                <span className="text-slate-400 font-bold block">01: HARDWARE PROOF</span>
+                <p className="text-slate-600">ERC-721 Hardware Proof linking the physical ScooperLeash SN to the owner's EOA gateway.</p>
+              </div>
+              <div className="space-y-2">
+                <span className="text-slate-400 font-bold block">02: DATA LEDGER</span>
+                <p className="text-slate-600">Metadata hashing of daily 18-band spectral packets for tamper-proof archival verification.</p>
+              </div>
+              <div className="space-y-2">
+                <span className="text-slate-400 font-bold block">03: GAS-FREE PAYMASTER</span>
+                <p className="text-slate-600">Hybrid fiat-to-onchain orchestration ensuring seamless background provenance sync.</p>
+              </div>
             </div>
           </div>
         </div>
 
-        <footer className="mt-20 pt-8 border-t border-slate-200 flex justify-between items-center text-[10px] uppercase tracking-widest text-slate-400">
-          <p>© 2025 SCOOPERINSIGHT INC</p>
-          <div className="flex flex-col items-center">
-            <div className="flex flex-col items-center relative h-[60px] justify-start">
-              <span className="text-amber-400 font-bold uppercase tracking-widest text-[10px] mt-[12px] z-10">Daily Wellness Index</span>
-              <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
-            </div>
+        <footer className="mt-20 pt-8 border-t border-slate-200 flex flex-col items-center gap-8">
+          <div className="w-full flex justify-between items-center text-[10px] uppercase tracking-widest text-slate-400">
+             <p>© 2026 SCOOPERINSIGHT INC</p>
+             <div className="flex gap-6">
+                <Link href="/terms" className="hover:text-amber-600 transition-colors">Legal</Link>
+                <Link href="/privacy" className="hover:text-amber-600 transition-colors">Privacy</Link>
+             </div>
           </div>
+          <BrandingBlock />
         </footer>
       </div>
     </div>
