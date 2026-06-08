@@ -1,4 +1,3 @@
-
 'use client';
 
 import './globals.css';
@@ -52,8 +51,8 @@ export default function RootLayout({
     localStorage.setItem('si_layout_mode', newMode);
   };
 
-  const isSpecialPage = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans' || pathname === '/gallery';
-  const forceFullWidth = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans' || pathname === '/gallery';
+  const isSpecialPage = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans' || pathname === '/gallery' || pathname === '/checkout' || pathname === '/protocol/ledger';
+  const forceFullWidth = pathname === '/check-data' || pathname === '/enhanced-report' || pathname === '/science' || pathname === '/plans' || pathname === '/gallery' || pathname === '/checkout' || pathname === '/protocol/ledger';
 
   return (
     <html lang="en" suppressHydrationWarning>

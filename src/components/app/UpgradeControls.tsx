@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Download, Mail, MessageSquare, Stethoscope, Printer, ChevronDown, FileText, ShieldCheck } from "lucide-react";
+import { Download, Mail, MessageSquare, Stethoscope, Printer, ChevronDown, FileText, ShieldCheck, Zap } from "lucide-react";
 import Link from 'next/link';
 import {
   DropdownMenu,
@@ -23,30 +23,9 @@ interface UpgradeControlsProps {
 }
 
 export function UpgradeControls({ deviceId, currentPlan, features, petId }: UpgradeControlsProps) {
-  const [loading, setLoading] = useState(false);
   const [isStyleSelectorOpen, setIsStyleSelectorOpen] = useState(false);
   const [selectedStyle, setSelectedStyle] = useState<ReportStyle | null>(null);
   const { toast } = useToast();
-
-  async function handleUpgrade(plan: "INSIGHT_PLUS" | "INSIGHT_PRO") {
-    setLoading(true);
-    try {
-        await new Promise(resolve => setTimeout(resolve, 1000));
-        toast({
-            title: "Upgrade Successful!",
-            description: `You've upgraded to ${plan.replace('_', ' ')}. Refreshing page...`
-        });
-        setTimeout(() => window.location.reload(), 1500);
-    } catch (err: any) {
-        toast({
-            variant: "destructive",
-            title: "Upgrade Failed",
-            description: err.message || "Could not complete upgrade.",
-        })
-    } finally {
-      setLoading(false);
-    }
-  }
 
   const handleShare = (method: string) => {
     toast({
@@ -73,7 +52,7 @@ export function UpgradeControls({ deviceId, currentPlan, features, petId }: Upgr
                 <Button asChild variant="outline" size="sm" className="bg-white/50 border-primary/10">
                   <Link href="/plans">
                     <ShieldCheck className="mr-2 h-4 w-4 text-primary" />
-                    Web3 Arch Specs
+                    Technical Registry
                   </Link>
                 </Button>
               </div>
@@ -81,20 +60,27 @@ export function UpgradeControls({ deviceId, currentPlan, features, petId }: Upgr
           <CardContent>
               {currentPlan === "FREE_PREVIEW" && (
                   <div className="flex flex-col sm:flex-row gap-4">
-                  <Button disabled={loading} onClick={() => handleUpgrade("INSIGHT_PLUS")} className="flex-1">
-                      Upgrade to Insight Plus ($9/mo)
-                  </Button>
-                  <Button disabled={loading} onClick={() => handleUpgrade("INSIGHT_PRO")} className="flex-1" variant="outline">
-                      Upgrade to Insight Pro ($29/mo)
-                  </Button>
+                    <Button asChild className="flex-1 shadow-lg">
+                      <Link href="/checkout?scenario=fiat_success">
+                        <Zap className="mr-2 h-4 w-4" />
+                        Upgrade to Plus ($9/mo)
+                      </Link>
+                    </Button>
+                    <Button asChild variant="outline" className="flex-1">
+                      <Link href="/checkout?scenario=crypto_success">
+                        Upgrade to Clinic ($29/mo)
+                      </Link>
+                    </Button>
                   </div>
               )}
 
               {currentPlan === "INSIGHT_PLUS" && (
                   <div className="flex flex-col sm:flex-row gap-4 items-center">
                   <p className="text-sm text-muted-foreground">You’re on <span className="font-semibold text-foreground">Insight Plus</span>.</p>
-                  <Button disabled={loading} onClick={() => handleUpgrade("INSIGHT_PRO")}>
-                      Upgrade to Insight Pro for PDF reports
+                  <Button asChild>
+                    <Link href="/checkout?scenario=fiat_success">
+                      Upgrade to Clinic for PDF reports
+                    </Link>
                   </Button>
                   </div>
               )}
@@ -112,7 +98,7 @@ export function UpgradeControls({ deviceId, currentPlan, features, petId }: Upgr
                         ) : (
                           <DropdownMenu defaultOpen={true}>
                               <DropdownMenuTrigger asChild>
-                                  <Button>
+                                  <Button shadow-xl>
                                       <Download className="mr-2 h-4 w-4" />
                                       Get {selectedStyle} PDF
                                       <ChevronDown className="ml-2 h-4 w-4 opacity-50" />
