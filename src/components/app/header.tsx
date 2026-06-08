@@ -19,7 +19,7 @@ const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-
 const LogoBranding = () => (
   <div className="flex flex-col items-center">
     <div className="relative w-16 h-16">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-contain" />
+      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover rounded-md" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] justify-start">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">

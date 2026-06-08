@@ -47,7 +47,7 @@ export default function TechnicalLedgerPage() {
   const BrandingBlock = () => (
     <div className="flex flex-col items-center mt-12 mb-8 opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
       <div className="relative w-16 h-16">
-        <img src={LOGO_URL} alt="ScooperLeash Logo" className="w-full h-full object-contain" />
+        <img src={LOGO_URL} alt="ScooperLeash Logo" className="w-full h-full object-cover rounded-md" />
       </div>
       <div className="flex flex-col items-center relative h-[60px] justify-start">
         <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">

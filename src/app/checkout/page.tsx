@@ -12,7 +12,7 @@ const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
     <div className="relative w-16 h-16">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-contain" />
+      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover rounded-md" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] w-full">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold absolute top-[12px] whitespace-nowrap">
@@ -147,7 +147,7 @@ export default function CheckoutPage() {
       <nav className="bg-white border-b border-[#e8e0d0] px-6 py-4 flex items-center justify-between shadow-sm">
         <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <div className="relative w-10 h-10">
-            <Image src={LOGO_URL} alt="Logo" fill className="object-contain" />
+            <Image src={LOGO_URL} alt="Logo" fill className="object-cover rounded" />
           </div>
           <div className="font-playfair text-xl font-bold text-[#1a4fd6] leading-tight">
             evuro <span className="text-[#1a1a1a] font-normal">scooper leash</span>

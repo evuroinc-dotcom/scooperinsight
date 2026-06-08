@@ -91,7 +91,7 @@ const TechnicalSpecContent = () => (
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
     <div className="relative w-12 h-12">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-contain" />
+      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover rounded-md" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] justify-start">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">

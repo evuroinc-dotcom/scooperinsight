@@ -13,7 +13,7 @@ const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
     <div className="relative w-16 h-16">
-      <Image src={LOGO_URL} alt="Logo" fill className="object-contain" />
+      <Image src={LOGO_URL} alt="Logo" fill className="object-cover rounded-md" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] w-full">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold absolute top-[12px] whitespace-nowrap">
@@ -101,8 +101,7 @@ export default function PlansArchitecturePage() {
           border: 1px solid rgba(0,0,0,0.05);
           border-radius: 24px;
           padding: 40px 32px;
-          display: flex;
-          flex-direction: column;
+          display: flex; flex-direction: column;
           transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
           box-shadow: 0 10px 40px -10px rgba(0,0,0,0.05);
           position: relative;
@@ -135,7 +134,7 @@ export default function PlansArchitecturePage() {
         .tier-icon-wrap {
           width: 48px; height: 48px;
           border-radius: 12px;
-          display: flex align-items: center; justify-content: center;
+          display: flex; align-items: center; justify-content: center;
           margin-bottom: 24px;
         }
         .tier-icon-scout { background: #f1f5f9; color: #64748b; }
