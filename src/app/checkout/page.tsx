@@ -147,7 +147,7 @@ export default function CheckoutPage() {
       <nav className="bg-white border-b border-[#e8e0d0] px-6 py-4 flex items-center justify-between shadow-sm">
         <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
           <div className="relative w-10 h-10">
-            <Image src={LOGO_URL} alt="Logo" fill className="object-cover rounded" />
+            <Image src={LOGO_URL} alt="Logo" fill className="object-cover rounded-md" />
           </div>
           <div className="font-playfair text-xl font-bold text-[#1a4fd6] leading-tight">
             evuro <span className="text-[#1a1a1a] font-normal">scooper leash</span>

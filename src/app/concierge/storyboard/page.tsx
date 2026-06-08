@@ -103,7 +103,7 @@ export default function ConciergeStoryboardPage() {
                   <div className="w-1.5 h-1.5 rounded-full bg-[#c8b8a8]" />
                   <div className="w-1.5 h-1.5 rounded-full bg-[#c8b8a8]" />
                   <div className="w-1.5 h-1.5 rounded-full bg-[#c8b8a8]" />
-                  <span className="font-dm-mono text-[8px] text-[#b8a090] ml-2">evurodogpark.us/concierge</span>
+                  <span className="font-dm-mono text-[8px] text-[#b8a090] ml-2">scooperleash.com/concierge</span>
                </div>
                <div className="p-4 space-y-3">
                   <div className="text-sm font-extrabold">Need a Pet Sitter?</div>
@@ -142,7 +142,7 @@ export default function ConciergeStoryboardPage() {
                   <div className="w-1.5 h-1.5 rounded-full bg-[#c8b8a8]" />
                   <div className="w-1.5 h-1.5 rounded-full bg-[#c8b8a8]" />
                   <div className="w-1.5 h-1.5 rounded-full bg-[#c8b8a8]" />
-                  <span className="font-dm-mono text-[8px] text-[#b8a090] ml-2">evurodogpark.us/concierge/request</span>
+                  <span className="font-dm-mono text-[8px] text-[#b8a090] ml-2">scooperleash.com/concierge/request</span>
                </div>
                <div className="p-4 space-y-3">
                   <div className="text-[8px] font-dm-mono uppercase tracking-widest text-[#b8a090]">Service Needed</div>

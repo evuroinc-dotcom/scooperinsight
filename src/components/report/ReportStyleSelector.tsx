@@ -14,6 +14,9 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
+
+const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
 
 export type ReportStyle = 'clinical' | 'journal' | 'snapshot';
 
@@ -59,6 +62,22 @@ interface ReportStyleSelectorProps {
   onSelect: (style: ReportStyle) => void;
 }
 
+const BrandingBlock = ({ className }: { className?: string }) => (
+  <div className={cn("flex flex-col items-center", className)}>
+    <div className="relative w-16 h-16">
+      <Image src={LOGO_URL} alt="Logo" fill className="object-cover rounded-md" />
+    </div>
+    <div className="flex flex-col items-center relative h-[60px] w-full">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">
+        Daily Wellness Index
+      </span>
+      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+        Design by Maximuseneca
+      </span>
+    </div>
+  </div>
+);
+
 export function ReportStyleSelector({ isOpen, onClose, onSelect }: ReportStyleSelectorProps) {
   const [selected, setSelected] = useState<ReportStyle>('journal');
 
@@ -66,11 +85,7 @@ export function ReportStyleSelector({ isOpen, onClose, onSelect }: ReportStyleSe
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-[500px] bg-[#fffcf0] border-amber-100">
         <DialogHeader className="text-center">
-          <div className="flex flex-col items-center mb-4">
-             <div className="font-playfair text-lg text-amber-700">Scooper<span>Insight</span></div>
-             <div className="text-[8px] uppercase tracking-widest text-amber-500 font-bold mt-2">Daily Wellness Index</div>
-             <div className="text-[7px] uppercase tracking-widest text-[#39FF14] mt-4 font-mono">Design by Maximuseneca</div>
-          </div>
+          <BrandingBlock className="mb-4" />
           <DialogTitle className="text-2xl font-bold font-playfair text-slate-900">Format Your Report</DialogTitle>
           <DialogDescription className="text-slate-600">
             Select the health analytics format for your sharing export.

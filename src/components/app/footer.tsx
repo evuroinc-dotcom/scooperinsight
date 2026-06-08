@@ -15,7 +15,7 @@ import { cn } from '@/lib/utils';
 const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
 
 const TechnicalSpecContent = () => (
-  <div className="p-4 w-[320px] sm:w-[400px] space-y-4 font-mono">
+  <div className="p-4 w-[320px] sm:w-[400px] space-y-4 font-mono text-left">
     <div className="flex flex-col gap-1">
       <span className="text-[8px] uppercase tracking-[0.3em] text-slate-400">Internal Documentation — Protocol V4.0</span>
       <h3 className="text-xs font-bold text-slate-900 flex items-center gap-2">

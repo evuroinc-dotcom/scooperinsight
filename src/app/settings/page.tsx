@@ -87,7 +87,7 @@ export default function SettingsPage() {
               </AccordionTrigger>
               <AccordionContent className="text-sm text-white/60 leading-relaxed pb-6">
                 Our technology utilizes 18-band Near-Infrared (NIR) spectrophotometry to analyze the molecular composition of the sample. This non-invasive biometric scan captures moisture, protein, and metabolic markers in real-time.
-                <div className="mt-6 p-4 border border-cyan-500/20 bg-cyan-500/5 rounded-xl">
+                <div className="mt-6 p-4 border border-cyan-500/20 bg-cyan-500/5 rounded-xl text-left">
                    <p className="text-xs text-cyan-400 font-mono mb-4 uppercase tracking-widest">Protocol Documentation Gateway</p>
                    <Button asChild variant="outline" className="w-full sm:w-auto rounded-full border-cyan-500/30 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20 hover:text-cyan-300">
                     <Link href="/science" className="flex items-center gap-2">
