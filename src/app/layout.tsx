@@ -69,7 +69,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <title>ScooperLeash — Daily Wellness Index</title>
+        <title>ScooperInsight — Daily Wellness Index</title>
         <meta name="description" content="Revolutionary NIR technology for pet health monitoring." />
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
