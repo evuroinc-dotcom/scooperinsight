@@ -1,11 +1,11 @@
 {
-  "name": "ScooperInsight by EVURO",
-  "short_name": "ScooperInsight",
-  "description": "Daily Wellness Index for your pet",
+  "name": "InsureChime Pets by EVURO",
+  "short_name": "InsureChime",
+  "description": "Biomarker-linked pet insurance",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "orientation": "portrait",
   "icons": [
     {
