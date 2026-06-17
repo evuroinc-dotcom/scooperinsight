@@ -38,7 +38,7 @@ const hardwareOptions: HardwareOption[] = [
     name: 'Omaxy NIR BLE',
     description: 'Premium mountain-grade climbing rope with extended battery life and high-fidelity NIR sensors.',
     deviceIdPrefix: 'SL-PRO',
-    imageId: 'leash-hero',
+    imageId: 'leash-back',
   },
   {
     name: 'BADU55',
@@ -46,13 +46,6 @@ const hardwareOptions: HardwareOption[] = [
     deviceIdPrefix: 'SL-MINI',
     imageId: 'badu-55',
     recommendation: 'Smaller Breeds',
-  },
-  {
-    name: 'Crawl',
-    description: 'Tactical balanced rope leash for breeds 60 lbs to 90 lbs. Includes advanced NIR BLE spectrophotometry.',
-    deviceIdPrefix: 'SL-CRAWL',
-    imageId: 'leash-primary',
-    recommendation: '60 - 90 lbs',
   },
   {
     name: 'Rwal',
@@ -135,10 +128,22 @@ export function ClaimDeviceForm({ accountId, pet, onClaimed, onResetPet }: Claim
 
     setIsVerifying(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
       const fullDeviceId = `${selectedHardware?.deviceIdPrefix}-${serialNumber.toUpperCase()}`;
-      const plan = selectedHardware?.name.includes('BLE') || selectedHardware?.name === 'Rwal' || selectedHardware?.name === 'Crawl' ? 'INSIGHT_PRO' : 'FREE_PREVIEW';
+      
+      const response = await fetch('/api/device/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          deviceId: fullDeviceId,
+          uid: accountId,
+          model: selectedHardware?.name,
+          firmwareVersion: "1.0.4"
+        })
+      });
+
+      if (!response.ok) throw new Error('Registration failed');
+
+      const plan = selectedHardware?.name.includes('BLE') || selectedHardware?.name === 'Rwal' ? 'INSIGHT_PRO' : 'FREE_PREVIEW';
 
       const mockDevice = {
         deviceId: fullDeviceId,

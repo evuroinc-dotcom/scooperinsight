@@ -1,173 +1,41 @@
-/**
- * Core Philosophy: This ruleset enforces a strict user-ownership model where all data is private.
- * Data is organized hierarchically, with all user-specific information, including pets, scans,
- * and health insights, nested under a path dedicated to that user's ID (`/users/{userId}`).
- * This ensures that a user can only ever access their own data tree.
- *
- * Data Structure: All application data is stored under the `/users/{userId}` path. This includes
- * a user's pets (`/pets`), the scans for each pet (`/scans`), the health insights derived
- * from each scan (`/healthInsights`), and their dog walking jobs (`/walks`). This structure leverages the Firestore path itself as a
- * primary component of the authorization logic.
- *
- * Key Security Decisions:
- * - All data is private by default. There are no public collections.
- * - Access is granted based on the `userId` present in the document path, which must match the
- *   authenticated user's UID. This is a form of Database Access Control (DBAC).
- * - Listing documents is only permitted within a user's own data tree, preventing any user from
- *   discovering data belonging to others.
- * - Writes are restricted to the data owner and include validation to ensure relational
- *   integrity between parent and child documents (e.g., a Scan's `petId` field must match the
- *   `petId` in its path).
- *
- * Denormalization for Authorization: The security model is built on path-based ownership. By
- * placing all of a user's data under `/users/{userId}`, we avoid the need for slow and costly `get()`
- * calls to check ownership on related documents. The authorization decision is self-contained
- * within the path of the requested document, leading to simpler, faster, and more secure rules.
- *
- * Structural Segregation: The entire data model is segregated by user at the root level (`/users/{userId}`),
- * which is the most effective way to enforce privacy and prevent data leakage between users,
- * especially for list operations.
- */
+
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // ------------------------------------------------------------------------
-    // Helper Functions
-    // ------------------------------------------------------------------------
-
-    /**
-     * Checks if the user is authenticated.
-     */
+    // Helper to check if user is authenticated
     function isSignedIn() {
       return request.auth != null;
     }
 
-    /**
-     * Checks if the authenticated user's ID matches the provided userId from the path.
-     * This is the core of the ownership-based security model.
-     */
+    // Helper to check if the document belongs to the authenticated user
     function isOwner(userId) {
-      return isSignedIn() && request.auth.uid == userId;
+      return request.auth.uid == userId;
     }
 
-    /**
-     * Reusable check to ensure a document exists before an update or delete operation.
-     * This prevents operations on non-existent documents from being processed.
-     */
-    function isExistingDoc() {
-      return resource != null;
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
     }
 
-    /**
-     * Combines ownership and existence checks for state-changing operations like update and delete.
-     */
-    function isExistingOwner(userId) {
-      return isOwner(userId) && isExistingDoc();
+    match /pets/{petId} {
+      allow read, write: if isSignedIn();
+      match /metrics/{metricId} {
+        allow read, write: if isSignedIn();
+      }
     }
 
-    // --- Data Integrity Validation Functions ---
-
-    /**
-     * On create, validates that a Pet's internal ID matches its document ID in the path.
-     */
-    function hasValidPetData(petId) {
-      return request.resource.data.id == petId;
+    match /scans/{scanId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn(); // In a real scenario, this might be restricted to system accounts
     }
 
-    /**
-     * On update, ensures a Pet's internal ID is immutable to prevent re-linking.
-     */
-    function isPetDataImmutable() {
-      return request.resource.data.id == resource.data.id;
+    match /devices/{deviceId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
     }
 
-    /**
-     * On create, validates a Scan's internal IDs match its document and parent IDs in the path.
-     */
-    function hasValidScanData(petId, scanId) {
-      return request.resource.data.id == scanId && request.resource.data.petId == petId;
-    }
-
-    /**
-     * On update, ensures a Scan's relational IDs are immutable.
-     */
-    function isScanDataImmutable() {
-      return request.resource.data.id == resource.data.id && request.resource.data.petId == resource.data.petId;
-    }
-
-    /**
-     * On create, validates a HealthInsight's internal IDs match its document and parent IDs in the path.
-     */
-    function hasValidHealthInsightData(scanId, healthInsightId) {
-      return request.resource.data.id == healthInsightId && request.resource.data.scanId == scanId;
-    }
-
-    /**
-     * On update, ensures a HealthInsight's relational IDs are immutable.
-     */
-    function isHealthInsightDataImmutable() {
-      return request.resource.data.id == resource.data.id && request.resource.data.scanId == resource.data.scanId;
-    }
-
-
-    // ------------------------------------------------------------------------
-    // Collection Rules
-    // ------------------------------------------------------------------------
-
-    /**
-     * @description Secures a user's collection of pets. Only the owner can read or write their own pet data.
-     * @path /users/{userId}/pets/{petId}
-     * @allow (get) A user (`auth.uid: 'user123'`) reads their own pet document at `/users/user123/pets/fluffy`.
-     * @deny (get) A user (`auth.uid: 'user456'`) tries to read a pet document at `/users/user123/pets/fluffy`.
-     * @principle Restricts access to a user's own data tree and validates relational integrity.
-     */
-    match /users/{userId}/pets/{petId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId) && hasValidPetData(petId);
-      allow update: if isExistingOwner(userId) && isPetDataImmutable();
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Secures a pet's collection of scans. Access is inherited from the parent user.
-     * @path /users/{userId}/pets/{petId}/scans/{scanId}
-     * @allow (create) A user (`auth.uid: 'user123'`) creates a scan for their pet at `/users/user123/pets/fluffy/scans/scan_abc`.
-     * @deny (list) An anonymous user tries to list scans at `/users/user123/pets/fluffy/scans`.
-     * @principle Enforces hierarchical ownership and ensures path consistency with document data.
-     */
-    match /users/{userId}/pets/{petId}/scans/{scanId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId) && hasValidScanData(petId, scanId);
-      allow update: if isExistingOwner(userId) && isScanDataImmutable();
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Secures a scan's collection of health insights. Access is inherited from the root user.
-     * @path /users/{userId}/pets/{petId}/scans/{scanId}/healthInsights/{healthInsightId}
-     * @allow (delete) A user (`auth.uid: 'user123'`) deletes an insight at `/users/user123/pets/fluffy/scans/scan_abc/healthInsights/insight_xyz`.
-     * @deny (update) A user (`auth.uid: 'user123'`) tries to update an insight for a different user's scan.
-     * @principle Ensures deep, nested data remains private to the owner of the entire data hierarchy.
-     */
-    match /users/{userId}/pets/{petId}/scans/{scanId}/healthInsights/{healthInsightId} {
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId) && hasValidHealthInsightData(scanId, healthInsightId);
-      allow update: if isExistingOwner(userId) && isHealthInsightDataImmutable();
-      allow delete: if isExistingOwner(userId);
-    }
-
-    /**
-     * @description Secures a user's collection of walk jobs. Only the owner can manage their own jobs.
-     * @path /users/{userId}/walks/{walkId}
-     * @allow (create) A user can post a new walk job for their pet.
-     * @principle Enforces that only the authenticated owner of the data can read or write it.
-     */
-    match /users/{userId}/walks/{walkId} {
-      allow get, list, create, update, delete: if isOwner(userId);
+    match /insurance_signals/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if false; // Only system can write signals
     }
   }
 }
