@@ -22,8 +22,7 @@ import {
 import { Maximize2, Minimize2, X, Search, Grid } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
-
-const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 const HERO_IMAGES = [
   PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '',
@@ -33,22 +32,6 @@ const HERO_IMAGES = [
 ];
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[130] pointer-events-auto";
-
-const BrandingBlock = ({ className }: { className?: string }) => (
-  <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-20 h-20 mb-2">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover rounded-md" />
-    </div>
-    <div className="flex flex-col items-center relative h-[60px] w-full">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[4px] whitespace-nowrap">
-        Daily Wellness Index
-      </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[30px] whitespace-nowrap">
-        Design by Maximuseneca
-      </span>
-    </div>
-  </div>
-);
 
 export function AppFlow() {
   const [user, setUser] = useState<any | null>(null);
@@ -187,7 +170,7 @@ export function AppFlow() {
                   </Button>
                 </div>
                 
-                <BrandingBlock className="mb-8" />
+                <BrandingBlock className="mb-8" logoSize={20} textColor="text-amber-400" />
                 
                 <h2 className="text-3xl font-extrabold text-white mt-4 mb-4 font-syne tracking-tight text-center">
                     Health Insights in Every Scoop

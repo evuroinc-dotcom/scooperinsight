@@ -1,29 +1,11 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowLeft, ShieldCheck, CheckCircle2, XCircle, Loader2 } from 'lucide-react';
+import Link from 'next/navigation';
+import { ArrowLeft, ShieldCheck, XCircle, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-
-const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
-
-const BrandingBlock = ({ className }: { className?: string }) => (
-  <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-16 h-16">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover rounded-md" />
-    </div>
-    <div className="flex flex-col items-center relative h-[60px] w-full">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold absolute top-[12px] whitespace-nowrap">
-        Daily Wellness Index
-      </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-        Design by Maximuseneca
-      </span>
-    </div>
-  </div>
-);
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 const FIAT_STEPS = [
   { id: "confirmed", title: "Order Confirmed", sub: "Plan selected and cart locked", time: "0:00" },
@@ -146,9 +128,7 @@ export default function CheckoutPage() {
       {/* TOP BAR */}
       <nav className="bg-white border-b border-[#e8e0d0] px-6 py-4 flex items-center justify-between shadow-sm">
         <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-          <div className="relative w-10 h-10">
-            <Image src={LOGO_URL} alt="Logo" fill className="object-cover rounded-md" />
-          </div>
+          <BrandingBlock logoSize={10} />
           <div className="font-playfair text-xl font-bold text-[#1a4fd6] leading-tight">
             evuro <span className="text-[#1a1a1a] font-normal">scooper leash</span>
           </div>

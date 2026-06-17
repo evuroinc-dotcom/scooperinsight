@@ -10,11 +10,11 @@ import { useState } from 'react';
 import { askAiAboutBreed } from '@/app/actions';
 import ReactMarkdown from 'react-markdown';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
-import Link from 'next/link';
+import Link from 'next/navigation';
 import { useLayout } from '@/app/layout';
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';
 
-const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
 const HERO_FRONT_URL = PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '';
 const HERO_REAR_URL = PlaceHolderImages.find(img => img.id === 'leash-back')?.imageUrl || '';
 
@@ -84,22 +84,6 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
     'Standard Schnauzer', 'Welsh Springer Spaniel', 'Welsh Terrier'
   ];
 
-  const BrandingBlock = () => (
-    <div className="flex flex-col items-center">
-      <div className="relative w-16 h-16">
-        <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover rounded-md" />
-      </div>
-      <div className="flex flex-col items-center relative h-[60px] justify-start">
-        <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">
-          Daily Wellness Index
-        </span>
-        <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-          Design by Maximuseneca
-        </span>
-      </div>
-    </div>
-  );
-
   return (
     <div className={cn(
       "text-center py-12 animate-fade-in w-full mx-auto px-4 flex flex-col items-center",
@@ -137,7 +121,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         </ScrollArea>
       </div>
 
-      <BrandingBlock />
+      <BrandingBlock logoSize={20} textColor="text-amber-400" />
       
       <h2 className="text-4xl font-extrabold text-foreground mt-12 mb-4 font-headline tracking-tight">
         Health Insights in Every Scoop

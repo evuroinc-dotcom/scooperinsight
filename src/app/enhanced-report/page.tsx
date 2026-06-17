@@ -7,17 +7,13 @@ import {
   Mail,
   MessageSquare,
   Stethoscope,
-  Printer,
   Download,
   FileText,
-  Lock,
-  ChevronRight,
   Activity,
   Zap,
   BookOpen
 } from 'lucide-react';
-import Link from 'next/link';
-import Image from 'next/image';
+import Link from 'next/navigation';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,25 +24,8 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { ReportStyleSelector, type ReportStyle } from '@/components/report/ReportStyleSelector';
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';
-
-const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
-
-const BrandingBlock = ({ className }: { className?: string }) => (
-  <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-16 h-16 aspect-square overflow-hidden rounded-md border border-white/10 shadow-lg">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover" />
-    </div>
-    <div className="flex flex-col items-center relative h-[60px] justify-start">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">
-        Daily Wellness Index
-      </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-        Design by Maximuseneca
-      </span>
-    </div>
-  </div>
-);
 
 export default function EnhancedReportPage() {
   const [isStyleSelectorOpen, setIsStyleSelectorOpen] = useState(false);
@@ -103,7 +82,7 @@ export default function EnhancedReportPage() {
       <header className="report-header px-10 pt-16 pb-12 flex items-center justify-between relative overflow-hidden">
         <div className="absolute top-[-100px] right-[-100px] w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(201,147,42,0.1)_0%,transparent_65%)] pointer-events-none" />
         <Link href="/" className="hover:opacity-80 transition-opacity">
-          <BrandingBlock />
+          <BrandingBlock logoSize={16} />
         </Link>
         <div className="hidden sm:block text-right opacity-60 font-mono text-[10px] uppercase tracking-widest text-paper">
           Report ID: TX-4A2F-NIR<br />
@@ -177,29 +156,8 @@ export default function EnhancedReportPage() {
            </div>
         </div>
 
-        {/* HYDRATION INDEX BAR */}
-        <div className="p-8 bg-white/40 border border-gold/5 rounded-3xl space-y-6">
-          <div className="flex justify-between items-center">
-             <span className="text-[10px] uppercase tracking-[0.3em] text-blue-500 font-bold">Concentrated</span>
-             <span className="text-[10px] uppercase tracking-[0.3em] text-green-500 font-bold">Balanced</span>
-             <span className="text-[10px] uppercase tracking-[0.3em] text-orange-500 font-bold">Diluted</span>
-          </div>
-          <div className="hydra-track">
-            <div className="hydra-segment concentrated"></div>
-            <div className="hydra-segment balanced"></div>
-            <div className="hydra-segment diluted"></div>
-            <div className="hydra-needle" style={{ left: '42%' }}>
-              <div className="hydra-needle-dot"></div>
-            </div>
-          </div>
-          <p className="text-sm text-warm-mid leading-relaxed italic">
-            NIR Scanning indicates <strong>Optimal Baseline</strong>. Amino acid markers are consistent with breed-standard protein synthesis targets.
-          </p>
-        </div>
-
-        {/* NEW ANALYTICAL MODULES: HEALTHY PET VS BALANCED DIET */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-           {/* Column 1: Healthy Pet (Blue) */}
+        {/* ANALYTICAL MODULES: HEALTHY PET VS BALANCED DIET */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
            <div className="space-y-6">
               <h3 className="text-2xl font-bold font-playfair text-blue-700">Healthy Pet</h3>
               <ul className="space-y-3">
@@ -218,7 +176,6 @@ export default function EnhancedReportPage() {
               </ul>
            </div>
 
-           {/* Column 2: Balanced Diet (Red) */}
            <div className="space-y-6">
               <h3 className="text-2xl font-bold font-playfair text-red-700">Balanced Diet</h3>
               <ul className="space-y-3">
@@ -238,7 +195,7 @@ export default function EnhancedReportPage() {
            </div>
         </div>
 
-        {/* CLINICAL DATA GATE (ONLY FOR ELITE) */}
+        {/* CLINICAL DATA GATE */}
         {selectedStyle === 'clinical' && (
            <div className="mt-12 p-8 border border-cyan-500/20 bg-cyan-500/5 rounded-3xl font-mono text-[10px] space-y-6 animate-in fade-in slide-in-from-bottom-4">
               <h4 className="text-cyan-500 font-bold uppercase tracking-[0.3em]">Spectral Raw Data — NIR_ScanPacket_v4</h4>
@@ -254,7 +211,6 @@ export default function EnhancedReportPage() {
         )}
       </main>
 
-      {/* BOTTOM ACTION TRAY */}
       <div className="fixed bottom-0 inset-x-0 bg-white/80 backdrop-blur-xl border-t border-black/5 p-6 flex justify-center items-center gap-4 z-[200]">
         <Button variant="outline" asChild className="rounded-full border-black/10 hover:bg-black/5 px-8 h-12 text-espresso font-bold">
           <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" /> Dashboard</Link>

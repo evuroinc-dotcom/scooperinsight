@@ -1,29 +1,13 @@
-
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, Check, Zap, Info, ShieldCheck, Download, Mail, ChevronRight, X } from 'lucide-react';
+import Link from 'next/navigation';
+import { ArrowLeft, Check, X, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 type ScanStep = 1 | 2 | 3 | 4;
-
-const BrandingBlock = ({ className }: { className?: string }) => (
-  <div className={cn("flex flex-col items-center", className)}>
-    <div className="font-syne text-[13px] font-extrabold tracking-[0.12em] text-white">
-      SCOOP<span className="text-[#00e5c8]">ER</span>LEASH
-    </div>
-    <div className="flex flex-col items-center relative h-[40px] w-full mt-3">
-      <span className="text-[9px] uppercase tracking-[0.2em] text-[#f5a623] font-bold absolute top-0 whitespace-nowrap">
-        Daily Wellness Index
-      </span>
-      <span className="text-[7px] uppercase tracking-[0.3em] text-[#39ff7e] font-mono absolute top-[25px] whitespace-nowrap">
-        Design by Maximuseneca
-      </span>
-    </div>
-  </div>
-);
 
 export default function CheckDataPage() {
   const [step, setStep] = useState<ScanStep>(1);
@@ -136,7 +120,9 @@ export default function CheckDataPage() {
 
       <nav className="w-full flex justify-between items-center px-6 py-4 border-b border-[#00e5c8]/10 sticky top-0 bg-[#060b0d]/80 backdrop-blur-md z-[100]">
         <div className="flex flex-col">
-          <span className="font-syne text-[13px] font-extrabold tracking-widest">SCOOP<span className="text-[#00e5c8]">ER</span>LEASH</span>
+          <span className="font-syne text-[13px] font-extrabold tracking-widest uppercase">
+            SCOOP<span className="text-[#00e5c8]">ER</span>LEASH
+          </span>
           <span className="text-[9px] text-[#6a9090] mt-1 tracking-tighter uppercase font-bold">Session_2026·06·05</span>
         </div>
         <Link href="/" className="text-[#6a9090] hover:text-[#00e5c8] transition-colors">
@@ -322,7 +308,7 @@ export default function CheckDataPage() {
           </div>
         )}
 
-        {/* PANEL 3: RESULTS (Simplified for length) */}
+        {/* PANEL 3: RESULTS */}
         {step === 4 && (
           <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
             <div className="bg-[#0c1519] border border-[#00e5c8]/10 rounded-2xl p-6 relative shadow-2xl">
@@ -447,12 +433,6 @@ export default function CheckDataPage() {
           <BrandingBlock className="mt-10 opacity-30" />
         </div>
       </div>
-      
-      {/* SECURITY OVERLAY */}
-      <div 
-        className="fixed inset-0 pointer-events-none z-[300]" 
-        onContextMenu={(e) => e.preventDefault()}
-      />
     </div>
   );
 }

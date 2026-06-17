@@ -1,4 +1,3 @@
-
 'use client';
 
 import { LayoutGrid, Maximize2, Minimize2, Settings, Globe, ShieldCheck } from 'lucide-react';
@@ -12,26 +11,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { useLayout } from '@/app/layout';
 import Link from 'next/link';
-import Image from 'next/image';
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';
-
-const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
-
-const LogoBranding = () => (
-  <div className="flex flex-col items-center">
-    <div className="relative w-16 h-16 aspect-square overflow-hidden rounded-md border border-white/10 shadow-lg">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover" />
-    </div>
-    <div className="flex flex-col items-center relative h-[60px] justify-start">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">
-        Daily Wellness Index
-      </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-        Design by Maximuseneca
-      </span>
-    </div>
-  </div>
-);
 
 export default function Header() {
   const { mode, setMode } = useLayout();
@@ -40,7 +21,7 @@ export default function Header() {
     <header className="bg-gradient-to-b from-[#1a1f2e] to-[#0d0f14] text-gray-200 border-b border-white/5 shadow-xl sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
         <Link href="/" className="hover:opacity-80 transition-opacity">
-          <LogoBranding />
+          <BrandingBlock logoSize={16} />
         </Link>
         <div className="flex items-center space-x-2">
           <Button 
