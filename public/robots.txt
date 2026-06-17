@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /wp-admin/
+Disallow: /wp-includes/
+Disallow: /wp-content/
+Disallow: /xmlrpc.php
+Disallow: /wp-login.php
+Disallow: /protocol/edge
+Disallow: /protocol/ledger
+Disallow: /walker/dashboard
+
+Sitemap: https://scooperleash.com/sitemap.xml
