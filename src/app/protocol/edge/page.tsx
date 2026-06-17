@@ -1,9 +1,10 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Globe, Shield, Zap, Terminal, Activity, Database, Cpu, ChevronRight, LayoutGrid } from 'lucide-react';
+import { ArrowLeft, Globe, Shield, Zap, Terminal, Activity, Database, Cpu, LayoutGrid } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -73,7 +74,6 @@ export default function EdgeGatewayPage() {
 
       <div className="edge-glow" />
 
-      {/* TOP NAVIGATION */}
       <nav className="sticky top-0 z-[100] bg-[#0a0a0b]/80 backdrop-blur-xl border-b border-white/5 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/" className="text-slate-400 hover:text-white transition-colors">
@@ -96,8 +96,6 @@ export default function EdgeGatewayPage() {
       </nav>
 
       <main className="max-w-7xl mx-auto p-6 space-y-6">
-        
-        {/* TOP METRICS */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { label: 'Edge Requests', val: '1.2M', sub: 'Last 24h', icon: Zap, color: 'text-orange-500' },
@@ -121,7 +119,6 @@ export default function EdgeGatewayPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* TRAFFIC GRAPH */}
           <Card className="lg:col-span-2 bg-[#111114] border-white/5 overflow-hidden">
             <CardHeader className="border-b border-white/5 py-4">
               <CardTitle className="text-xs uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2">
@@ -154,7 +151,6 @@ export default function EdgeGatewayPage() {
             </CardContent>
           </Card>
 
-          {/* REAL-TIME LOGS */}
           <Card className="bg-[#111114] border-white/5 flex flex-col">
             <CardHeader className="border-b border-white/5 py-4">
               <CardTitle className="text-xs uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2">
@@ -184,7 +180,6 @@ export default function EdgeGatewayPage() {
           </Card>
         </div>
 
-        {/* CLOUDFLARE API INTEGRATION SECTION */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-20">
           <Card className="bg-gradient-to-br from-[#111114] to-[#1a1a1f] border-orange-500/20 shadow-2xl">
             <CardContent className="p-6">
@@ -249,7 +244,6 @@ export default function EdgeGatewayPage() {
             Technical Operations Layer — scooperleash.com
           </p>
         </div>
-
       </main>
     </div>
   );

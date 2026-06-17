@@ -1,10 +1,12 @@
 
 import { NextResponse } from 'next/server';
 import { getFirestore } from 'firebase-admin/firestore';
-import { initializeApp, getApps, cert } from 'firebase-admin/app';
 
-// Note: In a production environment, use environment variables for service account
-// This mirrors the logic of the provided Cloudflare Worker
+/**
+ * EVURO INC — ScooperInsight API
+ * Routes scan biomarker data from scooperleash.com
+ * to Firestore for real-time analysis.
+ */
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -14,8 +16,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "deviceId and uid are required" }, { status: 400 });
     }
 
-    // This logic simulates the server-side processing of NIR spectral packets
-    // In a production Next.js app, we use the standard Firebase SDK or Admin SDK
     const db = getFirestore();
     const scanId = `${deviceId}_${timestamp || Date.now()}`;
     const now = Date.now().toString();

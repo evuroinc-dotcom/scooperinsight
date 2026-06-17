@@ -1,20 +1,21 @@
+
 'use client';
 
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft, ChevronRight, Activity, ShieldCheck, Bell, Network } from 'lucide-react';
+import { ArrowLeft, Activity, ShieldCheck, Bell, Network } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-16 h-16 aspect-square overflow-hidden rounded-md border border-white/5">
+    <div className="relative w-16 h-16 aspect-square overflow-hidden rounded-md border border-white/10">
       <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover" />
     </div>
-    <div className="flex flex-col items-center relative h-[60px] w-full">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold absolute top-[12px] whitespace-nowrap">
+    <div className="flex flex-col items-center relative h-[60px] justify-start">
+      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">
         Daily Wellness Index
       </span>
       <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
@@ -175,7 +176,6 @@ export default function ConciergeStoryboardPage() {
           </div>
         </div>
 
-        {/* CONNECTOR 1 */}
         <div className="py-6 flex items-center justify-center gap-4">
            <div className="h-px flex-1 bg-gradient-to-r from-transparent via-[#007a8a] to-transparent" />
            <span className="font-dm-mono text-[10px] text-[#007a8a] uppercase tracking-[0.15em] whitespace-nowrap">▼ API fires · encryption starts</span>
@@ -292,7 +292,7 @@ export default function ConciergeStoryboardPage() {
         <div className="pt-20">
           <BrandingBlock className="opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-700" />
           <div className="text-center mt-12 font-dm-mono text-[10px] text-[#9a8070] tracking-[0.2em] uppercase">
-            © 2026 EVURO INC · ARCHIVAL_PROTO_V4
+            © 2026 EVURO INC · ARCHIVAL_PROTO_V4 · scooperleash.com
           </div>
         </div>
 

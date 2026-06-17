@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -6,7 +7,6 @@ import { ShieldCheck, Cpu, Terminal, Activity, Network, ChevronUp, Database } fr
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
@@ -25,7 +25,7 @@ const TechnicalSpecContent = () => (
     </div>
     
     <div className="text-[9px] text-slate-500 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-100">
-      Transmits 18-band spectral absorbance packets from ESP32-NIR sensor to mobile gateway via encrypted BLE.
+      Transmits 18-band spectral absorbance packets from ESP32-NIR sensor to mobile gateway via encrypted BLE for scooperleash.com.
       <div className="mt-2 text-[8px] font-bold text-amber-600 uppercase tracking-widest">
         Status: Live · CAL_SYNC: OK
       </div>
@@ -90,8 +90,8 @@ const TechnicalSpecContent = () => (
 
 const BrandingBlock = ({ className }: { className?: string }) => (
   <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-12 h-12">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover rounded-md" />
+    <div className="relative w-16 h-16 aspect-square overflow-hidden rounded-md border border-white/10 shadow-lg">
+      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] justify-start">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">
@@ -106,13 +106,13 @@ const BrandingBlock = ({ className }: { className?: string }) => (
 
 export default function Footer() {
   return (
-    <footer className="text-center text-muted-foreground text-[9px] py-2 px-6 border-t bg-slate-50/50 mt-auto">
-      <div className="max-w-6xl mx-auto flex flex-col items-center gap-0.5">
-        <div className="scale-75 origin-bottom -mb-2">
+    <footer className="text-center text-muted-foreground text-[9px] py-6 px-6 border-t bg-slate-50/50 mt-auto">
+      <div className="max-w-6xl mx-auto flex flex-col items-center gap-4">
+        <div className="scale-75 origin-bottom">
           <BrandingBlock />
         </div>
         
-        <div className="flex items-center justify-center gap-3 md:gap-6 uppercase tracking-widest font-bold mt-1 mb-1">
+        <div className="flex items-center justify-center gap-3 md:gap-6 uppercase tracking-widest font-bold mt-2 mb-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button className="flex items-center gap-1.5 px-3 py-1 bg-amber-500/10 text-amber-600 rounded-full border border-amber-500/20 hover:bg-amber-500 hover:text-white transition-all group outline-none">
@@ -132,7 +132,7 @@ export default function Footer() {
         </div>
 
         <div className="font-bold uppercase tracking-widest text-slate-400 opacity-40">
-          Powered by EVURO (c) 2026
+          Powered by EVURO (c) 2026 · scooperleash.com
         </div>
       </div>
     </footer>

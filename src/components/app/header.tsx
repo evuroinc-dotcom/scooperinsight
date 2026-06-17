@@ -1,3 +1,4 @@
+
 'use client';
 
 import { LayoutGrid, Maximize2, Minimize2, Settings, Globe, ShieldCheck } from 'lucide-react';
@@ -18,7 +19,7 @@ const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-
 
 const LogoBranding = () => (
   <div className="flex flex-col items-center">
-    <div className="relative w-16 h-16 aspect-square overflow-hidden rounded-md">
+    <div className="relative w-16 h-16 aspect-square overflow-hidden rounded-md border border-white/10 shadow-lg">
       <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] justify-start">

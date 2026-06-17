@@ -1,14 +1,16 @@
+
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 /**
- * Technical Middleware for Crawler Mitigation
- * Prevents WordPress-specific probing and unsolicited scanning interference.
+ * EVURO INC — ScooperInsight Platform Middleware
+ * Provides active crawler mitigation and platform-level security
+ * for the scooperleash.com domain.
  */
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // Block common WordPress and PHP exploitation paths
+  // Block common WordPress and PHP exploitation paths to neutralize scanner interference
   const blockedPaths = [
     '/wp-admin',
     '/wp-login.php',
