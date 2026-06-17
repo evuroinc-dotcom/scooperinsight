@@ -18,7 +18,9 @@ export default function ClientLayout({
       <LayoutWidthWrapper>
         <FirebaseClientProvider>
           <Header />
-          <main className="flex-grow flex flex-col">{children}</main>
+          <main className="flex-grow flex flex-col w-full min-h-screen">
+            {children}
+          </main>
           <Footer />
           <Toaster />
         </FirebaseClientProvider>
