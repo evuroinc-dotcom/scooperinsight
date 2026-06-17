@@ -13,7 +13,7 @@ import {
   Zap,
   BookOpen
 } from 'lucide-react';
-import Link from 'next/navigation';
+import Link from 'next/link';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,13 +28,13 @@ import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';
 
 export default function EnhancedReportPage() {
+  const [selectedStyle, setSelectedStyle] = useState<ReportStyle>('journal');
   const [isStyleSelectorOpen, setIsStyleSelectorOpen] = useState(false);
-  const [selectedStyle, setSelectedStyle] = useState<ReportStyle | null>(null);
   const { toast } = useToast();
 
   const handleShare = (method: string) => {
     toast({
-      title: `Preparing ${selectedStyle?.toUpperCase()} export...`,
+      title: `Preparing ${selectedStyle.toUpperCase()} export...`,
       description: `Sending your health journal to ${method.toLowerCase()}.`,
     });
   };
@@ -45,7 +45,7 @@ export default function EnhancedReportPage() {
   };
 
   return (
-    <div id="report-root" className={cn("min-h-screen transition-all duration-500", selectedStyle || 'journal')}>
+    <div id="report-root" className={cn("min-h-screen transition-all duration-500", selectedStyle)}>
       <style jsx global>{`
         :root {
           --ink: #1a1208;
@@ -216,12 +216,12 @@ export default function EnhancedReportPage() {
           <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" /> Dashboard</Link>
         </Button>
         
-        {!selectedStyle ? (
-          <Button onClick={() => setIsStyleSelectorOpen(true)} className="rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold px-8 h-12 shadow-xl">
-            <FileText className="mr-2 h-5 w-5" /> Choose Format
-          </Button>
-        ) : (
-          <DropdownMenu defaultOpen={false}>
+        <Button onClick={() => setIsStyleSelectorOpen(true)} className="rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold px-8 h-12 shadow-xl">
+          <FileText className="mr-2 h-5 w-5" /> Choose Format
+        </Button>
+
+        {selectedStyle && (
+          <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button className="rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold px-10 h-12 shadow-xl shadow-amber-600/20">
                 <Download className="mr-2 h-5 w-5" /> Export {selectedStyle.charAt(0).toUpperCase() + selectedStyle.slice(1)}
