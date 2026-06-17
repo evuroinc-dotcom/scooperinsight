@@ -87,7 +87,7 @@ export default function EnhancedReportPage() {
         <div className="hidden sm:block text-right opacity-60 font-mono text-[10px] uppercase tracking-widest text-paper">
           Report ID: TX-4A2F-NIR<br />
           Generated: {new Date().toLocaleDateString()}<br />
-          Tier: {selectedStyle?.toUpperCase() || 'GUARDIAN'}
+          Domain: scooperleash.com
         </div>
       </header>
 

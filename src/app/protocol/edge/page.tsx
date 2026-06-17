@@ -1,38 +1,19 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { ArrowLeft, Globe, Shield, Zap, Terminal, Activity, Database, Cpu, LayoutGrid } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-
-const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 const MOCK_TRAFFIC = Array.from({ length: 24 }, (_, i) => ({
   time: `${i}:00`,
   requests: Math.floor(Math.random() * 500) + 200,
   latency: Math.floor(Math.random() * 15) + 5,
 }));
-
-const BrandingBlock = ({ className }: { className?: string }) => (
-  <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-16 h-16 aspect-square overflow-hidden rounded-md border border-white/10 shadow-lg">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover" />
-    </div>
-    <div className="flex flex-col items-center relative h-[60px] justify-start">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-orange-500 font-bold mt-[12px] z-10">
-        Daily Wellness Index
-      </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-        Design by Maximuseneca
-      </span>
-    </div>
-  </div>
-);
 
 export default function EdgeGatewayPage() {
   const [logs, setLogs] = useState<{ id: string; event: string; status: string; time: string }[]>([]);
