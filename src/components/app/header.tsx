@@ -1,6 +1,6 @@
 'use client';
 
-import { LayoutGrid, Maximize2, Minimize2, Settings } from 'lucide-react';
+import { LayoutGrid, Maximize2, Minimize2, Settings, Globe, ShieldCheck } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,8 +18,8 @@ const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-
 
 const LogoBranding = () => (
   <div className="flex flex-col items-center">
-    <div className="relative w-16 h-16">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover rounded-md" />
+    <div className="relative w-16 h-16 aspect-square overflow-hidden rounded-md">
+      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] justify-start">
       <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">
@@ -71,8 +71,18 @@ export default function Header() {
               <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
                 <Link href="/enhanced-report">Wellness Journal</Link>
               </DropdownMenuItem>
+              <DropdownMenuSeparator className="bg-white/5" />
               <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
-                <Link href="/plans">Plans & Billing</Link>
+                <Link href="/protocol/edge" className="flex items-center gap-2">
+                  <Globe size={14} className="text-orange-400" />
+                  Edge Gateway Dashboard
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
+                <Link href="/walker/dashboard" className="flex items-center gap-2">
+                  <ShieldCheck size={14} className="text-emerald-400" />
+                  Walker Operations
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuSeparator className="bg-white/5" />
               <DropdownMenuItem asChild className="cursor-pointer py-3 hover:bg-white/5">
