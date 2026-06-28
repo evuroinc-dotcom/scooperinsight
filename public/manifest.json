@@ -1,7 +1,7 @@
 {
   "name": "ScooperInsight",
-  "short_name": "ScooperInsight",
-  "description": "Daily Wellness Index for your pet.",
+  "short_name": "Scooper",
+  "description": "Daily Wellness Index for Pets",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
