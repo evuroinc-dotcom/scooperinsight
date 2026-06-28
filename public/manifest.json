@@ -1,7 +1,7 @@
 {
-  "name": "ScooperInsight — Daily Wellness Index",
+  "name": "ScooperInsight",
   "short_name": "ScooperInsight",
-  "description": "Revolutionary NIR technology for pet health monitoring.",
+  "description": "Daily Wellness Index for your pet.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",
