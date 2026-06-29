@@ -1,11 +1,11 @@
 {
-  "name": "ScooperInsight · Daily Wellness Index",
-  "short_name": "ScooperLeash",
-  "description": "Revolutionary NIR pet health monitoring by EVURO.",
+  "name": "ScooperInsight",
+  "short_name": "ScooperInsight",
+  "description": "Revolutionary NIR technology for pet health monitoring.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#060b0d",
-  "theme_color": "#00e5c8",
+  "theme_color": "#060b0d",
   "icons": [
     {
       "src": "/icons/icon-192x192.png",
