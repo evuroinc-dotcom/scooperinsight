@@ -20,16 +20,16 @@ export default function ClientLayout({
 }) {
   return (
     <LayoutProvider>
-      <LayoutWidthWrapper>
-        <FirebaseClientProvider>
+      <FirebaseClientProvider>
+        <LayoutWidthWrapper>
           <Header />
           <main className="flex-grow flex flex-col w-full min-h-screen">
             {children}
           </main>
           <Footer />
           <Toaster />
-        </FirebaseClientProvider>
-      </LayoutWidthWrapper>
+        </LayoutWidthWrapper>
+      </FirebaseClientProvider>
     </LayoutProvider>
   );
 }
