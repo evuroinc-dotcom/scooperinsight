@@ -1,7 +1,7 @@
 {
   "name": "ScooperInsight",
   "short_name": "Scooper",
-  "description": "Revolutionary NIR technology for pet health monitoring.",
+  "description": "Revolutionary NIR pet health monitoring",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#060b0d",
