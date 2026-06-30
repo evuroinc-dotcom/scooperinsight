@@ -2,27 +2,21 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Check, X, ChevronRight, Zap, Info, ShieldCheck, Activity } from 'lucide-react';
+import { ArrowLeft, Check, X, ChevronRight, Zap, Info, ShieldCheck, Activity, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 type ScanStep = 1 | 2 | 3 | 4;
 
-/**
- * EVURO INC — High-Fidelity Scan Sequence
- * Implements the 18-band NIR spectral engine, weight composition analysis,
- * and the calibrated HYDRA™ Hydration Index.
- */
 export default function CheckDataPage() {
-  const [step, setStep] = useState<ScanStep>(2); // Start at Scan sequence for demo impact
+  const [step, setStep] = useState<ScanStep>(2); // Start at Scan for impact
   const [scanProgress, setScanProgress] = useState(0);
   const [weight, setWeight] = useState(0);
   const [isPaywallOpen, setIsPaywallOpen] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [petData, setPetData] = useState({ name: 'ISAAC', breed: 'German Shepherd', age: '4yr' });
 
-  // Sync pet data from registry
   useEffect(() => {
     const saved = localStorage.getItem('si_pet');
     if (saved) {
@@ -72,7 +66,7 @@ export default function CheckDataPage() {
     }
   }, [step]);
 
-  // Scan Progress Logic
+  // Scan Progress
   useEffect(() => {
     if (step === 2) {
       const interval = setInterval(() => {
@@ -107,30 +101,20 @@ export default function CheckDataPage() {
   }, [step]);
 
   const goStep = (s: ScanStep) => {
-    if (s === 1) window.location.href = '/'; // Reset to initial state
+    if (s === 1) window.location.href = '/';
     else setStep(s);
   };
 
   return (
     <div className="min-h-screen bg-[#060b0d] text-[#d0e8e4] font-mono selection:bg-[#00e5c8]/30 overflow-x-hidden pb-20">
       <style jsx global>{`
-        .font-syne { font-family: 'Syne', sans-serif; }
-        
-        .animate-scan-line {
-          animation: scanLine 1.8s linear infinite;
-        }
-
-        @keyframes scanLine {
-          0% { top: 0; }
-          100% { top: 100%; }
-        }
-
+        .animate-scan-line { animation: scanLine 1.8s linear infinite; }
+        @keyframes scanLine { 0% { top: 0; } 100% { top: 100%; } }
         .radial-fill {
           stroke-dasharray: 408;
           stroke-dashoffset: ${408 - (scanProgress / 100) * 408};
           transition: stroke-dashoffset 0.6s ease;
         }
-
         .shimmer-text {
           background: linear-gradient(90deg, #4a5270 0%, #c0c8e8 40%, #c0c8e8 60%, #4a5270 100%);
           background-size: 200% auto;
@@ -138,11 +122,7 @@ export default function CheckDataPage() {
           -webkit-text-fill-color: transparent;
           animation: shimmerSimple 1.8s linear infinite;
         }
-
-        @keyframes shimmerSimple {
-          0% { background-position: -200% center; }
-          100% { background-position: 200% center; }
-        }
+        @keyframes shimmerSimple { 0% { background-position: -200% center; } 100% { background-position: 200% center; } }
       `}</style>
 
       {/* TOPBAR */}
@@ -208,8 +188,8 @@ export default function CheckDataPage() {
                   <div className="text-[9px] uppercase tracking-[0.2em] text-[#6a9090] font-bold">NIR_PACKET V4 · {petData.name}</div>
                   <div className="text-[11px] text-white mt-1 font-bold">{petData.breed} · {petData.age}</div>
                 </div>
-                <div className="px-3 py-1 border border-[#00e5c8] rounded-full text-[9px] text-[#00e5c8] font-bold tracking-widest animate-pulse">
-                  ● SCANNING
+                <div className="px-3 py-1 border border-[#00e5c8] rounded-full text-[9px] text-[#00e5c8] font-bold tracking-widest animate-pulse uppercase">
+                  ● Scanning
                 </div>
               </div>
 
@@ -239,25 +219,9 @@ export default function CheckDataPage() {
                 <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-[#00e5c8] to-transparent opacity-60 animate-scan-line shadow-[0_0_8px_#00e5c8]" />
               </div>
               <div className="flex justify-between mt-3 px-1">
-                <span className="text-[8px] text-[#3a5560] font-bold">DRIFT_ADJ: {scanProgress > 50 ? '-0.024A' : '—'}</span>
-                <span className="text-[8px] text-[#3a5560] font-bold">CAL_SYNC: {scanProgress > 80 ? 'STABLE OK' : '—'}</span>
+                <span className="text-[8px] text-[#3a5560] font-bold uppercase tracking-widest">Drift Adj: {scanProgress > 50 ? '-0.024A' : '—'}</span>
+                <span className="text-[8px] text-[#3a5560] font-bold uppercase tracking-widest">Cal Sync: {scanProgress > 80 ? 'STABLE OK' : '—'}</span>
               </div>
-            </div>
-
-            <div className="bg-[#0c1519] border border-[#00e5c8]/12 rounded-2xl p-5 space-y-3">
-              {[
-                { label: 'BLE SIGNAL', val: '-42 dBm', detail: '(Excellent)', color: 'teal' },
-                { label: 'TEMP SENSOR', val: '98.4°F', detail: '(Optimal)', color: 'amber' },
-                { label: 'SAMPLE CHAMBER', val: 'SEALED ✓', detail: '', color: 'teal' },
-                { label: 'SCAN MODE', val: 'FECAL · NIR_FULL', detail: '', color: 'teal' },
-              ].map((row, i) => (
-                <div key={i} className="flex justify-between text-[10px] font-bold">
-                  <span className="text-[#6a9090] tracking-widest uppercase">{row.label}</span>
-                  <span className={cn(row.color === 'amber' ? "text-[#f5a623]" : "text-[#00e5c8]")}>
-                    {row.val} <span className="text-[8px] opacity-50 ml-1 font-normal">{row.detail}</span>
-                  </span>
-                </div>
-              ))}
             </div>
 
             <div className="cta-row flex gap-3">
@@ -270,7 +234,7 @@ export default function CheckDataPage() {
                 onClick={() => goStep(3)}
               >
                 {scanProgress < 100 ? (
-                  <span className="shimmer-text">Processing Packets...</span>
+                  <span className="shimmer-text uppercase">Processing Packets...</span>
                 ) : 'View Weight Estimate →'}
               </Button>
             </div>
@@ -290,16 +254,10 @@ export default function CheckDataPage() {
               
               <div className="flex items-baseline gap-2 mb-1">
                 <span className="font-syne text-5xl font-extrabold text-[#f5a623]">{weight.toFixed(1)}</span>
-                <span className="text-xl text-[#f5a623]/60 font-light font-syne">oz</span>
+                <span className="text-xl text-[#f5a623]/60 font-light font-syne uppercase">oz</span>
               </div>
-              <div className="text-[10px] text-[#6a9090] mb-8 font-bold">
+              <div className="text-[10px] text-[#6a9090] mb-8 font-bold uppercase tracking-tight">
                 ≈ {Math.round(weight * 28.3)}g collected · Sample sealed
-              </div>
-
-              <div className="flex items-center gap-4 mb-6">
-                <div className="flex-1 h-[1px] bg-[#00e5c8]/10" />
-                <span className="text-[8px] uppercase tracking-[0.3em] text-[#3a5560] font-bold whitespace-nowrap">Composition Estimate</span>
-                <div className="flex-1 h-[1px] bg-[#00e5c8]/10" />
               </div>
 
               <div className="space-y-5">
@@ -322,19 +280,6 @@ export default function CheckDataPage() {
                   </div>
                 ))}
               </div>
-            </div>
-
-            <div className="bg-[#0c1519] border border-[#00e5c8]/12 rounded-2xl p-5 space-y-3">
-              {[
-                { k: 'Collection Time', v: '06:04:38 AM', c: 'teal' },
-                { k: 'Walk Distance', v: '2.4 KM', c: 'teal' },
-                { k: 'Ambient Temp', v: '78°F · WARM', c: 'amber' },
-              ].map((row, i) => (
-                <div key={i} className="flex justify-between text-[10px] font-bold">
-                  <span className="text-[#6a9090] tracking-widest uppercase">{row.k}</span>
-                  <span className={row.c === 'amber' ? "text-[#f5a623]" : "text-[#00e5c8]"}>{row.v}</span>
-                </div>
-              ))}
             </div>
 
             <div className="cta-row flex gap-3">
@@ -382,7 +327,7 @@ export default function CheckDataPage() {
 
               <div className="flex justify-center items-baseline gap-2 mb-2">
                 <span className="font-syne text-5xl font-extrabold text-[#39ff7e]">74</span>
-                <span className="text-xl text-[#6a9090] font-syne">%</span>
+                <span className="text-xl text-[#6a9090] font-syne uppercase">%</span>
               </div>
               
               <div className="flex gap-1 justify-center mb-4">
@@ -390,31 +335,6 @@ export default function CheckDataPage() {
                   <div key={i} className={cn("h-1 flex-1 rounded-full", i < 9 ? "bg-[#39ff7e]" : "bg-[#101d22]")} />
                 ))}
               </div>
-
-              <div className="flex justify-between text-[8px] text-[#3a5560] font-bold uppercase tracking-widest px-2">
-                <span>Critical</span>
-                <span>Marginal</span>
-                <span>Nominal</span>
-              </div>
-            </div>
-
-            {/* BIO CELLS */}
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                { label: 'PROTEIN', val: '8.2g', sub: 'OPTIMAL', color: 'teal', icon: '●' },
-                { label: 'METABOLIC', val: '84%', sub: 'ELEVATED', color: 'amber', icon: '◐' },
-              ].map((cell, i) => (
-                <div key={i} className="bg-[#101d22] border border-[#00e5c8]/8 rounded-xl p-4 transition-all hover:border-[#00e5c8]/20">
-                  <div className="text-[8px] text-[#6a9090] mb-2 font-bold tracking-widest uppercase">{cell.label}</div>
-                  <div className={cn("font-syne text-2xl font-bold", cell.color === 'teal' ? 'text-[#00e5c8]' : 'text-[#f5a623]')}>
-                    {cell.val}
-                  </div>
-                  <div className="text-[8px] text-[#3a5560] mt-1 font-bold flex items-center gap-1.5 uppercase">
-                    <span className={cell.color === 'teal' ? 'text-[#00e5c8]' : 'text-[#f5a623]'}>{cell.icon}</span>
-                    {cell.sub}
-                  </div>
-                </div>
-              ))}
             </div>
 
             {/* PAYWALL TRIGGER */}
@@ -429,21 +349,9 @@ export default function CheckDataPage() {
                   <div className="text-sm font-bold text-white font-syne uppercase tracking-wide">Unlock Analytical Report</div>
                   <div className="text-[9px] text-[#6a9090] font-bold">Protein synthesis, Lipids, & GI health data.</div>
                 </div>
-                <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-[#00e5c8] group-hover:translate-x-1 transition-transform">
-                  <ChevronRight size={20} />
-                </div>
+                <ChevronRight className="text-[#00e5c8] group-hover:translate-x-1 transition-transform" />
               </div>
             </button>
-
-            {/* SYSTEM INSIGHT */}
-            <div className="p-4 bg-[#ff4d6d]/5 border border-[#ff4d6d]/20 rounded-xl">
-               <div className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#ff4d6d] mb-1.5">NIR Indicator Alert</div>
-               <p className="text-[10px] text-[#d0e8e4]/80 leading-relaxed font-bold">
-                 Detected elevation in metabolic markers (+12% vs baseline). Consider reviewing activity levels in high heat conditions.
-               </p>
-            </div>
-
-            <BrandingBlock className="mt-12 opacity-30 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-700" />
           </div>
         )}
       </main>
@@ -464,7 +372,7 @@ export default function CheckDataPage() {
           </button>
 
           <h3 className="font-syne text-2xl font-extrabold text-white mb-2 uppercase tracking-tight">Technical Insight Protocol</h3>
-          <p className="text-[10px] text-[#6a9090] mb-8 leading-relaxed font-bold tracking-tight">
+          <p className="text-[10px] text-[#6a9090] mb-8 leading-relaxed font-bold tracking-tight uppercase">
             Select an activation tier to decode the complete 18-band NIR dataset for this session.
           </p>
 

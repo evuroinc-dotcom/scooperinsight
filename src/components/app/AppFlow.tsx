@@ -9,7 +9,7 @@ import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-imag
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import StageIntro from './stage-intro';
 import { BreedSearchAutocomplete } from './BreedSearchAutocomplete';
-import { useLayout } from '@/app/layout';
+import { useLayout } from '@/components/app/LayoutProvider';
 import { cn } from '@/lib/utils';
 import {
   Carousel,

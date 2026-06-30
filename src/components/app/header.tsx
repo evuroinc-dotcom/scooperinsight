@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Button } from '@/components/ui/button';
-import { useLayout } from '@/app/layout';
+import { useLayout } from '@/components/app/LayoutProvider';
 import Link from 'next/link';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';

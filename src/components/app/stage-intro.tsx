@@ -11,7 +11,7 @@ import { askAiAboutBreed } from '@/app/actions';
 import ReactMarkdown from 'react-markdown';
 import { PlaceHolderImages, type ImagePlaceholder } from '@/lib/placeholder-images';
 import Link from 'next/navigation';
-import { useLayout } from '@/app/layout';
+import { useLayout } from '@/components/app/LayoutProvider';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';
 

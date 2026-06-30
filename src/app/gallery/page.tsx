@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, X, Play, Info, Search, Grid } from 'lucide-react';
-import { useLayout } from '@/app/layout';
+import { useLayout } from '@/components/app/LayoutProvider';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
