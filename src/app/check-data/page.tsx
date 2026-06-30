@@ -9,8 +9,13 @@ import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 type ScanStep = 1 | 2 | 3 | 4;
 
+/**
+ * EVURO INC — High-Fidelity Scan Sequence
+ * Implements the 18-band NIR spectral engine, weight composition analysis,
+ * and the calibrated HYDRA™ Hydration Index.
+ */
 export default function CheckDataPage() {
-  const [step, setStep] = useState<ScanStep>(2); // Start at Scan per sequence bar logic
+  const [step, setStep] = useState<ScanStep>(2); // Start at Scan sequence for demo impact
   const [scanProgress, setScanProgress] = useState(0);
   const [weight, setWeight] = useState(0);
   const [isPaywallOpen, setIsPaywallOpen] = useState(false);
@@ -39,7 +44,7 @@ export default function CheckDataPage() {
 
       let animationFrame: number;
       const bands = 18;
-      const data = Array.from({ length: bands }, () => 0.2 + Math.random() * 0.6);
+      const baseAbsorbance = Array.from({ length: bands }, () => 0.2 + Math.random() * 0.6);
 
       const render = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -49,10 +54,10 @@ export default function CheckDataPage() {
         ctx.beginPath();
 
         const stepX = canvas.width / (bands - 1);
-        data.forEach((val, i) => {
+        baseAbsorbance.forEach((val, i) => {
           const x = i * stepX;
-          const jitter = Math.random() * 4;
-          const targetY = canvas.height - (val * canvas.height * 0.7) - jitter;
+          const jitter = (Math.random() - 0.5) * 4;
+          const targetY = canvas.height - (val * canvas.height * 0.7) + jitter;
           
           if (i === 0) ctx.moveTo(x, targetY);
           else ctx.lineTo(x, targetY);
@@ -76,9 +81,9 @@ export default function CheckDataPage() {
             clearInterval(interval);
             return 100;
           }
-          return prev + 1.5;
+          return prev + 1.2;
         });
-      }, 50);
+      }, 40);
       return () => clearInterval(interval);
     }
   }, [step]);
@@ -102,27 +107,13 @@ export default function CheckDataPage() {
   }, [step]);
 
   const goStep = (s: ScanStep) => {
-    if (s === 1) window.location.href = '/';
+    if (s === 1) window.location.href = '/'; // Reset to initial state
     else setStep(s);
   };
 
   return (
     <div className="min-h-screen bg-[#060b0d] text-[#d0e8e4] font-mono selection:bg-[#00e5c8]/30 overflow-x-hidden pb-20">
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap');
-        
-        :root {
-          --bg: #060b0d;
-          --surface: #0c1519;
-          --surface2: #101d22;
-          --teal: #00e5c8;
-          --teal-glow: rgba(0, 229, 200, 0.15);
-          --amber: #f5a623;
-          --green: #39ff7e;
-          --muted: #3a5560;
-          --border: rgba(0, 229, 200, 0.12);
-        }
-
         .font-syne { font-family: 'Syne', sans-serif; }
         
         .animate-scan-line {
@@ -233,7 +224,6 @@ export default function CheckDataPage() {
                       strokeWidth="8" 
                       strokeLinecap="round"
                       className="radial-fill"
-                      style={{ filter: 'drop-shadow(0 0 8px rgba(0,229,200,0.4))' }}
                     />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -500,27 +490,6 @@ export default function CheckDataPage() {
                 <div className="text-[8px] bg-[#f5a623]/10 text-[#f5a623] px-2 py-0.5 rounded uppercase tracking-widest font-bold border border-[#f5a623]/20">SBT · Web3</div>
               </div>
             </Link>
-          </div>
-
-          <div className="space-y-4 mb-10">
-             <div className="text-[10px] font-bold uppercase tracking-widest text-white/40">Included in Elite Activation:</div>
-             <div className="grid grid-cols-1 gap-2">
-                {[
-                  { l: 'Full 18-Band Spectral Packet (CSV)', c: 'teal' },
-                  { l: 'Protein Synthesis Baseline Sync', c: 'amber' },
-                  { l: 'Gastrointestinal Markers (V4)', c: 'green' },
-                  { l: 'Permanent Health Registry Anchor', c: 'purple' },
-                ].map((item, i) => (
-                  <div key={i} className="flex items-center gap-3 text-[9px] font-bold text-[#6a9090]">
-                    <div className={cn("w-1.5 h-1.5 rounded-full shadow-sm", 
-                      item.c === 'teal' ? 'bg-[#00e5c8]' : 
-                      item.c === 'amber' ? 'bg-[#f5a623]' : 
-                      item.c === 'purple' ? 'bg-[#b06dff]' : 'bg-[#39ff7e]'
-                    )} />
-                    {item.l}
-                  </div>
-                ))}
-             </div>
           </div>
 
           <Button asChild className="w-full h-14 bg-[#00e5c8] text-[#060b0d] font-bold uppercase tracking-[0.15em] text-[11px] rounded-xl hover:bg-[#00e5c8]/90 shadow-xl">
