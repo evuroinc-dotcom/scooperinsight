@@ -77,7 +77,7 @@ export default function GalleryPage() {
         <div className="w-full flex flex-col gap-4">
            <div className="flex items-center gap-2 mb-2">
               <Play size={12} className="text-amber-400" />
-              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Protocol_Motion_Ref: EVURO_01</span>
+              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">EVURO_01</span>
            </div>
            <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black aspect-[9/16] mx-auto max-w-[400px]">
               <iframe 
@@ -92,7 +92,7 @@ export default function GalleryPage() {
         <div className="w-full flex flex-col gap-4 mt-8">
            <div className="flex items-center gap-2 mb-2">
               <Info size={12} className="text-cyan-400" />
-              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Auxiliary_Spectral_Feed</span>
+              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Archive Feed</span>
            </div>
            <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black aspect-video max-w-4xl mx-auto">
               <video 
