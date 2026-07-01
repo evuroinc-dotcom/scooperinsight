@@ -6,11 +6,6 @@ import {
   OrdersController,
 } from '@paypal/paypal-server-sdk';
 
-/**
- * EVURO INC — PayPal Order Orchestration
- * Securely creates a PayPal checkout order using server-side SDK logic.
- */
-
 const { PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
 
 const client = new Client({
@@ -28,8 +23,6 @@ const client = new Client({
 });
 
 const ordersController = new OrdersController(client);
-
-// Authoritative Pricing Registry
 const CLINIC_PRICE = '29.00';
 
 export async function POST() {
@@ -40,7 +33,7 @@ export async function POST() {
         purchaseUnits: [
           {
             referenceId: 'scooper_clinic_monthly',
-            description: "ScooperInsight™ Clinic Activation — High-Fidelity Session",
+            description: "ScooperInsight™ Clinic Activation",
             amount: {
               currencyCode: 'USD',
               value: CLINIC_PRICE,

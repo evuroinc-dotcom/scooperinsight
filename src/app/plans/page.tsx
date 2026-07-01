@@ -135,7 +135,7 @@ export default function PlansArchitecturePage() {
         <section className="text-center mb-16">
           <h1 className="font-playfair text-5xl font-extrabold mb-4">Activation Layers</h1>
           <p className="max-w-xl mx-auto text-lg text-slate-500 leading-relaxed">
-            Choose the health intelligence format that fits your journey. High-fidelity NIR data for every pet.
+            Choose the health intelligence format that fits your journey.
           </p>
         </section>
 
@@ -151,7 +151,6 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Top-line Scores</li>
               <li className="feature-item"><Check size={16} className="text-success-green" /> Immediate Health Alerts</li>
               <li className="feature-item locked"><Lock size={14} /> Narrative Wellness Journal</li>
-              <li className="feature-item locked"><Lock size={14} /> Raw spectral data</li>
             </ul>
             <Button variant="outline" className="w-full h-12 rounded-xl border-slate-200">Current Tier</Button>
           </div>
@@ -168,7 +167,6 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Narrative AI Summaries</li>
               <li className="feature-item"><Check size={16} className="text-success-green" /> Behavioral Lifestyle Trends</li>
               <li className="feature-item"><Check size={16} className="text-success-green" /> Shareable PDF Reports</li>
-              <li className="feature-item locked"><Lock size={14} /> Vet-Grade Biometrics</li>
             </ul>
             <Button asChild className="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all active:scale-[0.98]">
               <Link href="/checkout?scenario=fiat_success">Upgrade to Guardian</Link>
@@ -186,7 +184,6 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Raw 18-Band NIR Data</li>
               <li className="feature-item"><Check size={16} className="text-success-green" /> Direct Vet Dashboard Link</li>
               <li className="feature-item"><Check size={16} className="text-success-green" /> Metabolic Marker Ledger</li>
-              <li className="feature-item"><Check size={16} className="text-success-green" /> Soulbound Health SBT</li>
             </ul>
             <Button asChild variant="outline" className="w-full h-12 rounded-xl border-amber-200 text-amber-700 hover:bg-amber-50">
               <Link href="/checkout?scenario=paypal_live">Upgrade to Elite</Link>
@@ -203,10 +200,6 @@ export default function PlansArchitecturePage() {
               data-ai-hint={hygieneImage.imageHint}
               priority
            />
-           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-           <div className="absolute bottom-8 left-12 text-white">
-              <span className="font-mono text-[10px] uppercase tracking-[0.4em] opacity-80 block">Biometric Registry · Protocol V4.0.2</span>
-           </div>
         </div>
       </div>
     </div>

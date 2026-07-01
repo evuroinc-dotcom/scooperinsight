@@ -9,7 +9,7 @@ import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 
 const FIAT_STEPS = [
   { id: "confirmed", title: "Order Confirmed", sub: "Plan selected and cart locked", time: "0:00" },
-  { id: "auth", title: "Payment Authorized", sub: "Stripe processing card authorization", time: "0:02" },
+  { id: "auth", title: "Payment Authorized", sub: "Processing card authorization", time: "0:02" },
   { id: "processing", title: "Subscription Activated", sub: "Account tier updated · access gates open", time: "0:04" },
   { id: "email", title: "Receipt Sent", sub: "PDF receipt dispatched to user registry", time: "0:06" },
   { id: "done", title: "You're In", sub: "ScooperInsight Clinic is now active", time: "0:08" },
@@ -100,7 +100,7 @@ export default function CheckoutPage() {
       setRunning(true);
       setFinished(false);
       setPaypalError(null);
-      setActive(0); 
+      setActive(1); 
       
       const response = await fetch("/api/paypal/orders", { 
         method: "POST",
@@ -111,14 +111,10 @@ export default function CheckoutPage() {
       const orderData = await response.json();
       
       if (orderData.id) {
-        setActive(1);
         return orderData.id;
       } else {
         const errorDetail = orderData?.details?.[0];
-        const errorMessage = errorDetail
-          ? `${errorDetail.issue}: ${errorDetail.description}`
-          : "Could not initialize order.";
-        throw new Error(errorMessage);
+        throw new Error(errorDetail?.description || "Could not initialize order.");
       }
     } catch (err: any) {
       setPaypalError(err.message);
@@ -137,8 +133,8 @@ export default function CheckoutPage() {
       });
       
       const orderData = await response.json();
-      
       const errorDetail = orderData?.details?.[0];
+
       if (errorDetail?.issue === "INSTRUMENT_DECLINED") {
         return actions.restart();
       } else if (errorDetail) {
@@ -168,7 +164,6 @@ export default function CheckoutPage() {
     }}>
       <div className="min-h-screen bg-[#f5f0e8] text-[#1a1a1a] font-sans selection:bg-[#1a4fd6]/10 pb-20">
         <style jsx global>{`
-          @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
           .font-playfair { font-family: 'Playfair Display', serif; }
           .font-jetbrains { font-family: 'JetBrains Mono', monospace; }
           .step-ico.active { animation: pulse-ico 1.4s ease infinite; }
@@ -219,7 +214,7 @@ export default function CheckoutPage() {
                 { l: "NIR Calibration", v: "✓ Authorized", c: "text-[#2a7a4a]" },
                 { l: "Vet PDF Export", v: "✓ Authorized", c: "text-[#2a7a4a]" },
                 isCrypto ? { l: "On-chain Credential", v: "ScooperAccessNFT", c: "text-[#1a4fd6]" } : null,
-                { l: "Gateway", v: isPayPal ? "PayPal SDK V4" : isCrypto ? "USDC on Base" : "Card Settlement", c: "text-[#1a1a1a]" },
+                { l: "Gateway", v: isPayPal ? "PayPal SDK" : isCrypto ? "USDC on Base" : "Card Settlement", c: "text-[#1a1a1a]" },
               ].filter(Boolean).map((row: any, i) => (
                 <div key={i} className="flex justify-between text-sm border-b border-[#f5f0e8] pb-2 last:border-0 last:pb-0">
                   <span className="text-[#555550]">{row.l}</span>
@@ -240,7 +235,7 @@ export default function CheckoutPage() {
                 createOrder={createOrder}
                 onApprove={onApprove}
                 onError={() => {
-                  setPaypalError("PayPal gateway synchronization failed. Verify connection.");
+                  setPaypalError("PayPal gateway synchronization failed.");
                   setFinished(true);
                   setRunning(false);
                 }}
@@ -259,26 +254,13 @@ export default function CheckoutPage() {
                     {overall === 'processing' ? "Syncing Platform Tier..." : overall === 'success' ? "Tier Activated" : "Gateway Interrupted"}
                   </h3>
                 </div>
-                {running && (
-                  <div className="flex items-center gap-2 text-[10px] font-bold text-[#1a4fd6] uppercase tracking-widest animate-pulse">
-                    <Loader2 size={12} className="animate-spin" /> Live Sync
-                  </div>
-                )}
               </div>
 
               <div className="p-2">
                 {steps.map((step: any, idx: number) => {
                   const state = getStepState(idx);
-                  const isLast = idx === steps.length - 1;
-
                   return (
                     <div key={step.id} className="relative flex items-start gap-4 p-4">
-                      {!isLast && (
-                        <div className={cn(
-                          "absolute left-[30px] top-[46px] w-[2px] h-[calc(100%-20px)] z-0",
-                          state === 'done' ? "bg-[#2a7a4a]" : state === 'active' ? "bg-gradient-to-b from-[#1a4fd6] to-[#e8e0d0]" : "bg-[#e8e0d0]"
-                        )} />
-                      )}
                       <div className={cn(
                         "w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 relative z-10",
                         state === 'done' ? "bg-[#2a7a4a] text-white" : 
@@ -295,17 +277,6 @@ export default function CheckoutPage() {
                           {step.title}
                         </div>
                         <div className="text-[11px] text-[#555550] leading-relaxed">{step.sub}</div>
-                      </div>
-                      <div className="text-right shrink-0 min-w-[60px]">
-                        <div className="text-[10px] font-mono text-[#999990]">{step.time}</div>
-                        <div className={cn(
-                          "inline-block mt-1 px-1.5 py-0.5 rounded text-[8px] font-bold uppercase tracking-widest border",
-                          state === 'done' ? "bg-[#2a7a4a]/10 text-[#2a7a4a] border-[#2a7a4a]/20" :
-                          state === 'active' ? "bg-[#1a4fd6]/10 text-[#1a4fd6] border-[#1a4fd6]/20" :
-                          state === 'error' ? "bg-[#c0392b]/10 text-[#c0392b] border-[#c0392b]/20" : "bg-[#e8e0d0] text-[#999990] border-transparent"
-                        )}>
-                          {state}
-                        </div>
                       </div>
                     </div>
                   );

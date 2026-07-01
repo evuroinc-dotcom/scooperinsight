@@ -8,8 +8,7 @@ import {
   MessageSquare,
   Stethoscope,
   Download,
-  FileText,
-  Activity
+  FileText
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -22,7 +21,6 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { ReportStyleSelector, type ReportStyle } from '@/components/report/ReportStyleSelector';
-import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';
 
 export default function EnhancedReportPage() {
@@ -46,28 +44,14 @@ export default function EnhancedReportPage() {
     <div id="report-root" className={cn("min-h-screen transition-all duration-500", selectedStyle)}>
       <style jsx global>{`
         :root {
-          --ink: #1a1208;
           --paper: #faf7f2;
           --cream: #f3ede3;
           --gold: #c9932a;
-          --gold-light: #f0c96a;
-          --amber: #e8a020;
           --espresso: #2d1f0e;
-          --sage: #4a7c59;
-          --warm-mid: #8c6c3e;
-          --hydrated: #2a7de1;
-          --balanced: #34a85a;
-          --dehydrated: #e07b2a;
-          --neon-green: #39FF14;
         }
-
-        .journal { background: var(--paper); color: var(--ink); }
+        .journal { background: var(--paper); color: #1a1208; }
         .clinical { background: #0b1414; color: #e0f4f4; }
         .snapshot { background: #1a1f2e; color: white; }
-
-        .report-header-bg { background: var(--espresso); border-bottom: 3px solid var(--gold); }
-        .clinical .report-header-bg { background: #071212; border-bottom: 3px solid #2ada5a; }
-        .snapshot .report-header-bg { background: #111522; border-bottom: 2px solid var(--gold); }
       `}</style>
 
       {/* SUB-HEADER NAVIGATION */}
@@ -99,12 +83,12 @@ export default function EnhancedReportPage() {
              </div>
              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {[
-                  { l: 'Metabolic', v: '82%', c: 'bg-black/5' },
-                  { l: 'Hydration', v: 'Optimal', c: 'bg-black/5' },
-                  { l: 'Protein', v: 'High', c: 'bg-black/5' },
-                  { l: 'Activity', v: 'Nominal', c: 'bg-black/5' },
+                  { l: 'Metabolic', v: '82%' },
+                  { l: 'Hydration', v: 'Optimal' },
+                  { l: 'Protein', v: 'High' },
+                  { l: 'Activity', v: 'Nominal' },
                 ].map((v, i) => (
-                  <div key={i} className={cn("p-4 rounded-xl border border-black/5", v.c)}>
+                  <div key={i} className="p-4 rounded-xl border border-black/5 bg-black/5">
                     <div className="text-[9px] uppercase tracking-widest text-warm-mid font-bold mb-1">{v.l}</div>
                     <div className="text-sm font-bold text-espresso">{v.v}</div>
                   </div>
@@ -121,7 +105,6 @@ export default function EnhancedReportPage() {
                  <svg width="200" height="200" viewBox="0 0 160 160">
                    <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(0,0,0,0.05)" strokeWidth="18"/>
                    <circle cx="80" cy="80" r="60" fill="none" stroke="var(--gold)" strokeWidth="18" strokeDasharray="180 377" transform="rotate(-90 80 80)"/>
-                   <circle cx="80" cy="80" r="60" fill="none" stroke="var(--sage)" strokeWidth="18" strokeDasharray="100 377" strokeDashoffset="-180" transform="rotate(-90 80 80)"/>
                  </svg>
                  <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center">
@@ -144,62 +127,6 @@ export default function EnhancedReportPage() {
               </div>
            </div>
         </div>
-
-        {/* ANALYTICAL MODULES: HEALTHY PET VS BALANCED DIET */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
-           <div className="space-y-6">
-              <h3 className="text-2xl font-bold font-playfair text-blue-700">Healthy Pet</h3>
-              <ul className="space-y-3">
-                 {[
-                   'Sustained hydration levels (84%)',
-                   'Consistent protein synthesis',
-                   'Active metabolic baseline',
-                   'Optimal lipid distribution',
-                   'High-fidelity biometrics'
-                 ].map((item, i) => (
-                   <li key={i} className="flex items-start gap-3">
-                      <div className="w-1.5 h-1.5 rounded-full bg-yellow-400 mt-2 shrink-0" />
-                      <span className="text-sm text-warm-mid leading-tight">{item}</span>
-                   </li>
-                 ))}
-              </ul>
-           </div>
-
-           <div className="space-y-6">
-              <h3 className="text-2xl font-bold font-playfair text-red-700">Balanced Diet</h3>
-              <ul className="space-y-3">
-                 {[
-                   'Maintained complex carb ratio',
-                   'Regulated caloric ingestion',
-                   'High fiber intake recommended',
-                   'Low sodium markers detected',
-                   'Breed-specific nutrient sync'
-                 ].map((item, i) => (
-                   <li key={i} className="flex items-start gap-3">
-                      <div className="w-1.5 h-1.5 rounded-full bg-yellow-400 mt-2 shrink-0" />
-                      <span className="text-sm text-warm-mid leading-tight">{item}</span>
-                   </li>
-                 ))}
-              </ul>
-           </div>
-        </div>
-
-        {/* CLINICAL DATA GATE */}
-        {selectedStyle === 'clinical' && (
-           <div className="mt-12 p-8 border border-cyan-500/20 bg-cyan-500/5 rounded-3xl font-mono text-[10px] space-y-6 animate-in fade-in slide-in-from-bottom-4">
-              <h4 className="text-cyan-500 font-bold uppercase tracking-[0.3em]">Spectral Raw Data — NIR_ScanPacket_v4</h4>
-              <div className="grid grid-cols-9 gap-2">
-                {[40, 20, 35, 80, 45, 30, 90, 60, 25, 40, 55, 30, 20, 15, 10, 5, 25, 10, 40, 20, 35, 80, 45, 30, 90, 60, 25].map((v, i) => (
-                  <div key={i} className="bg-cyan-500/20 h-10 flex items-end">
-                    <div className="bg-cyan-500 w-full" style={{ height: `${v}%` }} />
-                  </div>
-                ))}
-              </div>
-              <p className="text-cyan-500/60 uppercase tracking-widest">DRIFT_CORRECT: 22.4°C | serial: SL-STD-NIR-01</p>
-           </div>
-        )}
-
-        <BrandingBlock className="pt-24 opacity-10 grayscale" hideSignature />
       </main>
 
       <div className="fixed bottom-0 inset-x-0 bg-white/80 backdrop-blur-xl border-t border-black/5 p-6 flex justify-center items-center gap-4 z-[200]">
@@ -208,7 +135,7 @@ export default function EnhancedReportPage() {
         </Button>
         
         <Button onClick={() => setIsStyleSelectorOpen(true)} className="rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold px-8 h-12 shadow-xl">
-          <FileText className="mr-2 h-5 w-5" /> Change Tier
+          <FileText className="mr-2 h-5 w-5" /> Change Format
         </Button>
 
         {selectedStyle && (
@@ -228,10 +155,6 @@ export default function EnhancedReportPage() {
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => handleShare('Vet')} className="rounded-xl py-3 cursor-pointer hover:bg-amber-50">
                 <Stethoscope className="mr-3 h-4 w-4 text-amber-600" /> Send to Veterinarian
-              </DropdownMenuItem>
-              <DropdownMenuSeparator className="my-2" />
-              <DropdownMenuItem onClick={() => setIsStyleSelectorOpen(true)} className="rounded-xl py-2 cursor-pointer text-xs text-warm-mid italic justify-center">
-                Access Clinical Format
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

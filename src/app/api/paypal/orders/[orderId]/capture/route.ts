@@ -6,11 +6,6 @@ import {
   OrdersController,
 } from '@paypal/paypal-server-sdk';
 
-/**
- * EVURO INC — PayPal Capture Settlement
- * Finalizes the payment after buyer approval using authoritative SDK logic.
- */
-
 const { PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
 
 const client = new Client({

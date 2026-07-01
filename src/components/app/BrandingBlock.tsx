@@ -40,7 +40,7 @@ export function BrandingBlock({
           quality={100}
           priority 
           unoptimized={false}
-          style={{ filter: 'drop-shadow(0 0 10px rgba(0,0,0,0.3))' }}
+          style={{ filter: 'contrast(1.05) brightness(1.02) drop-shadow(0 0 10px rgba(0,0,0,0.3))' }}
         />
       </div>
       {!hideSignature && (

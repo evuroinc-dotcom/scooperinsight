@@ -33,7 +33,6 @@ export default function EdgeGatewayPage() {
   return (
     <div className="min-h-screen bg-[#0a0a0b] text-slate-200 font-inter relative overflow-x-hidden">
       <style jsx global>{`
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap');
         .font-syne { font-family: 'Syne', sans-serif; }
         .font-mono-tech { font-family: 'DM Mono', monospace; }
         .edge-glow::before {
@@ -52,7 +51,7 @@ export default function EdgeGatewayPage() {
           </Link>
           <div className="flex flex-col">
             <span className="text-[10px] font-bold uppercase tracking-widest text-orange-500">Technical Gateway</span>
-            <span className="text-sm font-syne font-bold">Edge Ingestion In-Progress</span>
+            <span className="text-sm font-syne font-bold">Edge Ingestion Active</span>
           </div>
         </div>
         <div className="flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
