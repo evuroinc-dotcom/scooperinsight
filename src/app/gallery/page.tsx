@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, X, Play, Info, Search, Grid } from 'lucide-react';
-import { useLayout } from '@/components/app/LayoutProvider';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -25,7 +24,6 @@ const YOUTUBE_SHORT_ID = "pjLxG9KawF0";
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[130] pointer-events-auto";
 
 export default function GalleryPage() {
-  const { mode } = useLayout();
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
   const [modalApi, setModalApi] = useState<CarouselApi>();
 
@@ -42,25 +40,17 @@ export default function GalleryPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#0d0f14] flex flex-col transition-all duration-500 w-full overflow-y-auto">
-      <header className="p-6 border-b border-white/5 flex items-center justify-between bg-black/40 backdrop-blur-md sticky top-0 z-50">
-        <div className="flex items-center gap-4">
-          <Link href="/">
-            <Button variant="ghost" size="icon" className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
-              <ArrowLeft size={24} />
-            </Button>
-          </Link>
-          <div className="flex flex-col">
-            <h1 className="text-xl font-bold text-white font-playfair italic">Media Gallery</h1>
-            <p className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold">Spectral Registry</p>
-          </div>
-        </div>
-      </header>
-
+    <div className="min-h-screen bg-[#0d0f14] flex flex-col transition-all duration-500 w-full overflow-y-auto pb-32">
       <main className="flex-grow p-4 sm:p-8 flex flex-col items-center gap-12 max-w-7xl mx-auto w-full">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-white mb-2 font-playfair italic">Motion & Perception</h1>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-white/40 font-mono">NIR Spectrum Archive</p>
+        
+        <div className="w-full flex items-center justify-between">
+          <Link href="/" className="text-white/40 hover:text-white transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
+            <ArrowLeft size={14} /> Back
+          </Link>
+          <div className="text-right">
+             <h1 className="text-xl font-bold text-white font-playfair italic">Media Registry</h1>
+             <p className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold">Visual Archive</p>
+          </div>
         </div>
 
         <div className="w-full flex flex-col gap-4">
@@ -81,7 +71,7 @@ export default function GalleryPage() {
         <div className="w-full flex flex-col gap-4 mt-8">
            <div className="flex items-center gap-2 mb-2">
               <Info size={12} className="text-cyan-400" />
-              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Archive Feed</span>
+              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Diagnostic Feed</span>
            </div>
            <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black aspect-video max-w-4xl mx-auto">
               <video 
@@ -96,9 +86,9 @@ export default function GalleryPage() {
            </div>
         </div>
 
-        <div className="w-full mb-20">
+        <div className="w-full mt-12">
           <div className="flex items-center justify-between mb-6 px-2">
-            <span className="text-[10px] uppercase tracking-[0.4em] text-amber-400/60 font-mono">Archive Spec_Packets</span>
+            <span className="text-[10px] uppercase tracking-[0.4em] text-amber-400/60 font-mono">Hardware Inspection</span>
             <span className="text-[9px] text-white/20 font-mono">{thumbnails.length} ITEMS DETECTED</span>
           </div>
           
@@ -128,23 +118,16 @@ export default function GalleryPage() {
             ))}
           </div>
         </div>
-      </main>
 
-      <footer className="text-center text-muted-foreground text-sm p-12 border-t border-white/5 bg-black/40 mt-auto">
-        <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
-          <BrandingBlock className="opacity-40" />
-          <div className="text-[11px] font-bold uppercase tracking-widest text-white/20 mt-4">
-            Powered by EVURO (c) 2026
-          </div>
-        </div>
-      </footer>
+        <BrandingBlock className="mt-24 opacity-20 grayscale" hideSignature />
+      </main>
 
       <Dialog open={selectedImageIndex !== null} onOpenChange={() => setSelectedImageIndex(null)}>
         <DialogContent className="max-w-4xl w-[95vw] h-[95vh] bg-[#0d0f14]/98 border-white/10 p-0 flex flex-col items-center overflow-y-auto gap-0 shadow-2xl backdrop-blur-xl scrollbar-hide">
-          <DialogTitle className="sr-only">Hardware Visual Inspection</DialogTitle>
+          <DialogTitle className="sr-only">Visual Inspection View</DialogTitle>
           
           <div className="sticky top-0 p-6 w-full flex justify-between items-center bg-black/60 backdrop-blur-xl z-[150] border-b border-white/5">
-            <BrandingBlock />
+            <BrandingBlock logoSize={10} hideSignature />
             <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
               <X size={28} />
             </Button>
@@ -188,7 +171,7 @@ export default function GalleryPage() {
                   onClick={() => modalApi?.scrollTo(idx)}
                   className={cn(
                     "relative w-28 h-[17.7px] rounded-xl overflow-hidden border-2 transition-all shrink-0 aspect-[1.58/1]",
-                    selectedImageIndex === idx ? "border-amber-400 scale-110 shadow-xl shadow-amber-400/30" : "border-white/5 opacity-30 hover:opacity-100"
+                    modalApi?.selectedScrollSnap() === idx ? "border-amber-400 scale-110 shadow-xl shadow-amber-400/30" : "border-white/5 opacity-30 hover:opacity-100"
                   )}
                 >
                   <Image src={thumb.url} alt={`Thumbnail ${idx}`} fill className="object-cover" />
@@ -199,12 +182,10 @@ export default function GalleryPage() {
             <Button 
               variant="outline" 
               onClick={() => setSelectedImageIndex(null)}
-              className="mt-12 rounded-full border-white/10 bg-white/5 text-white hover:bg-white/10 hover:border-white/20 px-8"
+              className="mt-12 rounded-full border-white/10 bg-white/5 text-white hover:bg-white/10 hover:border-white/20 px-8 h-12"
             >
-              <Grid className="mr-2 h-4 w-4" /> Return to Gallery Grid
+              <Grid className="mr-2 h-4 w-4" /> Return to Archive
             </Button>
-
-            <BrandingBlock className="mt-12 opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500" />
           </div>
         </DialogContent>
       </Dialog>

@@ -1,59 +1,63 @@
-
 import { NextResponse } from "next/server";
+import {
+  Client,
+  Environment,
+  LogLevel,
+  OrdersController,
+} from '@paypal/paypal-server-sdk';
 
 /**
- * EVURO INC — PayPal Order Gateway
- * Securely creates a PayPal checkout order using server-side credentials.
+ * EVURO INC — PayPal Order Orchestration
+ * Securely creates a PayPal checkout order using server-side SDK logic.
  */
 
 const { NEXT_PUBLIC_PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
-const base = "https://api-m.sandbox.paypal.com";
 
-async function generateAccessToken() {
-  const clientId = NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF";
-  const secret = PAYPAL_CLIENT_SECRET || ""; 
-  
-  const auth = Buffer.from(clientId + ":" + secret).toString("base64");
-  const response = await fetch(`${base}/v1/oauth2/token`, {
-    method: "POST",
-    body: "grant_type=client_credentials",
-    headers: {
-      Authorization: `Basic ${auth}`,
-    },
-  });
-  const data = await response.json();
-  return data.access_token;
-}
+// Initialize the PayPal Server SDK client (sandbox by default).
+const client = new Client({
+  clientCredentialsAuthCredentials: {
+    oAuthClientId: NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF",
+    oAuthClientSecret: PAYPAL_CLIENT_SECRET || "",
+  },
+  timeout: 0,
+  environment: Environment.Sandbox,
+  logging: {
+    logLevel: LogLevel.Info,
+    logRequest: { logBody: true },
+    logResponse: { logHeaders: true },
+  },
+});
 
-export async function POST(request: Request) {
+const ordersController = new OrdersController(client);
+
+// Authoritative Pricing Registry
+const CLINIC_PRICE = '29.00';
+
+export async function POST() {
   try {
-    const accessToken = await generateAccessToken();
-    const url = `${base}/v2/checkout/orders`;
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
-      },
-      body: JSON.stringify({
-        intent: "CAPTURE",
-        purchase_units: [
+    const collect = {
+      body: {
+        intent: 'CAPTURE',
+        purchaseUnits: [
           {
-            reference_id: "scooper_clinic_monthly",
+            referenceId: 'scooper_clinic_monthly',
+            description: "ScooperInsight™ Clinic Activation — High-Fidelity Session",
             amount: {
-              currency_code: "USD",
-              value: "29.00",
+              currencyCode: 'USD',
+              value: CLINIC_PRICE,
             },
-            description: "ScooperInsight™ Clinic Subscription — Monthly Tier"
           },
         ],
-      }),
-    });
-    
-    const data = await response.json();
-    return NextResponse.json(data);
+      },
+      prefer: 'return=minimal',
+    };
+
+    const { body, ...httpResponse } = await ordersController.ordersCreate(collect);
+    const jsonResponse = JSON.parse(body as string);
+
+    return NextResponse.json(jsonResponse, { status: httpResponse.statusCode });
   } catch (error: any) {
-    console.error("PayPal Create Order Error:", error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error('PayPal Order Error:', error);
+    return NextResponse.json({ error: 'Order synchronization failed.' }, { status: 500 });
   }
 }

@@ -34,10 +34,9 @@ const PAYPAL_STEPS = [
 ];
 
 const SCENARIOS: any = {
-  fiat_success: { steps: FIAT_STEPS, method: "fiat", outcome: "success", label: "Stripe · Success" },
-  fiat_fail: { steps: FIAT_STEPS, method: "fiat", outcome: "fail", label: "Stripe · Declined" },
-  crypto_success: { steps: CRYPTO_STEPS, method: "crypto", outcome: "success", label: "USDC · Success" },
-  paypal_live: { steps: PAYPAL_STEPS, method: "paypal", outcome: "live", label: "PayPal · Live" },
+  paypal_live: { steps: PAYPAL_STEPS, method: "paypal", outcome: "live", label: "PayPal · Live Gateway" },
+  fiat_success: { steps: FIAT_STEPS, method: "fiat", outcome: "success", label: "Stripe · Simulation" },
+  crypto_success: { steps: CRYPTO_STEPS, method: "crypto", outcome: "success", label: "USDC · Simulation" },
 };
 
 export default function CheckoutPage() {
@@ -104,25 +103,25 @@ export default function CheckoutPage() {
     ? (isFail || paypalError ? "error" : "success")
     : (running || (isPayPal && activeStep > 0)) ? "processing" : "idle";
 
-  // PayPal Actions
+  // Authoritative PayPal Handlers
   const createOrder = async () => {
     try {
       setRunning(true);
       setFinished(false);
       setPaypalError(null);
-      setActive(0); // confirmed
+      setActive(0); 
       
       const response = await fetch("/api/paypal/orders", { method: "POST" });
       const orderData = await response.json();
       
       if (orderData.id) {
-        setActive(1); // Approval step
+        setActive(1); // Approval stage
         return orderData.id;
       } else {
         const errorDetail = orderData?.details?.[0];
         const errorMessage = errorDetail
-          ? `${errorDetail.issue} ${errorDetail.description} (${orderData.debug_id})`
-          : JSON.stringify(orderData);
+          ? `${errorDetail.issue}: ${errorDetail.description}`
+          : "Could not initialize order.";
         throw new Error(errorMessage);
       }
     } catch (err: any) {
@@ -135,7 +134,7 @@ export default function CheckoutPage() {
 
   const onApprove = async (data: any, actions: any) => {
     try {
-      setActive(2); // Capture step
+      setActive(2); // Capture stage
       const response = await fetch(`/api/paypal/orders/${data.orderID}/capture`, {
         method: "POST",
       });
@@ -143,17 +142,16 @@ export default function CheckoutPage() {
       
       const errorDetail = orderData?.details?.[0];
       if (errorDetail?.issue === "INSTRUMENT_DECLINED") {
-        // Recoverable state — retry with a different funding source.
         return actions.restart();
       } else if (errorDetail) {
-        throw new Error(`${errorDetail.description} (${orderData.debug_id})`);
+        throw new Error(errorDetail.description);
       } else if (!orderData.purchase_units) {
-        throw new Error(JSON.stringify(orderData));
+        throw new Error("Payment capture failed.");
       }
 
-      setActive(3); // sync
-      await new Promise(r => setTimeout(r, 1000));
-      setActive(4); // done
+      setActive(3); // Sync
+      await new Promise(r => setTimeout(r, 1200));
+      setActive(4); // Final
       setFinished(true);
       setRunning(false);
     } catch (err: any) {
@@ -173,10 +171,8 @@ export default function CheckoutPage() {
       <div className="min-h-screen bg-[#f5f0e8] text-[#1a1a1a] font-sans selection:bg-[#1a4fd6]/10 pb-20">
         <style jsx global>{`
           @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-          
           .font-playfair { font-family: 'Playfair Display', serif; }
           .font-jetbrains { font-family: 'JetBrains Mono', monospace; }
-
           .step-ico.active { animation: pulse-ico 1.4s ease infinite; }
           @keyframes pulse-ico {
             0%, 100% { box-shadow: 0 0 0 0 rgba(26,79,214,0.35); }
@@ -186,7 +182,7 @@ export default function CheckoutPage() {
 
         {/* DEMO BAR */}
         <div className="bg-[#1a1a1a] p-3 flex flex-wrap items-center gap-2 justify-center sticky top-0 z-[100] shadow-xl">
-          <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest mr-2">Simulate Path:</span>
+          <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest mr-2">Orchestration Scenarios:</span>
           {Object.entries(SCENARIOS).map(([k, v]: [string, any]) => (
             <button 
               key={k} 
@@ -206,11 +202,15 @@ export default function CheckoutPage() {
         <main className="max-w-lg mx-auto p-6 space-y-6 pt-12">
           
           <div className="flex items-center justify-between mb-8">
-            <h1 className="font-playfair text-2xl font-bold text-[#1a4fd6]">Session Activation</h1>
+            <Link href="/" className="text-[#999990] hover:text-[#1a1a1a] transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
+               <ArrowLeft size={14} /> Dashboard
+            </Link>
             <div className="flex items-center gap-2 px-3 py-1 bg-[#2a7a4a]/5 border border-[#2a7a4a]/20 rounded-full text-[10px] font-bold text-[#2a7a4a] uppercase tracking-widest">
-              <ShieldCheck size={12} /> Secure
+              <ShieldCheck size={12} /> Secure Protocol
             </div>
           </div>
+
+          <h1 className="font-playfair text-3xl font-bold text-[#1a4fd6] text-center mb-8">Session Activation</h1>
 
           {/* SUMMARY CARD */}
           <div className="bg-white border border-[#e8e0d0] rounded-2xl overflow-hidden shadow-lg shadow-[#1a4fd6]/5">
@@ -221,10 +221,10 @@ export default function CheckoutPage() {
             <div className="p-5 space-y-3">
               {[
                 { l: "Service Tier", v: "Clinic — $29 / month", c: "text-[#1a1a1a]" },
-                { l: "Nutrient Analysis", v: "✓ Included", c: "text-[#2a7a4a]" },
-                { l: "Vet PDF Export", v: "✓ Included", c: "text-[#2a7a4a]" },
+                { l: "NIR Calibration", v: "✓ Authorized", c: "text-[#2a7a4a]" },
+                { l: "Vet PDF Export", v: "✓ Authorized", c: "text-[#2a7a4a]" },
                 isCrypto ? { l: "On-chain Credential", v: "ScooperAccessNFT", c: "text-[#1a4fd6]" } : null,
-                { l: "Payment Method", v: isPayPal ? "PayPal Checkout" : isCrypto ? "USDC on Base" : "Visa Credit", c: "text-[#1a1a1a]" },
+                { l: "Gateway", v: isPayPal ? "PayPal SDK V4" : isCrypto ? "USDC on Base" : "Visa Settlement", c: "text-[#1a1a1a]" },
               ].filter(Boolean).map((row: any, i) => (
                 <div key={i} className="flex justify-between text-sm border-b border-[#f5f0e8] pb-2 last:border-0 last:pb-0">
                   <span className="text-[#555550]">{row.l}</span>
@@ -233,45 +233,29 @@ export default function CheckoutPage() {
               ))}
             </div>
             <div className="bg-[#f5f0e8] p-5 flex justify-between items-center border-t border-[#e8e0d0]">
-              <span className="text-[11px] font-bold text-[#999990] uppercase tracking-widest">Total Due Today</span>
+              <span className="text-[11px] font-bold text-[#999990] uppercase tracking-widest">Authorized Total</span>
               <span className="font-playfair text-3xl font-bold text-[#1a1a1a]">{isCrypto ? "29 USDC" : "$29.00"}</span>
             </div>
           </div>
 
-          {/* METHOD CARD */}
-          {!running && !finished && !isPayPal && (
-            <div className="bg-white border border-[#e8e0d0] rounded-2xl p-5 shadow-sm">
-              <div className="text-[9px] font-bold text-[#999990] uppercase tracking-[0.2em] mb-4">Selected Method</div>
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-8 rounded border border-[#e8e0d0] flex items-center justify-center text-xl bg-[#f5f0e8]">
-                  {isCrypto ? "🔵" : "💳"}
-                </div>
-                <div className="flex-1">
-                  <div className="text-sm font-bold text-[#1a1a1a]">{isCrypto ? "USDC on Base" : "Visa ending ····4242"}</div>
-                  <div className="text-[11px] text-[#999990] mt-0.5">{isCrypto ? "Embedded Vault · 0x3f5C…a8Bd" : "Expires 08 / 28"}</div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* PAYPAL BUTTON CONTAINER */}
+          {/* PAYPAL COMPONENT */}
           {isPayPal && !finished && !running && (
-            <div className="space-y-4">
+            <div className="space-y-4 pt-4 animate-in fade-in slide-in-from-bottom-2">
               <PayPalButtons 
                 style={{ layout: "vertical", shape: "rect", label: "checkout" }}
                 createOrder={createOrder}
                 onApprove={onApprove}
                 onError={(err) => {
-                  setPaypalError("PayPal authentication failed.");
+                  setPaypalError("PayPal gateway synchronization failed. Verify connection.");
                   setFinished(true);
                   setRunning(false);
                 }}
               />
-              <p className="text-center text-[10px] text-[#999990] font-bold uppercase tracking-widest">Secure Checkout via PayPal Inc.</p>
+              <p className="text-center text-[10px] text-[#999990] font-bold uppercase tracking-widest">Authorized Transaction via PayPal Inc.</p>
             </div>
           )}
 
-          {/* PROCESSING CARD */}
+          {/* PROTOCOL TRACKER */}
           {(running || finished) && (
             <div className="bg-white border border-[#e8e0d0] rounded-2xl overflow-hidden shadow-sm animate-in fade-in zoom-in-95 duration-500">
               <div className="p-4 border-b border-[#e8e0d0] flex items-center justify-between">
@@ -280,15 +264,12 @@ export default function CheckoutPage() {
                     {overall === 'success' ? "✅" : overall === 'error' ? "❌" : "⏳"}
                   </div>
                   <h3 className="font-playfair font-semibold">
-                    {overall === 'idle' && "Ready for Activation"}
-                    {overall === 'processing' && "Activating Clinic Tier…"}
-                    {overall === 'success' && "Activation Complete"}
-                    {overall === 'error' && "Activation Interrupted"}
+                    {overall === 'processing' ? "Syncing Platform Tier..." : overall === 'success' ? "Tier Activated" : "Gateway Interrupted"}
                   </h3>
                 </div>
                 {running && (
                   <div className="flex items-center gap-2 text-[10px] font-bold text-[#1a4fd6] uppercase tracking-widest animate-pulse">
-                    <Loader2 size={12} className="animate-spin" /> Live Protocol
+                    <Loader2 size={12} className="animate-spin" /> Live Sync
                   </div>
                 )}
               </div>
@@ -347,10 +328,10 @@ export default function CheckoutPage() {
           {overall === 'error' && (
             <div className="p-4 bg-[#c0392b]/5 border border-[#c0392b]/20 rounded-2xl animate-in slide-in-from-top-4 duration-500">
               <div className="text-[11px] font-bold text-[#c0392b] uppercase tracking-widest mb-1 flex items-center gap-2">
-                <XCircle size={14} /> Protocol Interrupted
+                <XCircle size={14} /> Technical Fault
               </div>
               <p className="text-xs text-[#555550] leading-relaxed">
-                {paypalError || "The external payment gateway returned an invalid checksum or declined authorization. Please verify your method."}
+                {paypalError || "The external payment gateway returned an invalid response. Verify credentials."}
               </p>
             </div>
           )}
@@ -358,33 +339,24 @@ export default function CheckoutPage() {
           <div className="space-y-3 pt-4">
             {overall === 'idle' && !isPayPal ? (
               <Button onClick={start} className="w-full h-14 text-base font-bold bg-[#1a1a1a] hover:bg-black rounded-2xl shadow-xl shadow-black/10">
-                Confirm & Activate Tier
+                Confirm & Activate Protocol
               </Button>
             ) : overall === 'success' ? (
               <Button asChild className="w-full h-14 text-base font-bold bg-[#2a7a4a] hover:bg-[#21623b] rounded-2xl shadow-xl shadow-[#2a7a4a]/20">
                 <Link href="/">Enter Clinic Dashboard</Link>
               </Button>
             ) : overall === 'error' ? (
-              <div className="flex gap-3">
-                <Button variant="outline" onClick={reset} className="flex-1 h-12 border-[#e8e0d0] rounded-xl font-bold">
-                  Retry Process
-                </Button>
-                <Button asChild variant="ghost" className="flex-1 h-12 text-[#1a4fd6] font-bold">
-                  <Link href="/plans">Support Desk</Link>
-                </Button>
-              </div>
+              <Button variant="outline" onClick={reset} className="w-full h-12 border-[#e8e0d0] rounded-xl font-bold">
+                Retry Gateway Synchronization
+              </Button>
             ) : (running || (isPayPal && activeStep > 0 && !finished)) ? (
               <Button disabled className="w-full h-14 bg-[#999990] rounded-2xl opacity-60">
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Verifying Registry...
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Finalizing Settlement...
               </Button>
             ) : null}
-            
-            <Button asChild variant="ghost" className="w-full text-[11px] font-bold text-[#999990] hover:text-[#1a1a1a] uppercase tracking-widest">
-              <Link href="/"><ArrowLeft className="mr-2 h-3 w-3" /> Return to Session</Link>
-            </Button>
           </div>
 
-          <BrandingBlock className="pt-20 opacity-40 grayscale hover:grayscale-0 transition-all duration-700" />
+          <BrandingBlock className="pt-20 opacity-20 grayscale" hideSignature />
         </main>
       </div>
     </PayPalScriptProvider>

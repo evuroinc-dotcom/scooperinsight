@@ -2,9 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Globe, Shield, Zap, Terminal, Activity, Database, Cpu, LayoutGrid } from 'lucide-react';
+import { ArrowLeft, Globe, Shield, Zap, Terminal, Activity } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
@@ -19,10 +18,7 @@ export default function EdgeGatewayPage() {
   const [logs, setLogs] = useState<{ id: string; event: string; status: string; time: string }[]>([]);
 
   useEffect(() => {
-    const events = [
-      "NIR_PACKET_INGEST", "KV_BREED_FETCH", "AUTH_TOKEN_VERIFY", "PDF_GEN_TRIGGER", "LEDGER_HASH_ANCHOR"
-    ];
-    
+    const events = ["NIR_PACKET_INGEST", "KV_BREED_FETCH", "AUTH_TOKEN_VERIFY", "PDF_GEN_TRIGGER", "LEDGER_HASH_ANCHOR"];
     const interval = setInterval(() => {
       const newLog = {
         id: Math.random().toString(36).substr(2, 9).toUpperCase(),
@@ -32,7 +28,6 @@ export default function EdgeGatewayPage() {
       };
       setLogs(prev => [newLog, ...prev].slice(0, 8));
     }, 2000);
-
     return () => clearInterval(interval);
   }, []);
 
@@ -42,13 +37,9 @@ export default function EdgeGatewayPage() {
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap');
         .font-syne { font-family: 'Syne', sans-serif; }
         .font-mono-tech { font-family: 'DM Mono', monospace; }
-        
         .edge-glow::before {
-          content: '';
-          position: fixed; inset: 0;
-          background: 
-            radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.05) 0%, transparent 50%),
-            radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.05) 0%, transparent 50%);
+          content: ''; position: fixed; inset: 0;
+          background: radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.05) 0%, transparent 50%);
           pointer-events: none;
         }
       `}</style>
@@ -57,22 +48,17 @@ export default function EdgeGatewayPage() {
 
       <nav className="sticky top-0 z-[100] bg-[#0a0a0b]/80 backdrop-blur-xl border-b border-white/5 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-6">
-          <Link href="/" className="text-slate-400 hover:text-white transition-colors">
-            <ArrowLeft size={20} />
+          <Link href="/" className="text-slate-400 hover:text-white transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
+            <ArrowLeft size={16} /> Back
           </Link>
           <div className="flex flex-col">
-            <span className="text-[10px] font-bold uppercase tracking-widest text-orange-500">Global Edge Gateway</span>
-            <span className="text-sm font-syne font-bold">scooperleash.com</span>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-orange-500">Technical Gateway</span>
+            <span className="text-sm font-syne font-bold">Edge Ingestion</span>
           </div>
         </div>
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
-            <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            <span className="text-[9px] font-bold text-green-500 uppercase tracking-tighter">Network Operational</span>
-          </div>
-          <Button variant="ghost" size="icon" className="text-slate-400 hover:text-white">
-            <LayoutGrid size={20} />
-          </Button>
+        <div className="flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
+          <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+          <span className="text-[9px] font-bold text-green-500 uppercase tracking-tighter">Live</span>
         </div>
       </nav>
 
@@ -104,7 +90,7 @@ export default function EdgeGatewayPage() {
             <CardHeader className="border-b border-white/5 py-4">
               <CardTitle className="text-xs uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2">
                 <Activity size={14} className="text-orange-500" />
-                Edge Ingestion Performance (ms)
+                Ingestion Performance (ms)
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6">
@@ -118,14 +104,7 @@ export default function EdgeGatewayPage() {
                       contentStyle={{ background: '#0a0a0b', border: '1px solid #ffffff10', fontSize: '10px' }}
                       itemStyle={{ color: '#f97316' }}
                     />
-                    <Line 
-                      type="monotone" 
-                      dataKey="latency" 
-                      stroke="#f97316" 
-                      strokeWidth={2} 
-                      dot={false} 
-                      animationDuration={2000}
-                    />
+                    <Line type="monotone" dataKey="latency" stroke="#f97316" strokeWidth={2} dot={false} animationDuration={2000} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -136,7 +115,7 @@ export default function EdgeGatewayPage() {
             <CardHeader className="border-b border-white/5 py-4">
               <CardTitle className="text-xs uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2">
                 <Terminal size={14} className="text-sky-500" />
-                Live Worker Runtime
+                Worker Runtime
               </CardTitle>
             </CardHeader>
             <CardContent className="p-0 flex-grow">
@@ -153,78 +132,10 @@ export default function EdgeGatewayPage() {
                 ))}
               </div>
             </CardContent>
-            <div className="p-4 border-t border-white/5">
-              <Button variant="ghost" size="sm" className="w-full text-[10px] text-slate-500 hover:text-white uppercase tracking-widest">
-                View Full Logs →
-              </Button>
-            </div>
           </Card>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-20">
-          <Card className="bg-gradient-to-br from-[#111114] to-[#1a1a1f] border-orange-500/20 shadow-2xl">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20">
-                  <Database size={24} className="text-orange-500" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-syne font-bold text-white">Edge KV Storage</h3>
-                  <p className="text-xs text-slate-500 uppercase tracking-widest font-bold">Breed Profile Registry</p>
-                </div>
-              </div>
-              <div className="space-y-3">
-                {[
-                  { k: 'namespace', v: 'SCOOPERLEASH_BREEDS_PROD' },
-                  { k: 'keys', v: '214 Active Breeds' },
-                  { k: 'last_sync', v: '06.05.2026 04:02:11' },
-                ].map((row, i) => (
-                  <div key={i} className="flex justify-between items-center p-3 bg-black/20 rounded-lg border border-white/5">
-                    <span className="text-[10px] font-mono-tech text-slate-500 uppercase">{row.k}</span>
-                    <span className="text-[10px] font-mono-tech text-orange-500">{row.v}</span>
-                  </div>
-                ))}
-              </div>
-              <Button className="w-full mt-6 bg-orange-600 hover:bg-orange-700 text-white font-bold h-12 rounded-xl border-none">
-                Purge Edge Cache
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-gradient-to-br from-[#111114] to-[#1a1a1f] border-sky-500/20 shadow-2xl">
-            <CardContent className="p-6">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center border border-sky-500/20">
-                  <Cpu size={24} className="text-sky-500" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-syne font-bold text-white">Worker Ingestion</h3>
-                  <p className="text-xs text-slate-500 uppercase tracking-widest font-bold">NIR Packet Runtime</p>
-                </div>
-              </div>
-              <div className="p-4 bg-black/40 rounded-xl border border-white/5 font-mono-tech text-[11px] space-y-2">
-                <p className="text-sky-400"># Cloudflare Worker Deployment</p>
-                <p className="text-slate-500">export default {'{'}</p>
-                <p className="pl-4 text-slate-300">async fetch(request, env) {'{'}</p>
-                <p className="pl-8 text-slate-300">const packet = await request.json();</p>
-                <p className="pl-8 text-emerald-400">return processSpectralPacket(packet);</p>
-                <p className="pl-4 text-slate-300">{'}'}</p>
-                <p className="text-slate-500">{'}'}</p>
-              </div>
-              <div className="flex gap-3 mt-6">
-                <Button variant="outline" className="flex-1 rounded-xl border-white/10 hover:bg-white/5 text-slate-400">Edit Worker</Button>
-                <Button variant="outline" className="flex-1 rounded-xl border-white/10 hover:bg-white/5 text-slate-400">Rollback</Button>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        <div className="flex flex-col items-center">
-          <BrandingBlock className="opacity-30" />
-          <p className="mt-8 text-[9px] font-mono-tech text-slate-600 uppercase tracking-[0.4em]">
-            Technical Operations Layer — scooperleash.com
-          </p>
-        </div>
+        <BrandingBlock className="pt-24 opacity-20 grayscale" hideSignature />
       </main>
     </div>
   );

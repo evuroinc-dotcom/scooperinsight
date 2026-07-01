@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ChevronRight, HelpCircle, ShieldCheck, Settings as SettingsIcon } from 'lucide-react';
+import { ArrowLeft, HelpCircle, ShieldCheck, Settings as SettingsIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Accordion,
@@ -10,25 +10,23 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { cn } from '@/lib/utils';
-import Image from 'next/image';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 export default function SettingsPage() {
   return (
-    <div className="min-h-screen bg-[#0d0f14] text-gray-200 font-body">
-      <header className="p-6 border-b border-white/5 flex items-center justify-between bg-black/40 backdrop-blur-md sticky top-0 z-50">
-        <div className="flex items-center gap-4">
-           <Link href="/">
-              <Button variant="ghost" size="icon" className="text-white/40 hover:text-white rounded-full">
-                <ArrowLeft size={20} />
-              </Button>
-            </Link>
-            <h1 className="text-xl font-bold font-playfair italic">System Settings</h1>
+    <div className="min-h-screen bg-[#0d0f14] text-gray-200 font-body pb-32">
+      <main className="max-w-3xl mx-auto p-8 space-y-12">
+        
+        <div className="flex items-center justify-between mb-12">
+          <Link href="/" className="text-white/40 hover:text-white transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
+            <ArrowLeft size={14} /> Back
+          </Link>
+          <div className="text-right">
+             <h1 className="text-xl font-bold text-white font-playfair italic">System Settings</h1>
+             <p className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold">Control Layer</p>
+          </div>
         </div>
-      </header>
 
-      <main className="max-w-3xl mx-auto p-8 space-y-12 pb-32">
         <section className="space-y-6">
           <div className="flex items-center gap-2 border-b border-white/10 pb-2">
             <SettingsIcon size={18} className="text-amber-400" />
@@ -86,22 +84,13 @@ export default function SettingsPage() {
                 Is the hardware architecture waterproof?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-white/60 leading-relaxed pb-6">
-                The Omaxy and BaDu hardware architectures feature an IP67-rated sealed sample chamber, designed for durability in all climate conditions encountered during standard walk sessions. The internal thermistor ensures drift correction during temperature shifts.
-              </AccordionContent>
-            </AccordionItem>
-
-            <AccordionItem value="item-3" className="border-white/5">
-              <AccordionTrigger className="hover:no-underline text-sm font-medium py-4 text-left">
-                How do I share health data with my veterinarian?
-              </AccordionTrigger>
-              <AccordionContent className="text-sm text-white/60 leading-relaxed pb-6">
-                Under the "Wellness Journal" section, Guardian and Elite tier users can generate encrypted PDF reports or trigger a direct "Send to Vet" transmission via the system's secure mobile gateway.
+                The Omaxy and BaDu hardware architectures feature an IP67-rated sealed sample chamber, designed for durability in all climate conditions encountered during standard walk sessions.
               </AccordionContent>
             </AccordionItem>
           </Accordion>
         </section>
 
-        <BrandingBlock className="pt-20 opacity-30 grayscale" />
+        <BrandingBlock className="pt-24 opacity-20 grayscale" hideSignature />
       </main>
     </div>
   );

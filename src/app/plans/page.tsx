@@ -7,6 +7,7 @@ import { Check, Lock, Zap, BookOpen, Activity, ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
+import Image from 'next/image';
 
 export default function PlansArchitecturePage() {
   const hygieneImage = PlaceHolderImages.find(img => img.id === 'pet-hygiene') || PlaceHolderImages[0];
@@ -23,7 +24,6 @@ export default function PlansArchitecturePage() {
           --primary-blue: #3b82f6;
           --success-green: #22c55e;
           --accent-purple: #a855f7;
-          --neon-green: #39FF14;
         }
 
         .plans-page-wrapper {
@@ -32,14 +32,6 @@ export default function PlansArchitecturePage() {
           font-family: 'Inter', sans-serif;
           min-height: 100vh;
           position: relative;
-          overflow-x: hidden;
-        }
-
-        .plans-page-wrapper::before {
-          content: '';
-          position: fixed; inset: 0;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-          pointer-events: none; z-index: 10;
         }
 
         .page-container { 
@@ -48,27 +40,6 @@ export default function PlansArchitecturePage() {
           padding: 40px 24px 100px;
           position: relative;
           z-index: 1;
-        }
-
-        .masthead {
-          display: flex; justify-content: space-between; align-items: flex-start;
-          margin-bottom: 60px;
-        }
-
-        .title-section { text-align: center; margin-bottom: 60px; }
-        .main-title {
-          font-family: 'Playfair Display', serif;
-          font-size: clamp(32px, 5vw, 56px);
-          font-weight: 800;
-          line-height: 1.1;
-          margin-bottom: 20px;
-        }
-        .main-sub {
-          max-width: 600px;
-          margin: 0 auto;
-          font-size: 18px;
-          color: #64748b;
-          line-height: 1.6;
         }
 
         .tier-grid {
@@ -151,35 +122,22 @@ export default function PlansArchitecturePage() {
         }
         .feature-item.locked { color: #94a3b8; opacity: 0.7; }
 
-        .hygiene-documentation {
-          width: 100%;
-          border-radius: 32px;
-          overflow: hidden;
-          box-shadow: 0 32px 80px rgba(0,0,0,0.1);
-          border: 1px solid rgba(0,0,0,0.05);
-          position: relative;
-        }
-
         @media (max-width: 1024px) {
           .tier-grid { grid-template-columns: 1fr; max-width: 500px; margin-left: auto; margin-right: auto; }
         }
       `}</style>
 
       <div className="page-container">
-        <header className="masthead">
-          <Link href="/" className="flex items-center gap-3 text-gold font-bold">
-            <ArrowLeft size={20} /> Dashboard
+        <div className="mb-12">
+          <Link href="/" className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-gold transition-colors">
+            <ArrowLeft size={14} /> Back
           </Link>
-          <div className="text-right">
-             <div className="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Data Architecture</div>
-             <div className="text-xs font-mono text-gold">Protocol V4.0</div>
-          </div>
-        </header>
+        </div>
 
-        <section className="title-section">
-          <h1 className="main-title">Data Access Architecture</h1>
-          <p className="main-sub">
-            The wellness economy for dogs. Choose the health intelligence format that fits your journey.
+        <section className="text-center mb-16">
+          <h1 className="font-playfair text-5xl font-extrabold mb-4">Activation Layers</h1>
+          <p className="max-w-xl mx-auto text-lg text-slate-500 leading-relaxed">
+            Choose the health intelligence format that fits your journey. High-fidelity NIR data for every pet.
           </p>
         </section>
 
@@ -236,37 +194,31 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Soulbound Health SBT</li>
             </ul>
             <Button asChild variant="outline" className="w-full h-12 rounded-xl border-amber-200 text-amber-700 hover:bg-amber-50">
-              <Link href="/checkout?scenario=crypto_success">Upgrade to Elite</Link>
+              <Link href="/checkout?scenario=paypal_live">Upgrade to Elite</Link>
             </Button>
           </div>
         </div>
 
-        <div className="hygiene-documentation">
-           <div className="relative aspect-[16/7] w-full">
-             <Image 
-                src={hygieneImage.imageUrl} 
-                alt="Archival Registry Reference" 
-                fill 
-                className="object-cover" 
-                data-ai-hint={hygieneImage.imageHint}
-                priority
-             />
-             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-             <div className="absolute bottom-8 left-12 text-white">
-                <span className="font-mono text-[10px] uppercase tracking-[0.4em] opacity-80 block">Archival Registry — 2026.06.05</span>
-             </div>
+        <div className="rounded-3xl overflow-hidden shadow-2xl border border-black/5 relative aspect-[16/7] w-full">
+           <Image 
+              src={hygieneImage.imageUrl} 
+              alt="Archival Registry Reference" 
+              fill 
+              className="object-cover" 
+              data-ai-hint={hygieneImage.imageHint}
+              priority
+           />
+           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+           <div className="absolute bottom-8 left-12 text-white">
+              <span className="font-mono text-[10px] uppercase tracking-[0.4em] opacity-80 block">Biometric Registry · Protocol V4.0.2</span>
            </div>
         </div>
 
         <footer className="mt-20 pt-8 border-t border-slate-200 flex flex-col items-center gap-8">
-          <div className="w-full flex justify-between items-center text-[10px] uppercase tracking-widest text-slate-400">
-             <p>© 2026 SCOOPERINSIGHT INC</p>
-             <div className="flex gap-6">
-                <Link href="/terms" className="hover:text-amber-600 transition-colors">Legal</Link>
-                <Link href="/privacy" className="hover:text-amber-600 transition-colors">Privacy</Link>
-             </div>
+          <BrandingBlock className="opacity-20 grayscale" hideSignature />
+          <div className="text-[9px] uppercase tracking-[0.3em] text-slate-400 font-bold">
+            © 2026 EVURO INC · SCOOPERINSIGHT TECHNICAL LAYER
           </div>
-          <BrandingBlock className="opacity-40 grayscale" />
         </footer>
       </div>
     </div>
