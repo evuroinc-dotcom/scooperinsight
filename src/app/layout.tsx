@@ -9,8 +9,12 @@ import React from 'react';
  * This file handles SEO and PWA discovery for scooperleash.com.
  */
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.scooperleash.com'),
   title: "ScooperInsight — Daily Wellness Index",
   description: "Revolutionary NIR technology for pet health monitoring.",
+  alternates: {
+    canonical: '/',
+  },
   manifest: "/manifest.json",
   icons: {
     icon: [

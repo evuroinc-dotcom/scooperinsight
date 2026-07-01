@@ -1,6 +1,11 @@
 'use client';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:4000";
+/**
+ * EVURO INC — Central API Client
+ * Orchestrates communication between the frontend and the Next.js Route Handlers.
+ * Defaults to relative paths for unified domain connectivity on scooperleash.com.
+ */
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "";
 
 function getToken() {
   if (typeof window === "undefined") return null;
@@ -39,38 +44,38 @@ async function request(path: string, options: RequestInit = {}) {
 
 export const api = {
   login: (email: string, password: string) =>
-    request("/auth/login", {
+    request("/api/auth/login", {
       method: "POST",
       body: JSON.stringify({ email, password })
     }),
 
   register: (email: string, password: string) =>
-    request("/auth/register", {
+    request("/api/auth/register", {
       method: "POST",
       body: JSON.stringify({ email, password })
     }),
 
   createPet: (data: { name: string; breed: string; ageYears?: number; accountId: string }) =>
-    request("/pets", {
+    request("/api/pets", {
       method: "POST",
       body: JSON.stringify(data)
     }),
 
   claimDevice: (data: { deviceId: string; accountId: string; petId: string }) =>
-    request("/devices/claim", {
+    request("/api/devices/claim", {
       method: "POST",
       body: JSON.stringify(data)
     }),
 
   getDashboard: (petId: string, deviceId: string) =>
-    request(`/insights/pets/${petId}/dashboard?deviceId=${encodeURIComponent(deviceId)}`),
+    request(`/api/insights/pets/${petId}/dashboard?deviceId=${encodeURIComponent(deviceId)}`),
 
   upgradeSubscription: (deviceId: string, plan: "INSIGHT_PLUS" | "INSIGHT_PRO") =>
-    request(`/subscriptions/devices/${encodeURIComponent(deviceId)}/upgrade`, {
+    request(`/api/subscriptions/devices/${encodeURIComponent(deviceId)}/upgrade`, {
       method: "POST",
       body: JSON.stringify({ plan })
     }),
 
   downloadPdfReport: (petId: string, deviceId: string) =>
-    request(`/reports/pets/${petId}/pdf?deviceId=${encodeURIComponent(deviceId)}`)
+    request(`/api/reports/pets/${petId}/pdf?deviceId=${encodeURIComponent(deviceId)}`)
 };

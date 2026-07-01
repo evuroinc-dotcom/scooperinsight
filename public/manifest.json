@@ -1,8 +1,10 @@
 {
   "name": "ScooperInsight",
   "short_name": "ScooperInsight",
-  "description": "Daily Wellness Index for Pets",
-  "start_url": "/",
+  "description": "Daily Wellness Index for Pets on scooperleash.com",
+  "id": "com.evuro.scooperleash",
+  "start_url": "https://www.scooperleash.com/",
+  "scope": "https://www.scooperleash.com/",
   "display": "standalone",
   "background_color": "#060b0d",
   "theme_color": "#060b0d",
@@ -10,12 +12,14 @@
     {
       "src": "/icons/icon-192x192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "/icons/icon-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
