@@ -10,7 +10,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 export default function SettingsPage() {
   return (
@@ -78,24 +77,8 @@ export default function SettingsPage() {
                 </div>
               </AccordionContent>
             </AccordionItem>
-
-            <AccordionItem value="item-2" className="border-white/5">
-              <AccordionTrigger className="hover:no-underline text-sm font-medium py-4 text-left">
-                Is the hardware architecture waterproof?
-              </AccordionTrigger>
-              <AccordionContent className="text-sm text-white/60 leading-relaxed pb-6">
-                The Omaxy and BaDu hardware architectures feature an IP67-rated sealed sample chamber, designed for durability in all climate conditions encountered during standard walk sessions.
-              </AccordionContent>
-            </AccordionItem>
           </Accordion>
         </section>
-
-        <footer className="mt-20 pt-12 border-t border-white/5 flex flex-col items-center gap-8 opacity-20 grayscale hover:opacity-60 transition-opacity duration-700">
-          <BrandingBlock logoSize={10} hideSignature />
-          <div className="text-[9px] uppercase tracking-[0.3em] text-slate-400 font-bold">
-            © 2026 EVURO INC · SYSTEM_LAYER_SETTINGS
-          </div>
-        </footer>
       </main>
     </div>
   );

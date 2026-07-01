@@ -11,11 +11,11 @@ import {
  * Securely creates a PayPal checkout order using server-side SDK logic.
  */
 
-const { NEXT_PUBLIC_PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
+const { PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
 
 const client = new Client({
   clientCredentialsAuthCredentials: {
-    oAuthClientId: NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF",
+    oAuthClientId: PAYPAL_CLIENT_ID || "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF",
     oAuthClientSecret: PAYPAL_CLIENT_SECRET || "",
   },
   timeout: 0,

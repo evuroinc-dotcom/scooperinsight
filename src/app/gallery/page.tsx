@@ -16,7 +16,6 @@ import {
   CarouselPrevious,
   type CarouselApi
 } from "@/components/ui/carousel";
-import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
 const YOUTUBE_SHORT_ID = "pjLxG9KawF0";
@@ -118,27 +117,12 @@ export default function GalleryPage() {
             ))}
           </div>
         </div>
-
-        <footer className="mt-20 pt-12 border-t border-white/5 flex flex-col items-center gap-8 opacity-20 grayscale hover:opacity-60 transition-opacity duration-700">
-          <BrandingBlock logoSize={10} hideSignature />
-          <div className="text-[9px] uppercase tracking-[0.3em] text-slate-400 font-bold">
-            © 2026 EVURO INC · ARCHIVAL_PROTO_V4
-          </div>
-        </footer>
       </main>
 
       <Dialog open={selectedImageIndex !== null} onOpenChange={() => setSelectedImageIndex(null)}>
         <DialogContent className="max-w-4xl w-[95vw] h-[95vh] bg-[#0d0f14]/98 border-white/10 p-0 flex flex-col items-center overflow-y-auto gap-0 shadow-2xl backdrop-blur-xl scrollbar-hide">
           <DialogTitle className="sr-only">Visual Inspection View</DialogTitle>
-          
-          <div className="sticky top-0 p-6 w-full flex justify-between items-center bg-black/60 backdrop-blur-xl z-[150] border-b border-white/5">
-            <BrandingBlock logoSize={10} hideSignature />
-            <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
-              <X size={28} />
-            </Button>
-          </div>
-
-          <div className="w-full flex flex-col items-center pb-32">
+          <div className="w-full flex flex-col items-center pb-32 pt-20">
             <div className="relative w-full aspect-[1.58/1] md:aspect-[1.58/1] flex items-center justify-center p-4">
               <Carousel 
                 className="w-full h-full" 

@@ -1,32 +1,18 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Copy, Check, ShieldCheck, Cpu, Database } from 'lucide-react';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 const WALLET = {
   address:     "0x3f5C...a8Bd",
   fullAddress: "0x3f5CE596db0d83d3c66E0a4DbCB8c3c2b22a8Bd",
   stats:       { scoops: 47, txs: 6, gas: "$0.00" },
-  nfts: [
-    { k:"device", label:"ScooperLeash #0147", icon:"🔧" },
-    { k:"access", label:"Clinic Access Pass", icon:"🔑" },
-    { k:"sbt",    label:"Max · Health SBT",   icon:"🐾" },
-  ],
 };
 
 export default function TechnicalLedgerPage() {
   const [activeTab, setActiveTab] = useState<'registry' | 'activity' | 'receipts'>('registry');
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(WALLET.fullAddress);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
 
   return (
     <div className="min-h-screen bg-[#0d2260] text-[#ddeeff] font-syne relative overflow-x-hidden">
@@ -45,7 +31,7 @@ export default function TechnicalLedgerPage() {
 
       <div className="si-root-glow" />
 
-      <header className="sticky top-0 z-40 bg-[#0d2260]/80 backdrop-blur-xl border-b border-sky-400/10 px-6 py-4 flex items-center justify-between">
+      <header className="sticky top-[72px] z-40 bg-[#0d2260]/80 backdrop-blur-xl border-b border-sky-400/10 px-6 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 text-sky-400/60 hover:text-sky-400 transition-colors uppercase text-[10px] font-bold tracking-widest">
           <ArrowLeft size={14} /> Back
         </Link>
@@ -55,7 +41,7 @@ export default function TechnicalLedgerPage() {
         </div>
       </header>
 
-      <nav className="flex px-6 border-b border-sky-400/10 bg-[#0d2260]/50 backdrop-blur-md sticky top-[56px] z-30">
+      <nav className="flex px-6 border-b border-sky-400/10 bg-[#0d2260]/50 backdrop-blur-md sticky top-[128px] z-30">
         {(['registry', 'activity', 'receipts'] as const).map((tab) => (
           <button
             key={tab}
@@ -99,15 +85,6 @@ export default function TechnicalLedgerPage() {
                   <div className="text-[8px] uppercase tracking-widest text-sky-400/60 font-bold">Primary Gateway</div>
                   <div className="flex items-center justify-between p-3 bg-black/20 rounded-lg border border-sky-400/10">
                     <div className="font-mono-tech text-xs text-sky-400">{WALLET.address}</div>
-                    <button 
-                      onClick={handleCopy}
-                      className={cn(
-                        "px-3 py-1 text-[9px] uppercase font-bold tracking-widest rounded transition-all border",
-                        copied ? "text-emerald-400 border-emerald-400/30 bg-emerald-400/5" : "text-sky-400/60 border-sky-400/20 hover:text-sky-400"
-                      )}
-                    >
-                      {copied ? 'Copied' : 'Copy'}
-                    </button>
                   </div>
                 </div>
 
@@ -128,13 +105,6 @@ export default function TechnicalLedgerPage() {
             </div>
           </div>
         )}
-
-        <footer className="mt-20 pt-12 border-t border-sky-400/10 flex flex-col items-center gap-8 opacity-20 grayscale hover:opacity-60 transition-opacity duration-700">
-          <BrandingBlock logoSize={10} hideSignature textColor="text-sky-400" />
-          <div className="text-[9px] uppercase tracking-[0.3em] text-sky-400/60 font-bold">
-            © 2026 EVURO INC · ARCHIVAL_TECHNICAL_LEDGER
-          </div>
-        </footer>
       </main>
     </div>
   );

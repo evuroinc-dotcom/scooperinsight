@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { ArrowLeft, ShieldCheck, XCircle, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
 
 const FIAT_STEPS = [
@@ -96,7 +95,6 @@ export default function CheckoutPage() {
     ? (isFail || paypalError ? "error" : "success")
     : (running || (isPayPal && activeStep > 0)) ? "processing" : "idle";
 
-  // Authoritative PayPal Handlers
   const createOrder = async () => {
     try {
       setRunning(true);
@@ -112,7 +110,7 @@ export default function CheckoutPage() {
       const orderData = await response.json();
       
       if (orderData.id) {
-        setActive(1); // Approval stage
+        setActive(1);
         return orderData.id;
       } else {
         const errorDetail = orderData?.details?.[0];
@@ -131,7 +129,7 @@ export default function CheckoutPage() {
 
   const onApprove = async (data: any, actions: any) => {
     try {
-      setActive(2); // Capture stage
+      setActive(2);
       const response = await fetch(`/api/paypal/orders/${data.orderID}/capture`, {
         method: "POST",
         headers: { "Content-Type": "application/json" }
@@ -147,9 +145,9 @@ export default function CheckoutPage() {
         throw new Error("Payment capture failed.");
       }
 
-      setActive(3); // Sync
+      setActive(3);
       await new Promise(r => setTimeout(r, 1200));
-      setActive(4); // Final
+      setActive(4);
       setFinished(true);
       setRunning(false);
     } catch (err: any) {
@@ -178,7 +176,6 @@ export default function CheckoutPage() {
           }
         `}</style>
 
-        {/* ORCHESTRATION MODE TOGGLE */}
         <div className="bg-[#1a1a1a] p-3 flex flex-wrap items-center gap-2 justify-center sticky top-0 z-[40] shadow-xl">
           <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest mr-2">Scenario:</span>
           {Object.entries(SCENARIOS).map(([k, v]: [string, any]) => (
@@ -198,7 +195,6 @@ export default function CheckoutPage() {
         </div>
 
         <main className="max-w-lg mx-auto p-6 space-y-6 pt-12">
-          
           <div className="flex items-center justify-between mb-8">
             <Link href="/" className="text-[#999990] hover:text-[#1a1a1a] transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
                <ArrowLeft size={14} /> Back
@@ -210,7 +206,6 @@ export default function CheckoutPage() {
 
           <h1 className="font-playfair text-3xl font-bold text-[#1a4fd6] text-center mb-8">Session Activation</h1>
 
-          {/* SUMMARY CARD */}
           <div className="bg-white border border-[#e8e0d0] rounded-2xl overflow-hidden shadow-lg shadow-[#1a4fd6]/5">
             <div className="bg-[#1a4fd6] p-4 flex justify-between items-center text-white">
               <h2 className="font-playfair text-lg font-semibold">ScooperInsight™ Clinic</h2>
@@ -236,24 +231,21 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          {/* PAYPAL INTERFACE */}
           {isPayPal && !finished && !running && (
             <div className="space-y-4 pt-4 animate-in fade-in slide-in-from-bottom-2">
               <PayPalButtons 
                 style={{ layout: "vertical", shape: "rect", label: "checkout" }}
                 createOrder={createOrder}
                 onApprove={onApprove}
-                onError={(err) => {
+                onError={() => {
                   setPaypalError("PayPal gateway synchronization failed. Verify connection.");
                   setFinished(true);
                   setRunning(false);
                 }}
               />
-              <p className="text-center text-[10px] text-[#999990] font-bold uppercase tracking-widest">Secure transaction via PayPal Inc.</p>
             </div>
           )}
 
-          {/* PROTOCOL TRACKER */}
           {(running || finished) && (
             <div className="bg-white border border-[#e8e0d0] rounded-2xl overflow-hidden shadow-sm animate-in fade-in zoom-in-95 duration-500">
               <div className="p-4 border-b border-[#e8e0d0] flex items-center justify-between">
@@ -285,7 +277,6 @@ export default function CheckoutPage() {
                           state === 'done' ? "bg-[#2a7a4a]" : state === 'active' ? "bg-gradient-to-b from-[#1a4fd6] to-[#e8e0d0]" : "bg-[#e8e0d0]"
                         )} />
                       )}
-
                       <div className={cn(
                         "w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0 relative z-10",
                         state === 'done' ? "bg-[#2a7a4a] text-white" : 
@@ -294,7 +285,6 @@ export default function CheckoutPage() {
                       )}>
                         {state === 'done' ? "✓" : state === 'error' ? "✕" : idx + 1}
                       </div>
-
                       <div className="flex-1 space-y-1">
                         <div className={cn(
                           "text-sm font-bold",
@@ -304,7 +294,6 @@ export default function CheckoutPage() {
                         </div>
                         <div className="text-[11px] text-[#555550] leading-relaxed">{step.sub}</div>
                       </div>
-
                       <div className="text-right shrink-0 min-w-[60px]">
                         <div className="text-[10px] font-mono text-[#999990]">{step.time}</div>
                         <div className={cn(
@@ -323,17 +312,6 @@ export default function CheckoutPage() {
             </div>
           )}
 
-          {overall === 'error' && (
-            <div className="p-4 bg-[#c0392b]/5 border border-[#c0392b]/20 rounded-2xl animate-in slide-in-from-top-4 duration-500">
-              <div className="text-[11px] font-bold text-[#c0392b] uppercase tracking-widest mb-1 flex items-center gap-2">
-                <XCircle size={14} /> Technical Fault
-              </div>
-              <p className="text-xs text-[#555550] leading-relaxed">
-                {paypalError || "The external payment gateway returned an invalid response. Verify credentials."}
-              </p>
-            </div>
-          )}
-
           <div className="space-y-3 pt-4">
             {overall === 'idle' && !isPayPal ? (
               <Button onClick={() => setRunning(true)} className="w-full h-14 text-base font-bold bg-[#1a1a1a] hover:bg-black rounded-2xl shadow-xl shadow-black/10">
@@ -347,19 +325,8 @@ export default function CheckoutPage() {
               <Button variant="outline" onClick={reset} className="w-full h-12 border-[#e8e0d0] rounded-xl font-bold">
                 Retry Gateway Sync
               </Button>
-            ) : (running || (isPayPal && activeStep > 0 && !finished)) ? (
-              <Button disabled className="w-full h-14 bg-[#999990] rounded-2xl opacity-60">
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Finalizing Settlement...
-              </Button>
             ) : null}
           </div>
-
-          <footer className="mt-20 py-8 border-t border-[#e8e0d0] flex flex-col items-center gap-6 opacity-30 grayscale hover:opacity-60 transition-opacity duration-700">
-            <BrandingBlock hideSignature logoSize={10} />
-            <div className="text-[9px] uppercase tracking-[0.3em] text-[#999990] font-bold text-center">
-              © 2026 EVURO INC · technical gateway · secure settlement
-            </div>
-          </footer>
         </main>
       </div>
     </PayPalScriptProvider>

@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import { Check, Lock, Zap, BookOpen, Activity, ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { BrandingBlock } from '@/components/app/BrandingBlock';
 import Image from 'next/image';
 
 export default function PlansArchitecturePage() {
@@ -142,7 +141,6 @@ export default function PlansArchitecturePage() {
         </section>
 
         <div className="tier-grid">
-          {/* SCOUT */}
           <div className="tier-card">
             <div className="tier-icon-wrap tier-icon-scout">
               <Zap size={24} />
@@ -159,7 +157,6 @@ export default function PlansArchitecturePage() {
             <Button variant="outline" className="w-full h-12 rounded-xl border-slate-200">Current Tier</Button>
           </div>
 
-          {/* GUARDIAN */}
           <div className="tier-card featured">
             <div className="featured-badge">Standard</div>
             <div className="tier-icon-wrap tier-icon-guardian">
@@ -179,7 +176,6 @@ export default function PlansArchitecturePage() {
             </Button>
           </div>
 
-          {/* ELITE */}
           <div className="tier-card">
             <div className="tier-icon-wrap tier-icon-elite">
               <Activity size={24} />
@@ -213,13 +209,6 @@ export default function PlansArchitecturePage() {
               <span className="font-mono text-[10px] uppercase tracking-[0.4em] opacity-80 block">Biometric Registry · Protocol V4.0.2</span>
            </div>
         </div>
-
-        <footer className="mt-20 pt-12 border-t border-slate-200 flex flex-col items-center gap-8 opacity-20 grayscale hover:opacity-60 transition-opacity duration-700">
-          <BrandingBlock className="scale-75" hideSignature />
-          <div className="text-[9px] uppercase tracking-[0.3em] text-slate-400 font-bold">
-            © 2026 EVURO INC · TECHNICAL REGISTRY
-          </div>
-        </footer>
       </div>
     </div>
   );

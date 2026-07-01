@@ -6,7 +6,6 @@ import { ArrowLeft, Globe, Shield, Zap, Terminal, Activity } from 'lucide-react'
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 const MOCK_TRAFFIC = Array.from({ length: 24 }, (_, i) => ({
   time: `${i}:00`,
@@ -134,8 +133,6 @@ export default function EdgeGatewayPage() {
             </CardContent>
           </Card>
         </div>
-
-        <BrandingBlock className="pt-24 opacity-20 grayscale" hideSignature />
       </main>
     </div>
   );
