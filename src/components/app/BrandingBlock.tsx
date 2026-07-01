@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -12,7 +13,7 @@ interface BrandingBlockProps {
 }
 
 /**
- * EVURO INC — Central Branding Component
+ * EVURO INC — Central Branding Component (HD Edition)
  * Enforces the strict 40px (10mm) vertical gap between logo baseline 
  * and the neon green Maximuseneca signature.
  */
@@ -21,14 +22,21 @@ export function BrandingBlock({ className, logoSize = 16, textColor = "text-ambe
   
   return (
     <div className={cn("flex flex-col items-center", className)}>
-      <div className={cn("relative aspect-square overflow-hidden rounded-md border border-white/10 shadow-lg", sizeClass)}>
-        <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover" priority />
+      <div className={cn("relative aspect-square overflow-hidden rounded-md border border-white/20 shadow-[0_10px_30px_rgba(0,0,0,0.4)] transition-transform duration-500 hover:scale-105", sizeClass)}>
+        <Image 
+          src={LOGO_URL} 
+          alt="ScooperLeash Logo" 
+          fill 
+          className="object-cover" 
+          quality={100}
+          priority 
+        />
       </div>
       <div className="flex flex-col items-center relative h-[60px] justify-start">
-        <span className={cn("text-[10px] uppercase tracking-[0.2em] font-bold mt-[12px] z-10", textColor)}>
+        <span className={cn("text-[11px] uppercase tracking-[0.25em] font-extrabold mt-[12px] z-10 drop-shadow-sm", textColor)}>
           Daily Wellness Index
         </span>
-        <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
+        <span className="text-[9px] uppercase tracking-[0.4em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap opacity-90 drop-shadow-[0_0_8px_rgba(57,255,20,0.4)]">
           Design by Maximuseneca
         </span>
       </div>

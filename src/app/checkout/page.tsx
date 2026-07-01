@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -41,7 +42,7 @@ const SCENARIOS: any = {
 };
 
 export default function CheckoutPage() {
-  const [scenario, setScenario] = useState("fiat_success");
+  const [scenario, setScenario] = useState("paypal_live");
   const [activeStep, setActive] = useState(0);
   const [running, setRunning] = useState(false);
   const [finished, setFinished] = useState(false);
@@ -75,7 +76,7 @@ export default function CheckoutPage() {
   }, [scenario]);
 
   useEffect(() => {
-    if (!running || isPayPal) return; // Simulation logic for non-paypal scenarios
+    if (!running || isPayPal) return; 
     if (isFail && activeStep === failAt) {
       timerRef.current = setTimeout(() => {
         setRunning(false);
@@ -102,12 +103,14 @@ export default function CheckoutPage() {
 
   const overall = finished
     ? (isFail || paypalError ? "error" : "success")
-    : running ? "processing" : "idle";
+    : (running || (isPayPal && activeStep > 0)) ? "processing" : "idle";
 
   // PayPal Actions
   const createOrder = async () => {
     try {
-      start();
+      setRunning(true);
+      setFinished(false);
+      setActive(0); // confirmed
       const response = await fetch("/api/paypal/orders", { method: "POST" });
       const order = await response.json();
       setActive(1); // Approval step
@@ -133,7 +136,9 @@ export default function CheckoutPage() {
         throw new Error("Payment declined by PayPal.");
       }
 
-      setActive(steps.length - 1);
+      setActive(3); // sync
+      await new Promise(r => setTimeout(r, 1000));
+      setActive(4); // done
       setFinished(true);
       setRunning(false);
     } catch (err: any) {
@@ -145,9 +150,10 @@ export default function CheckoutPage() {
 
   return (
     <PayPalScriptProvider options={{ 
-      clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "test",
+      clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF",
       currency: "USD",
-      intent: "capture"
+      intent: "capture",
+      "enable-funding": "paylater"
     }}>
       <div className="min-h-screen bg-[#f5f0e8] text-[#1a1a1a] font-sans selection:bg-[#1a4fd6]/10 pb-20">
         <style jsx global>{`
@@ -224,16 +230,16 @@ export default function CheckoutPage() {
           </div>
 
           {/* METHOD CARD */}
-          {!running && !finished && (
+          {!running && !finished && !isPayPal && (
             <div className="bg-white border border-[#e8e0d0] rounded-2xl p-5 shadow-sm">
               <div className="text-[9px] font-bold text-[#999990] uppercase tracking-[0.2em] mb-4">Selected Method</div>
               <div className="flex items-center gap-4">
                 <div className="w-12 h-8 rounded border border-[#e8e0d0] flex items-center justify-center text-xl bg-[#f5f0e8]">
-                  {isPayPal ? "💳" : isCrypto ? "🔵" : "💳"}
+                  {isCrypto ? "🔵" : "💳"}
                 </div>
                 <div className="flex-1">
-                  <div className="text-sm font-bold text-[#1a1a1a]">{isPayPal ? "PayPal Gateway" : isCrypto ? "USDC on Base" : "Visa ending ····4242"}</div>
-                  <div className="text-[11px] text-[#999990] mt-0.5">{isPayPal ? "International Settlement" : isCrypto ? "Embedded Vault · 0x3f5C…a8Bd" : "Expires 08 / 28"}</div>
+                  <div className="text-sm font-bold text-[#1a1a1a]">{isCrypto ? "USDC on Base" : "Visa ending ····4242"}</div>
+                  <div className="text-[11px] text-[#999990] mt-0.5">{isCrypto ? "Embedded Vault · 0x3f5C…a8Bd" : "Expires 08 / 28"}</div>
                 </div>
               </div>
             </div>
@@ -358,7 +364,7 @@ export default function CheckoutPage() {
                   <Link href="/plans">Support Desk</Link>
                 </Button>
               </div>
-            ) : overall === 'processing' ? (
+            ) : (running || (isPayPal && activeStep > 0 && !finished)) ? (
               <Button disabled className="w-full h-14 bg-[#999990] rounded-2xl opacity-60">
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Verifying Registry...
               </Button>

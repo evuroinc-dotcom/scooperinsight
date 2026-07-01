@@ -1,3 +1,4 @@
+
 import { NextResponse } from "next/server";
 
 /**
@@ -5,14 +6,14 @@ import { NextResponse } from "next/server";
  * Securely creates a PayPal checkout order using server-side credentials.
  */
 
-const { PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
+const { NEXT_PUBLIC_PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
 const base = "https://api-m.sandbox.paypal.com";
 
 async function generateAccessToken() {
-  if (!PAYPAL_CLIENT_ID || !PAYPAL_CLIENT_SECRET) {
-    throw new Error("MISSING_PAYPAL_CREDENTIALS");
-  }
-  const auth = Buffer.from(PAYPAL_CLIENT_ID + ":" + PAYPAL_CLIENT_SECRET).toString("base64");
+  const clientId = NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF";
+  const secret = PAYPAL_CLIENT_SECRET || ""; 
+  
+  const auth = Buffer.from(clientId + ":" + secret).toString("base64");
   const response = await fetch(`${base}/v1/oauth2/token`, {
     method: "POST",
     body: "grant_type=client_credentials",
