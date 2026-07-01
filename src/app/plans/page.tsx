@@ -4,7 +4,6 @@ import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Check, Lock, Zap, BookOpen, Activity, ArrowLeft } from 'lucide-react';
-import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 

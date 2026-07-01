@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, ShieldCheck, XCircle, Loader2 } from 'lucide-react';
+import { ArrowLeft, ShieldCheck, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
@@ -107,6 +107,7 @@ export default function CheckoutPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({})
       });
+      
       const orderData = await response.json();
       
       if (orderData.id) {
@@ -134,6 +135,7 @@ export default function CheckoutPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" }
       });
+      
       const orderData = await response.json();
       
       const errorDetail = orderData?.details?.[0];

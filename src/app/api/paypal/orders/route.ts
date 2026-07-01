@@ -44,6 +44,9 @@ export async function POST() {
             amount: {
               currencyCode: 'USD',
               value: CLINIC_PRICE,
+              breakdown: {
+                itemTotal: { currencyCode: 'USD', value: CLINIC_PRICE },
+              },
             },
           },
         ],

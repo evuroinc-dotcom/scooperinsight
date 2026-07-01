@@ -9,9 +9,7 @@ import {
   Stethoscope,
   Download,
   FileText,
-  Activity,
-  Zap,
-  BookOpen
+  Activity
 } from 'lucide-react';
 import Link from 'next/link';
 import {

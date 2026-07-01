@@ -1,20 +1,25 @@
 {
-  "name": "ScooperInsight",
-  "short_name": "Scooper",
-  "description": "Daily Wellness Index for Pets via NIR Technology",
+  "name": "ScooperInsight — Daily Wellness Index",
+  "short_name": "ScooperInsight",
+  "description": "Revolutionary NIR technology for pet health monitoring.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#060b0d",
-  "theme_color": "#00e5c8",
+  "theme_color": "#060b0d",
   "icons": [
     {
-      "src": "/icons/icon-192x192.png",
-      "sizes": "192x192",
+      "src": "/icons/favicon-16x16.png",
+      "sizes": "16x16",
       "type": "image/png"
     },
     {
-      "src": "/icons/icon-512x512.png",
-      "sizes": "512x512",
+      "src": "/icons/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/apple-touch-icon.png",
+      "sizes": "180x180",
       "type": "image/png"
     }
   ]
