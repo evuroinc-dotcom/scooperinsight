@@ -120,8 +120,6 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
           <ScrollBar orientation="horizontal" className="h-1.5 bg-white/5" />
         </ScrollArea>
       </div>
-
-      <BrandingBlock logoSize={20} textColor="text-amber-400" />
       
       <h2 className="text-4xl font-extrabold text-foreground mt-12 mb-4 font-headline tracking-tight">
         Health Insights in Every Scoop
@@ -257,6 +255,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         </Card>
       </div>
 
+      <BrandingBlock className="pt-20 opacity-30 grayscale" />
     </div>
   );
 }

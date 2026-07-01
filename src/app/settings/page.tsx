@@ -12,24 +12,7 @@ import {
 } from "@/components/ui/accordion";
 import { cn } from '@/lib/utils';
 import Image from 'next/image';
-
-const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
-
-const BrandingBlock = ({ className }: { className?: string }) => (
-  <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-16 h-16">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover rounded-md" />
-    </div>
-    <div className="flex flex-col items-center relative h-[60px] justify-start">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold mt-[12px] z-10">
-        Daily Wellness Index
-      </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-        Design by Maximuseneca
-      </span>
-    </div>
-  </div>
-);
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 export default function SettingsPage() {
   return (
@@ -43,7 +26,6 @@ export default function SettingsPage() {
             </Link>
             <h1 className="text-xl font-bold font-playfair italic">System Settings</h1>
         </div>
-        <BrandingBlock />
       </header>
 
       <main className="max-w-3xl mx-auto p-8 space-y-12 pb-32">

@@ -185,12 +185,13 @@ export default function PlansArchitecturePage() {
 
       <div className="page-container">
         <header className="masthead">
-          <Link href="/" className="hover:opacity-80 transition-opacity">
-            <BrandingBlock />
+          <Link href="/" className="flex items-center gap-3 text-gold font-bold">
+            <ArrowLeft size={20} /> Dashboard
           </Link>
-          <Button variant="ghost" asChild className="hover:bg-amber-50 rounded-full h-12 px-6">
-            <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" /> Dashboard</Link>
-          </Button>
+          <div className="text-right">
+             <div className="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Data Architecture</div>
+             <div className="text-xs font-mono text-gold">Protocol V4.0</div>
+          </div>
         </header>
 
         <section className="title-section">

@@ -17,28 +17,12 @@ import {
   CarouselPrevious,
   type CarouselApi
 } from "@/components/ui/carousel";
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 
-const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
 const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
 const YOUTUBE_SHORT_ID = "pjLxG9KawF0";
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[130] pointer-events-auto";
-
-const BrandingBlock = ({ className }: { className?: string }) => (
-  <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-12 h-12">
-      <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover rounded-md" />
-    </div>
-    <div className="flex flex-col items-center relative h-[60px] w-full">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold absolute top-[12px] whitespace-nowrap">
-        Daily Wellness Index
-      </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-        Design by Maximuseneca
-      </span>
-    </div>
-  </div>
-);
 
 export default function GalleryPage() {
   const { mode } = useLayout();
@@ -60,12 +44,17 @@ export default function GalleryPage() {
   return (
     <div className="min-h-screen bg-[#0d0f14] flex flex-col transition-all duration-500 w-full overflow-y-auto">
       <header className="p-6 border-b border-white/5 flex items-center justify-between bg-black/40 backdrop-blur-md sticky top-0 z-50">
-        <BrandingBlock />
-        <Link href="/">
-          <Button variant="ghost" size="icon" className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
-            <ArrowLeft size={24} />
-          </Button>
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link href="/">
+            <Button variant="ghost" size="icon" className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
+              <ArrowLeft size={24} />
+            </Button>
+          </Link>
+          <div className="flex flex-col">
+            <h1 className="text-xl font-bold text-white font-playfair italic">Media Gallery</h1>
+            <p className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold">Spectral Registry</p>
+          </div>
+        </div>
       </header>
 
       <main className="flex-grow p-4 sm:p-8 flex flex-col items-center gap-12 max-w-7xl mx-auto w-full">
@@ -143,7 +132,7 @@ export default function GalleryPage() {
 
       <footer className="text-center text-muted-foreground text-sm p-12 border-t border-white/5 bg-black/40 mt-auto">
         <div className="max-w-6xl mx-auto flex flex-col items-center gap-6">
-          <BrandingBlock />
+          <BrandingBlock className="opacity-40" />
           <div className="text-[11px] font-bold uppercase tracking-widest text-white/20 mt-4">
             Powered by EVURO (c) 2026
           </div>

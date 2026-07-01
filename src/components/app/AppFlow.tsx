@@ -170,8 +170,6 @@ export function AppFlow() {
                   </Button>
                 </div>
                 
-                <BrandingBlock className="mb-8" logoSize={20} textColor="text-amber-400" />
-                
                 <h2 className="text-3xl font-extrabold text-white mt-4 mb-4 font-syne tracking-tight text-center">
                     Health Insights in Every Scoop
                 </h2>
@@ -193,8 +191,7 @@ export function AppFlow() {
         )}>
             <Card className="border-none shadow-2xl bg-card/80 backdrop-blur-sm overflow-hidden flex-grow flex flex-col">
                 <CardHeader className="bg-gradient-to-r from-[#fffcf0] to-[#fef3c7] p-8 text-center border-b border-amber-200/30">
-                    <BrandingBlock className="mb-6" />
-                    <div className="mt-8 relative max-w-xs mx-auto">
+                    <div className="relative max-w-xs mx-auto">
                         <BreedSearchAutocomplete
                           breeds={allBreeds}
                           value={breedSearch}
