@@ -70,7 +70,7 @@ export default function GalleryPage() {
         <div className="w-full flex flex-col gap-4 mt-8">
            <div className="flex items-center gap-2 mb-2">
               <Info size={12} className="text-cyan-400" />
-              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Hardware Feed</span>
+              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Hardware Perspective</span>
            </div>
            <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black aspect-video max-w-4xl mx-auto">
               <video 

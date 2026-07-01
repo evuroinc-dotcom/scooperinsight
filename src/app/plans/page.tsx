@@ -169,7 +169,7 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Shareable PDF Reports</li>
             </ul>
             <Button asChild className="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all active:scale-[0.98]">
-              <Link href="/checkout?scenario=fiat_success">Upgrade to Guardian</Link>
+              <Link href="/checkout">Upgrade to Guardian</Link>
             </Button>
           </div>
 
@@ -186,7 +186,7 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Metabolic Marker Ledger</li>
             </ul>
             <Button asChild variant="outline" className="w-full h-12 rounded-xl border-amber-200 text-amber-700 hover:bg-amber-50">
-              <Link href="/checkout?scenario=paypal_live">Upgrade to Elite</Link>
+              <Link href="/checkout">Upgrade to Elite</Link>
             </Button>
           </div>
         </div>

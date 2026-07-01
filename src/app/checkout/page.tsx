@@ -6,23 +6,9 @@ import { ArrowLeft, ShieldCheck, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
+import { useToast } from '@/hooks/use-toast';
 
-const FIAT_STEPS = [
-  { id: "confirmed", title: "Order Confirmed", sub: "Plan selected and cart locked", time: "0:00" },
-  { id: "auth", title: "Payment Authorized", sub: "Processing card authorization", time: "0:02" },
-  { id: "processing", title: "Subscription Activated", sub: "Account tier updated · access gates open", time: "0:04" },
-  { id: "email", title: "Receipt Sent", sub: "PDF receipt dispatched to user registry", time: "0:06" },
-  { id: "done", title: "You're In", sub: "ScooperInsight Clinic is now active", time: "0:08" },
-];
-
-const CRYPTO_STEPS = [
-  { id: "confirmed", title: "Order Confirmed", sub: "Plan selected · USDC payment initiated", time: "0:00" },
-  { id: "auth", title: "Payment Broadcast", sub: "USDC transfer submitted to Base mempool", time: "0:02", web3: true },
-  { id: "chain", title: "On-Chain Confirmation", sub: "Waiting for Base block confirmation (~2s)", time: "0:05", web3: true },
-  { id: "nft", title: "Access NFT Minting", sub: "ScooperAccessNFT being minted to your wallet", time: "0:08", web3: true },
-  { id: "sync", title: "Account Synced", sub: "Dashboard unlocked · tier updated to Clinic", time: "0:10" },
-  { id: "done", title: "You're In", sub: "ScooperInsight Clinic · on-chain credential ready", time: "0:12" },
-];
+const PAYPAL_CLIENT_ID = "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF";
 
 const PAYPAL_STEPS = [
   { id: "confirmed", title: "Gateway Active", sub: "PayPal Checkout instance initialized", time: "0:00" },
@@ -32,68 +18,22 @@ const PAYPAL_STEPS = [
   { id: "done", title: "You're In", sub: "Clinic Dashboard is now unlocked", time: "0:10" },
 ];
 
-const SCENARIOS: any = {
-  paypal_live: { steps: PAYPAL_STEPS, method: "paypal", outcome: "live", label: "PayPal · Live Gateway" },
-  fiat_success: { steps: FIAT_STEPS, method: "fiat", outcome: "success", label: "Stripe · Simulation" },
-  crypto_success: { steps: CRYPTO_STEPS, method: "crypto", outcome: "success", label: "USDC · Simulation" },
-};
-
 export default function CheckoutPage() {
-  const [scenario, setScenario] = useState("paypal_live");
   const [activeStep, setActive] = useState(0);
   const [running, setRunning] = useState(false);
   const [finished, setFinished] = useState(false);
   const [paypalError, setPaypalError] = useState<string | null>(null);
-  const timerRef = useRef<any>(null);
-
-  const sc = SCENARIOS[scenario];
-  const steps = sc.steps;
-  const isCrypto = sc.method === "crypto";
-  const isPayPal = sc.method === "paypal";
-  const isFail = sc.outcome === "fail";
-  const failAt = steps.length - 2;
-
-  const reset = () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setActive(0);
-    setRunning(false);
-    setFinished(false);
-    setPaypalError(null);
-  };
-
-  useEffect(() => {
-    reset();
-  }, [scenario]);
-
-  useEffect(() => {
-    if (!running || isPayPal) return; 
-    if (isFail && activeStep === failAt) {
-      timerRef.current = setTimeout(() => {
-        setRunning(false);
-        setFinished(true);
-      }, 1800);
-      return;
-    }
-    if (activeStep >= steps.length - 1) {
-      setRunning(false);
-      setFinished(true);
-      return;
-    }
-    timerRef.current = setTimeout(() => setActive(s => s + 1), 1600);
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [running, activeStep, isFail, failAt, steps.length, isPayPal]);
+  const { toast } = useToast();
 
   const getStepState = (idx: number) => {
-    if (isFail && finished && idx === failAt) return "error";
-    if (isFail && finished && idx > failAt) return "wait";
     if (idx < activeStep) return "done";
-    if (idx === activeStep) return (running || (isPayPal && activeStep > 0)) && !finished ? "active" : finished ? "done" : "wait";
+    if (idx === activeStep) return running && !finished ? "active" : finished ? "done" : "wait";
     return "wait";
   };
 
   const overall = finished
-    ? (isFail || paypalError ? "error" : "success")
-    : (running || (isPayPal && activeStep > 0)) ? "processing" : "idle";
+    ? (paypalError ? "error" : "success")
+    : running ? "processing" : "idle";
 
   const createOrder = async () => {
     try {
@@ -148,6 +88,11 @@ export default function CheckoutPage() {
       setActive(4);
       setFinished(true);
       setRunning(false);
+      
+      toast({
+        title: "Session Activated",
+        description: "Clinic Tier features are now unlocked.",
+      });
     } catch (err: any) {
       setPaypalError(err.message);
       setFinished(true);
@@ -155,9 +100,42 @@ export default function CheckoutPage() {
     }
   };
 
+  const onShippingAddressChange = async (data: any, actions: any) => {
+    const response = await fetch(`/api/paypal/orders/${data.orderID}/shipping-address`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ address: data.shippingAddress }),
+    });
+
+    if (!response.ok) return actions.reject();
+    return actions.resolve();
+  };
+
+  const onShippingOptionsChange = async (data: any, actions: any) => {
+    const response = await fetch(`/api/paypal/orders/${data.orderID}/shipping-option`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ optionId: data.selectedShippingOption?.id }),
+    });
+
+    if (!response.ok) return actions.reject();
+    const { newAmount, currencyCode } = await response.json();
+
+    return actions.order.patch([
+      {
+        op: 'replace',
+        path: "/purchase_units/@reference_id=='scooper_clinic_monthly'/amount",
+        value: {
+          currency_code: currencyCode,
+          value: newAmount,
+        },
+      },
+    ]);
+  };
+
   return (
     <PayPalScriptProvider options={{ 
-      clientId: "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF",
+      clientId: PAYPAL_CLIENT_ID,
       currency: "USD",
       intent: "capture",
       "enable-funding": "paylater"
@@ -173,31 +151,13 @@ export default function CheckoutPage() {
           }
         `}</style>
 
-        <div className="bg-[#1a1a1a] p-3 flex flex-wrap items-center gap-2 justify-center sticky top-0 z-[40] shadow-xl">
-          <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest mr-2">Scenario:</span>
-          {Object.entries(SCENARIOS).map(([k, v]: [string, any]) => (
-            <button 
-              key={k} 
-              onClick={() => setScenario(k)}
-              className={cn(
-                "px-3 py-1.5 rounded text-[11px] font-bold transition-all border",
-                scenario === k 
-                  ? "bg-white/20 text-white border-white/40" 
-                  : "bg-white/5 text-white/60 border-white/10 hover:bg-white/10"
-              )}
-            >
-              {v.label}
-            </button>
-          ))}
-        </div>
-
         <main className="max-w-lg mx-auto p-6 space-y-6 pt-12">
           <div className="flex items-center justify-between mb-8">
             <Link href="/" className="text-[#999990] hover:text-[#1a1a1a] transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
-               <ArrowLeft size={14} /> Back
+               <ArrowLeft size={14} /> Dashboard
             </Link>
             <div className="flex items-center gap-2 px-3 py-1 bg-[#2a7a4a]/5 border border-[#2a7a4a]/20 rounded-full text-[10px] font-bold text-[#2a7a4a] uppercase tracking-widest">
-              <ShieldCheck size={12} /> Secure Gateway
+              <ShieldCheck size={12} /> Secure Protocol Activation
             </div>
           </div>
 
@@ -213,9 +173,8 @@ export default function CheckoutPage() {
                 { l: "Service Tier", v: "Clinic Activation", c: "text-[#1a1a1a]" },
                 { l: "NIR Calibration", v: "✓ Authorized", c: "text-[#2a7a4a]" },
                 { l: "Vet PDF Export", v: "✓ Authorized", c: "text-[#2a7a4a]" },
-                isCrypto ? { l: "On-chain Credential", v: "ScooperAccessNFT", c: "text-[#1a4fd6]" } : null,
-                { l: "Gateway", v: isPayPal ? "PayPal SDK" : isCrypto ? "USDC on Base" : "Card Settlement", c: "text-[#1a1a1a]" },
-              ].filter(Boolean).map((row: any, i) => (
+                { l: "Gateway", v: "PayPal Live SDK", c: "text-[#1a1a1a]" },
+              ].map((row: any, i) => (
                 <div key={i} className="flex justify-between text-sm border-b border-[#f5f0e8] pb-2 last:border-0 last:pb-0">
                   <span className="text-[#555550]">{row.l}</span>
                   <span className={cn("font-jetbrains font-medium", row.c)}>{row.v}</span>
@@ -224,17 +183,20 @@ export default function CheckoutPage() {
             </div>
             <div className="bg-[#f5f0e8] p-5 flex justify-between items-center border-t border-[#e8e0d0]">
               <span className="text-[11px] font-bold text-[#999990] uppercase tracking-widest">Authorized Total</span>
-              <span className="font-playfair text-3xl font-bold text-[#1a1a1a]">{isCrypto ? "29 USDC" : "$29.00"}</span>
+              <span className="font-playfair text-3xl font-bold text-[#1a1a1a]">$29.00</span>
             </div>
           </div>
 
-          {isPayPal && !finished && !running && (
+          {!finished && !running && (
             <div className="space-y-4 pt-4 animate-in fade-in slide-in-from-bottom-2">
               <PayPalButtons 
                 style={{ layout: "vertical", shape: "rect", label: "checkout" }}
                 createOrder={createOrder}
                 onApprove={onApprove}
-                onError={() => {
+                onShippingAddressChange={onShippingAddressChange}
+                onShippingOptionsChange={onShippingOptionsChange}
+                onError={(err) => {
+                  console.error('PayPal Error:', err);
                   setPaypalError("PayPal gateway synchronization failed.");
                   setFinished(true);
                   setRunning(false);
@@ -257,7 +219,7 @@ export default function CheckoutPage() {
               </div>
 
               <div className="p-2">
-                {steps.map((step: any, idx: number) => {
+                {PAYPAL_STEPS.map((step: any, idx: number) => {
                   const state = getStepState(idx);
                   return (
                     <div key={step.id} className="relative flex items-start gap-4 p-4">
@@ -286,16 +248,12 @@ export default function CheckoutPage() {
           )}
 
           <div className="space-y-3 pt-4">
-            {overall === 'idle' && !isPayPal ? (
-              <Button onClick={() => setRunning(true)} className="w-full h-14 text-base font-bold bg-[#1a1a1a] hover:bg-black rounded-2xl shadow-xl shadow-black/10">
-                Confirm & Activate Protocol
-              </Button>
-            ) : overall === 'success' ? (
+            {overall === 'success' ? (
               <Button asChild className="w-full h-14 text-base font-bold bg-[#2a7a4a] hover:bg-[#21623b] rounded-2xl shadow-xl shadow-[#2a7a4a]/20">
                 <Link href="/">Enter Dashboard</Link>
               </Button>
             ) : overall === 'error' ? (
-              <Button variant="outline" onClick={reset} className="w-full h-12 border-[#e8e0d0] rounded-xl font-bold">
+              <Button variant="outline" onClick={() => { setRunning(false); setFinished(false); setPaypalError(null); setActive(0); }} className="w-full h-12 border-[#e8e0d0] rounded-xl font-bold">
                 Retry Gateway Sync
               </Button>
             ) : null}
