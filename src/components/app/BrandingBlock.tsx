@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -10,6 +9,7 @@ interface BrandingBlockProps {
   className?: string;
   logoSize?: number;
   textColor?: string;
+  hideSignature?: boolean;
 }
 
 /**
@@ -17,7 +17,12 @@ interface BrandingBlockProps {
  * Enforces the strict 40px (10mm) vertical gap between logo baseline 
  * and the neon green Maximuseneca signature.
  */
-export function BrandingBlock({ className, logoSize = 16, textColor = "text-amber-500" }: BrandingBlockProps) {
+export function BrandingBlock({ 
+  className, 
+  logoSize = 16, 
+  textColor = "text-amber-500",
+  hideSignature = false
+}: BrandingBlockProps) {
   const sizeClass = `w-${logoSize} h-${logoSize}`;
   
   return (
@@ -32,14 +37,16 @@ export function BrandingBlock({ className, logoSize = 16, textColor = "text-ambe
           priority 
         />
       </div>
-      <div className="flex flex-col items-center relative h-[60px] justify-start">
-        <span className={cn("text-[11px] uppercase tracking-[0.25em] font-extrabold mt-[12px] z-10 drop-shadow-sm", textColor)}>
-          Daily Wellness Index
-        </span>
-        <span className="text-[9px] uppercase tracking-[0.4em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap opacity-90 drop-shadow-[0_0_8px_rgba(57,255,20,0.4)]">
-          Design by Maximuseneca
-        </span>
-      </div>
+      {!hideSignature && (
+        <div className="flex flex-col items-center relative h-[60px] justify-start">
+          <span className={cn("text-[11px] uppercase tracking-[0.25em] font-extrabold mt-[12px] z-10 drop-shadow-sm", textColor)}>
+            Daily Wellness Index
+          </span>
+          <span className="text-[9px] uppercase tracking-[0.4em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap opacity-90 drop-shadow-[0_0_8px_rgba(57,255,20,0.4)]">
+            Design by Maximuseneca
+          </span>
+        </div>
+      )}
     </div>
   );
 }

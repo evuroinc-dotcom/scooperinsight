@@ -2,29 +2,11 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Check, Lock, Zap, BookOpen, Activity, ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-
-const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
-
-const BrandingBlock = ({ className }: { className?: string }) => (
-  <div className={cn("flex flex-col items-center", className)}>
-    <div className="relative w-16 h-16">
-      <Image src={LOGO_URL} alt="Logo" fill className="object-cover rounded-md" />
-    </div>
-    <div className="flex flex-col items-center relative h-[60px] w-full">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold absolute top-[12px] whitespace-nowrap">
-        Daily Wellness Index
-      </span>
-      <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
-        Design by Maximuseneca
-      </span>
-    </div>
-  </div>
-);
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 export default function PlansArchitecturePage() {
   const hygieneImage = PlaceHolderImages.find(img => img.id === 'pet-hygiene') || PlaceHolderImages[0];
@@ -234,7 +216,9 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Shareable PDF Reports</li>
               <li className="feature-item locked"><Lock size={14} /> Vet-Grade Biometrics</li>
             </ul>
-            <Button className="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all active:scale-[0.98]">Upgrade to Guardian</Button>
+            <Button asChild className="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all active:scale-[0.98]">
+              <Link href="/checkout?scenario=fiat_success">Upgrade to Guardian</Link>
+            </Button>
           </div>
 
           {/* ELITE */}
@@ -251,7 +235,9 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Metabolic Marker Ledger</li>
               <li className="feature-item"><Check size={16} className="text-success-green" /> Soulbound Health SBT</li>
             </ul>
-            <Button variant="outline" className="w-full h-12 rounded-xl border-amber-200 text-amber-700 hover:bg-amber-50">Upgrade to Elite</Button>
+            <Button asChild variant="outline" className="w-full h-12 rounded-xl border-amber-200 text-amber-700 hover:bg-amber-50">
+              <Link href="/checkout?scenario=crypto_success">Upgrade to Elite</Link>
+            </Button>
           </div>
         </div>
 
@@ -280,7 +266,7 @@ export default function PlansArchitecturePage() {
                 <Link href="/privacy" className="hover:text-amber-600 transition-colors">Privacy</Link>
              </div>
           </div>
-          <BrandingBlock />
+          <BrandingBlock className="opacity-40 grayscale" />
         </footer>
       </div>
     </div>

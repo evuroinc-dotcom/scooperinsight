@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -110,11 +109,22 @@ export default function CheckoutPage() {
     try {
       setRunning(true);
       setFinished(false);
+      setPaypalError(null);
       setActive(0); // confirmed
+      
       const response = await fetch("/api/paypal/orders", { method: "POST" });
-      const order = await response.json();
-      setActive(1); // Approval step
-      return order.id;
+      const orderData = await response.json();
+      
+      if (orderData.id) {
+        setActive(1); // Approval step
+        return orderData.id;
+      } else {
+        const errorDetail = orderData?.details?.[0];
+        const errorMessage = errorDetail
+          ? `${errorDetail.issue} ${errorDetail.description} (${orderData.debug_id})`
+          : JSON.stringify(orderData);
+        throw new Error(errorMessage);
+      }
     } catch (err: any) {
       setPaypalError(err.message);
       setFinished(true);
@@ -123,7 +133,7 @@ export default function CheckoutPage() {
     }
   };
 
-  const onApprove = async (data: any) => {
+  const onApprove = async (data: any, actions: any) => {
     try {
       setActive(2); // Capture step
       const response = await fetch(`/api/paypal/orders/${data.orderID}/capture`, {
@@ -133,7 +143,12 @@ export default function CheckoutPage() {
       
       const errorDetail = orderData?.details?.[0];
       if (errorDetail?.issue === "INSTRUMENT_DECLINED") {
-        throw new Error("Payment declined by PayPal.");
+        // Recoverable state — retry with a different funding source.
+        return actions.restart();
+      } else if (errorDetail) {
+        throw new Error(`${errorDetail.description} (${orderData.debug_id})`);
+      } else if (!orderData.purchase_units) {
+        throw new Error(JSON.stringify(orderData));
       }
 
       setActive(3); // sync
@@ -150,7 +165,7 @@ export default function CheckoutPage() {
 
   return (
     <PayPalScriptProvider options={{ 
-      clientId: process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF",
+      clientId: "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF",
       currency: "USD",
       intent: "capture",
       "enable-funding": "paylater"
@@ -188,21 +203,15 @@ export default function CheckoutPage() {
           ))}
         </div>
 
-        {/* TOP BAR */}
-        <nav className="bg-white border-b border-[#e8e0d0] px-6 py-4 flex items-center justify-between shadow-sm">
-          <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-            <BrandingBlock logoSize={10} />
-            <div className="font-playfair text-xl font-bold text-[#1a4fd6] leading-tight">
-              evuro <span className="text-[#1a1a1a] font-normal">scooper leash</span>
-            </div>
-          </Link>
-          <div className="flex items-center gap-2 px-3 py-1 bg-[#2a7a4a]/5 border border-[#2a7a4a]/20 rounded-full text-[10px] font-bold text-[#2a7a4a] uppercase tracking-widest">
-            <ShieldCheck size={12} /> Secure Checkout
-          </div>
-        </nav>
-
-        <main className="max-w-lg mx-auto p-6 space-y-6">
+        <main className="max-w-lg mx-auto p-6 space-y-6 pt-12">
           
+          <div className="flex items-center justify-between mb-8">
+            <h1 className="font-playfair text-2xl font-bold text-[#1a4fd6]">Session Activation</h1>
+            <div className="flex items-center gap-2 px-3 py-1 bg-[#2a7a4a]/5 border border-[#2a7a4a]/20 rounded-full text-[10px] font-bold text-[#2a7a4a] uppercase tracking-widest">
+              <ShieldCheck size={12} /> Secure
+            </div>
+          </div>
+
           {/* SUMMARY CARD */}
           <div className="bg-white border border-[#e8e0d0] rounded-2xl overflow-hidden shadow-lg shadow-[#1a4fd6]/5">
             <div className="bg-[#1a4fd6] p-4 flex justify-between items-center text-white">
