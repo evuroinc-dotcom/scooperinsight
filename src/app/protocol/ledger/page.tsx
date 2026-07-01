@@ -45,7 +45,7 @@ export default function TechnicalLedgerPage() {
 
       <div className="si-root-glow" />
 
-      <header className="sticky top-[72px] z-40 bg-[#0d2260]/80 backdrop-blur-xl border-b border-sky-400/10 px-6 py-4 flex items-center justify-between">
+      <header className="sticky top-0 z-40 bg-[#0d2260]/80 backdrop-blur-xl border-b border-sky-400/10 px-6 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 text-sky-400/60 hover:text-sky-400 transition-colors uppercase text-[10px] font-bold tracking-widest">
           <ArrowLeft size={14} /> Back
         </Link>
@@ -55,7 +55,7 @@ export default function TechnicalLedgerPage() {
         </div>
       </header>
 
-      <nav className="flex px-6 border-b border-sky-400/10 bg-[#0d2260]/50 backdrop-blur-md sticky top-[128px] z-30">
+      <nav className="flex px-6 border-b border-sky-400/10 bg-[#0d2260]/50 backdrop-blur-md sticky top-[56px] z-30">
         {(['registry', 'activity', 'receipts'] as const).map((tab) => (
           <button
             key={tab}
@@ -129,7 +129,12 @@ export default function TechnicalLedgerPage() {
           </div>
         )}
 
-        <BrandingBlock className="mt-24 opacity-20 grayscale" hideSignature />
+        <footer className="mt-20 pt-12 border-t border-sky-400/10 flex flex-col items-center gap-8 opacity-20 grayscale hover:opacity-60 transition-opacity duration-700">
+          <BrandingBlock logoSize={10} hideSignature textColor="text-sky-400" />
+          <div className="text-[9px] uppercase tracking-[0.3em] text-sky-400/60 font-bold">
+            © 2026 EVURO INC · ARCHIVAL_TECHNICAL_LEDGER
+          </div>
+        </footer>
       </main>
     </div>
   );

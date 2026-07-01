@@ -119,7 +119,12 @@ export default function GalleryPage() {
           </div>
         </div>
 
-        <BrandingBlock className="mt-24 opacity-20 grayscale" hideSignature />
+        <footer className="mt-20 pt-12 border-t border-white/5 flex flex-col items-center gap-8 opacity-20 grayscale hover:opacity-60 transition-opacity duration-700">
+          <BrandingBlock logoSize={10} hideSignature />
+          <div className="text-[9px] uppercase tracking-[0.3em] text-slate-400 font-bold">
+            © 2026 EVURO INC · ARCHIVAL_PROTO_V4
+          </div>
+        </footer>
       </main>
 
       <Dialog open={selectedImageIndex !== null} onOpenChange={() => setSelectedImageIndex(null)}>

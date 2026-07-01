@@ -88,7 +88,7 @@ export default function CheckoutPage() {
     if (isFail && finished && idx === failAt) return "error";
     if (isFail && finished && idx > failAt) return "wait";
     if (idx < activeStep) return "done";
-    if (idx === activeStep) return (running || isPayPal) && !finished ? "active" : finished ? "done" : "wait";
+    if (idx === activeStep) return (running || (isPayPal && activeStep > 0)) && !finished ? "active" : finished ? "done" : "wait";
     return "wait";
   };
 
@@ -179,7 +179,7 @@ export default function CheckoutPage() {
         `}</style>
 
         {/* ORCHESTRATION MODE TOGGLE */}
-        <div className="bg-[#1a1a1a] p-3 flex flex-wrap items-center gap-2 justify-center sticky top-[72px] z-[40] shadow-xl">
+        <div className="bg-[#1a1a1a] p-3 flex flex-wrap items-center gap-2 justify-center sticky top-0 z-[40] shadow-xl">
           <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest mr-2">Scenario:</span>
           {Object.entries(SCENARIOS).map(([k, v]: [string, any]) => (
             <button 
@@ -354,7 +354,12 @@ export default function CheckoutPage() {
             ) : null}
           </div>
 
-          <BrandingBlock className="pt-20 opacity-20 grayscale" hideSignature />
+          <footer className="mt-20 py-8 border-t border-[#e8e0d0] flex flex-col items-center gap-6 opacity-30 grayscale hover:opacity-60 transition-opacity duration-700">
+            <BrandingBlock hideSignature logoSize={10} />
+            <div className="text-[9px] uppercase tracking-[0.3em] text-[#999990] font-bold text-center">
+              © 2026 EVURO INC · technical gateway · secure settlement
+            </div>
+          </footer>
         </main>
       </div>
     </PayPalScriptProvider>
