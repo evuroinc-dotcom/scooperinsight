@@ -45,18 +45,17 @@ export default function TechnicalLedgerPage() {
 
       <div className="si-root-glow" />
 
-      <header className="sticky top-0 z-50 bg-[#0d2260]/80 backdrop-blur-xl border-b border-sky-400/10 px-6 py-4 flex items-center justify-between">
+      <header className="sticky top-[72px] z-40 bg-[#0d2260]/80 backdrop-blur-xl border-b border-sky-400/10 px-6 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 text-sky-400/60 hover:text-sky-400 transition-colors uppercase text-[10px] font-bold tracking-widest">
           <ArrowLeft size={14} /> Back
         </Link>
-        <div className="text-[11px] font-bold uppercase tracking-widest text-sky-200">Provenance Ledger</div>
         <div className="flex items-center gap-2 px-3 py-1 bg-sky-400/10 border border-sky-400/20 rounded-full">
           <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           <span className="font-mono-tech text-[9px] text-sky-400">Chain_V4: Live</span>
         </div>
       </header>
 
-      <nav className="flex px-6 border-b border-sky-400/10 bg-[#0d2260]/50 backdrop-blur-md">
+      <nav className="flex px-6 border-b border-sky-400/10 bg-[#0d2260]/50 backdrop-blur-md sticky top-[128px] z-30">
         {(['registry', 'activity', 'receipts'] as const).map((tab) => (
           <button
             key={tab}

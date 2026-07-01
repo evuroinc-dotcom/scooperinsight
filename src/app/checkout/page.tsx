@@ -54,13 +54,6 @@ export default function CheckoutPage() {
   const isFail = sc.outcome === "fail";
   const failAt = steps.length - 2;
 
-  const start = () => {
-    setActive(0);
-    setRunning(true);
-    setFinished(false);
-    setPaypalError(null);
-  };
-
   const reset = () => {
     if (timerRef.current) clearTimeout(timerRef.current);
     setActive(0);
@@ -111,7 +104,11 @@ export default function CheckoutPage() {
       setPaypalError(null);
       setActive(0); 
       
-      const response = await fetch("/api/paypal/orders", { method: "POST" });
+      const response = await fetch("/api/paypal/orders", { 
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({})
+      });
       const orderData = await response.json();
       
       if (orderData.id) {
@@ -137,6 +134,7 @@ export default function CheckoutPage() {
       setActive(2); // Capture stage
       const response = await fetch(`/api/paypal/orders/${data.orderID}/capture`, {
         method: "POST",
+        headers: { "Content-Type": "application/json" }
       });
       const orderData = await response.json();
       
@@ -180,9 +178,9 @@ export default function CheckoutPage() {
           }
         `}</style>
 
-        {/* DEMO BAR */}
-        <div className="bg-[#1a1a1a] p-3 flex flex-wrap items-center gap-2 justify-center sticky top-0 z-[100] shadow-xl">
-          <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest mr-2">Orchestration Scenarios:</span>
+        {/* ORCHESTRATION MODE TOGGLE */}
+        <div className="bg-[#1a1a1a] p-3 flex flex-wrap items-center gap-2 justify-center sticky top-[72px] z-[40] shadow-xl">
+          <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest mr-2">Scenario:</span>
           {Object.entries(SCENARIOS).map(([k, v]: [string, any]) => (
             <button 
               key={k} 
@@ -203,10 +201,10 @@ export default function CheckoutPage() {
           
           <div className="flex items-center justify-between mb-8">
             <Link href="/" className="text-[#999990] hover:text-[#1a1a1a] transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
-               <ArrowLeft size={14} /> Dashboard
+               <ArrowLeft size={14} /> Back
             </Link>
             <div className="flex items-center gap-2 px-3 py-1 bg-[#2a7a4a]/5 border border-[#2a7a4a]/20 rounded-full text-[10px] font-bold text-[#2a7a4a] uppercase tracking-widest">
-              <ShieldCheck size={12} /> Secure Protocol
+              <ShieldCheck size={12} /> Secure Gateway
             </div>
           </div>
 
@@ -220,11 +218,11 @@ export default function CheckoutPage() {
             </div>
             <div className="p-5 space-y-3">
               {[
-                { l: "Service Tier", v: "Clinic — $29 / month", c: "text-[#1a1a1a]" },
+                { l: "Service Tier", v: "Clinic Activation", c: "text-[#1a1a1a]" },
                 { l: "NIR Calibration", v: "✓ Authorized", c: "text-[#2a7a4a]" },
                 { l: "Vet PDF Export", v: "✓ Authorized", c: "text-[#2a7a4a]" },
                 isCrypto ? { l: "On-chain Credential", v: "ScooperAccessNFT", c: "text-[#1a4fd6]" } : null,
-                { l: "Gateway", v: isPayPal ? "PayPal SDK V4" : isCrypto ? "USDC on Base" : "Visa Settlement", c: "text-[#1a1a1a]" },
+                { l: "Gateway", v: isPayPal ? "PayPal SDK V4" : isCrypto ? "USDC on Base" : "Card Settlement", c: "text-[#1a1a1a]" },
               ].filter(Boolean).map((row: any, i) => (
                 <div key={i} className="flex justify-between text-sm border-b border-[#f5f0e8] pb-2 last:border-0 last:pb-0">
                   <span className="text-[#555550]">{row.l}</span>
@@ -238,7 +236,7 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          {/* PAYPAL COMPONENT */}
+          {/* PAYPAL INTERFACE */}
           {isPayPal && !finished && !running && (
             <div className="space-y-4 pt-4 animate-in fade-in slide-in-from-bottom-2">
               <PayPalButtons 
@@ -251,7 +249,7 @@ export default function CheckoutPage() {
                   setRunning(false);
                 }}
               />
-              <p className="text-center text-[10px] text-[#999990] font-bold uppercase tracking-widest">Authorized Transaction via PayPal Inc.</p>
+              <p className="text-center text-[10px] text-[#999990] font-bold uppercase tracking-widest">Secure transaction via PayPal Inc.</p>
             </div>
           )}
 
@@ -338,16 +336,16 @@ export default function CheckoutPage() {
 
           <div className="space-y-3 pt-4">
             {overall === 'idle' && !isPayPal ? (
-              <Button onClick={start} className="w-full h-14 text-base font-bold bg-[#1a1a1a] hover:bg-black rounded-2xl shadow-xl shadow-black/10">
+              <Button onClick={() => setRunning(true)} className="w-full h-14 text-base font-bold bg-[#1a1a1a] hover:bg-black rounded-2xl shadow-xl shadow-black/10">
                 Confirm & Activate Protocol
               </Button>
             ) : overall === 'success' ? (
               <Button asChild className="w-full h-14 text-base font-bold bg-[#2a7a4a] hover:bg-[#21623b] rounded-2xl shadow-xl shadow-[#2a7a4a]/20">
-                <Link href="/">Enter Clinic Dashboard</Link>
+                <Link href="/">Enter Dashboard</Link>
               </Button>
             ) : overall === 'error' ? (
               <Button variant="outline" onClick={reset} className="w-full h-12 border-[#e8e0d0] rounded-xl font-bold">
-                Retry Gateway Synchronization
+                Retry Gateway Sync
               </Button>
             ) : (running || (isPayPal && activeStep > 0 && !finished)) ? (
               <Button disabled className="w-full h-14 bg-[#999990] rounded-2xl opacity-60">

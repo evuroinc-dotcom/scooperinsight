@@ -22,7 +22,6 @@ export function BrandingBlock({
   textColor = "text-amber-500",
   hideSignature = false
 }: BrandingBlockProps) {
-  // Use a tailwind class mapping for standard sizes or just style attribute for flexibility
   const sizeValue = logoSize * 4; // 16 -> 64px
   
   return (

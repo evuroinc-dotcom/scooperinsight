@@ -13,7 +13,6 @@ import {
 
 const { NEXT_PUBLIC_PAYPAL_CLIENT_ID, PAYPAL_CLIENT_SECRET } = process.env;
 
-// Initialize the PayPal Server SDK client (sandbox by default).
 const client = new Client({
   clientCredentialsAuthCredentials: {
     oAuthClientId: NEXT_PUBLIC_PAYPAL_CLIENT_ID || "AQ9wBzuzodTcNID_aMhG2Ztib0Xfu5WjpiwoW90bScZqAZ2xk0WewO5Hu72ZaHfk0wgfLttVZF6YvHWF",

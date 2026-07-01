@@ -67,29 +67,20 @@ export default function EnhancedReportPage() {
         .clinical { background: #0b1414; color: #e0f4f4; }
         .snapshot { background: #1a1f2e; color: white; }
 
-        .report-header { background: var(--espresso); border-bottom: 3px solid var(--gold); }
-        .clinical .report-header { background: #071212; border-bottom: 3px solid #2ada5a; }
-        .snapshot .report-header { background: #111522; border-bottom: 2px solid var(--gold); }
-
-        .hydra-track { height: 18px; border-radius: 9px; overflow: hidden; display: flex; margin: 20px 0; position: relative; background: rgba(0,0,0,0.1); }
-        .hydra-segment.concentrated { background: #2a7de1; flex: 33; }
-        .hydra-segment.balanced { background: #34a85a; flex: 34; }
-        .hydra-segment.diluted { background: #e07b2a; flex: 33; }
-        .hydra-needle { position: absolute; top: -10px; transform: translateX(-50%); }
-        .hydra-needle-dot { width: 16px; height: 16px; border-radius: 50%; border: 3px solid white; background: var(--espresso); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+        .report-header-bg { background: var(--espresso); border-bottom: 3px solid var(--gold); }
+        .clinical .report-header-bg { background: #071212; border-bottom: 3px solid #2ada5a; }
+        .snapshot .report-header-bg { background: #111522; border-bottom: 2px solid var(--gold); }
       `}</style>
 
-      <header className="report-header px-10 pt-16 pb-12 flex items-center justify-between relative overflow-hidden">
-        <div className="absolute top-[-100px] right-[-100px] w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,rgba(201,147,42,0.1)_0%,transparent_65%)] pointer-events-none" />
-        <Link href="/" className="hover:opacity-80 transition-opacity">
-          <BrandingBlock logoSize={16} />
+      {/* SUB-HEADER NAVIGATION */}
+      <div className="bg-black/10 border-b border-black/5 px-6 py-4 flex items-center justify-between">
+        <Link href="/" className="text-muted-foreground hover:text-black transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
+           <ArrowLeft size={14} /> Return to Dashboard
         </Link>
-        <div className="hidden sm:block text-right opacity-60 font-mono text-[10px] uppercase tracking-widest text-paper">
-          Report ID: TX-4A2F-NIR<br />
-          Generated: {new Date().toLocaleDateString()}<br />
-          Domain: scooperleash.com
+        <div className="font-mono text-[9px] uppercase tracking-widest opacity-40">
+           Report ID: TX-4A2F-NIR
         </div>
-      </header>
+      </div>
 
       <main className="max-w-[840px] mx-auto p-10 space-y-8 pb-32">
         <h1 className="text-4xl font-bold font-playfair border-b border-current/10 pb-6">
@@ -206,9 +197,11 @@ export default function EnhancedReportPage() {
                   </div>
                 ))}
               </div>
-              <p className="text-cyan-500/60 uppercase tracking-widest">DRIFT_CORRECT: 22.4°C | CRC_16: OK | UPTIME: 4291ms | SERIAL: SL-STD-NIR-01</p>
+              <p className="text-cyan-500/60 uppercase tracking-widest">DRIFT_CORRECT: 22.4°C | serial: SL-STD-NIR-01</p>
            </div>
         )}
+
+        <BrandingBlock className="pt-24 opacity-10 grayscale" hideSignature />
       </main>
 
       <div className="fixed bottom-0 inset-x-0 bg-white/80 backdrop-blur-xl border-t border-black/5 p-6 flex justify-center items-center gap-4 z-[200]">
@@ -217,7 +210,7 @@ export default function EnhancedReportPage() {
         </Button>
         
         <Button onClick={() => setIsStyleSelectorOpen(true)} className="rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold px-8 h-12 shadow-xl">
-          <FileText className="mr-2 h-5 w-5" /> Choose Format
+          <FileText className="mr-2 h-5 w-5" /> Change Tier
         </Button>
 
         {selectedStyle && (
@@ -240,7 +233,7 @@ export default function EnhancedReportPage() {
               </DropdownMenuItem>
               <DropdownMenuSeparator className="my-2" />
               <DropdownMenuItem onClick={() => setIsStyleSelectorOpen(true)} className="rounded-xl py-2 cursor-pointer text-xs text-warm-mid italic justify-center">
-                Change Analytics Tier
+                Access Clinical Format
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

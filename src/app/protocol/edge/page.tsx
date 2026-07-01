@@ -46,23 +46,23 @@ export default function EdgeGatewayPage() {
 
       <div className="edge-glow" />
 
-      <nav className="sticky top-0 z-[100] bg-[#0a0a0b]/80 backdrop-blur-xl border-b border-white/5 px-6 py-4 flex items-center justify-between">
+      <nav className="sticky top-[72px] z-40 bg-[#0a0a0b]/80 backdrop-blur-xl border-b border-white/5 px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/" className="text-slate-400 hover:text-white transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
             <ArrowLeft size={16} /> Back
           </Link>
           <div className="flex flex-col">
             <span className="text-[10px] font-bold uppercase tracking-widest text-orange-500">Technical Gateway</span>
-            <span className="text-sm font-syne font-bold">Edge Ingestion</span>
+            <span className="text-sm font-syne font-bold">Edge Ingestion In-Progress</span>
           </div>
         </div>
         <div className="flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
           <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-          <span className="text-[9px] font-bold text-green-500 uppercase tracking-tighter">Live</span>
+          <span className="text-[9px] font-bold text-green-500 uppercase tracking-tighter">Live Sync</span>
         </div>
       </nav>
 
-      <main className="max-w-7xl mx-auto p-6 space-y-6">
+      <main className="max-w-7xl mx-auto p-6 space-y-6 pt-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { label: 'Edge Requests', val: '1.2M', sub: 'Last 24h', icon: Zap, color: 'text-orange-500' },
@@ -70,7 +70,7 @@ export default function EdgeGatewayPage() {
             { label: 'WAF Blocked', val: '142', sub: 'Threats Neutralized', icon: Shield, color: 'text-rose-500' },
             { label: 'Data Egress', val: '4.2GB', sub: 'Spectral Packets', icon: Globe, color: 'text-emerald-500' },
           ].map((stat, i) => (
-            <Card key={i} className="bg-[#111114] border-white/5">
+            <Card key={i} className="bg-[#111114] border-white/5 shadow-2xl">
               <CardContent className="p-5">
                 <div className="flex justify-between items-start mb-4">
                   <div className={cn("p-2 rounded-lg bg-white/5", stat.color)}>
@@ -86,7 +86,7 @@ export default function EdgeGatewayPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <Card className="lg:col-span-2 bg-[#111114] border-white/5 overflow-hidden">
+          <Card className="lg:col-span-2 bg-[#111114] border-white/5 overflow-hidden shadow-2xl">
             <CardHeader className="border-b border-white/5 py-4">
               <CardTitle className="text-xs uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2">
                 <Activity size={14} className="text-orange-500" />
@@ -111,7 +111,7 @@ export default function EdgeGatewayPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#111114] border-white/5 flex flex-col">
+          <Card className="bg-[#111114] border-white/5 flex flex-col shadow-2xl">
             <CardHeader className="border-b border-white/5 py-4">
               <CardTitle className="text-xs uppercase tracking-[0.2em] text-slate-500 flex items-center gap-2">
                 <Terminal size={14} className="text-sky-500" />

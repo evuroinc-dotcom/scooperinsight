@@ -43,7 +43,7 @@ export default function GalleryPage() {
     <div className="min-h-screen bg-[#0d0f14] flex flex-col transition-all duration-500 w-full overflow-y-auto pb-32">
       <main className="flex-grow p-4 sm:p-8 flex flex-col items-center gap-12 max-w-7xl mx-auto w-full">
         
-        <div className="w-full flex items-center justify-between">
+        <div className="w-full flex items-center justify-between border-b border-white/5 pb-6">
           <Link href="/" className="text-white/40 hover:text-white transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
             <ArrowLeft size={14} /> Back
           </Link>
