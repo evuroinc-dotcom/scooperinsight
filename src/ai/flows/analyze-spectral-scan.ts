@@ -122,7 +122,7 @@ Estimated Fat Index: {{spectral.nutrients.fat}}
 ## Requirements
 - Map metrics to HEALTHY, MONITOR, or URGENT status.
 - Provide a summary and max 3 actionable recommendations.
-- Generate a 'nutrition' object with dietary summaries and macro percentages (must sum to 100%).
+- Generate a 'nutrition' object with dietary summaries and macro percentages (must sum to exactly 100%).
 - Recommend daily calories and key supplements based on the findings.`,
 });
 

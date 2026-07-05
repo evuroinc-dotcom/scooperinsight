@@ -5,7 +5,9 @@ import { useScan, type ScanPhase } from "@/hooks/useScan";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Activity, ShieldCheck, Loader2, CheckCircle2, Zap, ArrowRight, Apple } from "lucide-react";
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
 import Link from 'next/link';
+import { Badge } from "@/components/ui/badge";
 
 const PHASE_LABELS: Record<ScanPhase, string> = {
   idle:       "Ready to scan",
@@ -110,31 +112,68 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
           {/* Nutritional Blueprint Card */}
           {insight.nutrition && (
             <div className="p-6 bg-[#0a1214] border border-amber-500/20 rounded-2xl shadow-xl space-y-5">
-              <div className="flex items-center gap-2">
-                <Apple className="text-amber-400 w-4 h-4" />
-                <span className="text-[10px] font-bold text-amber-500/60 uppercase tracking-[0.2em]">Nutritional Blueprint</span>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Apple className="text-amber-400 w-4 h-4" />
+                  <span className="text-[10px] font-bold text-amber-500/60 uppercase tracking-[0.2em]">Nutritional Blueprint</span>
+                </div>
+                <Badge variant="outline" className="border-amber-500/20 text-amber-500 text-[8px] uppercase">Analysis Active</Badge>
               </div>
               
               <div className="text-xs text-slate-400 leading-relaxed italic">
                 "{insight.nutrition.dietarySummary}"
               </div>
 
-              <div className="space-y-4">
-                {[
-                  { l: "Protein", v: insight.nutrition.macroPercentages.protein, c: "bg-blue-500" },
-                  { l: "Fat", v: insight.nutrition.macroPercentages.fat, c: "bg-amber-500" },
-                  { l: "Carbohydrates", v: insight.nutrition.macroPercentages.carbs, c: "bg-emerald-500" }
-                ].map(m => (
-                  <div key={m.l} className="space-y-1.5">
-                    <div className="flex justify-between text-[9px] font-bold uppercase tracking-widest">
-                      <span className="text-slate-500">{m.l}</span>
-                      <span className="text-white">{m.v}%</span>
-                    </div>
-                    <div className="h-1 bg-slate-900 rounded-full overflow-hidden">
-                      <div className={cn("h-full transition-all duration-1000", m.c)} style={{ width: `${m.v}%` }} />
-                    </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                <div className="h-40 w-full relative">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={[
+                          { name: 'Protein', value: insight.nutrition.macroPercentages.protein },
+                          { name: 'Fat', value: insight.nutrition.macroPercentages.fat },
+                          { name: 'Carbs', value: insight.nutrition.macroPercentages.carbs },
+                        ]}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={35}
+                        outerRadius={55}
+                        paddingAngle={5}
+                        dataKey="value"
+                      >
+                        <Cell fill="#0088FE" />
+                        <Cell fill="#FFBB28" />
+                        <Cell fill="#00C49F" />
+                      </Pie>
+                      <RechartsTooltip 
+                        contentStyle={{ background: '#000', border: 'none', borderRadius: '8px', fontSize: '10px', padding: '8px' }}
+                        itemStyle={{ color: '#fff' }}
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span className="text-[8px] text-slate-500 uppercase font-bold">Macros</span>
+                    <span className="text-xs text-white font-bold">100%</span>
                   </div>
-                ))}
+                </div>
+
+                <div className="space-y-4">
+                  {[
+                    { l: "Protein", v: insight.nutrition.macroPercentages.protein, c: "bg-[#0088FE]" },
+                    { l: "Fat", v: insight.nutrition.macroPercentages.fat, c: "bg-[#FFBB28]" },
+                    { l: "Carbs", v: insight.nutrition.macroPercentages.carbs, c: "bg-[#00C49F]" }
+                  ].map(m => (
+                    <div key={m.l} className="space-y-1.5">
+                      <div className="flex justify-between text-[9px] font-bold uppercase tracking-widest">
+                        <span className="text-slate-500">{m.l}</span>
+                        <span className="text-white">{m.v}%</span>
+                      </div>
+                      <div className="h-1 bg-slate-900 rounded-full overflow-hidden">
+                        <div className={cn("h-full transition-all duration-1000", m.c)} style={{ width: `${m.v}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4 pt-4 border-t border-amber-500/10">
