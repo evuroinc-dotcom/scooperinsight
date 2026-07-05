@@ -2,29 +2,31 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Check, X, ChevronRight, Zap, Info, ShieldCheck, Activity, Loader2 } from 'lucide-react';
+import { ArrowLeft, Check, X, ChevronRight, Zap, Info, ShieldCheck, Activity, Loader2, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
+import { processScanData } from '@/app/actions/scan-actions';
 
 type ScanStep = 1 | 2 | 3 | 4;
 
 export default function CheckDataPage() {
-  const [step, setStep] = useState<ScanStep>(2); // Start at Scan for impact
+  const [step, setStep] = useState<ScanStep>(2);
   const [scanProgress, setScanProgress] = useState(0);
-  const [weight, setWeight] = useState(0);
-  const [isPaywallOpen, setIsPaywallOpen] = useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [analysisResult, setAnalysisResult] = useState<any>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [petData, setPetData] = useState({ name: 'ISAAC', breed: 'German Shepherd', age: '4yr' });
+  const [petData, setPetData] = useState({ id: 'pet_123', name: 'ISAAC', breed: 'German Shepherd', ageYears: 4 });
 
   useEffect(() => {
     const saved = localStorage.getItem('si_pet');
     if (saved) {
       const p = JSON.parse(saved);
       setPetData({ 
+        id: p.id,
         name: p.name.toUpperCase(), 
         breed: p.breed, 
-        age: p.ageYears ? `${p.ageYears}yr` : 'Adult' 
+        ageYears: p.ageYears || 3
       });
     }
   }, []);
@@ -37,14 +39,13 @@ export default function CheckDataPage() {
       if (!ctx) return;
 
       let animationFrame: number;
-      const bands = 18;
-      const baseAbsorbance = Array.from({ length: bands }, () => 0.2 + Math.random() * 0.6);
+      const bands = 128;
+      const baseAbsorbance = Array.from({ length: bands }, () => 0.1 + Math.random() * 0.8);
 
       const render = () => {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.strokeStyle = '#00e5c8';
-        ctx.lineWidth = 2;
-        ctx.lineCap = 'round';
+        ctx.lineWidth = 1;
         ctx.beginPath();
 
         const stepX = canvas.width / (bands - 1);
@@ -52,7 +53,6 @@ export default function CheckDataPage() {
           const x = i * stepX;
           const jitter = (Math.random() - 0.5) * 4;
           const targetY = canvas.height - (val * canvas.height * 0.7) + jitter;
-          
           if (i === 0) ctx.moveTo(x, targetY);
           else ctx.lineTo(x, targetY);
         });
@@ -75,33 +75,40 @@ export default function CheckDataPage() {
             clearInterval(interval);
             return 100;
           }
-          return prev + 1.2;
+          return prev + 1.5;
         });
       }, 40);
       return () => clearInterval(interval);
     }
   }, [step]);
 
-  // Weight Animation
-  useEffect(() => {
-    if (step === 3) {
-      let start = 0;
-      const target = 8.4;
-      const interval = setInterval(() => {
-        start += 0.22;
-        if (start >= target) {
-          setWeight(target);
-          clearInterval(interval);
-        } else {
-          setWeight(parseFloat(start.toFixed(1)));
-        }
-      }, 40);
-      return () => clearInterval(interval);
+  const runAnalysis = async () => {
+    setIsAnalyzing(true);
+    // Generate mock 128-band data for the AI engine
+    const mockSpectral = Array.from({ length: 128 }, () => Math.random() * 2);
+    
+    const response = await processScanData({
+      userId: 'user_123',
+      petId: petData.id,
+      petName: petData.name,
+      breed: petData.breed,
+      ageYears: petData.ageYears,
+      tier: 'clinic',
+      spectralMatrix: mockSpectral,
+    });
+
+    if (response.success) {
+      setAnalysisResult(response.result);
+      setStep(4);
+    } else {
+      console.error(response.error);
     }
-  }, [step]);
+    setIsAnalyzing(false);
+  };
 
   const goStep = (s: ScanStep) => {
     if (s === 1) window.location.href = '/';
+    else if (s === 4) runAnalysis();
     else setStep(s);
   };
 
@@ -133,7 +140,7 @@ export default function CheckDataPage() {
           </span>
           <span className="text-[9px] text-[#6a9090] mt-1 tracking-tighter uppercase font-bold flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-[#00e5c8] shadow-[0_0_8px_#00e5c8] animate-pulse" />
-            SESSION_2026·06·05
+            SESSION_PRO_SYNC
           </span>
         </div>
         <Link href="/" className="text-[#6a9090] hover:text-[#00e5c8] transition-colors">
@@ -145,48 +152,34 @@ export default function CheckDataPage() {
         
         {/* STEPPER */}
         <div className="flex items-center justify-between w-full px-2 mb-2">
-          {[1, 2, 3, 4].map((s) => (
+          {[1, 2, 4].map((s) => (
             <React.Fragment key={s}>
-              <div 
-                className={cn(
-                  "flex flex-col items-center gap-2 cursor-pointer transition-all duration-500",
-                  step === s ? "opacity-100 scale-110" : "opacity-40"
-                )}
-                onClick={() => goStep(s as ScanStep)}
-              >
+              <div className={cn("flex flex-col items-center gap-2", step === s ? "opacity-100" : "opacity-40")}>
                 <div className={cn(
                   "w-8 h-8 rounded-full border-2 flex items-center justify-center text-[10px] font-bold transition-all",
-                  step > s ? "bg-[#00e5c8] border-[#00e5c8] text-[#060b0d]" : 
+                  step > s || (s === 4 && analysisResult) ? "bg-[#00e5c8] border-[#00e5c8] text-[#060b0d]" : 
                   step === s ? "border-[#00e5c8] text-[#00e5c8] shadow-[0_0_15px_rgba(0,229,200,0.2)] bg-[#00e5c8]/10" : 
                   "border-[#3a5560] text-[#3a5560]"
                 )}>
-                  {step > s ? <Check size={14} strokeWidth={3} /> : s}
+                  {step > s || (s === 4 && analysisResult) ? <Check size={14} strokeWidth={3} /> : s === 4 ? 3 : s}
                 </div>
-                <span className={cn(
-                  "text-[8px] uppercase tracking-widest font-bold",
-                  step === s ? "text-[#00e5c8]" : "text-[#3a5560]"
-                )}>
-                  {s === 1 ? 'Scoop' : s === 2 ? 'Scan' : s === 3 ? 'Weigh' : 'Results'}
+                <span className="text-[8px] uppercase tracking-widest font-bold">
+                  {s === 1 ? 'Scoop' : s === 2 ? 'NIR Scan' : 'AI Analysis'}
                 </span>
               </div>
-              {s < 4 && (
-                <div className={cn(
-                  "flex-1 h-[1px] mx-2 mb-6",
-                  step > s ? "bg-[#00e5c8]" : "bg-[#3a5560]"
-                )} />
-              )}
+              {s < 4 && <div className={cn("flex-1 h-[1px] mx-2 mb-6", step > s ? "bg-[#00e5c8]" : "bg-[#3a5560]")} />}
             </React.Fragment>
           ))}
         </div>
 
-        {/* PANEL 1: SCAN */}
+        {/* PANEL: SCAN */}
         {step === 2 && (
           <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="bg-[#0c1519] border border-[#00e5c8]/12 rounded-2xl p-6 relative overflow-hidden shadow-2xl">
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <div className="text-[9px] uppercase tracking-[0.2em] text-[#6a9090] font-bold">NIR_PACKET V4 · {petData.name}</div>
-                  <div className="text-[11px] text-white mt-1 font-bold">{petData.breed} · {petData.age}</div>
+                  <div className="text-[9px] uppercase tracking-[0.2em] text-[#6a9090] font-bold">SPECTRAL_INGEST V2 · {petData.name}</div>
+                  <div className="text-[11px] text-white mt-1 font-bold">{petData.breed} · {petData.ageYears}YR</div>
                 </div>
                 <div className="px-3 py-1 border border-[#00e5c8] rounded-full text-[9px] text-[#00e5c8] font-bold tracking-widest animate-pulse uppercase">
                   ● Scanning
@@ -197,216 +190,105 @@ export default function CheckDataPage() {
                 <div className="relative w-40 h-40">
                   <svg className="w-full h-full -rotate-90" viewBox="0 0 140 140">
                     <circle cx="70" cy="70" r="65" fill="none" stroke="#101d22" strokeWidth="8" />
-                    <circle 
-                      cx="70" cy="70" r="65" 
-                      fill="none" 
-                      stroke="#00e5c8" 
-                      strokeWidth="8" 
-                      strokeLinecap="round"
-                      className="radial-fill"
-                    />
+                    <circle cx="70" cy="70" r="65" fill="none" stroke="#00e5c8" strokeWidth="8" strokeLinecap="round" className="radial-fill" />
                   </svg>
                   <div className="absolute inset-0 flex flex-col items-center justify-center">
                     <span className="font-syne text-4xl font-extrabold text-[#00e5c8]">{Math.floor(scanProgress)}</span>
-                    <span className="text-[9px] text-[#6a9090] tracking-[0.2em] mt-1 font-bold uppercase">% Complete</span>
+                    <span className="text-[9px] text-[#6a9090] tracking-[0.2em] mt-1 font-bold uppercase">%</span>
                   </div>
                 </div>
               </div>
 
-              <div className="text-[8px] uppercase tracking-widest text-[#6a9090] mb-3 font-bold">18-BAND NIR ABSORBANCE PACKET</div>
+              <div className="text-[8px] uppercase tracking-widest text-[#6a9090] mb-3 font-bold">128-BAND NIR ABSORBANCE PACKET</div>
               <div className="h-14 bg-[#101d22] rounded-lg relative overflow-hidden border border-[#00e5c8]/5">
                 <canvas ref={canvasRef} className="w-full h-full" width={400} height={56} />
                 <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-[#00e5c8] to-transparent opacity-60 animate-scan-line shadow-[0_0_8px_#00e5c8]" />
               </div>
-              <div className="flex justify-between mt-3 px-1">
-                <span className="text-[8px] text-[#3a5560] font-bold uppercase tracking-widest">Drift Adj: {scanProgress > 50 ? '-0.024A' : '—'}</span>
-                <span className="text-[8px] text-[#3a5560] font-bold uppercase tracking-widest">Cal Sync: {scanProgress > 80 ? 'STABLE OK' : '—'}</span>
-              </div>
             </div>
 
-            <div className="cta-row flex gap-3">
-              <Button variant="outline" className="bg-transparent border-[#3a5560] text-[#6a9090] hover:text-[#00e5c8] hover:border-[#00e5c8]/30 px-6 h-14 rounded-xl font-bold uppercase tracking-widest">
-                Cancel
-              </Button>
-              <Button 
-                className="flex-1 h-14 bg-[#00e5c8] text-[#060b0d] font-bold tracking-[0.15em] text-[11px] rounded-xl shadow-[0_4px_24px_rgba(0,229,200,0.2)] disabled:opacity-50"
-                disabled={scanProgress < 100}
-                onClick={() => goStep(3)}
-              >
-                {scanProgress < 100 ? (
-                  <span className="shimmer-text uppercase">Processing Packets...</span>
-                ) : 'View Weight Estimate →'}
-              </Button>
-            </div>
+            <Button 
+              className="w-full h-14 bg-[#00e5c8] text-[#060b0d] font-bold tracking-[0.15em] text-[11px] rounded-xl shadow-[0_4px_24px_rgba(0,229,200,0.2)] disabled:opacity-50"
+              disabled={scanProgress < 100 || isAnalyzing}
+              onClick={runAnalysis}
+            >
+              {isAnalyzing ? (
+                <span className="flex items-center gap-2 uppercase">
+                  <RefreshCw size={14} className="animate-spin" />
+                  Processing Inference...
+                </span>
+              ) : scanProgress < 100 ? (
+                <span className="shimmer-text uppercase">Ingesting Packets...</span>
+              ) : 'Run AI Analysis →'}
+            </Button>
           </div>
         )}
 
-        {/* PANEL 2: WEIGHT */}
-        {step === 3 && (
-          <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
-            <div className="bg-[#0c1519] border border-[#00e5c8]/12 rounded-2xl p-6 relative overflow-hidden shadow-2xl">
-              <div className="flex justify-between items-start mb-6">
-                <div className="text-[9px] uppercase tracking-[0.2em] text-[#6a9090] font-bold">Solid Waste Collection</div>
-                <div className="px-3 py-1 border border-[#39ff7e] rounded-full text-[9px] text-[#39ff7e] font-bold tracking-widest uppercase">
-                  ● Weighed
-                </div>
-              </div>
-              
-              <div className="flex items-baseline gap-2 mb-1">
-                <span className="font-syne text-5xl font-extrabold text-[#f5a623]">{weight.toFixed(1)}</span>
-                <span className="text-xl text-[#f5a623]/60 font-light font-syne uppercase">oz</span>
-              </div>
-              <div className="text-[10px] text-[#6a9090] mb-8 font-bold uppercase tracking-tight">
-                ≈ {Math.round(weight * 28.3)}g collected · Sample sealed
-              </div>
-
-              <div className="space-y-5">
-                {[
-                  { label: 'MOISTURE CONTENT', val: '72%', color: '#00e5c8', width: '72%' },
-                  { label: 'SOLID MATTER', val: '22%', color: '#f5a623', width: '22%' },
-                  { label: 'MICROBIOME DENSITY', val: 'HIGH', color: '#39ff7e', width: '85%' },
-                ].map((seg, i) => (
-                  <div key={i} className="space-y-2">
-                    <div className="flex justify-between text-[10px] font-bold">
-                      <span className="text-[#6a9090] uppercase tracking-wider">{seg.label}</span>
-                      <span className="text-white font-syne">{seg.val}</span>
-                    </div>
-                    <div className="h-1.5 bg-[#101d22] rounded-full overflow-hidden">
-                      <div 
-                        className="h-full rounded-full transition-all duration-1000 ease-out" 
-                        style={{ width: seg.width, backgroundColor: seg.color }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="cta-row flex gap-3">
-              <Button variant="outline" className="bg-transparent border-[#3a5560] text-[#6a9090] hover:text-[#00e5c8] hover:border-[#00e5c8]/30 px-6 h-14 rounded-xl font-bold uppercase tracking-widest" onClick={() => goStep(2)}>
-                ← Back
-              </Button>
-              <Button className="flex-1 h-14 bg-[#00e5c8] text-[#060b0d] font-bold uppercase tracking-widest" onClick={() => goStep(4)}>
-                View Results →
-              </Button>
-            </div>
-          </div>
-        )}
-
-        {/* PANEL 3: RESULTS */}
-        {step === 4 && (
+        {/* PANEL: RESULTS */}
+        {step === 4 && analysisResult && (
           <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-20">
-            {/* HYDRA CARD */}
             <div className="bg-[#0c1519] border border-[#00e5c8]/12 rounded-2xl p-6 relative shadow-2xl">
               <div className="flex justify-between items-center mb-6">
-                <span className="text-[9px] uppercase tracking-[0.2em] text-[#6a9090] font-bold">HYDRA™ · HYDRATION INDEX</span>
-                <span className="text-[10px] font-bold text-[#39ff7e] uppercase tracking-wider">Optimal</span>
+                <span className="text-[9px] uppercase tracking-[0.2em] text-[#6a9090] font-bold">Wellness Analysis</span>
+                <div className="flex items-center gap-2">
+                  <span className={cn(
+                    "text-[10px] font-bold uppercase px-2 py-0.5 rounded border",
+                    analysisResult.vetRecommended ? "text-rose-400 border-rose-400/20 bg-rose-400/10" : "text-[#39ff7e] border-[#39ff7e]/20 bg-[#39ff7e]/10"
+                  )}>
+                    {analysisResult.vetRecommended ? 'Flagged' : 'Optimal'}
+                  </span>
+                </div>
               </div>
 
-              <div className="flex justify-center mb-4">
-                <svg className="w-[220px] h-[120px]" viewBox="0 0 220 120">
-                  <path d="M 20 110 A 90 90 0 0 1 200 110" fill="none" stroke="#101d22" strokeWidth="14" strokeLinecap="round"/>
-                  <path 
-                    d="M 20 110 A 90 90 0 0 1 150 40" 
-                    fill="none" 
-                    stroke="url(#hydraGrad)" 
-                    strokeWidth="14" 
-                    strokeLinecap="round"
-                    style={{ filter: 'drop-shadow(0 0 8px rgba(0,229,200,0.3))' }}
-                  />
-                  <defs>
-                    <linearGradient id="hydraGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#ff6b35" />
-                      <stop offset="33%" stopColor="#f5a623" />
-                      <stop offset="66%" stopColor="#00e5c8" />
-                      <stop offset="100%" stopColor="#39ff7e" />
-                    </linearGradient>
-                  </defs>
-                </svg>
+              <div className="text-center mb-8">
+                <div className="font-syne text-6xl font-extrabold text-white mb-2">{analysisResult.wellnessScore}</div>
+                <div className="text-[10px] text-[#6a9090] uppercase tracking-widest font-bold">Consolidated Wellness Index</div>
               </div>
 
-              <div className="flex justify-center items-baseline gap-2 mb-2">
-                <span className="font-syne text-5xl font-extrabold text-[#39ff7e]">74</span>
-                <span className="text-xl text-[#6a9090] font-syne uppercase">%</span>
-              </div>
-              
-              <div className="flex gap-1 justify-center mb-4">
-                {[...Array(12)].map((_, i) => (
-                  <div key={i} className={cn("h-1 flex-1 rounded-full", i < 9 ? "bg-[#39ff7e]" : "bg-[#101d22]")} />
-                ))}
+              <div className="space-y-6">
+                <div className="p-4 bg-white/5 rounded-xl border border-white/5">
+                  <div className="text-[10px] text-[#00e5c8] font-bold uppercase mb-2">Primary Insight</div>
+                  <p className="text-xs text-white/90 leading-relaxed font-bold">{analysisResult.headline}</p>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4">
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-[10px] font-bold">
+                      <span className="text-[#6a9090] uppercase">Hydration Analysis</span>
+                    </div>
+                    <p className="text-[11px] text-white/60 leading-relaxed">{analysisResult.hydrationNarrative}</p>
+                  </div>
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-[10px] font-bold">
+                      <span className="text-[#6a9090] uppercase">Digestion Status</span>
+                    </div>
+                    <p className="text-[11px] text-white/60 leading-relaxed">{analysisResult.digestionNarrative}</p>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-white/5">
+                  <div className="text-[10px] text-amber-400 font-bold uppercase mb-3">Action Items</div>
+                  <div className="space-y-2">
+                    {analysisResult.actionItems.map((item: string, i: number) => (
+                      <div key={i} className="flex gap-3 items-start">
+                        <div className="w-1.5 h-1.5 rounded-full bg-amber-400 mt-1" />
+                        <p className="text-[11px] text-white/80">{item}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* PAYWALL TRIGGER */}
-            <button 
-              className="w-full bg-gradient-to-br from-[#0f2027] via-[#203a43] to-[#2c5364] border border-[#00e5c8]/30 rounded-2xl p-6 text-left group transition-all hover:border-[#00e5c8] shadow-xl relative overflow-hidden"
-              onClick={() => setIsPaywallOpen(true)}
-            >
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#00e5c8]/5 rounded-full blur-3xl pointer-events-none" />
-              <div className="flex justify-between items-center relative z-10">
-                <div className="space-y-1">
-                  <div className="text-[8px] uppercase tracking-[0.25em] text-[#00e5c8] font-bold">Session Activation Required</div>
-                  <div className="text-sm font-bold text-white font-syne uppercase tracking-wide">Unlock Analytical Report</div>
-                  <div className="text-[9px] text-[#6a9090] font-bold">Protein synthesis, Lipids, & GI health data.</div>
-                </div>
-                <ChevronRight className="text-[#00e5c8] group-hover:translate-x-1 transition-transform" />
-              </div>
+            <Button asChild className="w-full h-14 bg-[#00e5c8] text-[#060b0d] font-bold uppercase tracking-widest rounded-xl shadow-xl">
+              <Link href="/enhanced-report">Open Full Wellness Journal →</Link>
+            </Button>
+            
+            <button onClick={() => setStep(2)} className="w-full text-center text-[10px] text-[#6a9090] font-bold uppercase tracking-widest hover:text-white transition-colors">
+              Restart Session
             </button>
           </div>
         )}
       </main>
-
-      {/* PAYWALL MODAL */}
-      <div className={cn(
-        "fixed inset-0 bg-[#060b0d]/95 backdrop-blur-xl z-[200] flex items-end justify-center transition-opacity duration-300",
-        isPaywallOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-      )}>
-        <div className={cn(
-          "bg-[#0c1519] w-full max-w-[480px] rounded-t-3xl border-t border-x border-[#00e5c8]/20 p-8 transform transition-transform duration-500",
-          isPaywallOpen ? "translate-y-0" : "translate-y-full"
-        )}>
-          <div className="w-10 h-1 bg-[#3a5560] rounded-full mx-auto mb-8" />
-          
-          <button className="absolute top-6 right-6 text-[#3a5560] hover:text-white transition-colors" onClick={() => setIsPaywallOpen(false)}>
-            <X size={24} />
-          </button>
-
-          <h3 className="font-syne text-2xl font-extrabold text-white mb-2 uppercase tracking-tight">Technical Insight Protocol</h3>
-          <p className="text-[10px] text-[#6a9090] mb-8 leading-relaxed font-bold tracking-tight uppercase">
-            Select an activation tier to decode the complete 18-band NIR dataset for this session.
-          </p>
-
-          <div className="space-y-3 mb-8">
-            <Link href="/checkout?scenario=fiat_success" className="block border-2 border-[#00e5c8] bg-[#00e5c8]/5 rounded-xl p-4 flex justify-between items-center cursor-pointer transition-all hover:bg-[#00e5c8]/10 group">
-              <div className="space-y-1">
-                <div className="text-[11px] font-bold text-white uppercase tracking-wide">Guardian · Session Unlock</div>
-                <div className="text-[9px] text-[#6a9090] font-bold">Standard Analytical Report</div>
-              </div>
-              <div className="text-right">
-                <div className="font-syne text-xl font-bold text-[#00e5c8]">$9</div>
-                <div className="text-[8px] bg-[#00e5c8]/10 text-[#00e5c8] px-2 py-0.5 rounded uppercase tracking-widest font-bold border border-[#00e5c8]/20">Fiat · Web2</div>
-              </div>
-            </Link>
-
-            <Link href="/checkout?scenario=crypto_success" className="block border border-[#00e5c8]/15 bg-white/5 rounded-xl p-4 flex justify-between items-center cursor-pointer hover:border-[#00e5c8]/50 transition-all hover:bg-white/10">
-              <div className="space-y-1">
-                <div className="text-[11px] font-bold text-white uppercase tracking-wide">Elite · Archival Specs</div>
-                <div className="text-[9px] text-[#6a9090] font-bold">Raw NIR Spectral Packet Export</div>
-              </div>
-              <div className="text-right">
-                <div className="font-syne text-xl font-bold text-[#f5a623]">$29</div>
-                <div className="text-[8px] bg-[#f5a623]/10 text-[#f5a623] px-2 py-0.5 rounded uppercase tracking-widest font-bold border border-[#f5a623]/20">SBT · Web3</div>
-              </div>
-            </Link>
-          </div>
-
-          <Button asChild className="w-full h-14 bg-[#00e5c8] text-[#060b0d] font-bold uppercase tracking-[0.15em] text-[11px] rounded-xl hover:bg-[#00e5c8]/90 shadow-xl">
-            <Link href="/checkout?scenario=fiat_success">Authorize & Unlock Full Report</Link>
-          </Button>
-
-          <BrandingBlock className="mt-12 opacity-20" />
-        </div>
-      </div>
     </div>
   );
 }
