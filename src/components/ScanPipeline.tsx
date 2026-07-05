@@ -4,7 +4,7 @@ import React from "react";
 import { useScan, type ScanPhase } from "@/hooks/useScan";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Activity, ShieldCheck, Loader2, Zap, ArrowRight, Apple } from "lucide-react";
+import { ShieldCheck, Loader2, Zap, ArrowRight, Apple } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
 import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
@@ -109,7 +109,7 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
              </div>
           </div>
 
-          {/* Nutritional Blueprint Card */}
+          {/* Nutritional Blueprint Card (Synced with onScanCreatedWorker schema) */}
           <div className="p-6 bg-[#0a1214] border border-amber-500/20 rounded-2xl shadow-xl space-y-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">

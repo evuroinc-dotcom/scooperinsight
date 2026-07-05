@@ -38,6 +38,7 @@ export function listenForInsight(
   timeoutMs = 30000,
 ): () => void {
   const db = getFirestore();
+  // Using the secure hierarchical path as defined in production worker
   const insightsRef = collection(db, "users", userId, "pets", petId, "scans", scanId, "healthInsights");
   const q = query(insightsRef, orderBy("generatedAt", "desc"), limit(1));
 

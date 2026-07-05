@@ -10,19 +10,8 @@ import { z } from 'genkit';
 
 const SubscriptionTierSchema = z.enum(["free", "insight", "clinic"]);
 
-// Root-level Insight Schema matching requested flat structure
-export const HealthInsightSchema = z.object({
-  id: z.string().describe("Unique insight ID"),
-  scanId: z.string().describe("Parent scan ID"),
-  overallStatus: z.enum(["HEALTHY", "MONITOR", "URGENT"])
-    .describe("General status based on the scan"),
-  summary: z.string()
-    .describe("A reassuring, easy-to-understand summary for the pet owner"),
-  recommendations: z.array(z.string()).max(3)
-    .describe("Actionable advice for the pet owner"),
-  wellnessScore: z.number().min(0).max(100).describe("Overall wellness score."),
-  
-  // Nutrition fields at root level
+// Zod Schema to guarantee correct data types for the visual pie-chart
+const NutritionSchema = z.object({
   dietarySummary: z.string()
     .describe("Summary of requirements (e.g., 'Requires high-protein diet')"),
   macroPercentages: z.object({
@@ -32,8 +21,19 @@ export const HealthInsightSchema = z.object({
   }).describe("Must sum to exactly 100"),
   dailyCaloriesTarget: z.number().describe("Kcal target"),
   restrictedIngredients: z.array(z.string()).describe("Ingredients to avoid"),
-  
-  // Metadata
+});
+
+// Full schema including UI status and metadata
+export const HealthInsightSchema = NutritionSchema.extend({
+  id: z.string().describe("Unique insight ID"),
+  scanId: z.string().describe("Parent scan ID"),
+  overallStatus: z.enum(["HEALTHY", "MONITOR", "URGENT"])
+    .describe("General status based on the scan"),
+  summary: z.string()
+    .describe("A reassuring, easy-to-understand summary for the pet owner"),
+  recommendations: z.array(z.string()).max(3)
+    .describe("Actionable advice for the pet owner"),
+  wellnessScore: z.number().min(0).max(100).describe("Overall wellness score."),
   confidence: z.number().min(0).max(1).describe("Analysis confidence score"),
   generatedAt: z.string().describe("ISO timestamp"),
 });
@@ -60,24 +60,28 @@ const analyzeSpectralScanPrompt = ai.definePrompt({
     tier: SubscriptionTierSchema,
   })},
   output: { schema: HealthInsightSchema.omit({ id: true, scanId: true, generatedAt: true }) },
-  prompt: `You are ScooperInsight, an AI veterinary wellness assistant.
-Analyzing a dog's NIR scan results.
+  prompt: `You are ScooperInsight, an AI veterinary wellness assistant analyzing 128-band NIR pet scan data.
 
-## Pet
+## Pet Context
 Name: {{petName}} ({{breed}}, {{ageYears}} yrs old)
 Tier: {{tier}}
 
-## Metrics
+## Inferred Spectral Metrics
 Hydration Score: {{spectral.hydration.score}}
 Digestion Score: {{spectral.digestion.score}}
 Estimated Protein Index: {{spectral.nutrients.protein}}
 Estimated Fat Index: {{spectral.nutrients.fat}}
 
-## Requirements
-- Map metrics to HEALTHY, MONITOR, or URGENT.
-- Provide summary and 3 recommendations.
-- Set macroPercentages (protein, fat, carbs) so they sum to exactly 100.
-- Determine daily calories and restricted ingredients.`,
+## Goal
+Determine dietary recommendations and macro-nutrient distribution (protein, fat, and carbs) as percentages. 
+They must sum up to exactly 100.
+
+## Output Requirements
+- overallStatus: Map metrics to HEALTHY, MONITOR, or URGENT.
+- summary: Reassuring summary for the owner.
+- recommendations: Max 3 actionable items.
+- macroPercentages: Must sum to exactly 100.
+- wellnessScore: Synthesize all markers into a 0-100 score.`,
 });
 
 export const analyzeSpectralScanFlow = ai.defineFlow(
@@ -87,7 +91,7 @@ export const analyzeSpectralScanFlow = ai.defineFlow(
     outputSchema: HealthInsightSchema,
   },
   async (input) => {
-    // Basic mathematical inference for prompt context
+    // Mimic the production worker logic
     const spectral = {
         hydration: { score: 0.82 },
         digestion: { score: 0.75 },
