@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback, useRef } from "react";
-import { getAuth }                       from "firebase/auth";
+import { useUser }                       from "@/firebase";
 import { captureScanFromDevice }         from "@/lib/ble/scanCapture";
 import { writeScanToFirestore }          from "@/lib/firestore/writeScan";
 import { listenForInsight }              from "@/lib/firestore/listenInsight";
@@ -24,7 +24,12 @@ export interface ScanState {
   elapsedMs:  number;
 }
 
+/**
+ * Orchestrates the full telemtry bridge from Web Bluetooth hardware capture
+ * to real-time Cloud AI insight delivery.
+ */
 export function useScan(petId: string) {
+  const { user } = useUser();
   const [state, setState] = useState<ScanState>({
     phase:     "idle",
     insight:   null,
@@ -46,14 +51,17 @@ export function useScan(petId: string) {
   };
 
   const scan = useCallback(async (walkSessionId: string | null = null) => {
-    const auth = getAuth();
-    const userId = auth.currentUser?.uid || "testUser123"; // Fallback for demo
+    const userId = user?.uid;
+    if (!userId) {
+      tick("error", { error: "Security synchronization in progress... Please try in a moment." });
+      return;
+    }
     
     startTime.current = Date.now();
     tick("connecting");
 
     try {
-      // 1. Capture from hardware (BLE requestDevice is user-triggered)
+      // 1. Capture 128-band NIR matrix from hardware
       const packet = await captureScanFromDevice();
       tick("uploading");
 
@@ -61,7 +69,7 @@ export function useScan(petId: string) {
       const { scanId } = await writeScanToFirestore(userId, petId, packet, walkSessionId);
       tick("processing", { scanId });
 
-      // 3. Listen for AI Insight (Backend worker writes to subcollection)
+      // 3. Listen for AI Insight
       unsubRef.current = listenForInsight(
         userId,
         petId,
@@ -71,10 +79,9 @@ export function useScan(petId: string) {
       );
 
     } catch (err: any) {
-      // Graceful error handling for Web Bluetooth or Firestore
-      tick("error", { error: err?.message ?? "Device synchronization failed." });
+      tick("error", { error: err?.message ?? "Hardware synchronization failed." });
     }
-  }, [petId]);
+  }, [petId, user]);
 
   const reset = useCallback(() => {
     unsubRef.current?.();
