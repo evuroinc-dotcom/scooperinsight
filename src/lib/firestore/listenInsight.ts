@@ -1,4 +1,4 @@
-import { getFirestore, collection, query, onSnapshot, limit, orderBy, Timestamp } from "firebase/firestore";
+import { getFirestore, collection, query, onSnapshot, limit, orderBy } from "firebase/firestore";
 
 export type HydrationStatus = "optimal" | "monitor" | "deficient";
 export type DigestionStatus = "well"    | "irregular" | "flag";
@@ -6,55 +6,28 @@ export type DigestionStatus = "well"    | "irregular" | "flag";
 export interface LiveInsight {
   id:           string;
   scanId:       string;
-  tier:         string;
-  scoopCount:   number;
   overallStatus: "HEALTHY" | "MONITOR" | "URGENT";
   summary:      string;
   recommendations: string[];
   wellnessScore: number;
-  hydration: {
-    status:   HydrationStatus;
-    score:    number;
-    waterPct: number;
-    trend:    string;
-  } | null;
-  digestion: {
-    status:      DigestionStatus;
-    score:       number;
-    bileAcidPct: number;
-    transitScore: number;
-  } | null;
-  nutrients: {
-    protein:       number;
-    carbohydrates: number;
-    fiber:         number;
-    nitrogen:      number;
-    oxygenation:   number;
-    fat:           number;
-    moisture:      number;
-  } | null;
-  nutrition?: {
-    dietarySummary: string;
-    macroPercentages: {
-      protein: number;
-      fat: number;
-      carbs: number;
-    };
-    nutritionFactsSummary: {
-      dailyCaloriesTarget: number;
-      restrictedIngredients: string[];
-      keyVitaminsAndMinerals: string[];
-    };
+  
+  // Root-level Nutrition fields
+  dietarySummary: string;
+  macroPercentages: {
+    protein: number;
+    fat: number;
+    carbs: number;
   };
+  dailyCaloriesTarget: number;
+  restrictedIngredients: string[];
+  
   confidence:   number;
-  flagged:      boolean;
-  flagReasons:  string[];
-  generatedAt:  Timestamp;
-  processingMs: number;
+  generatedAt:  string;
 }
 
 /**
- * Listens for the backend to write a health insight document.
+ * Listens for the newly generated nutrition insight and calls the callback
+ * as soon as the Cloud Function writes it to Firestore.
  */
 export function listenForInsight(
   userId:   string,
