@@ -33,6 +33,19 @@ export interface LiveInsight {
     fat:           number;
     moisture:      number;
   } | null;
+  nutrition?: {
+    dietarySummary: string;
+    macroPercentages: {
+      protein: number;
+      fat: number;
+      carbs: number;
+    };
+    nutritionFactsSummary: {
+      dailyCaloriesTarget: number;
+      restrictedIngredients: string[];
+      keyVitaminsAndMinerals: string[];
+    };
+  };
   confidence:   number;
   flagged:      boolean;
   flagReasons:  string[];

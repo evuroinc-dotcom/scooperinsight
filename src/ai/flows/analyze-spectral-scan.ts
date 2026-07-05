@@ -2,16 +2,30 @@
 /**
  * @fileOverview EvuroInsight — analyzeSpectralScan
  * Production 128-band NIR Spectral Inference + Gemini analysis via Genkit.
- * 
- * - analyzeSpectralScan - Function to process raw 128-band NIR data.
- * - AnalyzeSpectralScanInput - Input schema.
- * - AnalyzeSpectralScanOutput - Returns strictly typed health insights.
+ * Includes Nutritional Intelligence Schema for macro-nutrient blueprints.
  */
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
 const SubscriptionTierSchema = z.enum(["free", "insight", "clinic"]);
+
+const NutritionInsightSchema = z.object({
+  dietarySummary: z.string()
+    .describe("An executive summary of the pet's nutritional requirements based on the scan (e.g., 'Requires high-protein, low-fat weight management diet')."),
+  
+  macroPercentages: z.object({
+    protein: z.number().min(0).max(100).describe("Target percentage of daily protein intake (e.g., 40)"),
+    fat: z.number().min(0).max(100).describe("Target percentage of daily fat intake (e.g., 25)"),
+    carbs: z.number().min(0).max(100).describe("Target percentage of daily carbohydrates (e.g., 35)"),
+  }).describe("Percentages for the pie chart. The model must ensure these values sum up to exactly 100."),
+
+  nutritionFactsSummary: z.object({
+    dailyCaloriesTarget: z.number().describe("Recommended daily caloric intake in kcal"),
+    restrictedIngredients: z.array(z.string()).describe("Ingredients or allergens to avoid based on findings"),
+    keyVitaminsAndMinerals: z.array(z.string()).describe("Crucial micronutrients to prioritize (e.g., Omega-3, Glucosamine)"),
+  })
+});
 
 export const HealthInsightSchema = z.object({
   overallStatus: z.enum(["HEALTHY", "MONITOR", "URGENT"])
@@ -21,6 +35,7 @@ export const HealthInsightSchema = z.object({
   recommendations: z.array(z.string()).max(3)
     .describe("Actionable advice for the pet owner"),
   wellnessScore: z.number().min(0).max(100).describe("Overall wellness score."),
+  nutrition: NutritionInsightSchema.optional(),
   // Metadata for clinical display
   hydration: z.object({
     status: z.string(),
@@ -49,8 +64,6 @@ const AnalyzeSpectralScanInputSchema = z.object({
 });
 export type AnalyzeSpectralScanInput = z.infer<typeof AnalyzeSpectralScanInputSchema>;
 
-// --- Spectral Inference Logic (Mathematical SNV + Band Extraction) ---
-
 function runSpectralInference(spectral: number[]) {
   if (spectral.length !== 128) {
     throw new Error(`Invalid spectral matrix: expected 128 bands, got ${spectral.length}`);
@@ -64,7 +77,6 @@ function runSpectralInference(spectral: number[]) {
   const fatBand = snv[72];
   const proteinBand = snv[108];
   const bileAcidBand = snv[18];
-  const bloodBand = snv[6];
 
   const rawWater = Math.max(0, Math.min(1, (waterBand + 2) / 4));
   const waterPct = +(55 + rawWater * 30).toFixed(1);
@@ -80,7 +92,6 @@ function runSpectralInference(spectral: number[]) {
       protein: +Math.max(0, Math.min(50, Math.abs(proteinBand) * 15)).toFixed(1),
       fat: +Math.max(0, Math.min(30, Math.abs(fatBand) * 10)).toFixed(1),
     },
-    flagged: rawWater < 0.35 || digScore < 0.30 || bileAcidPct > 6.5 || bloodBand > 1.2,
   };
 }
 
@@ -95,7 +106,7 @@ const analyzeSpectralScanPrompt = ai.definePrompt({
   })},
   output: { schema: HealthInsightSchema },
   prompt: `You are ScooperInsight, an AI veterinary wellness assistant.
-Analyzing a dog's NIR scan results:
+Analyzing a dog's NIR scan results to generate health and nutritional insights.
 
 ## Pet
 Name: {{petName}} ({{breed}}, {{ageYears}} yrs old)
@@ -105,11 +116,14 @@ Tier: {{tier}}
 Hydration Score: {{spectral.hydration.score}} ({{spectral.hydration.waterPct}}% moisture)
 Digestion Score: {{spectral.digestion.score}}
 Bile Acid Proxy: {{spectral.digestion.bileAcidPct}}%
+Estimated Protein Index: {{spectral.nutrients.protein}}
+Estimated Fat Index: {{spectral.nutrients.fat}}
 
-Analyze this data and provide a strictly typed response.
+## Requirements
 - Map metrics to HEALTHY, MONITOR, or URGENT status.
-- Provide a reassuring summary.
-- Give max 3 actionable recommendations.`,
+- Provide a summary and max 3 actionable recommendations.
+- Generate a 'nutrition' object with dietary summaries and macro percentages (must sum to 100%).
+- Recommend daily calories and key supplements based on the findings.`,
 });
 
 export const analyzeSpectralScanFlow = ai.defineFlow(

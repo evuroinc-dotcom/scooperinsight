@@ -4,7 +4,7 @@ import React from "react";
 import { useScan, type ScanPhase } from "@/hooks/useScan";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Activity, ShieldCheck, Loader2, CheckCircle2, Zap, ArrowRight } from "lucide-react";
+import { Activity, ShieldCheck, Loader2, CheckCircle2, Zap, ArrowRight, Apple } from "lucide-react";
 import Link from 'next/link';
 
 const PHASE_LABELS: Record<ScanPhase, string> = {
@@ -15,16 +15,6 @@ const PHASE_LABELS: Record<ScanPhase, string> = {
   processing: "Analysing with ScooperInsight...",
   done:       "Analysis complete",
   error:      "Scan failed",
-};
-
-const PHASE_COLOR: Record<ScanPhase, string> = {
-  idle:       "text-slate-400",
-  connecting: "text-blue-500",
-  scanning:   "text-blue-500",
-  uploading:  "text-amber-500",
-  processing: "text-amber-500",
-  done:       "text-emerald-500",
-  error:      "text-rose-500",
 };
 
 interface ScanPipelineProps {
@@ -97,6 +87,7 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
       {/* Result View */}
       {phase === "done" && insight && (
         <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-700">
+          {/* Main Status Card */}
           <div className="p-6 bg-[#0a1214] border border-[#00e5c8]/20 rounded-2xl shadow-xl">
              <div className="flex justify-between items-center mb-4">
                 <span className="text-[10px] font-bold text-[#00e5c8]/60 uppercase tracking-[0.2em]">Clinical Snapshot</span>
@@ -116,6 +107,55 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
              </div>
           </div>
 
+          {/* Nutritional Blueprint Card */}
+          {insight.nutrition && (
+            <div className="p-6 bg-[#0a1214] border border-amber-500/20 rounded-2xl shadow-xl space-y-5">
+              <div className="flex items-center gap-2">
+                <Apple className="text-amber-400 w-4 h-4" />
+                <span className="text-[10px] font-bold text-amber-500/60 uppercase tracking-[0.2em]">Nutritional Blueprint</span>
+              </div>
+              
+              <div className="text-xs text-slate-400 leading-relaxed italic">
+                "{insight.nutrition.dietarySummary}"
+              </div>
+
+              <div className="space-y-4">
+                {[
+                  { l: "Protein", v: insight.nutrition.macroPercentages.protein, c: "bg-blue-500" },
+                  { l: "Fat", v: insight.nutrition.macroPercentages.fat, c: "bg-amber-500" },
+                  { l: "Carbohydrates", v: insight.nutrition.macroPercentages.carbs, c: "bg-emerald-500" }
+                ].map(m => (
+                  <div key={m.l} className="space-y-1.5">
+                    <div className="flex justify-between text-[9px] font-bold uppercase tracking-widest">
+                      <span className="text-slate-500">{m.l}</span>
+                      <span className="text-white">{m.v}%</span>
+                    </div>
+                    <div className="h-1 bg-slate-900 rounded-full overflow-hidden">
+                      <div className={cn("h-full transition-all duration-1000", m.c)} style={{ width: `${m.v}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 pt-4 border-t border-amber-500/10">
+                <div>
+                   <span className="text-[8px] font-bold text-slate-500 uppercase block mb-1">Daily Target</span>
+                   <span className="text-lg font-bold text-white">{insight.nutrition.nutritionFactsSummary.dailyCaloriesTarget} <small className="text-[10px] opacity-50">kcal</small></span>
+                </div>
+                <div>
+                   <span className="text-[8px] font-bold text-slate-500 uppercase block mb-1">Restricted</span>
+                   <div className="flex flex-wrap gap-1">
+                      {insight.nutrition.nutritionFactsSummary.restrictedIngredients.map(item => (
+                        <span key={item} className="text-[8px] px-1.5 py-0.5 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded">
+                          {item}
+                        </span>
+                      ))}
+                   </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           <div className="p-5 bg-black border border-slate-800 rounded-xl space-y-5 shadow-2xl">
             <div className="flex items-center gap-2">
               <ShieldCheck className="text-[#00e5c8] w-4 h-4" />
@@ -123,8 +163,7 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
             </div>
             <div className="space-y-3">
               {[
-                { l: "Protein", v: insight.nutrients?.protein ?? 45 },
-                { l: "Lipids", v: insight.nutrients?.fat ?? 22 },
+                { l: "NIR Confidence", v: (insight.confidence * 100) },
                 { l: "Wellness", v: insight.wellnessScore }
               ].map(n => (
                 <div key={n.l} className="space-y-1.5">
