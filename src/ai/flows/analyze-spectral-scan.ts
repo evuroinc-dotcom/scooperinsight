@@ -39,7 +39,7 @@ export const HealthInsightSchema = z.object({
   // Metadata for clinical display
   hydration: z.object({
     status: z.string(),
-    score: z.number(),
+    score: n.number(),
     waterPct: z.number(),
   }).optional(),
   digestion: z.object({
