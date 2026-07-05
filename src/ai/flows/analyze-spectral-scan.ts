@@ -1,11 +1,11 @@
 'use server';
 /**
  * @fileOverview EvuroInsight — analyzeSpectralScan
- * NIR Spectral Inference + Gemini analysis via Genkit.
+ * Production 128-band NIR Spectral Inference + Gemini analysis via Genkit.
  * 
  * - analyzeSpectralScan - Function to process raw 128-band NIR data.
  * - AnalyzeSpectralScanInput - Input schema.
- * - AnalyzeSpectralScanOutput - Returns structured health insights.
+ * - AnalyzeSpectralScanOutput - Returns strictly typed health insights.
  */
 
 import { ai } from '@/ai/genkit';
@@ -29,14 +29,24 @@ const AnalyzeSpectralScanInputSchema = z.object({
 export type AnalyzeSpectralScanInput = z.infer<typeof AnalyzeSpectralScanInputSchema>;
 
 export const HealthInsightSchema = z.object({
-  headline: z.string().describe("One sentence summary for the pet owner."),
-  hydrationNarrative: z.string().describe("1–2 sentences on hydration status."),
-  digestionNarrative: z.string().describe("1–2 sentences on digestive function."),
-  nutrientNarrative: z.string().optional().describe("Nutrient absorption pattern (Clinic tier)."),
-  actionItems: z.array(z.string()).max(3).describe("Actionable recommendations."),
-  vetRecommended: z.boolean().describe("True if flags suggest a vet visit."),
+  overallStatus: z.enum(["HEALTHY", "MONITOR", "URGENT"])
+    .describe("General status based on the scan"),
+  summary: z.string()
+    .describe("A reassuring, easy-to-understand summary for the pet owner"),
+  recommendations: z.array(z.string()).max(3)
+    .describe("Actionable advice for the pet owner"),
   wellnessScore: z.number().min(0).max(100).describe("Overall wellness score."),
-  confidence: z.enum(["high", "moderate", "low"]),
+  // Metadata for clinical display
+  hydration: z.object({
+    status: z.string(),
+    score: z.number(),
+    waterPct: z.number(),
+  }).optional(),
+  digestion: z.object({
+    status: z.string(),
+    score: z.number(),
+    bileAcidPct: z.number(),
+  }).optional(),
 });
 export type HealthInsight = z.infer<typeof HealthInsightSchema>;
 
@@ -47,12 +57,10 @@ function runSpectralInference(spectral: number[], modelVersion: string = "1.2.0"
     throw new Error(`Invalid spectral matrix: expected 128 bands, got ${spectral.length}`);
   }
 
-  // SNV scatter correction
   const mean = spectral.reduce((a, b) => a + b, 0) / 128;
   const std = Math.sqrt(spectral.reduce((a, b) => a + (b - mean) ** 2, 0) / 128) || 1;
   const snv = spectral.map(v => (v - mean) / std);
 
-  // Band extraction
   const waterBand = (snv[54] + snv[90]) / 2;
   const fatBand = snv[72];
   const proteinBand = snv[108];
@@ -60,20 +68,12 @@ function runSpectralInference(spectral: number[], modelVersion: string = "1.2.0"
   const bileAcidBand = snv[18];
   const bloodBand = snv[6];
 
-  // Scoring
   const rawWater = Math.max(0, Math.min(1, (waterBand + 2) / 4));
   const waterPct = +(55 + rawWater * 30).toFixed(1);
   
   const bileAcidPct = +Math.max(0, Math.min(8, (bileAcidBand + 1) * 4)).toFixed(2);
   const transitScore = +Math.max(0, Math.min(1, (snv[36] + 1) / 2)).toFixed(3);
   const digScore = +((bileAcidPct / 8 * 0.5) + (transitScore * 0.5)).toFixed(3);
-
-  // Flags
-  const flagReasons: string[] = [];
-  if (rawWater < 0.35) flagReasons.push("low_hydration");
-  if (digScore < 0.30) flagReasons.push("digestion_flag");
-  if (bileAcidPct > 6.5) flagReasons.push("elevated_bile_acids");
-  if (bloodBand > 1.2) flagReasons.push("occult_blood_proxy_elevated");
 
   return {
     hydration: { score: rawWater, waterPct, status: rawWater > 0.65 ? "optimal" : "monitor" },
@@ -82,9 +82,7 @@ function runSpectralInference(spectral: number[], modelVersion: string = "1.2.0"
       protein: +Math.max(0, Math.min(50, Math.abs(proteinBand) * 15)).toFixed(1),
       fat: +Math.max(0, Math.min(30, Math.abs(fatBand) * 10)).toFixed(1),
     },
-    flagged: flagReasons.length > 0,
-    flagReasons,
-    confidence: modelVersion.startsWith("1.") ? 0.87 : 0.79,
+    flagged: rawWater < 0.35 || digScore < 0.30 || bileAcidPct > 6.5 || bloodBand > 1.2,
   };
 }
 
@@ -111,13 +109,11 @@ Tier: {{tier}}
 Hydration Score: {{spectral.hydration.score}} ({{spectral.hydration.waterPct}}% moisture)
 Digestion Score: {{spectral.digestion.score}}
 Bile Acid Proxy: {{spectral.digestion.bileAcidPct}}%
-{{#if spectral.flagged}}⚠ Flags: {{#each spectral.flagReasons}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}{{/if}}
 
-{{#if (eq tier "clinic")}}
-Nutrient Patterns: Protein {{spectral.nutrients.protein}}%, Lipid {{spectral.nutrients.fat}}%
-{{/if}}
-
-Respond with structured analysis for the owner. Be professional, reassuring, and non-diagnostic.`,
+Analyze this data and provide a strictly typed response according to the output schema.
+- Map metrics to HEALTHY, MONITOR, or URGENT status.
+- Provide a reassuring summary.
+- Give max 3 actionable recommendations.`,
 });
 
 export const analyzeSpectralScanFlow = ai.defineFlow(
@@ -137,7 +133,11 @@ export const analyzeSpectralScanFlow = ai.defineFlow(
       tier: input.tier,
     });
 
-    return output!;
+    return {
+      ...output!,
+      hydration: spectral.hydration,
+      digestion: spectral.digestion,
+    };
   }
 );
 

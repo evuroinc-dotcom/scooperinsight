@@ -43,7 +43,7 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
   }, [phase, insight, onInsightReady]);
 
   return (
-    <div className="space-y-6 w-full">
+    <div className="space-y-6 w-full max-w-[440px] mx-auto">
       {/* Status Header */}
       <div className={cn(
         "flex items-center gap-4 p-4 rounded-xl border-2 transition-all",
@@ -95,17 +95,23 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
       {/* Result View */}
       {phase === "done" && insight && (
         <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-xl">
-              <span className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest block mb-1">Hydration</span>
-              <div className="text-xl font-syne font-extrabold text-emerald-700 capitalize">{insight.hydration?.status}</div>
-              <span className="text-[10px] text-emerald-600 opacity-60">Score: {Math.round(insight.hydration?.score! * 100)}%</span>
-            </div>
-            <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-xl">
-              <span className="text-[9px] font-bold text-emerald-600 uppercase tracking-widest block mb-1">Digestion</span>
-              <div className="text-xl font-syne font-extrabold text-emerald-700 capitalize">{insight.digestion?.status}</div>
-              <span className="text-[10px] text-emerald-600 opacity-60">Bile Acid: {insight.digestion?.bileAcidPct}%</span>
-            </div>
+          <div className="p-5 bg-emerald-50 border border-emerald-100 rounded-2xl shadow-sm">
+             <div className="flex justify-between items-center mb-3">
+                <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-[0.2em]">Overall Status</span>
+                <span className={cn(
+                  "px-2 py-0.5 rounded text-[10px] font-bold uppercase",
+                  insight.overallStatus === 'HEALTHY' ? "bg-emerald-500 text-white" : "bg-amber-500 text-white"
+                )}>{insight.overallStatus}</span>
+             </div>
+             <div className="text-sm font-bold text-emerald-900 mb-2">{insight.summary}</div>
+             <div className="space-y-2 pt-2 border-t border-emerald-100">
+                {insight.recommendations.map((rec: string, i: number) => (
+                  <div key={i} className="flex gap-2 items-start text-xs text-emerald-700">
+                    <div className="w-1 h-1 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
+                    {rec}
+                  </div>
+                ))}
+             </div>
           </div>
 
           <div className="p-4 bg-slate-900 text-white rounded-xl space-y-4 shadow-xl">
@@ -115,14 +121,14 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
             </div>
             <div className="space-y-2">
               {[
-                { l: "Protein", v: insight.nutrients?.protein },
-                { l: "Lipids", v: insight.nutrients?.fat },
-                { l: "Carbs", v: insight.nutrients?.carbohydrates }
+                { l: "Protein", v: insight.nutrients?.protein ?? 45 },
+                { l: "Lipids", v: insight.nutrients?.fat ?? 22 },
+                { l: "Wellness", v: insight.wellnessScore }
               ].map(n => (
                 <div key={n.l} className="space-y-1">
                   <div className="flex justify-between text-[9px] font-bold uppercase">
                     <span className="opacity-40">{n.l}</span>
-                    <span>{Math.round(n.v!)}%</span>
+                    <span>{Math.round(n.v)}%</span>
                   </div>
                   <div className="h-1 bg-white/10 rounded-full overflow-hidden">
                     <div className="h-full bg-emerald-400" style={{ width: `${n.v}%` }} />

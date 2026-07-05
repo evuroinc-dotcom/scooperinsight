@@ -8,7 +8,10 @@ export interface LiveInsight {
   scanId:       string;
   tier:         string;
   scoopCount:   number;
-  headline:     string;
+  overallStatus: "HEALTHY" | "MONITOR" | "URGENT";
+  summary:      string;
+  recommendations: string[];
+  wellnessScore: number;
   hydration: {
     status:   HydrationStatus;
     score:    number;
@@ -38,7 +41,7 @@ export interface LiveInsight {
 }
 
 /**
- * Listens for the Cloud Function to write a health insight document.
+ * Listens for the backend to write a health insight document.
  */
 export function listenForInsight(
   userId:   string,
