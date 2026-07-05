@@ -1,4 +1,4 @@
-import { getFirestore, collection, addDoc, serverTimestamp, Timestamp } from "firebase/firestore";
+import { getFirestore, doc, setDoc, serverTimestamp, Timestamp } from "firebase/firestore";
 import type { BLEScanPacket } from "../ble/scanCapture";
 
 export interface ScanWriteResult {
@@ -8,7 +8,8 @@ export interface ScanWriteResult {
 }
 
 /**
- * Writes the raw scan packet to Firestore to trigger the insight generation flow.
+ * Writes the raw scan packet to Firestore using setDoc to ensure the 
+ * document ID matches the payload 'id' field, satisfying strict security rules.
  */
 export async function writeScanToFirestore(
   userId:        string,
@@ -17,9 +18,14 @@ export async function writeScanToFirestore(
   walkSessionId: string | null = null,
 ): Promise<ScanWriteResult> {
   const db = getFirestore();
-  const scansRef = collection(db, "users", userId, "pets", petId, "scans");
+  const scanId = `scan_${Date.now()}`;
+  const scanRef = doc(db, "users", userId, "pets", petId, "scans", scanId);
 
-  const docRef = await addDoc(scansRef, {
+  // Payload must include 'id' and 'petId' to satisfy security rules:
+  // allow create: if isOwner(userId) && hasValidScanData(petId, scanId)
+  const payload = {
+    id:             scanId,
+    petId:          petId,
     spectralMatrix: packet.spectralMatrix,
     deviceId:       packet.deviceId,
     modelVersion:   packet.modelVersion,
@@ -33,11 +39,13 @@ export async function writeScanToFirestore(
     processedAt:     null,
     flagged:         null,
     processingError: null,
-  });
+  };
+
+  await setDoc(scanRef, payload);
 
   return {
-    scanId:    docRef.id,
-    scanPath:  docRef.path,
+    scanId,
+    scanPath:  scanRef.path,
     writtenAt: new Date(),
   };
 }

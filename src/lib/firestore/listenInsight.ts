@@ -8,7 +8,7 @@ export interface LiveInsight {
   recommendations: string[];
   wellnessScore: number;
   
-  // Root-level Nutrition fields
+  // Root-level Nutrition fields aligned with onScanCreatedWorker
   dietarySummary: string;
   macroPercentages: {
     protein: number;
@@ -35,13 +35,13 @@ export function listenForInsight(
   timeoutMs = 30000,
 ): () => void {
   const db = getFirestore();
-  // Using the secure hierarchical path as defined in production worker
+  // Secure hierarchical path matches production rules
   const insightsRef = collection(db, "users", userId, "pets", petId, "scans", scanId, "healthInsights");
   const q = query(insightsRef, orderBy("generatedAt", "desc"), limit(1));
 
   const timeoutId = setTimeout(() => {
     unsubscribe();
-    onError(new Error("Insight generation timed out after 30s."));
+    onError(new Error("Insight generation timed out after 30s. Contact support if the problem persists."));
   }, timeoutMs);
 
   const unsubscribe = onSnapshot(q, (snapshot) => {
@@ -52,7 +52,12 @@ export function listenForInsight(
     unsubscribe();
   }, (err) => {
     clearTimeout(timeoutId);
-    onError(err);
+    // Explicitly handle permission errors in the listener as well
+    if (err.code === "permission-denied") {
+      onError(new Error("Security Access Denied: Unauthorized to read insight registry."));
+    } else {
+      onError(err);
+    }
   });
 
   return unsubscribe;

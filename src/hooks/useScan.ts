@@ -25,8 +25,8 @@ export interface ScanState {
 }
 
 /**
- * Orchestrates the full telemtry bridge from Web Bluetooth hardware capture
- * to real-time Cloud AI insight delivery.
+ * Orchestrates the full telemetry bridge from Web Bluetooth hardware capture
+ * to real-time Cloud AI insight delivery with robust security error handling.
  */
 export function useScan(petId: string) {
   const { user } = useUser();
@@ -53,7 +53,7 @@ export function useScan(petId: string) {
   const scan = useCallback(async (walkSessionId: string | null = null) => {
     const userId = user?.uid;
     if (!userId) {
-      tick("error", { error: "Security synchronization in progress... Please try in a moment." });
+      tick("error", { error: "Security synchronization in progress... Please ensure your session is active." });
       return;
     }
     
@@ -65,8 +65,18 @@ export function useScan(petId: string) {
       const packet = await captureScanFromDevice();
       tick("uploading");
 
-      // 2. Ingest to Firestore
-      const { scanId } = await writeScanToFirestore(userId, petId, packet, walkSessionId);
+      // 2. Ingest to Firestore with robust error catching
+      let scanResult;
+      try {
+        scanResult = await writeScanToFirestore(userId, petId, packet, walkSessionId);
+      } catch (writeError: any) {
+        if (writeError.code === "permission-denied") {
+          throw new Error("Security Validation Failed: Your data packet violated platform integrity rules. Please check your account state.");
+        }
+        throw writeError;
+      }
+      
+      const { scanId } = scanResult;
       tick("processing", { scanId });
 
       // 3. Listen for AI Insight
@@ -79,6 +89,7 @@ export function useScan(petId: string) {
       );
 
     } catch (err: any) {
+      console.error("Pipeline Error:", err);
       tick("error", { error: err?.message ?? "Hardware synchronization failed." });
     }
   }, [petId, user]);
