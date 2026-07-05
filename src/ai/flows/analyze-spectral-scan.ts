@@ -11,22 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
 
-// --- Types & Schemas ---
-
 const SubscriptionTierSchema = z.enum(["free", "insight", "clinic"]);
-export type SubscriptionTier = z.infer<typeof SubscriptionTierSchema>;
-
-const AnalyzeSpectralScanInputSchema = z.object({
-  userId: z.string(),
-  petId: z.string(),
-  petName: z.string(),
-  breed: z.string(),
-  ageYears: z.number(),
-  tier: SubscriptionTierSchema,
-  spectralMatrix: z.array(z.number()).describe("128-band NIR, 700–2500nm"),
-  modelVersion: z.string().optional(),
-});
-export type AnalyzeSpectralScanInput = z.infer<typeof AnalyzeSpectralScanInputSchema>;
 
 export const HealthInsightSchema = z.object({
   overallStatus: z.enum(["HEALTHY", "MONITOR", "URGENT"])
@@ -47,12 +32,26 @@ export const HealthInsightSchema = z.object({
     score: z.number(),
     bileAcidPct: z.number(),
   }).optional(),
+  nutrients: z.object({
+    protein: z.number(),
+    fat: z.number(),
+  }).optional(),
 });
 export type HealthInsight = z.infer<typeof HealthInsightSchema>;
 
-// --- Spectral Inference Logic ---
+const AnalyzeSpectralScanInputSchema = z.object({
+  petName: z.string(),
+  breed: z.string(),
+  ageYears: z.number(),
+  tier: SubscriptionTierSchema,
+  spectralMatrix: z.array(z.number()).describe("128-band NIR, 700–2500nm"),
+  modelVersion: z.string().optional(),
+});
+export type AnalyzeSpectralScanInput = z.infer<typeof AnalyzeSpectralScanInputSchema>;
 
-function runSpectralInference(spectral: number[], modelVersion: string = "1.2.0") {
+// --- Spectral Inference Logic (Mathematical SNV + Band Extraction) ---
+
+function runSpectralInference(spectral: number[]) {
   if (spectral.length !== 128) {
     throw new Error(`Invalid spectral matrix: expected 128 bands, got ${spectral.length}`);
   }
@@ -64,7 +63,6 @@ function runSpectralInference(spectral: number[], modelVersion: string = "1.2.0"
   const waterBand = (snv[54] + snv[90]) / 2;
   const fatBand = snv[72];
   const proteinBand = snv[108];
-  const fiberBand = snv[118];
   const bileAcidBand = snv[18];
   const bloodBand = snv[6];
 
@@ -85,8 +83,6 @@ function runSpectralInference(spectral: number[], modelVersion: string = "1.2.0"
     flagged: rawWater < 0.35 || digScore < 0.30 || bileAcidPct > 6.5 || bloodBand > 1.2,
   };
 }
-
-// --- Genkit Flow Definition ---
 
 const analyzeSpectralScanPrompt = ai.definePrompt({
   name: 'analyzeSpectralScanPrompt',
@@ -110,7 +106,7 @@ Hydration Score: {{spectral.hydration.score}} ({{spectral.hydration.waterPct}}% 
 Digestion Score: {{spectral.digestion.score}}
 Bile Acid Proxy: {{spectral.digestion.bileAcidPct}}%
 
-Analyze this data and provide a strictly typed response according to the output schema.
+Analyze this data and provide a strictly typed response.
 - Map metrics to HEALTHY, MONITOR, or URGENT status.
 - Provide a reassuring summary.
 - Give max 3 actionable recommendations.`,
@@ -123,7 +119,7 @@ export const analyzeSpectralScanFlow = ai.defineFlow(
     outputSchema: HealthInsightSchema,
   },
   async (input) => {
-    const spectral = runSpectralInference(input.spectralMatrix, input.modelVersion);
+    const spectral = runSpectralInference(input.spectralMatrix);
     
     const { output } = await analyzeSpectralScanPrompt({
       spectral,
@@ -137,6 +133,7 @@ export const analyzeSpectralScanFlow = ai.defineFlow(
       ...output!,
       hydration: spectral.hydration,
       digestion: spectral.digestion,
+      nutrients: spectral.nutrients,
     };
   }
 );

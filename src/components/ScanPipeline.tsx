@@ -4,7 +4,8 @@ import React from "react";
 import { useScan, type ScanPhase } from "@/hooks/useScan";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Activity, ShieldCheck, Loader2, CheckCircle2, Zap } from "lucide-react";
+import { Activity, ShieldCheck, Loader2, CheckCircle2, Zap, ArrowRight } from "lucide-react";
+import Link from 'next/link';
 
 const PHASE_LABELS: Record<ScanPhase, string> = {
   idle:       "Ready to scan",
@@ -47,18 +48,19 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
       {/* Status Header */}
       <div className={cn(
         "flex items-center gap-4 p-4 rounded-xl border-2 transition-all",
-        phase === 'error' ? "border-rose-500/20 bg-rose-500/5" : "border-slate-100 bg-white shadow-sm"
+        phase === 'error' ? "border-rose-500/20 bg-rose-500/5" : "border-[#00e5c8]/20 bg-[#060b0d] shadow-[0_0_20px_rgba(0,229,200,0.05)]"
       )}>
         <div className={cn(
           "w-3 h-3 rounded-full shrink-0",
-          PHASE_COLOR[phase].replace('text-', 'bg-'),
-          ["connecting","scanning","uploading","processing"].includes(phase) && "animate-pulse"
+          phase === 'idle' ? "bg-slate-700" :
+          ["connecting","scanning","uploading","processing"].includes(phase) ? "bg-[#00e5c8] animate-pulse" :
+          phase === 'done' ? "bg-emerald-500" : "bg-rose-500"
         )} />
-        <span className={cn("text-sm font-bold uppercase tracking-widest flex-1", PHASE_COLOR[phase])}>
+        <span className={cn("text-xs font-bold uppercase tracking-[0.15em] flex-1", phase === 'error' ? 'text-rose-400' : 'text-[#00e5c8]')}>
           {PHASE_LABELS[phase]}
         </span>
         {elapsedMs > 0 && phase !== "idle" && (
-          <span className="font-mono text-xs opacity-40">{(elapsedMs / 1000).toFixed(1)}s</span>
+          <span className="font-mono text-[10px] opacity-40">{(elapsedMs / 1000).toFixed(1)}s</span>
         )}
       </div>
 
@@ -76,15 +78,15 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
             return (
               <div key={s.key} className="flex flex-col items-center gap-2">
                 <div className={cn(
-                  "w-8 h-8 rounded-full border-2 flex items-center justify-center text-[10px] font-bold transition-all",
-                  isDone ? "bg-emerald-500 border-emerald-500 text-white" :
-                  isActive ? "border-blue-500 text-blue-500" : "border-slate-200 text-slate-300"
+                  "w-8 h-8 rounded-full border flex items-center justify-center text-[10px] font-bold transition-all",
+                  isDone ? "bg-emerald-500/20 border-emerald-500 text-emerald-400" :
+                  isActive ? "bg-[#00e5c8]/20 border-[#00e5c8] text-[#00e5c8]" : "border-slate-800 text-slate-700"
                 )}>
                   {isDone ? "✓" : i + 1}
                 </div>
                 <span className={cn(
-                  "text-[8px] font-bold uppercase tracking-tighter",
-                  isActive ? "text-blue-500" : "text-slate-400"
+                  "text-[8px] font-bold uppercase tracking-widest",
+                  isActive ? "text-[#00e5c8]" : "text-slate-600"
                 )}>{s.label}</span>
               </div>
             );
@@ -94,75 +96,86 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
 
       {/* Result View */}
       {phase === "done" && insight && (
-        <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-500">
-          <div className="p-5 bg-emerald-50 border border-emerald-100 rounded-2xl shadow-sm">
-             <div className="flex justify-between items-center mb-3">
-                <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-[0.2em]">Overall Status</span>
+        <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-700">
+          <div className="p-6 bg-[#0a1214] border border-[#00e5c8]/20 rounded-2xl shadow-xl">
+             <div className="flex justify-between items-center mb-4">
+                <span className="text-[10px] font-bold text-[#00e5c8]/60 uppercase tracking-[0.2em]">Clinical Snapshot</span>
                 <span className={cn(
                   "px-2 py-0.5 rounded text-[10px] font-bold uppercase",
                   insight.overallStatus === 'HEALTHY' ? "bg-emerald-500 text-white" : "bg-amber-500 text-white"
                 )}>{insight.overallStatus}</span>
              </div>
-             <div className="text-sm font-bold text-emerald-900 mb-2">{insight.summary}</div>
-             <div className="space-y-2 pt-2 border-t border-emerald-100">
+             <div className="text-sm font-bold text-white mb-3 leading-relaxed">{insight.summary}</div>
+             <div className="space-y-2.5 pt-4 border-t border-[#00e5c8]/10">
                 {insight.recommendations.map((rec: string, i: number) => (
-                  <div key={i} className="flex gap-2 items-start text-xs text-emerald-700">
-                    <div className="w-1 h-1 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
+                  <div key={i} className="flex gap-3 items-start text-xs text-slate-400">
+                    <div className="w-1.5 h-1.5 rounded-full bg-[#00e5c8] mt-1.5 shrink-0 shadow-[0_0_5px_#00e5c8]" />
                     {rec}
                   </div>
                 ))}
              </div>
           </div>
 
-          <div className="p-4 bg-slate-900 text-white rounded-xl space-y-4 shadow-xl">
+          <div className="p-5 bg-black border border-slate-800 rounded-xl space-y-5 shadow-2xl">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="text-emerald-400 w-4 h-4" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-white/60">Biometric Pattern</span>
+              <ShieldCheck className="text-[#00e5c8] w-4 h-4" />
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Biometric Pattern</span>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-3">
               {[
                 { l: "Protein", v: insight.nutrients?.protein ?? 45 },
                 { l: "Lipids", v: insight.nutrients?.fat ?? 22 },
                 { l: "Wellness", v: insight.wellnessScore }
               ].map(n => (
-                <div key={n.l} className="space-y-1">
-                  <div className="flex justify-between text-[9px] font-bold uppercase">
-                    <span className="opacity-40">{n.l}</span>
-                    <span>{Math.round(n.v)}%</span>
+                <div key={n.l} className="space-y-1.5">
+                  <div className="flex justify-between text-[9px] font-bold uppercase tracking-widest">
+                    <span className="text-slate-600">{n.l}</span>
+                    <span className="text-white">{Math.round(n.v)}%</span>
                   </div>
-                  <div className="h-1 bg-white/10 rounded-full overflow-hidden">
-                    <div className="h-full bg-emerald-400" style={{ width: `${n.v}%` }} />
+                  <div className="h-1 bg-slate-900 rounded-full overflow-hidden">
+                    <div className="h-full bg-gradient-to-r from-[#00e5c8] to-emerald-400 shadow-[0_0_8px_rgba(0,229,200,0.5)]" style={{ width: `${n.v}%` }} />
                   </div>
                 </div>
               ))}
             </div>
           </div>
+          
+          <div className="pt-2">
+            <Button asChild variant="ghost" className="w-full text-[#00e5c8] hover:text-white hover:bg-[#00e5c8]/10 text-[10px] font-bold uppercase tracking-widest">
+               <Link href="/enhanced-report">
+                 Access Full Technical Registry <ArrowRight size={14} className="ml-2" />
+               </Link>
+            </Button>
+          </div>
         </div>
       )}
 
       {/* Error View */}
-      {phase === "error" && error && (
-        <div className="p-4 bg-rose-50 border border-rose-100 rounded-xl text-center space-y-2">
-          <div className="text-xs font-bold text-rose-700 uppercase">Synchronization Failure</div>
-          <div className="text-[11px] text-rose-600 leading-tight">{error}</div>
+      {phase === 'error' && error && (
+        <div className="p-5 bg-rose-500/5 border border-rose-500/20 rounded-xl space-y-2">
+          <div className="text-[10px] font-bold text-rose-400 uppercase tracking-widest">Pipeline Interrupted</div>
+          <div className="text-xs text-rose-300 leading-relaxed font-mono opacity-80">{error}</div>
+          <Button onClick={reset} variant="outline" className="w-full mt-2 border-rose-500/20 text-rose-400 hover:bg-rose-500/10 h-10 text-[10px] font-bold uppercase">
+             Restart Hardware Sync
+          </Button>
         </div>
       )}
 
       {/* Action Buttons */}
-      <div className="pt-2">
+      <div className="pt-4">
         {phase === "idle" && (
-          <Button onClick={() => scan()} className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-2xl shadow-xl shadow-blue-600/20">
-            <Zap className="mr-2 w-4 h-4" /> Start NIR Scan
+          <Button onClick={() => scan()} className="w-full h-16 bg-[#00e5c8] hover:bg-[#00c9b0] text-black font-extrabold text-sm uppercase tracking-widest rounded-2xl shadow-[0_10px_30px_rgba(0,229,200,0.2)] transition-all transform hover:-translate-y-1 active:scale-95">
+            <Zap className="mr-3 w-5 h-5 fill-black" /> Initiate NIR Protocol
           </Button>
         )}
         {["connecting","scanning","uploading","processing"].includes(phase) && (
-          <Button disabled className="w-full h-14 bg-slate-100 text-slate-400 rounded-2xl cursor-not-allowed">
-            <Loader2 className="mr-2 w-4 h-4 animate-spin" /> {PHASE_LABELS[phase]}
+          <Button disabled className="w-full h-16 bg-slate-900 border border-slate-800 text-slate-500 rounded-2xl cursor-not-allowed">
+            <Loader2 className="mr-3 w-5 h-5 animate-spin" /> {PHASE_LABELS[phase]}
           </Button>
         )}
-        {(phase === "done" || phase === "error") && (
-          <Button onClick={reset} variant="outline" className="w-full h-14 border-slate-200 text-slate-600 rounded-2xl font-bold">
-            Scan New Sample
+        {phase === "done" && (
+          <Button onClick={reset} variant="outline" className="w-full h-16 border-slate-800 bg-transparent text-slate-400 hover:text-white hover:bg-white/5 rounded-2xl font-bold uppercase tracking-widest text-xs">
+            Prepare New Sample
           </Button>
         )}
       </div>
