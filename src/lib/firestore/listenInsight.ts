@@ -1,8 +1,5 @@
 import { getFirestore, collection, query, onSnapshot, limit, orderBy } from "firebase/firestore";
 
-export type HydrationStatus = "optimal" | "monitor" | "deficient";
-export type DigestionStatus = "well"    | "irregular" | "flag";
-
 export interface LiveInsight {
   id:           string;
   scanId:       string;

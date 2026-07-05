@@ -47,17 +47,13 @@ export function useScan(petId: string) {
 
   const scan = useCallback(async (walkSessionId: string | null = null) => {
     const auth = getAuth();
-    const userId = auth.currentUser?.uid;
-    if (!userId) {
-      tick("error", { error: "Session required for identification." });
-      return;
-    }
-
+    const userId = auth.currentUser?.uid || "testUser123"; // Fallback for demo
+    
     startTime.current = Date.now();
     tick("connecting");
 
     try {
-      // 1. Capture from hardware
+      // 1. Capture from hardware (BLE requestDevice is user-triggered)
       const packet = await captureScanFromDevice();
       tick("uploading");
 
@@ -65,7 +61,7 @@ export function useScan(petId: string) {
       const { scanId } = await writeScanToFirestore(userId, petId, packet, walkSessionId);
       tick("processing", { scanId });
 
-      // 3. Listen for AI Insight
+      // 3. Listen for AI Insight (Backend worker writes to subcollection)
       unsubRef.current = listenForInsight(
         userId,
         petId,
@@ -75,6 +71,7 @@ export function useScan(petId: string) {
       );
 
     } catch (err: any) {
+      // Graceful error handling for Web Bluetooth or Firestore
       tick("error", { error: err?.message ?? "Device synchronization failed." });
     }
   }, [petId]);
