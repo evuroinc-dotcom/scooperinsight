@@ -4,7 +4,7 @@ import React from "react";
 import { useScan, type ScanPhase } from "@/hooks/useScan";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Loader2, Zap, ArrowRight, Apple, Activity, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { ShieldCheck, Loader2, Zap, ArrowRight, Apple, Activity, AlertTriangle, CheckCircle2, ChevronDown } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
 import Link from 'next/link';
 
@@ -55,39 +55,10 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
         )}
       </div>
 
-      {/* Progress Steps */}
-      {phase !== 'idle' && (
-        <div className="flex justify-between px-2">
-          {[
-            { key: "connecting", label: "BLE" },
-            { key: "uploading",  label: "SYNC" },
-            { key: "processing", label: "AI" },
-            { key: "done",       label: "READY" }
-          ].map((s, i) => {
-            const isDone = ["processing", "done", "error"].includes(phase) && i < 2 || (phase === "done" && i < 3) || (phase === "done" && i === 3);
-            const isActive = phase === s.key;
-            return (
-              <div key={s.key} className="flex flex-col items-center gap-2">
-                <div className={cn(
-                  "w-8 h-8 rounded-full border flex items-center justify-center text-[10px] font-bold transition-all",
-                  isDone ? "bg-emerald-500/20 border-emerald-500 text-emerald-400" :
-                  isActive ? "bg-[#00e5c8]/20 border-[#00e5c8] text-[#00e5c8]" : "border-slate-800 text-slate-700"
-                )}>
-                  {isDone ? "✓" : i + 1}
-                </div>
-                <span className={cn(
-                  "text-[8px] font-bold uppercase tracking-widest",
-                  isActive ? "text-[#00e5c8]" : "text-slate-600"
-                )}>{s.label}</span>
-              </div>
-            );
-          })}
-        </div>
-      )}
-
       {/* Result View */}
       {phase === "done" && insight && (
         <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-700">
+          
           {/* Main Headline Card */}
           <div className="p-6 bg-[#0a1214] border border-[#00e5c8]/20 rounded-2xl shadow-xl space-y-4">
              <div className="flex justify-between items-center">
@@ -97,7 +68,7 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
                    <span className="text-[10px] font-bold text-white uppercase">{insight.tier} Access</span>
                 </div>
              </div>
-             <h3 className="text-lg font-bold text-white leading-tight">{insight.headline}</h3>
+             <h3 className="text-lg font-bold text-white leading-tight italic">"{insight.headline}"</h3>
              
              {/* Action Items */}
              <div className="space-y-2.5 pt-4 border-t border-[#00e5c8]/10">
@@ -110,32 +81,16 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
              </div>
           </div>
 
-          {/* Detailed Narratives (Gated) */}
-          <div className="grid grid-cols-1 gap-4">
-             {insight.hydrationNarrative && (
-                <div className="p-5 bg-sky-500/5 border border-sky-500/20 rounded-xl space-y-2">
-                   <span className="text-[8px] font-bold text-sky-500/60 uppercase tracking-widest block">Hydration Interpretation</span>
-                   <p className="text-xs text-sky-100/80 leading-relaxed">{insight.hydrationNarrative}</p>
-                   {insight.hydration && (
-                      <div className="flex gap-4 pt-2">
-                         <div className="text-[10px] font-mono text-sky-500">SCORE: {(insight.hydration.score * 100).toFixed(0)}%</div>
-                         <div className="text-[10px] font-mono text-sky-500">MOISTURE: {insight.hydration.waterPct.toFixed(1)}%</div>
-                      </div>
-                   )}
-                </div>
-             )}
-             {insight.digestionNarrative && (
-                <div className="p-5 bg-emerald-500/5 border border-emerald-500/20 rounded-xl space-y-2">
-                   <span className="text-[8px] font-bold text-emerald-500/60 uppercase tracking-widest block">Digestive Interpretation</span>
-                   <p className="text-xs text-emerald-100/80 leading-relaxed">{insight.digestionNarrative}</p>
-                   {insight.digestion && (
-                      <div className="flex gap-4 pt-2">
-                         <div className="text-[10px] font-mono text-emerald-500">BILE ACID: {insight.digestion.bileAcidPct.toFixed(1)}%</div>
-                         <div className="text-[10px] font-mono text-emerald-500">TRANSIT: {(insight.digestion.transitScore * 100).toFixed(0)}</div>
-                      </div>
-                   )}
-                </div>
-             )}
+          {/* Biometric Stats Grid */}
+          <div className="grid grid-cols-2 gap-3">
+             <div className="p-4 bg-[#0a1214] border border-[#00e5c8]/10 rounded-xl">
+                <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Wellness Index</span>
+                <div className="text-xl font-bold text-[#00e5c8]">{insight.wellnessScore}%</div>
+             </div>
+             <div className="p-4 bg-[#0a1214] border border-[#00e5c8]/10 rounded-xl">
+                <span className="text-[8px] font-bold text-slate-500 uppercase tracking-widest block mb-1">Confidence</span>
+                <div className="text-xl font-bold text-sky-400">{insight.geminiConfidence.toUpperCase()}</div>
+             </div>
           </div>
 
           {/* Nutritional Blueprint Card (Clinic Tier) */}
@@ -143,15 +98,9 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
             <div className="p-6 bg-[#0a1214] border border-amber-500/20 rounded-2xl shadow-xl space-y-5">
               <div className="flex items-center gap-2">
                 <Apple className="text-amber-400 w-4 h-4" />
-                <span className="text-[10px] font-bold text-amber-500/60 uppercase tracking-[0.2em]">Nutritional Blueprint</span>
+                <span className="text-[10px] font-bold text-amber-500/60 uppercase tracking-[0.2em]">NIR Nutritional Mapping</span>
               </div>
               
-              {insight.nutrientNarrative && (
-                <div className="text-xs text-amber-100/60 leading-relaxed italic">
-                  "{insight.nutrientNarrative}"
-                </div>
-              )}
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
                 <div className="h-40 w-full relative">
                   <ResponsiveContainer width="100%" height="100%">
@@ -173,10 +122,6 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
                         <Cell fill="#FFBB28" />
                         <Cell fill="#00C49F" />
                       </Pie>
-                      <RechartsTooltip 
-                        contentStyle={{ background: '#000', border: 'none', borderRadius: '8px', fontSize: '10px', padding: '8px' }}
-                        itemStyle={{ color: '#fff' }}
-                      />
                     </PieChart>
                   </ResponsiveContainer>
                   <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
@@ -207,64 +152,24 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
           )}
 
           {/* Metadata Card */}
-          <div className="p-5 bg-black border border-slate-800 rounded-xl space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="text-[#00e5c8] w-4 h-4" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Scan Metadata</span>
-              </div>
-              <div className="flex items-center gap-2">
-                 <div className="w-1.5 h-1.5 rounded-full bg-[#00e5c8]" />
-                 <span className="text-[9px] font-mono text-[#00e5c8] uppercase">Signal Valid</span>
-              </div>
-            </div>
-            
-            <div className="grid grid-cols-2 gap-4">
-               <div className="space-y-1">
-                  <span className="text-[8px] text-slate-600 uppercase font-bold">NIR Confidence</span>
-                  <div className="text-xs font-mono text-white">{(insight.nirConfidence * 100).toFixed(1)}%</div>
-               </div>
-               <div className="space-y-1">
-                  <span className="text-[8px] text-slate-600 uppercase font-bold">Inference Latency</span>
-                  <div className="text-xs font-mono text-white">{insight.processingMs}ms</div>
-               </div>
-            </div>
-
-            {insight.flagged && (
-              <div className="pt-3 border-t border-slate-800 flex items-start gap-3">
-                 <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-                 <div className="space-y-1">
-                    <span className="text-[8px] text-amber-500/60 uppercase font-bold">Anomalies Detected</span>
-                    <div className="flex flex-wrap gap-1.5">
-                       {insight.flagReasons.map(f => (
-                         <span key={f} className="text-[9px] text-amber-200/80 font-mono">{f.replace(/_/g, " ").toUpperCase()}</span>
-                       ))}
-                    </div>
-                 </div>
-              </div>
-            )}
+          <div className="p-4 bg-black border border-white/5 rounded-xl space-y-3">
+             <div className="flex justify-between items-center text-[8px] font-mono font-bold text-slate-600 uppercase tracking-widest">
+                <span>Inference Latency</span>
+                <span className="text-emerald-500">{insight.processingMs}ms</span>
+             </div>
+             <div className="flex justify-between items-center text-[8px] font-mono font-bold text-slate-600 uppercase tracking-widest">
+                <span>Model Version</span>
+                <span className="text-white">{insight.modelVersion}</span>
+             </div>
           </div>
           
           <div className="pt-2">
             <Button asChild variant="ghost" className="w-full text-[#00e5c8] hover:text-white hover:bg-[#00e5c8]/10 text-[10px] font-bold uppercase tracking-widest">
                <Link href="/enhanced-report">
-                 Access Full Technical Registry <ArrowRight size={14} className="ml-2" />
+                 Enter Scientificfoundation Layer <ArrowRight size={14} className="ml-2" />
                </Link>
             </Button>
           </div>
-        </div>
-      )}
-
-      {/* Error View */}
-      {phase === 'error' && error && (
-        <div className="p-5 bg-rose-500/5 border border-rose-500/20 rounded-xl space-y-2">
-          <div className="text-[10px] font-bold text-rose-400 uppercase tracking-widest flex items-center gap-2">
-            <Activity className="w-3 h-3" /> Pipeline Interrupted
-          </div>
-          <div className="text-xs text-rose-300 leading-relaxed font-mono opacity-80">{error}</div>
-          <Button onClick={reset} variant="outline" className="w-full mt-2 border-rose-500/20 text-rose-400 hover:bg-rose-500/10 h-10 text-[10px] font-bold uppercase">
-             Restart Hardware Sync
-          </Button>
         </div>
       )}
 

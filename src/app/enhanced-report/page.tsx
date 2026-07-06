@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ChevronDown, 
   ArrowLeft,
@@ -8,7 +8,10 @@ import {
   MessageSquare,
   Stethoscope,
   Download,
-  FileText
+  FileText,
+  Activity,
+  ShieldCheck,
+  CheckCircle2
 } from 'lucide-react';
 import Link from 'next/link';
 import {
@@ -22,11 +25,20 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { ReportStyleSelector, type ReportStyle } from '@/components/report/ReportStyleSelector';
 import { cn } from '@/lib/utils';
+import { useLatestInsight } from '@/hooks/useLatestInsight';
 
 export default function EnhancedReportPage() {
   const [selectedStyle, setSelectedStyle] = useState<ReportStyle>('journal');
   const [isStyleSelectorOpen, setIsStyleSelectorOpen] = useState(false);
+  const [petData, setPetData] = useState<any>(null);
   const { toast } = useToast();
+
+  useEffect(() => {
+    const saved = localStorage.getItem('si_pet');
+    if (saved) setPetData(JSON.parse(saved));
+  }, []);
+
+  const { insight, loading } = useLatestInsight(petData?.id || null);
 
   const handleShare = (method: string) => {
     toast({
@@ -40,6 +52,16 @@ export default function EnhancedReportPage() {
     setIsStyleSelectorOpen(false);
   };
 
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#060b0d] flex items-center justify-center font-mono">
+        <div className="text-[#00e5c8] animate-pulse uppercase tracking-[0.4em] text-[10px]">
+          Synchronizing Technical Ledger...
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div id="report-root" className={cn("min-h-screen transition-all duration-500", selectedStyle)}>
       <style jsx global>{`
@@ -48,9 +70,10 @@ export default function EnhancedReportPage() {
           --cream: #f3ede3;
           --gold: #c9932a;
           --espresso: #2d1f0e;
+          --cyan-tech: #00e5c8;
         }
         .journal { background: var(--paper); color: #1a1208; }
-        .clinical { background: #0b1414; color: #e0f4f4; }
+        .clinical { background: #060b0d; color: #d0e8e4; }
         .snapshot { background: #1a1f2e; color: white; }
       `}</style>
 
@@ -60,7 +83,7 @@ export default function EnhancedReportPage() {
            <ArrowLeft size={14} /> Return to Dashboard
         </Link>
         <div className="font-mono text-[9px] uppercase tracking-widest opacity-40">
-           Report ID: TX-4A2F-NIR
+           Registry: {insight?.id.slice(0,12) || "INITIALIZING"}
         </div>
       </div>
 
@@ -72,56 +95,87 @@ export default function EnhancedReportPage() {
         </h1>
 
         {/* PET PROFILE CARD */}
-        <div className="bg-white border-t-4 border-t-gold border-x border-b border-paper shadow-2xl rounded-2xl p-8 grid grid-cols-1 md:grid-cols-[120px_1fr] gap-8 items-start relative overflow-hidden">
+        <div className="bg-white border-t-4 border-t-gold border-x border-b border-paper shadow-2xl rounded-2xl p-8 grid grid-cols-1 md:grid-cols-[120px_1fr] gap-8 items-start relative overflow-hidden text-espresso">
           <div className="w-[120px] h-[120px] bg-cream rounded-2xl flex items-center justify-center text-5xl border border-gold/10">
              🐾
           </div>
           <div className="space-y-6">
              <div>
-                <h2 className="text-3xl font-bold font-playfair mb-1 text-espresso">Hydra</h2>
-                <p className="text-xs uppercase tracking-widest font-bold opacity-60">English Bulldog · Female · 3 yrs</p>
+                <h2 className="text-3xl font-bold font-playfair mb-1">{petData?.name || "Buddy"}</h2>
+                <p className="text-xs uppercase tracking-widest font-bold opacity-60">
+                  {petData?.breed || "Mixed Breed"} · {petData?.ageYears || 3} yrs
+                </p>
              </div>
              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {[
-                  { l: 'Metabolic', v: '82%' },
-                  { l: 'Hydration', v: 'Optimal' },
-                  { l: 'Protein', v: 'High' },
-                  { l: 'Activity', v: 'Nominal' },
+                  { l: 'Wellness', v: insight ? `${insight.wellnessScore}%` : '--' },
+                  { l: 'Hydration', v: insight?.hydration?.status || 'Active' },
+                  { l: 'Protein', v: insight?.nutrients ? `${insight.nutrients.protein}%` : 'Scan Req.' },
+                  { l: 'Confidence', v: insight ? `${(insight.nirConfidence * 100).toFixed(0)}%` : 'Syncing' },
                 ].map((v, i) => (
                   <div key={i} className="p-4 rounded-xl border border-black/5 bg-black/5">
                     <div className="text-[9px] uppercase tracking-widest text-warm-mid font-bold mb-1">{v.l}</div>
-                    <div className="text-sm font-bold text-espresso">{v.v}</div>
+                    <div className="text-sm font-bold">{v.v}</div>
                   </div>
                 ))}
              </div>
           </div>
         </div>
 
+        {/* AI NARRATIVE SECTION */}
+        {insight && (
+          <div className="p-8 bg-gold/5 border border-gold/10 rounded-3xl space-y-6">
+            <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-gold">
+              <ShieldCheck size={14} /> AI Synthesis Narrative
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-xl font-bold font-playfair leading-tight italic">"{insight.headline}"</h3>
+              <p className="text-sm leading-relaxed opacity-80">{insight.hydrationNarrative}</p>
+              <p className="text-sm leading-relaxed opacity-80">{insight.digestionNarrative}</p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+              {insight.actionItems.map((item, i) => (
+                <div key={i} className="flex gap-3 items-start p-4 bg-white/50 rounded-xl border border-gold/5">
+                  <CheckCircle2 size={14} className="text-gold shrink-0 mt-0.5" />
+                  <span className="text-xs font-bold">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* NIR SPECTRAL MARKERS SECTION */}
         <div className="p-8 bg-white/40 border border-gold/5 rounded-3xl space-y-8">
-           <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-warm-mid">NIR Spectral Markers</h3>
+           <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-warm-mid">NIR Spectral Biomarkers</h3>
            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
               <div className="flex justify-center relative">
                  <svg width="200" height="200" viewBox="0 0 160 160">
                    <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(0,0,0,0.05)" strokeWidth="18"/>
-                   <circle cx="80" cy="80" r="60" fill="none" stroke="var(--gold)" strokeWidth="18" strokeDasharray="180 377" transform="rotate(-90 80 80)"/>
+                   <circle 
+                    cx="80" cy="80" r="60" fill="none" 
+                    stroke="var(--gold)" strokeWidth="18" 
+                    strokeDasharray={`${(insight?.wellnessScore || 0) * 3.77} 377`} 
+                    transform="rotate(-90 80 80)"
+                    className="transition-all duration-1000 ease-out"
+                   />
                  </svg>
                  <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-center">
-                       <div className="text-2xl font-bold font-playfair">82%</div>
-                       <div className="text-[8px] uppercase tracking-widest text-warm-mid">Sync</div>
+                       <div className="text-2xl font-bold font-playfair">{insight?.wellnessScore || 0}%</div>
+                       <div className="text-[8px] uppercase tracking-widest text-warm-mid">Overall</div>
                     </div>
                  </div>
               </div>
               <div className="space-y-6">
                 {[
-                  { l: 'Protein Absorption', v: '34%' },
-                  { l: 'Lipid Density', v: '22%' },
-                  { l: 'Complex Carb', v: '20%' },
+                  { l: 'Protein Absorption', v: insight?.nutrients?.protein ? `${insight.nutrients.protein}%` : '24%' },
+                  { l: 'Lipid Density', v: insight?.nutrients?.fat ? `${insight.nutrients.fat}%` : '18%' },
+                  { l: 'Complex Carb', v: insight?.nutrients?.carbohydrates ? `${insight.nutrients.carbohydrates}%` : '12%' },
                 ].map((row, i) => (
                   <div key={i} className="flex justify-between items-center border-b border-black/5 pb-3">
                     <span className="text-sm text-warm-mid">{row.l}</span>
-                    <span className="text-lg font-bold text-espresso">{row.v}</span>
+                    <span className="text-lg font-bold">{row.v}</span>
                   </div>
                 ))}
               </div>
@@ -135,23 +189,20 @@ export default function EnhancedReportPage() {
         </Button>
         
         <Button onClick={() => setIsStyleSelectorOpen(true)} className="rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold px-8 h-12 shadow-xl">
-          <FileText className="mr-2 h-5 w-5" /> Change Format
+          <FileText className="mr-2 h-5 w-5" /> Format
         </Button>
 
         {selectedStyle && (
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button className="rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold px-10 h-12 shadow-xl shadow-amber-600/20">
-                <Download className="mr-2 h-5 w-5" /> Export {selectedStyle.charAt(0).toUpperCase() + selectedStyle.slice(1)}
+                <Download className="mr-2 h-5 w-5" /> Export PDF
                 <ChevronDown className="ml-3 opacity-50 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="center" className="w-[280px] bg-white border-amber-100 p-2 shadow-2xl rounded-2xl mb-2">
               <DropdownMenuItem onClick={() => handleShare('Email')} className="rounded-xl py-3 cursor-pointer hover:bg-amber-50">
                 <Mail className="mr-3 h-4 w-4 text-amber-600" /> Share via Email
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => handleShare('SMS')} className="rounded-xl py-3 cursor-pointer hover:bg-amber-50">
-                <MessageSquare className="mr-3 h-4 w-4 text-amber-600" /> Share via SMS
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => handleShare('Vet')} className="rounded-xl py-3 cursor-pointer hover:bg-amber-50">
                 <Stethoscope className="mr-3 h-4 w-4 text-amber-600" /> Send to Veterinarian
