@@ -4,7 +4,7 @@ import React from "react";
 import { useScan, type ScanPhase } from "@/hooks/useScan";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Loader2, Zap, ArrowRight, Apple } from "lucide-react";
+import { ShieldCheck, Loader2, Zap, ArrowRight, Apple, Activity } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
 import Link from 'next/link';
 import { Badge } from "@/components/ui/badge";
@@ -109,14 +109,29 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
              </div>
           </div>
 
-          {/* Nutritional Blueprint Card (Synced with onScanCreatedWorker schema) */}
-          <div className="p-6 bg-[#0a1214] border border-amber-500/20 rounded-2xl shadow-xl space-y-5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Apple className="text-amber-400 w-4 h-4" />
-                <span className="text-[10px] font-bold text-amber-500/60 uppercase tracking-[0.2em]">Nutritional Blueprint</span>
+          {/* Detailed Telemetry Metrics */}
+          <div className="grid grid-cols-2 gap-4">
+            {insight.hydration && (
+              <div className="p-4 bg-[#0a1214] border border-sky-500/20 rounded-xl">
+                <span className="text-[8px] font-bold text-sky-500/60 uppercase tracking-widest block mb-1">Hydration</span>
+                <div className="text-sm font-bold text-white mb-1">{insight.hydration.status.toUpperCase()}</div>
+                <div className="text-[10px] text-slate-500">Score: {(insight.hydration.score * 100).toFixed(0)}%</div>
               </div>
-              <Badge variant="outline" className="border-amber-500/20 text-amber-500 text-[8px] uppercase">Analysis Active</Badge>
+            )}
+            {insight.digestion && (
+              <div className="p-4 bg-[#0a1214] border border-emerald-500/20 rounded-xl">
+                <span className="text-[8px] font-bold text-emerald-500/60 uppercase tracking-widest block mb-1">Digestion</span>
+                <div className="text-sm font-bold text-white mb-1">{insight.digestion.status.toUpperCase()}</div>
+                <div className="text-[10px] text-slate-500">Bile: {insight.digestion.bileAcidPct.toFixed(1)}%</div>
+              </div>
+            )}
+          </div>
+
+          {/* Nutritional Blueprint Card */}
+          <div className="p-6 bg-[#0a1214] border border-amber-500/20 rounded-2xl shadow-xl space-y-5">
+            <div className="flex items-center gap-2">
+              <Apple className="text-amber-400 w-4 h-4" />
+              <span className="text-[10px] font-bold text-amber-500/60 uppercase tracking-[0.2em]">Nutritional Blueprint</span>
             </div>
             
             <div className="text-xs text-slate-400 leading-relaxed italic">
@@ -183,11 +198,11 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
               <div>
                  <span className="text-[8px] font-bold text-slate-500 uppercase block mb-1">Restricted</span>
                  <div className="flex flex-wrap gap-1">
-                    {insight.restrictedIngredients.map((item: string) => (
+                    {insight.restrictedIngredients.length > 0 ? insight.restrictedIngredients.map((item: string) => (
                       <span key={item} className="text-[8px] px-1.5 py-0.5 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded">
                         {item}
                       </span>
-                    ))}
+                    )) : <span className="text-[8px] text-slate-600">None detected</span>}
                  </div>
               </div>
             </div>
@@ -196,23 +211,17 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
           <div className="p-5 bg-black border border-slate-800 rounded-xl space-y-5 shadow-2xl">
             <div className="flex items-center gap-2">
               <ShieldCheck className="text-[#00e5c8] w-4 h-4" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Biometric Pattern</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Scan Metadata</span>
             </div>
-            <div className="space-y-3">
-              {[
-                { l: "NIR Confidence", v: (insight.confidence * 100) },
-                { l: "Wellness", v: insight.wellnessScore }
-              ].map(n => (
-                <div key={n.l} className="space-y-1.5">
-                  <div className="flex justify-between text-[9px] font-bold uppercase tracking-widest">
-                    <span className="text-slate-600">{n.l}</span>
-                    <span className="text-white">{Math.round(n.v)}%</span>
-                  </div>
-                  <div className="h-1 bg-slate-900 rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-[#00e5c8] to-emerald-400 shadow-[0_0_8px_rgba(0,229,200,0.5)]" style={{ width: `${n.v}%` }} />
-                  </div>
-                </div>
-              ))}
+            <div className="space-y-2">
+               <div className="flex justify-between text-[9px] font-mono">
+                  <span className="text-slate-600 uppercase">Confidence</span>
+                  <span className="text-[#00e5c8] font-bold">{(insight.confidence * 100).toFixed(0)}%</span>
+               </div>
+               <div className="flex justify-between text-[9px] font-mono">
+                  <span className="text-slate-600 uppercase">Latency</span>
+                  <span className="text-white">{insight.processingMs}ms</span>
+               </div>
             </div>
           </div>
           
@@ -229,7 +238,9 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
       {/* Error View */}
       {phase === 'error' && error && (
         <div className="p-5 bg-rose-500/5 border border-rose-500/20 rounded-xl space-y-2">
-          <div className="text-[10px] font-bold text-rose-400 uppercase tracking-widest">Pipeline Interrupted</div>
+          <div className="text-[10px] font-bold text-rose-400 uppercase tracking-widest flex items-center gap-2">
+            <Activity className="w-3 h-3" /> Pipeline Interrupted
+          </div>
           <div className="text-xs text-rose-300 leading-relaxed font-mono opacity-80">{error}</div>
           <Button onClick={reset} variant="outline" className="w-full mt-2 border-rose-500/20 text-rose-400 hover:bg-rose-500/10 h-10 text-[10px] font-bold uppercase">
              Restart Hardware Sync

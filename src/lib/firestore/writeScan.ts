@@ -26,7 +26,7 @@ export async function writeScanToFirestore(
   const payload = {
     id:             scanId,
     petId:          petId,
-    spectralMatrix: packet.spectralMatrix,
+    spectralMatrix: packet.spectralMatrix,   // 128-band NIR data
     deviceId:       packet.deviceId,
     modelVersion:   packet.modelVersion,
     ambientTemp:    packet.ambientTemp,

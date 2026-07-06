@@ -1,14 +1,35 @@
-import { getFirestore, collection, query, onSnapshot, limit, orderBy } from "firebase/firestore";
+import { getFirestore, collection, query, onSnapshot, limit, orderBy, Timestamp } from "firebase/firestore";
+
+export type HydrationStatus = "optimal" | "monitor" | "deficient";
+export type DigestionStatus = "well"    | "irregular" | "flag";
 
 export interface LiveInsight {
   id:           string;
   scanId:       string;
-  overallStatus: "HEALTHY" | "MONITOR" | "URGENT";
-  summary:      string;
-  recommendations: string[];
-  wellnessScore: number;
+  tier:         string;
+  scoopCount:   number;
   
-  // Root-level Nutrition fields aligned with onScanCreatedWorker
+  // High-fidelity Health Metrics
+  overallStatus: "HEALTHY" | "MONITOR" | "URGENT";
+  summary:       string;
+  recommendations: string[];
+  wellnessScore:  number;
+  
+  hydration: {
+    status:   HydrationStatus;
+    score:    number;
+    waterPct: number;
+    trend:    string;
+  } | null;
+  
+  digestion: {
+    status:      DigestionStatus;
+    score:       number;
+    bileAcidPct: number;
+    transitScore: number;
+  } | null;
+  
+  // Nutritional Blueprint (Clinic Tier)
   dietarySummary: string;
   macroPercentages: {
     protein: number;
@@ -17,9 +38,12 @@ export interface LiveInsight {
   };
   dailyCaloriesTarget: number;
   restrictedIngredients: string[];
-  
+
   confidence:   number;
-  generatedAt:  string;
+  flagged:      boolean;
+  flagReasons:  string[];
+  generatedAt:  Timestamp;
+  processingMs: number;
 }
 
 /**
@@ -52,7 +76,6 @@ export function listenForInsight(
     unsubscribe();
   }, (err) => {
     clearTimeout(timeoutId);
-    // Explicitly handle permission errors in the listener as well
     if (err.code === "permission-denied") {
       onError(new Error("Security Access Denied: Unauthorized to read insight registry."));
     } else {

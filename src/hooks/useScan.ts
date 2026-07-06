@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useCallback, useRef } from "react";
-import { useUser }                       from "@/firebase";
+import { getAuth }                       from "firebase/auth";
 import { captureScanFromDevice }         from "@/lib/ble/scanCapture";
 import { writeScanToFirestore }          from "@/lib/firestore/writeScan";
 import { listenForInsight }              from "@/lib/firestore/listenInsight";
@@ -9,10 +9,10 @@ import type { LiveInsight }              from "@/lib/firestore/listenInsight";
 
 export type ScanPhase =
   | "idle"
-  | "connecting"
-  | "scanning"
-  | "uploading"
-  | "processing"
+  | "connecting"     // BLE connecting to ScooperLeash
+  | "scanning"       // NIR scan in progress
+  | "uploading"      // Writing to Firestore
+  | "processing"     // Waiting for Cloud AI
   | "done"
   | "error";
 
@@ -26,10 +26,10 @@ export interface ScanState {
 
 /**
  * Orchestrates the full telemetry bridge from Web Bluetooth hardware capture
- * to real-time Cloud AI insight delivery with robust security error handling.
+ * to real-time Cloud AI insight delivery.
  */
 export function useScan(petId: string) {
-  const { user } = useUser();
+  const auth = getAuth();
   const [state, setState] = useState<ScanState>({
     phase:     "idle",
     insight:   null,
@@ -51,9 +51,9 @@ export function useScan(petId: string) {
   };
 
   const scan = useCallback(async (walkSessionId: string | null = null) => {
-    const userId = user?.uid;
+    const userId = auth.currentUser?.uid;
     if (!userId) {
-      tick("error", { error: "Security synchronization in progress... Please ensure your session is active." });
+      tick("error", { error: "Security synchronization required. Please refresh the session." });
       return;
     }
     
@@ -65,21 +65,11 @@ export function useScan(petId: string) {
       const packet = await captureScanFromDevice();
       tick("uploading");
 
-      // 2. Ingest to Firestore with robust error catching
-      let scanResult;
-      try {
-        scanResult = await writeScanToFirestore(userId, petId, packet, walkSessionId);
-      } catch (writeError: any) {
-        if (writeError.code === "permission-denied") {
-          throw new Error("Security Validation Failed: Your data packet violated platform integrity rules. Please check your account state.");
-        }
-        throw writeError;
-      }
-      
-      const { scanId } = scanResult;
+      // 2. Ingest to Firestore
+      const { scanId } = await writeScanToFirestore(userId, petId, packet, walkSessionId);
       tick("processing", { scanId });
 
-      // 3. Listen for AI Insight
+      // 3. Listen for AI Insight result
       unsubRef.current = listenForInsight(
         userId,
         petId,
@@ -90,9 +80,13 @@ export function useScan(petId: string) {
 
     } catch (err: any) {
       console.error("Pipeline Error:", err);
-      tick("error", { error: err?.message ?? "Hardware synchronization failed." });
+      if (err.code === "permission-denied") {
+        tick("error", { error: "Security Validation Failed: Incorrect ID path structure." });
+      } else {
+        tick("error", { error: err?.message ?? "Hardware synchronization failed." });
+      }
     }
-  }, [petId, user]);
+  }, [petId, auth]);
 
   const reset = useCallback(() => {
     unsubRef.current?.();

@@ -21,6 +21,7 @@ export async function captureScanFromDevice(): Promise<BLEScanPacket> {
     throw new Error("Web Bluetooth is not supported in this environment.");
   }
 
+  // Request BLE device — filters to ScooperLeash service UUID
   const device = await navigator.bluetooth.requestDevice({
     filters: [{ services: [NIR_SERVICE_UUID] }],
     optionalServices: [NIR_SERVICE_UUID],
@@ -29,14 +30,17 @@ export async function captureScanFromDevice(): Promise<BLEScanPacket> {
   const server  = await device.gatt!.connect();
   const service = await server.getPrimaryService(NIR_SERVICE_UUID);
 
+  // Read spectral matrix characteristic
   const spectralChar = await service.getCharacteristic(SPECTRAL_CHAR_UUID);
   const spectralBuf  = await spectralChar.readValue();
 
+  // Firmware sends 128 × float32 = 512 bytes, little-endian
   const spectralMatrix: number[] = [];
   for (let i = 0; i < 128; i++) {
     spectralMatrix.push(spectralBuf.getFloat32(i * 4, true));
   }
 
+  // Read device metadata characteristic
   const metaChar = await service.getCharacteristic(DEVICE_META_CHAR_UUID);
   const metaBuf  = await metaChar.readValue();
   const decoder  = new TextDecoder();

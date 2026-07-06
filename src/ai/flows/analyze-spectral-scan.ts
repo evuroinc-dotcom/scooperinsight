@@ -10,7 +10,7 @@ import { z } from 'genkit';
 
 const SubscriptionTierSchema = z.enum(["free", "insight", "clinic"]);
 
-// Zod Schema to guarantee correct data types for the visual pie-chart
+// Zod Schema to guarantee correct data types for the visual pie-chart and facts
 const NutritionSchema = z.object({
   dietarySummary: z.string()
     .describe("Summary of requirements (e.g., 'Requires high-protein diet')"),
@@ -23,7 +23,7 @@ const NutritionSchema = z.object({
   restrictedIngredients: z.array(z.string()).describe("Ingredients to avoid"),
 });
 
-// Full schema including UI status and metadata
+// Full flat schema including UI status and metadata
 export const HealthInsightSchema = NutritionSchema.extend({
   id: z.string().describe("Unique insight ID"),
   scanId: z.string().describe("Parent scan ID"),
@@ -36,6 +36,20 @@ export const HealthInsightSchema = NutritionSchema.extend({
   wellnessScore: z.number().min(0).max(100).describe("Overall wellness score."),
   confidence: z.number().min(0).max(1).describe("Analysis confidence score"),
   generatedAt: z.string().describe("ISO timestamp"),
+  
+  // Telemetry markers
+  hydration: z.object({
+    status: z.string(),
+    score: z.number(),
+    waterPct: z.number(),
+    trend: z.string(),
+  }).nullable(),
+  digestion: z.object({
+    status: z.string(),
+    score: z.number(),
+    bileAcidPct: z.number(),
+    transitScore: z.number(),
+  }).nullable(),
 });
 
 export type HealthInsight = z.infer<typeof HealthInsightSchema>;
@@ -101,7 +115,9 @@ They must sum up to exactly 100.
 - summary: Reassuring summary for the owner.
 - recommendations: Max 3 actionable items.
 - macroPercentages: Must sum to exactly 100.
-- wellnessScore: Synthesize all markers into a 0-100 score.`,
+- wellnessScore: Synthesize all markers into a 0-100 score.
+- hydration: Calculate based on hydration score.
+- digestion: Calculate based on digestion score.`,
 });
 
 export const analyzeSpectralScanFlow = ai.defineFlow(
