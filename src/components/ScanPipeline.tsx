@@ -4,10 +4,9 @@ import React from "react";
 import { useScan, type ScanPhase } from "@/hooks/useScan";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Loader2, Zap, ArrowRight, Apple, Activity } from "lucide-react";
+import { ShieldCheck, Loader2, Zap, ArrowRight, Apple, Activity, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
 import Link from 'next/link';
-import { Badge } from "@/components/ui/badge";
 
 const PHASE_LABELS: Record<ScanPhase, string> = {
   idle:       "Ready to scan",
@@ -89,140 +88,161 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
       {/* Result View */}
       {phase === "done" && insight && (
         <div className="space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-700">
-          {/* Main Status Card */}
-          <div className="p-6 bg-[#0a1214] border border-[#00e5c8]/20 rounded-2xl shadow-xl">
-             <div className="flex justify-between items-center mb-4">
-                <span className="text-[10px] font-bold text-[#00e5c8]/60 uppercase tracking-[0.2em]">Clinical Snapshot</span>
-                <span className={cn(
-                  "px-2 py-0.5 rounded text-[10px] font-bold uppercase",
-                  insight.overallStatus === 'HEALTHY' ? "bg-emerald-500 text-white" : "bg-amber-500 text-white"
-                )}>{insight.overallStatus}</span>
+          {/* Main Headline Card */}
+          <div className="p-6 bg-[#0a1214] border border-[#00e5c8]/20 rounded-2xl shadow-xl space-y-4">
+             <div className="flex justify-between items-center">
+                <span className="text-[10px] font-bold text-[#00e5c8]/60 uppercase tracking-[0.2em]">Daily Insight</span>
+                <div className="flex items-center gap-2">
+                   <div className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                   <span className="text-[10px] font-bold text-white uppercase">{insight.tier} Access</span>
+                </div>
              </div>
-             <div className="text-sm font-bold text-white mb-3 leading-relaxed">{insight.summary}</div>
+             <h3 className="text-lg font-bold text-white leading-tight">{insight.headline}</h3>
+             
+             {/* Action Items */}
              <div className="space-y-2.5 pt-4 border-t border-[#00e5c8]/10">
-                {insight.recommendations.map((rec: string, i: number) => (
+                {insight.actionItems.map((rec: string, i: number) => (
                   <div key={i} className="flex gap-3 items-start text-xs text-slate-400">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[#00e5c8] mt-1.5 shrink-0 shadow-[0_0_5px_#00e5c8]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#00e5c8] shrink-0 mt-0.5" />
                     {rec}
                   </div>
                 ))}
              </div>
           </div>
 
-          {/* Detailed Telemetry Metrics */}
-          <div className="grid grid-cols-2 gap-4">
-            {insight.hydration && (
-              <div className="p-4 bg-[#0a1214] border border-sky-500/20 rounded-xl">
-                <span className="text-[8px] font-bold text-sky-500/60 uppercase tracking-widest block mb-1">Hydration</span>
-                <div className="text-sm font-bold text-white mb-1">{insight.hydration.status.toUpperCase()}</div>
-                <div className="text-[10px] text-slate-500">Score: {(insight.hydration.score * 100).toFixed(0)}%</div>
-              </div>
-            )}
-            {insight.digestion && (
-              <div className="p-4 bg-[#0a1214] border border-emerald-500/20 rounded-xl">
-                <span className="text-[8px] font-bold text-emerald-500/60 uppercase tracking-widest block mb-1">Digestion</span>
-                <div className="text-sm font-bold text-white mb-1">{insight.digestion.status.toUpperCase()}</div>
-                <div className="text-[10px] text-slate-500">Bile: {insight.digestion.bileAcidPct.toFixed(1)}%</div>
-              </div>
-            )}
+          {/* Detailed Narratives (Gated) */}
+          <div className="grid grid-cols-1 gap-4">
+             {insight.hydrationNarrative && (
+                <div className="p-5 bg-sky-500/5 border border-sky-500/20 rounded-xl space-y-2">
+                   <span className="text-[8px] font-bold text-sky-500/60 uppercase tracking-widest block">Hydration Interpretation</span>
+                   <p className="text-xs text-sky-100/80 leading-relaxed">{insight.hydrationNarrative}</p>
+                   {insight.hydration && (
+                      <div className="flex gap-4 pt-2">
+                         <div className="text-[10px] font-mono text-sky-500">SCORE: {(insight.hydration.score * 100).toFixed(0)}%</div>
+                         <div className="text-[10px] font-mono text-sky-500">MOISTURE: {insight.hydration.waterPct.toFixed(1)}%</div>
+                      </div>
+                   )}
+                </div>
+             )}
+             {insight.digestionNarrative && (
+                <div className="p-5 bg-emerald-500/5 border border-emerald-500/20 rounded-xl space-y-2">
+                   <span className="text-[8px] font-bold text-emerald-500/60 uppercase tracking-widest block">Digestive Interpretation</span>
+                   <p className="text-xs text-emerald-100/80 leading-relaxed">{insight.digestionNarrative}</p>
+                   {insight.digestion && (
+                      <div className="flex gap-4 pt-2">
+                         <div className="text-[10px] font-mono text-emerald-500">BILE ACID: {insight.digestion.bileAcidPct.toFixed(1)}%</div>
+                         <div className="text-[10px] font-mono text-emerald-500">TRANSIT: {(insight.digestion.transitScore * 100).toFixed(0)}</div>
+                      </div>
+                   )}
+                </div>
+             )}
           </div>
 
-          {/* Nutritional Blueprint Card */}
-          <div className="p-6 bg-[#0a1214] border border-amber-500/20 rounded-2xl shadow-xl space-y-5">
-            <div className="flex items-center gap-2">
-              <Apple className="text-amber-400 w-4 h-4" />
-              <span className="text-[10px] font-bold text-amber-500/60 uppercase tracking-[0.2em]">Nutritional Blueprint</span>
-            </div>
-            
-            <div className="text-xs text-slate-400 leading-relaxed italic">
-              "{insight.dietarySummary}"
-            </div>
+          {/* Nutritional Blueprint Card (Clinic Tier) */}
+          {insight.nutrients && (
+            <div className="p-6 bg-[#0a1214] border border-amber-500/20 rounded-2xl shadow-xl space-y-5">
+              <div className="flex items-center gap-2">
+                <Apple className="text-amber-400 w-4 h-4" />
+                <span className="text-[10px] font-bold text-amber-500/60 uppercase tracking-[0.2em]">Nutritional Blueprint</span>
+              </div>
+              
+              {insight.nutrientNarrative && (
+                <div className="text-xs text-amber-100/60 leading-relaxed italic">
+                  "{insight.nutrientNarrative}"
+                </div>
+              )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-              <div className="h-40 w-full relative">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Pie
-                      data={[
-                        { name: 'Protein', value: insight.macroPercentages.protein },
-                        { name: 'Fat', value: insight.macroPercentages.fat },
-                        { name: 'Carbs', value: insight.macroPercentages.carbs },
-                      ]}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={35}
-                      outerRadius={55}
-                      paddingAngle={5}
-                      dataKey="value"
-                    >
-                      <Cell fill="#0088FE" />
-                      <Cell fill="#FFBB28" />
-                      <Cell fill="#00C49F" />
-                    </Pie>
-                    <RechartsTooltip 
-                      contentStyle={{ background: '#000', border: 'none', borderRadius: '8px', fontSize: '10px', padding: '8px' }}
-                      itemStyle={{ color: '#fff' }}
-                    />
-                  </PieChart>
-                </ResponsiveContainer>
-                <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                  <span className="text-[8px] text-slate-500 uppercase font-bold">Macros</span>
-                  <span className="text-xs text-white font-bold">100%</span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                <div className="h-40 w-full relative">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={[
+                          { name: 'Protein', value: insight.nutrients.protein },
+                          { name: 'Fat', value: insight.nutrients.fat },
+                          { name: 'Carbs', value: insight.nutrients.carbohydrates },
+                        ]}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={35}
+                        outerRadius={55}
+                        paddingAngle={5}
+                        dataKey="value"
+                      >
+                        <Cell fill="#0088FE" />
+                        <Cell fill="#FFBB28" />
+                        <Cell fill="#00C49F" />
+                      </Pie>
+                      <RechartsTooltip 
+                        contentStyle={{ background: '#000', border: 'none', borderRadius: '8px', fontSize: '10px', padding: '8px' }}
+                        itemStyle={{ color: '#fff' }}
+                      />
+                    </PieChart>
+                  </ResponsiveContainer>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                    <span className="text-[8px] text-slate-500 uppercase font-bold">Macros</span>
+                    <span className="text-xs text-white font-bold">100%</span>
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  {[
+                    { l: "Protein", v: insight.nutrients.protein, c: "bg-[#0088FE]" },
+                    { l: "Lipid/Fat", v: insight.nutrients.fat, c: "bg-[#FFBB28]" },
+                    { l: "Carbs", v: insight.nutrients.carbohydrates, c: "bg-[#00C49F]" }
+                  ].map(m => (
+                    <div key={m.l} className="space-y-1.5">
+                      <div className="flex justify-between text-[9px] font-bold uppercase tracking-widest">
+                        <span className="text-slate-500">{m.l}</span>
+                        <span className="text-white">{m.v}%</span>
+                      </div>
+                      <div className="h-1 bg-slate-900 rounded-full overflow-hidden">
+                        <div className={cn("h-full transition-all duration-1000", m.c)} style={{ width: `${m.v}%` }} />
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
+            </div>
+          )}
 
-              <div className="space-y-4">
-                {[
-                  { l: "Protein", v: insight.macroPercentages.protein, c: "bg-[#0088FE]" },
-                  { l: "Fat", v: insight.macroPercentages.fat, c: "bg-[#FFBB28]" },
-                  { l: "Carbs", v: insight.macroPercentages.carbs, c: "bg-[#00C49F]" }
-                ].map(m => (
-                  <div key={m.l} className="space-y-1.5">
-                    <div className="flex justify-between text-[9px] font-bold uppercase tracking-widest">
-                      <span className="text-slate-500">{m.l}</span>
-                      <span className="text-white">{m.v}%</span>
-                    </div>
-                    <div className="h-1 bg-slate-900 rounded-full overflow-hidden">
-                      <div className={cn("h-full transition-all duration-1000", m.c)} style={{ width: `${m.v}%` }} />
-                    </div>
-                  </div>
-                ))}
+          {/* Metadata Card */}
+          <div className="p-5 bg-black border border-slate-800 rounded-xl space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="text-[#00e5c8] w-4 h-4" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Scan Metadata</span>
+              </div>
+              <div className="flex items-center gap-2">
+                 <div className="w-1.5 h-1.5 rounded-full bg-[#00e5c8]" />
+                 <span className="text-[9px] font-mono text-[#00e5c8] uppercase">Signal Valid</span>
               </div>
             </div>
+            
+            <div className="grid grid-cols-2 gap-4">
+               <div className="space-y-1">
+                  <span className="text-[8px] text-slate-600 uppercase font-bold">NIR Confidence</span>
+                  <div className="text-xs font-mono text-white">{(insight.nirConfidence * 100).toFixed(1)}%</div>
+               </div>
+               <div className="space-y-1">
+                  <span className="text-[8px] text-slate-600 uppercase font-bold">Inference Latency</span>
+                  <div className="text-xs font-mono text-white">{insight.processingMs}ms</div>
+               </div>
+            </div>
 
-            <div className="grid grid-cols-2 gap-4 pt-4 border-t border-amber-500/10">
-              <div>
-                 <span className="text-[8px] font-bold text-slate-500 uppercase block mb-1">Daily Target</span>
-                 <span className="text-lg font-bold text-white">{insight.dailyCaloriesTarget} <small className="text-[10px] opacity-50">kcal</small></span>
-              </div>
-              <div>
-                 <span className="text-[8px] font-bold text-slate-500 uppercase block mb-1">Restricted</span>
-                 <div className="flex flex-wrap gap-1">
-                    {insight.restrictedIngredients.length > 0 ? insight.restrictedIngredients.map((item: string) => (
-                      <span key={item} className="text-[8px] px-1.5 py-0.5 bg-rose-500/10 text-rose-400 border border-rose-500/20 rounded">
-                        {item}
-                      </span>
-                    )) : <span className="text-[8px] text-slate-600">None detected</span>}
+            {insight.flagged && (
+              <div className="pt-3 border-t border-slate-800 flex items-start gap-3">
+                 <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+                 <div className="space-y-1">
+                    <span className="text-[8px] text-amber-500/60 uppercase font-bold">Anomalies Detected</span>
+                    <div className="flex flex-wrap gap-1.5">
+                       {insight.flagReasons.map(f => (
+                         <span key={f} className="text-[9px] text-amber-200/80 font-mono">{f.replace(/_/g, " ").toUpperCase()}</span>
+                       ))}
+                    </div>
                  </div>
               </div>
-            </div>
-          </div>
-
-          <div className="p-5 bg-black border border-slate-800 rounded-xl space-y-5 shadow-2xl">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="text-[#00e5c8] w-4 h-4" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">Scan Metadata</span>
-            </div>
-            <div className="space-y-2">
-               <div className="flex justify-between text-[9px] font-mono">
-                  <span className="text-slate-600 uppercase">Confidence</span>
-                  <span className="text-[#00e5c8] font-bold">{(insight.confidence * 100).toFixed(0)}%</span>
-               </div>
-               <div className="flex justify-between text-[9px] font-mono">
-                  <span className="text-slate-600 uppercase">Latency</span>
-                  <span className="text-white">{insight.processingMs}ms</span>
-               </div>
-            </div>
+            )}
           </div>
           
           <div className="pt-2">

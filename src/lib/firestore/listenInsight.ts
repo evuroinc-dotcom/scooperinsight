@@ -7,14 +7,18 @@ export interface LiveInsight {
   id:           string;
   scanId:       string;
   tier:         string;
-  scoopCount:   number;
   
-  // High-fidelity Health Metrics
-  overallStatus: "HEALTHY" | "MONITOR" | "URGENT";
-  summary:       string;
-  recommendations: string[];
-  wellnessScore:  number;
-  
+  // Production Narratives
+  headline:           string;
+  hydrationNarrative: string | null;
+  digestionNarrative: string | null;
+  nutrientNarrative:  string | null;
+  actionItems:        string[];
+  vetRecommended:     boolean;
+  wellnessScore:      number;
+  geminiConfidence:   string;
+
+  // High-fidelity Metrics
   hydration: {
     status:   HydrationStatus;
     score:    number;
@@ -29,26 +33,26 @@ export interface LiveInsight {
     transitScore: number;
   } | null;
   
-  // Nutritional Blueprint (Clinic Tier)
-  dietarySummary: string;
-  macroPercentages: {
-    protein: number;
-    fat: number;
-    carbs: number;
-  };
-  dailyCaloriesTarget: number;
-  restrictedIngredients: string[];
+  nutrients: {
+    protein:       number;
+    carbohydrates: number;
+    fiber:         number;
+    nitrogen:      number;
+    oxygenation:   number;
+    fat:           number;
+    moisture:      number;
+  } | null;
 
-  confidence:   number;
+  nirConfidence: number;
   flagged:      boolean;
   flagReasons:  string[];
-  generatedAt:  Timestamp;
+  generatedAt:  Timestamp | string;
   processingMs: number;
 }
 
 /**
- * Listens for the newly generated nutrition insight and calls the callback
- * as soon as the Cloud Function writes it to Firestore.
+ * Listens for the newly generated health insight and calls the callback
+ * as soon as the Cloud Engine writes it to Firestore.
  */
 export function listenForInsight(
   userId:   string,
@@ -59,7 +63,6 @@ export function listenForInsight(
   timeoutMs = 30000,
 ): () => void {
   const db = getFirestore();
-  // Secure hierarchical path matches production rules
   const insightsRef = collection(db, "users", userId, "pets", petId, "scans", scanId, "healthInsights");
   const q = query(insightsRef, orderBy("generatedAt", "desc"), limit(1));
 

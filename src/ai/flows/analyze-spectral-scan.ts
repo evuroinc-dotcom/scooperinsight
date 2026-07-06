@@ -1,8 +1,8 @@
 'use server';
 /**
- * @fileOverview EvuroInsight — analyzeSpectralScan
- * Production 128-band NIR Spectral Inference + Gemini analysis via Genkit.
- * Optimized for root-level Nutrition & Health schema alignment.
+ * @fileOverview EvuroInsight — analyzeSpectralScan (Production Edition)
+ * Implements 128-band NIR Spectral Inference + Gemini 2.5 Flash synthesis.
+ * Optimized for high-fidelity clinical health markers and tier-based gating.
  */
 
 import { ai } from '@/ai/genkit';
@@ -10,34 +10,34 @@ import { z } from 'genkit';
 
 const SubscriptionTierSchema = z.enum(["free", "insight", "clinic"]);
 
-// Zod Schema to guarantee correct data types for the visual pie-chart and facts
-const NutritionSchema = z.object({
-  dietarySummary: z.string()
-    .describe("Summary of requirements (e.g., 'Requires high-protein diet')"),
-  macroPercentages: z.object({
-    protein: z.number().min(0).max(100),
-    fat: z.number().min(0).max(100),
-    carbs: z.number().min(0).max(100),
-  }).describe("Must sum to exactly 100"),
-  dailyCaloriesTarget: z.number().describe("Kcal target"),
-  restrictedIngredients: z.array(z.string()).describe("Ingredients to avoid"),
+// Zod schema — forces Gemini to return structured JSON
+const GeminiInsightSchema = z.object({
+  headline: z.string().describe("One sentence. Plain language. What the scan shows overall."),
+  hydrationNarrative: z.string().describe("1-2 sentences on hydration status for this dog today."),
+  digestionNarrative: z.string().describe("1-2 sentences on digestive function. Clinical but readable."),
+  nutrientNarrative: z.string().optional().describe("Clinic tier only. 2-3 sentences on nutrient absorption."),
+  actionItems: z.array(z.string()).max(3).describe("Max 3 specific, doable actions for today."),
+  vetRecommended: z.boolean().describe("True only if flags suggest prompt veterinary review."),
+  wellnessScore: z.number().min(0).max(100).describe("Overall wellness 0-100 from all spectral markers."),
+  confidence: z.enum(["high", "moderate", "low"]).describe("Model confidence given spectral signal quality."),
 });
 
-// Full flat schema including UI status and metadata
-export const HealthInsightSchema = NutritionSchema.extend({
-  id: z.string().describe("Unique insight ID"),
-  scanId: z.string().describe("Parent scan ID"),
-  overallStatus: z.enum(["HEALTHY", "MONITOR", "URGENT"])
-    .describe("General status based on the scan"),
-  summary: z.string()
-    .describe("A reassuring, easy-to-understand summary for the pet owner"),
-  recommendations: z.array(z.string()).max(3)
-    .describe("Actionable advice for the pet owner"),
-  wellnessScore: z.number().min(0).max(100).describe("Overall wellness score."),
-  confidence: z.number().min(0).max(1).describe("Analysis confidence score"),
-  generatedAt: z.string().describe("ISO timestamp"),
+export const HealthInsightSchema = z.object({
+  id: z.string(),
+  scanId: z.string(),
+  tier: SubscriptionTierSchema,
   
-  // Telemetry markers
+  // Gemini narratives
+  headline: z.string(),
+  hydrationNarrative: z.string().nullable(),
+  digestionNarrative: z.string().nullable(),
+  nutrientNarrative: z.string().nullable().optional(),
+  actionItems: z.array(z.string()),
+  vetRecommended: z.boolean(),
+  wellnessScore: z.number(),
+  geminiConfidence: z.string(),
+  
+  // Telemetry data
   hydration: z.object({
     status: z.string(),
     score: z.number(),
@@ -49,7 +49,25 @@ export const HealthInsightSchema = NutritionSchema.extend({
     score: z.number(),
     bileAcidPct: z.number(),
     transitScore: z.number(),
+    trend: z.string(),
   }).nullable(),
+  nutrients: z.object({
+    protein: z.number(),
+    carbohydrates: z.number(),
+    fiber: z.number(),
+    nitrogen: z.number(),
+    oxygenation: z.number(),
+    fat: z.number(),
+    moisture: z.number(),
+  }).nullable(),
+
+  // Metadata
+  modelVersion: z.string(),
+  nirConfidence: z.number(),
+  flagged: z.boolean(),
+  flagReasons: z.array(z.string()),
+  generatedAt: z.string(),
+  processingMs: z.number(),
 });
 
 export type HealthInsight = z.infer<typeof HealthInsightSchema>;
@@ -59,7 +77,7 @@ const AnalyzeSpectralScanInputSchema = z.object({
   breed: z.string(),
   ageYears: z.number(),
   tier: SubscriptionTierSchema,
-  spectralMatrix: z.array(z.number()).describe("128-band NIR"),
+  spectralMatrix: z.array(z.number()).describe("128-band NIR data"),
   scanId: z.string().optional(),
 });
 export type AnalyzeSpectralScanInput = z.infer<typeof AnalyzeSpectralScanInputSchema>;
@@ -68,20 +86,69 @@ export type AnalyzeSpectralScanInput = z.infer<typeof AnalyzeSpectralScanInputSc
  * Standard Normal Variate (SNV) Inference Engine
  * Extracts clinical markers from raw 128-band absorbance data.
  */
-function runSpectralInference(spectral: number[]) {
-  if (spectral.length !== 128) return { hydration: 0.8, digestion: 0.7, protein: 40, fat: 25 };
-  
+function runSpectralInference(spectral: number[], modelVersion: string) {
+  if (spectral.length !== 128) {
+    throw new Error(`Invalid spectral matrix: expected 128 bands, got ${spectral.length}`);
+  }
+
+  // SNV scatter correction
   const mean = spectral.reduce((a, b) => a + b, 0) / 128;
   const std = Math.sqrt(spectral.reduce((a, b) => a + (b - mean) ** 2, 0) / 128) || 1;
   const snv = spectral.map(v => (v - mean) / std);
 
-  // Band Mapping: 54/90 (Water), 108 (Protein), 72 (Fat), 18 (Bile)
-  const hydration = Math.max(0, Math.min(1, (snv[54] + snv[90] + 4) / 8));
-  const digestion = Math.max(0, Math.min(1, (snv[18] + 2) / 4));
-  const proteinIndex = Math.max(0, Math.min(100, Math.abs(snv[108]) * 50));
-  const fatIndex = Math.max(0, Math.min(100, Math.abs(snv[72]) * 30));
-  
-  return { hydration, digestion, proteinIndex, fatIndex };
+  // Band map extraction (700-2500nm)
+  const waterBand = (snv[54] + snv[90]) / 2;
+  const fatBand = snv[72];
+  const proteinBand = snv[108];
+  const fiberBand = snv[118];
+  const bileAcidBand = snv[18];
+  const bloodBand = snv[6];
+
+  // 1. Hydration
+  const rawWater = Math.max(0, Math.min(1, (waterBand + 2) / 4));
+  const waterPct = +(55 + rawWater * 30).toFixed(1);
+  const hydScore = +rawWater.toFixed(3);
+  const hydStatus = hydScore > 0.65 ? "optimal" : hydScore > 0.35 ? "monitor" : "deficient";
+
+  // 2. Digestion
+  const bileAcidPct = +Math.max(0, Math.min(8, (bileAcidBand + 1) * 4)).toFixed(2);
+  const transitScore = +Math.max(0, Math.min(1, (snv[36] + 1) / 2)).toFixed(3);
+  const digScore = +((bileAcidPct / 8 * 0.5) + (transitScore * 0.5)).toFixed(3);
+  const digStatus = digScore > 0.60 ? "well" : digScore > 0.30 ? "irregular" : "flag";
+
+  // 3. Nutrients (Macro distributions)
+  const totalOrganic = Math.max(1, Math.abs(proteinBand) + Math.abs(fatBand) + Math.abs(fiberBand));
+  const proteinPct = +Math.max(0, Math.min(50, (Math.abs(proteinBand) / totalOrganic) * 45)).toFixed(1);
+  const fatPct = +Math.max(0, Math.min(30, (Math.abs(fatBand) / totalOrganic) * 25)).toFixed(1);
+  const fiberPct = +Math.max(0, Math.min(35, (Math.abs(fiberBand) / totalOrganic) * 30)).toFixed(1);
+  const nitrogenPct = +(proteinPct * 0.16).toFixed(2);
+  const oxygenPct = +Math.max(0, Math.min(15, Math.abs(snv[90]) * 5)).toFixed(2);
+  const carbPct = +Math.max(0, (100 - proteinPct - fatPct - fiberPct - nitrogenPct - oxygenPct) * 0.7).toFixed(1);
+
+  // Confidence weighting
+  const signalStr = Math.abs(mean) > 0.1 ? 1.0 : Math.abs(mean) / 0.1;
+  const modelConf = modelVersion.startsWith("1.") ? 0.87 : 0.79;
+  const overallConf = +Math.min(0.97, signalStr * modelConf).toFixed(3);
+
+  // Flags detection
+  const flagReasons: string[] = [];
+  if (hydStatus === "deficient") flagReasons.push("low_hydration");
+  if (digStatus === "flag") flagReasons.push("digestion_flag");
+  if (bileAcidPct > 6.5) flagReasons.push("elevated_bile_acids");
+  if (bloodBand > 1.2) flagReasons.push("occult_blood_proxy_elevated");
+  if (waterPct < 58) flagReasons.push("low_fecal_moisture");
+
+  return {
+    hydration: { status: hydStatus, score: hydScore, waterPct, trend: "stable" },
+    digestion: { status: digStatus, score: digScore, bileAcidPct, transitScore, trend: "stable" },
+    nutrients: {
+      protein: proteinPct, carbohydrates: carbPct, fiber: fiberPct,
+      nitrogen: nitrogenPct, oxygenation: oxygenPct, fat: fatPct, moisture: waterPct,
+    },
+    confidence: overallConf,
+    flagged: flagReasons.length > 0,
+    flagReasons,
+  };
 }
 
 const analyzeSpectralScanPrompt = ai.definePrompt({
@@ -93,31 +160,38 @@ const analyzeSpectralScanPrompt = ai.definePrompt({
     ageYears: z.number(),
     tier: SubscriptionTierSchema,
   })},
-  output: { schema: HealthInsightSchema.omit({ id: true, scanId: true, generatedAt: true }) },
-  prompt: `You are ScooperInsight, an AI veterinary wellness assistant analyzing 128-band NIR pet scan data.
+  output: { schema: GeminiInsightSchema },
+  prompt: `You are ScooperInsight, an AI veterinary wellness assistant.
+Analyzing a near-infrared (NIR) fecal scan from a dog. 
+Be warm, precise, and clinically grounded. Never vague.
 
 ## Pet Context
-Name: {{petName}} ({{breed}}, {{ageYears}} yrs old)
-Tier: {{tier}}
+Name: {{petName}} · Breed: {{breed}} · Age: {{ageYears}}yr · Tier: {{tier}}
 
-## Inferred Spectral Metrics
-Hydration Score: {{spectral.hydration}}
-Digestion Score: {{spectral.digestion}}
-Protein Index: {{spectral.proteinIndex}}
-Fat Index: {{spectral.fatIndex}}
+## NIR Spectral Inference
+Hydration: {{spectral.hydration.status}} (Score {{spectral.hydration.score}}, Fecal Moisture {{spectral.hydration.waterPct}}%)
+Digestion: {{spectral.digestion.status}} (Score {{spectral.digestion.score}}, Bile Acid {{spectral.digestion.bileAcidPct}}%)
+Inference Confidence: {{spectral.confidence}}
+Flags: {{#if spectral.flagged}}{{spectral.flagReasons}}{{else}}none{{/if}}
 
-## Goal
-Determine dietary recommendations and macro-nutrient distribution (protein, fat, and carbs) as percentages. 
-They must sum up to exactly 100.
+{{#if (eq tier "clinic")}}
+## Nutrient Breakdown (Clinic Tier)
+Protein: {{spectral.nutrients.protein}}%
+Lipid Density: {{spectral.nutrients.fat}}%
+Complex Carbs: {{spectral.nutrients.carbohydrates}}%
+Fiber: {{spectral.nutrients.fiber}}%
+{{/if}}
 
-## Output Requirements
-- overallStatus: Map metrics to HEALTHY, MONITOR, or URGENT.
-- summary: Reassuring summary for the owner.
-- recommendations: Max 3 actionable items.
-- macroPercentages: Must sum to exactly 100.
-- wellnessScore: Synthesize all markers into a 0-100 score.
-- hydration: Calculate based on hydration score.
-- digestion: Calculate based on digestion score.`,
+## Instructions
+- headline: one sentence executive summary
+- hydrationNarrative: interpretation of hydration metrics
+- digestionNarrative: interpretation of digestive metrics
+{{#if (eq tier "clinic")}}
+- nutrientNarrative: interpretation of macro-nutrient patterns and diet efficacy
+{{/if}}
+- actionItems: max 3 specific actions for the owner
+- wellnessScore: synthesise all data into 0-100 score
+- confidence: high/moderate/low based on signal strength`,
 });
 
 export const analyzeSpectralScanFlow = ai.defineFlow(
@@ -127,7 +201,9 @@ export const analyzeSpectralScanFlow = ai.defineFlow(
     outputSchema: HealthInsightSchema,
   },
   async (input) => {
-    const spectral = runSpectralInference(input.spectralMatrix);
+    const t0 = Date.now();
+    const modelVersion = "1.2.0";
+    const spectral = runSpectralInference(input.spectralMatrix, modelVersion);
     
     const { output } = await analyzeSpectralScanPrompt({
       spectral,
@@ -137,11 +213,32 @@ export const analyzeSpectralScanFlow = ai.defineFlow(
       tier: input.tier,
     });
 
+    const gemini = output!;
+
     return {
-      ...output!,
       id: `insight_${Date.now()}`,
       scanId: input.scanId || `scan_${Date.now()}`,
+      tier: input.tier,
+      
+      headline: gemini.headline,
+      hydrationNarrative: input.tier !== "free" ? gemini.hydrationNarrative : null,
+      digestionNarrative: input.tier !== "free" ? gemini.digestionNarrative : null,
+      nutrientNarrative: input.tier === "clinic" ? (gemini.nutrientNarrative ?? null) : null,
+      actionItems: gemini.actionItems,
+      vetRecommended: gemini.vetRecommended,
+      wellnessScore: gemini.wellnessScore,
+      geminiConfidence: gemini.confidence,
+
+      hydration: input.tier !== "free" ? spectral.hydration : null,
+      digestion: input.tier !== "free" ? spectral.digestion : null,
+      nutrients: input.tier === "clinic" ? spectral.nutrients : null,
+
+      modelVersion,
+      nirConfidence: spectral.confidence,
+      flagged: spectral.flagged,
+      flagReasons: spectral.flagReasons,
       generatedAt: new Date().toISOString(),
+      processingMs: Date.now() - t0,
     };
   }
 );
