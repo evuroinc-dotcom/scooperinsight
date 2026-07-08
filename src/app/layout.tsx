@@ -11,9 +11,33 @@ import React from 'react';
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.scooperleash.com'),
   title: "ScooperInsight — Daily Wellness Index",
-  description: "Revolutionary NIR technology for pet health monitoring.",
+  description: "Revolutionary NIR technology for pet health monitoring. Real-time veterinary-grade insights delivered to your dashboard.",
+  keywords: ["pet health", "NIR technology", "dog wellness", "biometric scan", "ScooperLeash"],
+  authors: [{ name: "EVURO INC" }],
   alternates: {
     canonical: '/',
+  },
+  openGraph: {
+    title: "ScooperInsight — Daily Wellness Index",
+    description: "Revolutionary NIR technology for pet health monitoring.",
+    url: 'https://www.scooperleash.com',
+    siteName: 'ScooperInsight',
+    images: [
+      {
+        url: 'https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media',
+        width: 1200,
+        height: 630,
+        alt: 'ScooperInsight Platform Preview',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "ScooperInsight — Daily Wellness Index",
+    description: "Revolutionary NIR technology for pet health monitoring.",
+    images: ['https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media'],
   },
   manifest: "/manifest.json",
   icons: {
@@ -32,6 +56,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({

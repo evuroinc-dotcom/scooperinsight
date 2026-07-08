@@ -9,10 +9,12 @@ import type { NextRequest } from 'next/server';
 export function middleware(request: NextRequest) {
   const { pathname, hostname } = request.nextUrl;
 
-  // Domain Enforcement: Redirect non-canonical apex to www if needed (Optional)
-  // For now, we just ensure the platform logic is aware of the identity.
+  // 1. Force www if accessing from naked domain (Optional, but recommended for SEO consistency)
+  if (process.env.NODE_ENV === 'production' && hostname === 'scooperleash.com') {
+    return NextResponse.redirect(`https://www.scooperleash.com${pathname}`, 301);
+  }
 
-  // Block common WordPress and PHP exploitation paths to neutralize scanner interference
+  // 2. Block common WordPress and PHP exploitation paths to neutralize scanner interference
   const blockedPaths = [
     '/wp-admin',
     '/wp-login.php',
@@ -32,7 +34,12 @@ export function middleware(request: NextRequest) {
     });
   }
 
-  return NextResponse.next();
+  // 3. Add custom platform headers
+  const response = NextResponse.next();
+  response.headers.set('X-Platform-Host', 'scooperleash.com');
+  response.headers.set('X-Security-Orchestrator', 'EVURO_SHIELD_V4');
+
+  return response;
 }
 
 export const config = {

@@ -1,61 +1,42 @@
-# EvuroPet - Health Insights in Every Scoop
+# ScooperInsight — Health Insights in Every Scoop
 
-EvuroPet is a conceptual web application demonstrating how Near-Infrared (NIR) technology could revolutionize pet health monitoring. This Next.js application simulates a device that analyzes a dog's waste to provide real-time, veterinary-grade health insights. The project showcases features like AI-generated PDF journals, breed-aware insights, historical trend analysis, and downloadable reports, all while prioritizing user privacy.
+ScooperInsight (formerly EvuroPet) is a veterinary-grade health intelligence platform hosted at **scooperleash.com**. It utilizes Near-Infrared (NIR) technology to revolutionize pet health monitoring, simulating a device that analyzes a dog's waste to provide real-time metabolic and hydration insights.
+
+## Official Domain
+The platform is accessible at: [https://www.scooperleash.com](https://www.scooperleash.com)
 
 ## Key Features
 
-- **Simulated NIR Scan:** A multi-stage animated demonstration showing the process from scooping to analysis and insight generation.
-- **AI-Powered Health Insights:** Uses Genkit and the Gemini API to generate a detailed health report based on simulated scan data, including breed-aware insights and historical trends.
-- **Downloadable PDF Reports:** Export generated health reports as PDFs to easily share with a veterinarian.
-- **Simulated Portals:** Mockups of a Pet Owner portal for managing jobs and a Dog Walker portal for viewing schedules.
-- **AI Breed Information:** An interactive feature allowing users to ask an AI for health information on over 200 dog breeds, with information sourced from dogtime.com.
-- **Modern Tech Stack:** Built with Next.js, React, TypeScript, Tailwind CSS, and ShadCN UI for a responsive and modern user experience.
+- **Simulated NIR Scan Pipeline:** A high-fidelity animated demonstration of the 128-band NIR data flow from hardware to cloud.
+- **AI-Powered Metabolic Insights:** Powered by Genkit and Gemini 2.5 Flash to generate clinical health reports based on spectral markers.
+- **Nutritional Blueprint:** strictly typed macro-nutrient distribution (Protein, Fat, Carbs) visualized with technical Recharts components.
+- **Downloadable Wellness Journals:** Export generated health reports as professionally formatted PDFs for veterinarians.
+- **Breed-Aware Intelligence:** Specialized health profiles for over 200 dog breeds with interactive AI-assisted lookups.
 
-## Privacy & Safety by Design
+## Technical Architecture
 
-- **No Continuous Monitoring:** Data is collected only during discrete, user-initiated scan events.
-- **Local-First Option:** A local-only mode is supported, and cloud sync is optional.
-- **Informational Reports:** Generated insights are for informational purposes and are not a substitute for professional medical advice.
-
-## Feature Tiers
-
-This application demonstrates features that could be offered across two subscription tiers:
-
-### Free Tier
-- Handle display
-- App dashboard
-- Basic metrics
-
-### Premium Tier
-- AI-generated PDF journals
-- Breed-aware insights
-- Historical trends analysis
-- Browser-downloadable reports
-
-## Tech Stack
-
-- **Framework:** [Next.js](https://nextjs.org/) (App Router)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/) & [ShadCN UI](https://ui.shadcn.com/)
-- **Generative AI:** [Genkit](https://firebase.google.com/docs/genkit) (with Google's Gemini model)
-- **Deployment:** Ready for Vercel, Netlify, or [Firebase App Hosting](https://firebase.google.com/docs/app-hosting)
-
----
+- **Domain:** scooperleash.com
+- **Framework:** Next.js (App Router)
+- **Data Layer:** Firebase Firestore (Real-time synchronization)
+- **AI Layer:** Genkit with Gemini 2.5 Flash
+- **Hardware Bridge:** Web Bluetooth (BLE) for NIR matrix capture
+- **Styling:** Tailwind CSS & ShadCN UI
 
 ## Getting Started
 
-Follow these instructions to get a local copy up and running for development and testing purposes.
+Follow these instructions to get a local copy up and running for development.
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (version 20 or later)
-- `npm` or `yarn`
+- Node.js (version 20 or later)
+- Firebase CLI (`npm install -g firebase-tools`)
 
 ### Installation
 
 1.  **Clone the repository:**
     ```bash
-    git clone https://github.com/YOUR_USERNAME/evuro-pet.git
-    cd evuro-pet
+    git clone https://github.com/YOUR_USERNAME/scooper-insight.git
+    cd scooper-insight
     ```
 
 2.  **Install dependencies:**
@@ -64,23 +45,19 @@ Follow these instructions to get a local copy up and running for development and
     ```
 
 3.  **Configure Environment Variables:**
-    - Create a new file named `.env.local` in the root of the project.
-    - Add your Gemini API key to the `.env.local` file.
-
+    Create a `.env.local` file:
     ```env
-    # .env.local
-
-    # Gemini API Key (for Genkit)
-    # Get one from Google AI Studio: https://aistudio.google.com/app/apikey
-    GEMINI_API_KEY="YOUR_GEMINI_API_KEY"
+    NEXT_PUBLIC_FIREBASE_CONFIG='{...}'
+    GEMINI_API_KEY="YOUR_KEY"
     ```
 
-### Running the Application
+4.  **Run Development Server:**
+    ```bash
+    npm run dev
+    ```
 
-Once the setup is complete, you can run the development server:
+## Privacy & Safety
+ScooperInsight is designed with privacy-first principles. Data is only collected during user-initiated scan events. Generated insights are informational and are not a substitute for professional veterinary advice.
 
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
+© 2026 EVURO INC · scooperleash.com

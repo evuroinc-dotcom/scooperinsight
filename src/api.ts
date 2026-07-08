@@ -5,7 +5,7 @@
  * Orchestrates communication between the frontend and the Next.js Route Handlers.
  * Defaults to relative paths for unified domain connectivity on scooperleash.com.
  */
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE || "";
+const API_BASE = ""; // Relative paths for same-domain connectivity
 
 function getToken() {
   if (typeof window === "undefined") return null;
