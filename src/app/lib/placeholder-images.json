@@ -44,10 +44,28 @@
       "imageHint": "leash rope"
     },
     {
+      "id": "omaxy-post",
+      "description": "Premium ScooperInsight Omaxy Hardware - Documentation Perspective.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/o_maxy%20post%20.jpg?alt=media&token=49c619ef-6b8d-4dc6-ad5e-b3baee99322f",
+      "imageHint": "omaxy post"
+    },
+    {
       "id": "leash-back",
       "description": "Premium ScooperInsight Omaxy Hardware - Back View.",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/omaxyback.JPG?alt=media&token=c6747db2-4d7e-4578-93e2-8ce3a174af75",
       "imageHint": "smart leash"
+    },
+    {
+      "id": "omaxy-scoop",
+      "description": "ScooperInsight Omaxy Scoop Perspective - NIR BLE activation.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/Omaxy%20scoop%20.jpg?alt=media&token=5d45121b-98d5-452a-a7fc-bf25434870d4",
+      "imageHint": "omaxy scoop"
+    },
+    {
+      "id": "omaxy-ref",
+      "description": "High-fidelity Omaxy Hardware Reference Perspective.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/Screenshot%202026-05-28%204.37.04%20AM.png?alt=media&token=8817751e-e275-473a-a710-dd507f57f716",
+      "imageHint": "hardware reference"
     },
     {
       "id": "badu-55",
@@ -62,10 +80,22 @@
       "imageHint": "rwal leash"
     },
     {
+      "id": "v7",
+      "description": "V7 Hardware Perspective.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/V7.jpg?alt=media&token=8bde96eb-7cfb-4c81-a83b-f0fdbc1b9f63",
+      "imageHint": "v7 leash"
+    },
+    {
       "id": "pet-hygiene",
       "description": "High-fidelity Pet Hygiene and health documentation visual.",
       "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-1948189982-a534a.firebasestorage.app/o/pet%20hygiene.jpg?alt=media&token=bc9d2375-1518-44f6-8e8f-f16df8e02920",
       "imageHint": "pet hygiene"
+    },
+    {
+      "id": "omaxy-still-high-res",
+      "description": "Ultra high-definition Omaxy hardware perspective.",
+      "imageUrl": "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot%202026-06-26%203.24.26%20PM.png?alt=media&token=7c26a5fe-2852-4bee-87c9-ef43dc946bcf",
+      "imageHint": "hardware still"
     }
   ]
 }

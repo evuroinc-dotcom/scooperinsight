@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -28,6 +29,7 @@ export default function GalleryPage() {
 
   const thumbnails = [
     { id: 'leash-primary', url: PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '', hint: 'leash rope', title: 'Omaxy Primary' },
+    { id: 'omaxy-still-high-res', url: PlaceHolderImages.find(img => img.id === 'omaxy-still-high-res')?.imageUrl || '', hint: 'hardware still', title: 'Omaxy HD' },
     { id: 'leash-back', url: PlaceHolderImages.find(img => img.id === 'leash-back')?.imageUrl || '', hint: 'smart leash', title: 'Omaxy Rear' },
     { id: 'badu-55', url: PlaceHolderImages.find(img => img.id === 'badu-55')?.imageUrl || '', hint: 'badu leash', title: 'BaDu-55' },
     { id: 'omaxy-scoop', url: PlaceHolderImages.find(img => img.id === 'omaxy-scoop')?.imageUrl || '', hint: 'omaxy scoop', title: 'Omaxy Scoop' },
@@ -35,7 +37,6 @@ export default function GalleryPage() {
     { id: 'v7', url: PlaceHolderImages.find(img => img.id === 'v7')?.imageUrl || '', hint: 'v7 leash', title: 'V7' },
     { id: 'omaxy-ref', url: PlaceHolderImages.find(img => img.id === 'omaxy-ref')?.imageUrl || '', hint: 'hardware reference', title: 'Omaxy Reference' },
     { id: 'omaxy-post', url: PlaceHolderImages.find(img => img.id === 'omaxy-post')?.imageUrl || '', hint: 'omaxy post', title: 'Omaxy Social' },
-    { id: 'arctic-pro', url: PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '', hint: 'climbing rope', title: 'Arctic Pro' }
   ];
 
   return (
