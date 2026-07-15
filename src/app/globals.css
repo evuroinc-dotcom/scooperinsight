@@ -6,8 +6,24 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --green-deep: #2E6B54;
+  --green: #3E8C74;
+  --green-light: #7FC4A8;
+  --aqua: #6BAECF;
+  --coral: #C1615E;
+  --gold: #EEB77E;
+  --tan: #A18378;
+  --bg: #F4FBF8;
+  --panel: #FFFFFF;
+  --border: #DCEDE5;
+  --text: #142420;
+  --text-dim: #6C8079;
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
 }
 
 @layer base {
@@ -34,5 +50,11 @@ body {
 @layer utilities {
   .animate-scan {
     animation: scan 1.5s ease-in-out infinite;
+  }
+  
+  .evuro-gradient {
+    background-image:
+      linear-gradient(160deg, rgba(127,196,168,0.14), transparent 55%),
+      linear-gradient(-20deg, rgba(107,174,207,0.10), transparent 40%);
   }
 }
