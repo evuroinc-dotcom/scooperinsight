@@ -25,11 +25,11 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 const HERO_IMAGES = [
-  PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '',
-  PlaceHolderImages.find(img => img.id === 'leash-back')?.imageUrl || '',
-  PlaceHolderImages.find(img => img.id === 'badu-55')?.imageUrl || '',
-  PlaceHolderImages.find(img => img.id === 'rwal')?.imageUrl || ''
-];
+  PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || null,
+  PlaceHolderImages.find(img => img.id === 'leash-back')?.imageUrl || null,
+  PlaceHolderImages.find(img => img.id === 'badu-55')?.imageUrl || null,
+  PlaceHolderImages.find(img => img.id === 'rwal')?.imageUrl || null
+].filter(url => url !== null) as string[];
 
 const GLOSSY_BTN_CLASS = "h-10 w-10 rounded-full bg-white/10 backdrop-blur-md border border-white/30 shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:bg-white/20 hover:border-white/50 transition-all flex items-center justify-center text-white cursor-pointer z-[130] pointer-events-auto";
 

@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState } from 'react';
@@ -28,16 +27,22 @@ export default function GalleryPage() {
   const [modalApi, setModalApi] = useState<CarouselApi>();
 
   const thumbnails = [
-    { id: 'leash-primary', url: PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '', hint: 'leash rope', title: 'Omaxy Primary' },
-    { id: 'omaxy-still-high-res', url: PlaceHolderImages.find(img => img.id === 'omaxy-still-high-res')?.imageUrl || '', hint: 'hardware still', title: 'Omaxy HD' },
-    { id: 'leash-back', url: PlaceHolderImages.find(img => img.id === 'leash-back')?.imageUrl || '', hint: 'smart leash', title: 'Omaxy Rear' },
-    { id: 'badu-55', url: PlaceHolderImages.find(img => img.id === 'badu-55')?.imageUrl || '', hint: 'badu leash', title: 'BaDu-55' },
-    { id: 'omaxy-scoop', url: PlaceHolderImages.find(img => img.id === 'omaxy-scoop')?.imageUrl || '', hint: 'omaxy scoop', title: 'Omaxy Scoop' },
-    { id: 'rwal', url: PlaceHolderImages.find(img => img.id === 'rwal')?.imageUrl || '', hint: 'rwal leash', title: 'Rwal' },
-    { id: 'v7', url: PlaceHolderImages.find(img => img.id === 'v7')?.imageUrl || '', hint: 'v7 leash', title: 'V7' },
-    { id: 'omaxy-ref', url: PlaceHolderImages.find(img => img.id === 'omaxy-ref')?.imageUrl || '', hint: 'hardware reference', title: 'Omaxy Reference' },
-    { id: 'omaxy-post', url: PlaceHolderImages.find(img => img.id === 'omaxy-post')?.imageUrl || '', hint: 'omaxy post', title: 'Omaxy Social' },
-  ];
+    { id: 'leash-primary', hint: 'leash rope', title: 'Omaxy Primary' },
+    { id: 'omaxy-still-high-res', hint: 'hardware still', title: 'Omaxy HD' },
+    { id: 'leash-back', hint: 'smart leash', title: 'Omaxy Rear' },
+    { id: 'badu-55', hint: 'badu leash', title: 'BaDu-55' },
+    { id: 'omaxy-scoop', hint: 'omaxy scoop', title: 'Omaxy Scoop' },
+    { id: 'rwal', hint: 'rwal leash', title: 'Rwal' },
+    { id: 'v7', hint: 'v7 leash', title: 'V7' },
+    { id: 'omaxy-ref', hint: 'hardware reference', title: 'Omaxy Reference' },
+    { id: 'omaxy-post', hint: 'omaxy post', title: 'Omaxy Social' },
+  ].map(item => {
+    const imgData = PlaceHolderImages.find(img => img.id === item.id);
+    return {
+      ...item,
+      url: imgData?.imageUrl || null
+    };
+  }).filter(item => item.url !== null) as { id: string; url: string; hint: string; title: string }[];
 
   return (
     <div className="min-h-screen bg-[#0d0f14] flex flex-col transition-all duration-500 w-full overflow-y-auto pb-32">
@@ -105,7 +110,7 @@ export default function GalleryPage() {
                   fill 
                   className={cn(
                     "object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500 pointer-events-none",
-                    idx === 0 && "scale-[1.85] group-hover:scale-[2.15]"
+                    thumb.id === 'leash-primary' && "scale-[1.85] group-hover:scale-[2.15]"
                   )}
                   data-ai-hint={thumb.hint}
                 />
