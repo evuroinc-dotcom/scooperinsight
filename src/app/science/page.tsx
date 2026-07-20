@@ -1,8 +1,6 @@
-
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 
 export default function SciencePage() {
   return (
@@ -34,51 +32,10 @@ export default function SciencePage() {
           overflow-x: hidden;
         }
 
-        .sci-nav {
-          position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-          display: flex; align-items: center; justify-content: space-between;
-          padding: 18px 48px;
-          background: rgba(2,13,26,0.85);
-          backdrop-filter: blur(12px);
-          border-bottom: 1px solid rgba(0,229,255,0.08);
-        }
-
-        .brand-container { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
-        .nav-brand {
-          font-family: 'Space Mono', monospace;
-          font-size: 13px;
-          letter-spacing: 0.2em;
-          color: #fff;
-          line-height: 1;
-        }
-        
-        .branding-labels { display: flex; flex-col items-center relative h-[60px] justify-start; }
-        .nav-wellness-index {
-          font-size: 10px; font-weight: 700; color: var(--wellness-yellow); letter-spacing: 0.15em; text-transform: uppercase;
-          margin-top: 12px; z-index: 10;
-        }
-        .nav-attribution {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 7px;
-          text-transform: uppercase;
-          letter-spacing: 0.3em;
-          color: var(--neon-green);
-          position: absolute; top: 40px; white-space: nowrap;
-        }
-
-        .nav-links { display: flex; gap: 36px; }
-        .nav-links a {
-          font-size: 13px; letter-spacing: 0.15em; color: var(--text-secondary);
-          text-decoration: none; text-transform: uppercase; font-weight: 500;
-          transition: color 0.2s;
-        }
-        .nav-links a:hover { color: var(--cyan); }
-        .nav-links a.active { color: var(--cyan); }
-
         .hero {
           min-height: 100vh;
           display: flex; flex-direction: column; justify-content: center;
-          padding: 120px 48px 80px;
+          padding: 80px 48px 80px;
           position: relative;
           overflow: hidden;
         }
@@ -133,32 +90,13 @@ export default function SciencePage() {
         }
 
         @media (max-width: 768px) {
-          .sci-nav { padding: 16px 20px; }
-          .nav-links { display: none; }
           section { padding: 60px 20px; }
           .protocol-grid { grid-template-columns: 1fr; }
         }
       `}</style>
 
-      <nav className="sci-nav">
-        <Link href="/" className="brand-container">
-          <span className="nav-brand">SCOOPERINSIGHT · SPEC TX-004</span>
-          <div className="flex flex-col items-center relative h-[60px] justify-start">
-            <span className="nav-wellness-index">Daily Wellness Index</span>
-            <span className="nav-attribution">Design by Maximuseneca</span>
-          </div>
-        </Link>
-        <div className="nav-links">
-          <a href="#how">Operation</a>
-          <a href="#nir">Sensors</a>
-          <a href="#protocol">Protocol</a>
-          <a href="#ai">AI Engine</a>
-          <a href="#connectivity">SDK</a>
-        </div>
-      </nav>
-
       <section className="hero">
-        <div className="hero-eyebrow">
+        <div className="section-label">
           Scientific Foundation — Internal Spec TX-004
         </div>
         <h1>Your Dog's Health, <br /><em>Written in Light</em></h1>
@@ -235,39 +173,11 @@ export default function SciencePage() {
         </div>
       </section>
 
-      <section id="connectivity">
-        <div className="section-label">04 // Connectivity</div>
-        <h2>The <span>ScooperInsight</span> Mobile SDK</h2>
-        <div className="code-block">
-          <span className="code-comment">// React Native — react-native-ble-plx or expo-ble</span> <br />
-          <span className="code-keyword">import</span> {"{ BleManager }"} <span className="code-keyword">from</span> <span className="code-type">'react-native-ble-plx'</span>; <br /><br />
-          <span className="code-keyword">const</span> manager = <span className="code-keyword">new</span> BleManager(); <br /><br />
-          <span className="code-comment">// Scan for ScooperLeash devices</span> <br />
-          manager.startDeviceScan( <br />
-          &nbsp;&nbsp;[SCOOPERLEASH_SERVICE_UUID], <br />
-          &nbsp;&nbsp;{"{ allowDuplicates: false }"}, <br />
-          &nbsp;&nbsp;(error, device) =&gt; {"{"} <br />
-          &nbsp;&nbsp;&nbsp;&nbsp;<span className="code-keyword">if</span> (device.name?.includes(<span className="code-type">'ScooperLeash'</span>)) {"{"} <br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;connectAndSubscribe(device); <br />
-          &nbsp;&nbsp;&nbsp;&nbsp;{"}"} <br />
-          &nbsp;&nbsp;{"}"} <br />
-          );
-        </div>
-      </section>
-
-      <footer className="p-12 border-t border-cyan/10 flex justify-between items-center text-[10px] font-mono tracking-widest text-text-muted uppercase">
-        <div className="flex flex-col items-center">
-          <div className="flex flex-col items-center">
-            <span className="text-white text-xs mb-1">© 2025 SCOOPERINSIGHT INC · INTERNAL SPEC TX-004</span>
-            <div className="flex flex-col items-center relative h-[60px] justify-start">
-              <span className="text-amber-400 font-bold uppercase tracking-widest text-[10px] mt-[12px] z-10">Daily Wellness Index</span>
-              <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[40px] whitespace-nowrap">Design by Maximuseneca</span>
-            </div>
-          </div>
-        </div>
-        <div className="flex gap-6">
-          <Link href="/" className="hover:text-cyan transition-colors">Return home</Link>
-          <a href="#" className="hover:text-cyan transition-colors">Firmware Docs</a>
+      <footer className="p-12 border-t border-cyan/10 flex flex-col items-center text-[10px] font-mono tracking-widest text-text-muted uppercase">
+        <span className="text-white text-xs mb-1">© 2025 SCOOPERINSIGHT INC · INTERNAL SPEC TX-004</span>
+        <div className="flex flex-col items-center relative h-[60px] justify-start mt-4">
+          <span className="text-amber-400 font-bold uppercase tracking-widest text-[10px] z-10">Daily Wellness Index</span>
+          <span className="text-[#39FF14] text-[8px] uppercase tracking-[0.3em] font-mono absolute top-[30px] whitespace-nowrap">Design by Maximuseneca</span>
         </div>
       </footer>
     </div>

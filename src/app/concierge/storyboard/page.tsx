@@ -1,15 +1,13 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { ArrowLeft, Activity, ShieldCheck, Bell, Network } from 'lucide-react';
+import { Activity, ShieldCheck, Bell, Network } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 export default function ConciergeStoryboardPage() {
   return (
-    <div className="min-h-screen bg-[#f5ede0] text-[#2c1a0e] font-syne relative overflow-x-hidden selection:bg-[#007a8a]/20">
+    <div className="min-h-screen bg-[#f5ede0] text-[#2c1a0e] font-syne relative overflow-x-hidden selection:bg-[#007a8a]/20 pt-12">
       <style jsx global>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Syne:wght@400;700;800&display=swap');
         
@@ -32,15 +30,11 @@ export default function ConciergeStoryboardPage() {
 
       {/* HEADER */}
       <header className="px-10 pt-16 pb-10 border-b border-[#e0cdb8] relative overflow-hidden bg-white/20 backdrop-blur-sm">
-        <Link href="/" className="absolute top-6 left-10 text-[#007a8a] hover:opacity-70 transition-opacity flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
-           <ArrowLeft size={14} /> Dashboard
-        </Link>
-        
         <div className="absolute top-[-100px] right-[-100px] w-[400px] h-[400px] rounded-full bg-[radial-gradient(circle,#007a8a18_0%,transparent_65%)] pointer-events-none" />
         
         <div className="flex items-center gap-4 text-[#007a8a] text-[11px] font-dm-mono uppercase tracking-[0.25em] mb-4">
           <div className="w-8 h-px bg-[#007a8a]" />
-          EVURO · Concierge System · Storyboard
+          SCOOPERINSIGHT · Concierge System · Storyboard
         </div>
         
         <h1 className="font-cormorant text-5xl md:text-7xl font-bold leading-[1.1] mb-3">
@@ -55,7 +49,7 @@ export default function ConciergeStoryboardPage() {
       <div className="px-10 py-6 border-b border-[#e0cdb8] flex flex-wrap gap-8 bg-white/10">
         {[
           { label: 'Resident', color: '#8bc34a' },
-          { label: 'EVURO System', color: '#007a8a' },
+          { label: 'SCOOPERINSIGHT System', color: '#007a8a' },
           { label: 'Concierge', color: '#9a6f2e' },
           { label: 'Walker', color: '#e040fb' },
         ].map((item) => (
@@ -264,7 +258,7 @@ export default function ConciergeStoryboardPage() {
             <div className="p-4 bg-[#fdf6ee]">
                <div className="text-sm font-bold mb-1">Automated Dispatch</div>
                <div className="font-dm-mono text-[10px] text-[#9a8070] leading-relaxed">
-                  System fires push notifications to building-authorized walkers via the EVUROWALKER secure channel.
+                  System fires push notifications to building-authorized walkers via the SECURE WALKER channel.
                </div>
             </div>
           </div>
@@ -274,7 +268,7 @@ export default function ConciergeStoryboardPage() {
         <div className="pt-20">
           <BrandingBlock className="opacity-40 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-700" />
           <div className="text-center mt-12 font-dm-mono text-[10px] text-[#9a8070] tracking-[0.2em] uppercase">
-            © 2026 EVURO INC · ARCHIVAL_PROTO_V4 · scooperleash.com
+            © 2026 SCOOPERINSIGHT INC · ARCHIVAL_PROTO_V4 · scooperleash.com
           </div>
         </div>
 

@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, Globe, Shield, Zap, Terminal, Activity } from 'lucide-react';
+import { Globe, Shield, Zap, Terminal, Activity } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -31,7 +30,7 @@ export default function EdgeGatewayPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0a0a0b] text-slate-200 font-inter relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#0a0a0b] text-slate-200 font-inter relative overflow-x-hidden pt-12">
       <style jsx global>{`
         .font-syne { font-family: 'Syne', sans-serif; }
         .font-mono-tech { font-family: 'DM Mono', monospace; }
@@ -44,23 +43,18 @@ export default function EdgeGatewayPage() {
 
       <div className="edge-glow" />
 
-      <nav className="sticky top-[72px] z-40 bg-[#0a0a0b]/80 backdrop-blur-xl border-b border-white/5 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          <Link href="/" className="text-slate-400 hover:text-white transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
-            <ArrowLeft size={16} /> Back
-          </Link>
+      <main className="max-w-7xl mx-auto p-6 space-y-6 pt-10">
+        <div className="flex items-center justify-between mb-8 border-b border-white/5 pb-6">
           <div className="flex flex-col">
             <span className="text-[10px] font-bold uppercase tracking-widest text-orange-500">Technical Gateway</span>
-            <span className="text-sm font-syne font-bold">Edge Ingestion Active</span>
+            <h1 className="text-2xl font-syne font-bold">Edge Ingestion Ingress</h1>
+          </div>
+          <div className="flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
+            <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+            <span className="text-[9px] font-bold text-green-500 uppercase tracking-tighter">Live Edge Sync</span>
           </div>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
-          <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-          <span className="text-[9px] font-bold text-green-500 uppercase tracking-tighter">Live Sync</span>
-        </div>
-      </nav>
 
-      <main className="max-w-7xl mx-auto p-6 space-y-6 pt-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             { label: 'Edge Requests', val: '1.2M', sub: 'Last 24h', icon: Zap, color: 'text-orange-500' },

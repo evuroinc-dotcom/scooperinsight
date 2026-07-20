@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Clock, MapPin, Bell, User, ChevronRight, Activity, Zap, CheckCircle2, MoreHorizontal } from 'lucide-react';
+import { Clock, MapPin, Bell, User, Activity, Zap, MoreHorizontal } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -36,32 +35,26 @@ export default function WalkerDashboardPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f8f9fa] text-[#1a1a1a] font-inter selection:bg-emerald-500/20">
+    <div className="min-h-screen bg-[#f8f9fa] text-[#1a1a1a] font-inter selection:bg-emerald-500/20 pt-12">
       <style jsx global>{`
         @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap');
         .font-syne { font-family: 'Syne', sans-serif; }
         .font-mono-tech { font-family: 'DM Mono', monospace; }
       `}</style>
 
-      {/* WALKER HEADER */}
-      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200 px-6 py-4 flex items-center justify-between shadow-sm">
-        <div className="flex items-center gap-4">
-          <Link href="/" className="text-slate-400 hover:text-emerald-600 transition-colors">
-            <ArrowLeft size={20} />
-          </Link>
+      <main className="max-w-lg mx-auto p-5 space-y-6 pb-32 pt-10">
+        
+        <div className="flex items-center justify-between mb-6 border-b border-slate-200 pb-4">
           <div className="flex flex-col">
             <span className="text-[9px] font-bold uppercase tracking-widest text-emerald-600">Walker Operations Portal</span>
-            <h1 className="text-lg font-syne font-extrabold text-[#1a1a1a]">Marcus J.</h1>
+            <h1 className="text-xl font-syne font-extrabold text-[#1a1a1a]">Marcus J.</h1>
+          </div>
+          <div className="relative">
+            <Bell size={20} className="text-slate-400" />
+            <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white" />
           </div>
         </div>
-        <div className="relative">
-          <Bell size={20} className="text-slate-400" />
-          <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white" />
-        </div>
-      </header>
 
-      <main className="max-w-lg mx-auto p-5 space-y-6 pb-32">
-        
         {/* AVAILABILITY TOGGLE */}
         <Card className="bg-emerald-600 text-white border-none shadow-lg shadow-emerald-600/20 overflow-hidden">
           <CardContent className="p-6 flex items-center justify-between">
@@ -143,26 +136,6 @@ export default function WalkerDashboardPage() {
               </CardContent>
             </Card>
           ))}
-        </div>
-
-        {/* EDGE ANALYTICS MOCK */}
-        <div className="pt-6 border-t border-slate-200">
-           <div className="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
-             <div className="flex items-center gap-3">
-                <Activity className="text-emerald-500" size={18} />
-                <span className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Sync Performance</span>
-             </div>
-             <div className="grid grid-cols-2 gap-3">
-               <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                 <div className="text-[8px] text-slate-400 uppercase font-bold mb-1">NIR Ingestion</div>
-                 <div className="text-sm font-bold text-emerald-600">Active · 98%</div>
-               </div>
-               <div className="p-3 bg-slate-50 rounded-xl border border-slate-100">
-                 <div className="text-[8px] text-slate-400 uppercase font-bold mb-1">Latency</div>
-                 <div className="text-sm font-bold text-emerald-600">12ms (Edge)</div>
-               </div>
-             </div>
-           </div>
         </div>
 
         <div className="text-center pt-10">

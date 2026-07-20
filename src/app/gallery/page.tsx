@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Play, Info, Grid } from 'lucide-react';
+import { Play, Info, Grid } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -42,20 +41,18 @@ export default function GalleryPage() {
       ...item,
       url: imgData?.imageUrl || null
     };
-  }).filter(item => item.url !== null) as { id: string; url: string; hint: string; title: string }[];
+  }).filter(item => item.url !== null && item.url !== "") as { id: string; url: string; hint: string; title: string }[];
 
   return (
     <div className="min-h-screen bg-[#0d0f14] flex flex-col transition-all duration-500 w-full overflow-y-auto pb-32">
-      <main className="flex-grow p-4 sm:p-8 flex flex-col items-center gap-12 max-w-7xl mx-auto w-full">
+      <main className="flex-grow p-4 sm:p-8 flex flex-col items-center gap-12 max-w-7xl mx-auto w-full pt-12">
         
         <div className="w-full flex items-center justify-between border-b border-white/5 pb-6">
-          <Link href="/" className="text-white/40 hover:text-white transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
-            <ArrowLeft size={14} /> Back
-          </Link>
-          <div className="text-right">
-             <h1 className="text-xl font-bold text-white font-playfair italic">Media Registry</h1>
-             <p className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold">Visual Archive</p>
+          <div className="text-left">
+             <h1 className="text-2xl font-bold text-white font-playfair italic">Media Registry</h1>
+             <p className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold">Visual Archive</p>
           </div>
+          <span className="text-[9px] text-white/20 font-mono uppercase tracking-widest">{thumbnails.length} ITEMS DETECTED</span>
         </div>
 
         <div className="w-full flex flex-col gap-4">
@@ -94,7 +91,6 @@ export default function GalleryPage() {
         <div className="w-full mt-12">
           <div className="flex items-center justify-between mb-6 px-2">
             <span className="text-[10px] uppercase tracking-[0.4em] text-amber-400/60 font-mono">Hardware Inspection</span>
-            <span className="text-[9px] text-white/20 font-mono">{thumbnails.length} ITEMS DETECTED</span>
           </div>
           
           <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">

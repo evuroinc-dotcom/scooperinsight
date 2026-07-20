@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, ShieldCheck, Loader2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { ShieldCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PayPalScriptProvider, PayPalButtons } from "@paypal/react-paypal-js";
@@ -140,7 +139,7 @@ export default function CheckoutPage() {
       intent: "capture",
       "enable-funding": "paylater"
     }}>
-      <div className="min-h-screen bg-[#f5f0e8] text-[#1a1a1a] font-sans selection:bg-[#1a4fd6]/10 pb-20">
+      <div className="min-h-screen bg-[#f5f0e8] text-[#1a1a1a] font-sans selection:bg-[#1a4fd6]/10 pb-20 pt-12">
         <style jsx global>{`
           .font-playfair { font-family: 'Playfair Display', serif; }
           .font-jetbrains { font-family: 'JetBrains Mono', monospace; }
@@ -152,10 +151,7 @@ export default function CheckoutPage() {
         `}</style>
 
         <main className="max-w-lg mx-auto p-6 space-y-6 pt-12">
-          <div className="flex items-center justify-between mb-8">
-            <Link href="/" className="text-[#999990] hover:text-[#1a1a1a] transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
-               <ArrowLeft size={14} /> Dashboard
-            </Link>
+          <div className="flex items-center justify-center mb-8">
             <div className="flex items-center gap-2 px-3 py-1 bg-[#2a7a4a]/5 border border-[#2a7a4a]/20 rounded-full text-[10px] font-bold text-[#2a7a4a] uppercase tracking-widest">
               <ShieldCheck size={12} /> Secure Protocol Activation
             </div>
@@ -250,7 +246,7 @@ export default function CheckoutPage() {
           <div className="space-y-3 pt-4">
             {overall === 'success' ? (
               <Button asChild className="w-full h-14 text-base font-bold bg-[#2a7a4a] hover:bg-[#21623b] rounded-2xl shadow-xl shadow-[#2a7a4a]/20">
-                <Link href="/">Enter Dashboard</Link>
+                <a href="/">Enter Dashboard</a>
               </Button>
             ) : overall === 'error' ? (
               <Button variant="outline" onClick={() => { setRunning(false); setFinished(false); setPaypalError(null); setActive(0); }} className="w-full h-12 border-[#e8e0d0] rounded-xl font-bold">

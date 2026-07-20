@@ -1,11 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
 import { ScanPipeline } from '@/components/ScanPipeline';
-import Image from 'next/image';
-import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 export default function CheckDataPage() {
   const [petData, setPetData] = useState({ id: 'pet_123', name: 'ISAAC', breed: 'Mixed Breed' });
@@ -20,19 +16,6 @@ export default function CheckDataPage() {
 
   return (
     <div className="min-h-screen bg-[#F4FBF8] text-[#142420] selection:bg-[#3E8C74]/20 evuro-gradient overflow-x-hidden pb-20">
-      <header className="flex items-center justify-between px-10 py-5 border-b border-[#DCEDE5] sticky top-0 bg-white/90 backdrop-blur-md z-[100]">
-        <div className="flex items-center gap-4">
-          <BrandingBlock logoSize={10} hideSignature />
-          <div className="flex flex-col">
-            <span className="text-[11px] tracking-[3px] text-[#3E8C74] font-extrabold uppercase">SCOOPERINSIGHT ® · V4</span>
-            <span className="text-[13px] text-[#6C8079] tracking-[1px] mt-0.5">Wellness Index Management</span>
-          </div>
-        </div>
-        <Link href="/" className="flex items-center gap-2 text-[#6C8079] text-sm no-underline border border-[#DCEDE5] px-4 py-2 rounded-full bg-white hover:border-[#3E8C74] hover:text-[#2E6B54] transition-all">
-          <ArrowLeft size={16} /> Return to Dashboard
-        </Link>
-      </header>
-
       <main className="max-w-[1140px] mx-auto p-10">
         <ScanPipeline 
           petId={petData.id} 

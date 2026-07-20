@@ -1,9 +1,8 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Check, Lock, Zap, BookOpen, Activity, ArrowLeft } from 'lucide-react';
+import { Check, Lock, Zap, BookOpen, Activity } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
 
@@ -11,7 +10,7 @@ export default function PlansArchitecturePage() {
   const hygieneImage = PlaceHolderImages.find(img => img.id === 'pet-hygiene') || PlaceHolderImages[0];
 
   return (
-    <div className="plans-page-wrapper">
+    <div className="plans-page-wrapper pt-12">
       <style jsx global>{`
         :root {
           --sunny: #fffcf0;
@@ -126,12 +125,6 @@ export default function PlansArchitecturePage() {
       `}</style>
 
       <div className="page-container">
-        <div className="mb-12">
-          <Link href="/" className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-gold transition-colors">
-            <ArrowLeft size={14} /> Back
-          </Link>
-        </div>
-
         <section className="text-center mb-16">
           <h1 className="font-playfair text-5xl font-extrabold mb-4">Activation Layers</h1>
           <p className="max-w-xl mx-auto text-lg text-slate-500 leading-relaxed">
@@ -169,7 +162,7 @@ export default function PlansArchitecturePage() {
               <li className="feature-item"><Check size={16} className="text-success-green" /> Shareable PDF Reports</li>
             </ul>
             <Button asChild className="w-full h-12 rounded-xl bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-200 transition-all active:scale-[0.98]">
-              <Link href="/checkout">Upgrade to Guardian</Link>
+              <a href="/checkout">Upgrade to Guardian</a>
             </Button>
           </div>
 
@@ -181,12 +174,12 @@ export default function PlansArchitecturePage() {
             <div className="tier-price">$29 <span>/ month</span></div>
             <div className="tier-report-badge" style={{ background: '#fffbeb', color: 'var(--gold)' }}>Format: Clinical Precision</div>
             <ul className="feature-list">
-              <li className="feature-item"><Check size={16} className="text-success-green" /> Raw 18-Band NIR Data</li>
+              <li className="feature-item"><Check size={16} className="text-success-green" /> Raw 128-Band NIR Data</li>
               <li className="feature-item"><Check size={16} className="text-success-green" /> Direct Vet Dashboard Link</li>
               <li className="feature-item"><Check size={16} className="text-success-green" /> Metabolic Marker Ledger</li>
             </ul>
             <Button asChild variant="outline" className="w-full h-12 rounded-xl border-amber-200 text-amber-700 hover:bg-amber-50">
-              <Link href="/checkout">Upgrade to Elite</Link>
+              <a href="/checkout">Upgrade to Elite</a>
             </Button>
           </div>
         </div>

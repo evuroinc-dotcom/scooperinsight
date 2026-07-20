@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { ArrowLeft, HelpCircle, ShieldCheck, Settings as SettingsIcon } from 'lucide-react';
+import { HelpCircle, ShieldCheck, Settings as SettingsIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Accordion,
@@ -13,16 +12,13 @@ import {
 
 export default function SettingsPage() {
   return (
-    <div className="min-h-screen bg-[#0d0f14] text-gray-200 font-body pb-32">
+    <div className="min-h-screen bg-[#0d0f14] text-gray-200 font-body pb-32 pt-12">
       <main className="max-w-3xl mx-auto p-8 space-y-12">
         
         <div className="flex items-center justify-between mb-12">
-          <Link href="/" className="text-white/40 hover:text-white transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
-            <ArrowLeft size={14} /> Back
-          </Link>
-          <div className="text-right">
-             <h1 className="text-xl font-bold text-white font-playfair italic">System Settings</h1>
-             <p className="text-[8px] uppercase tracking-[0.2em] text-amber-400 font-bold">Control Layer</p>
+          <div className="text-left">
+             <h1 className="text-2xl font-bold text-white font-playfair italic">System Settings</h1>
+             <p className="text-[10px] uppercase tracking-[0.2em] text-amber-400 font-bold">Control Layer</p>
           </div>
         </div>
 
@@ -65,14 +61,14 @@ export default function SettingsPage() {
                 How does the science work?
               </AccordionTrigger>
               <AccordionContent className="text-sm text-white/60 leading-relaxed pb-6">
-                Our technology utilizes 18-band Near-Infrared (NIR) spectrophotometry to analyze the molecular composition of the sample. This non-invasive biometric scan captures moisture, protein, and metabolic markers in real-time.
+                Our technology utilizes 128-band Near-Infrared (NIR) spectrophotometry to analyze the molecular composition of the sample. This non-invasive biometric scan captures moisture, protein, and metabolic markers in real-time.
                 <div className="mt-6 p-4 border border-cyan-500/20 bg-cyan-500/5 rounded-xl text-left">
                    <p className="text-xs text-cyan-400 font-mono mb-4 uppercase tracking-widest">Protocol Documentation Gateway</p>
                    <Button asChild variant="outline" className="w-full sm:w-auto rounded-full border-cyan-500/30 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20 hover:text-cyan-300">
-                    <Link href="/science" className="flex items-center gap-2">
+                    <a href="/science" className="flex items-center gap-2">
                       <ShieldCheck size={14} />
                       Enter Scientific Foundation Layer
-                    </Link>
+                    </a>
                   </Button>
                 </div>
               </AccordionContent>

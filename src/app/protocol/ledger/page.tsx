@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { ArrowLeft, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const WALLET = {
@@ -15,7 +14,7 @@ export default function TechnicalLedgerPage() {
   const [activeTab, setActiveTab] = useState<'registry' | 'activity' | 'receipts'>('registry');
 
   return (
-    <div className="min-h-screen bg-[#0d2260] text-[#ddeeff] font-syne relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#0d2260] text-[#ddeeff] font-syne relative overflow-x-hidden pt-12">
       <style jsx global>{`
         .font-mono-tech { font-family: 'DM Mono', monospace; }
         .font-serif-tech { font-family: 'Lora', serif; }
@@ -30,27 +29,22 @@ export default function TechnicalLedgerPage() {
 
       <div className="si-root-glow" />
 
-      <nav className="flex px-6 border-b border-sky-400/10 bg-[#0d2260]/50 backdrop-blur-md sticky top-[72px] z-30">
-        <div className="mr-6 flex items-center">
-            <Link href="/" className="flex items-center gap-2 text-sky-400/60 hover:text-sky-400 transition-colors uppercase text-[10px] font-bold tracking-widest">
-              <ArrowLeft size={14} /> Back
-            </Link>
-        </div>
+      <div className="flex px-6 border-b border-sky-400/10 bg-[#0d2260]/50 backdrop-blur-md sticky top-[72px] z-30 justify-center">
         {(['registry', 'activity', 'receipts'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={cn(
-              "px-4 py-3 text-[10px] font-bold uppercase tracking-widest border-b-2 transition-all",
+              "px-6 py-4 text-[11px] font-bold uppercase tracking-[0.2em] border-b-2 transition-all",
               activeTab === tab ? "border-sky-400 text-sky-400" : "border-transparent text-sky-400/40 hover:text-sky-400/60"
             )}
           >
             {tab}
           </button>
         ))}
-      </nav>
+      </div>
 
-      <main className="max-w-lg mx-auto p-6 space-y-8 pb-32">
+      <main className="max-w-lg mx-auto p-6 space-y-8 pb-32 pt-10">
         <div className="bg-sky-400/5 border border-sky-400/20 rounded-lg p-5">
           <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-sky-400 mb-3">
             <ShieldCheck size={14} />
