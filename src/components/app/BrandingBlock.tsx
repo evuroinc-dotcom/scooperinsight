@@ -13,43 +13,43 @@ interface BrandingBlockProps {
 }
 
 /**
- * EVURO INC — Central Branding Component (HD High-Definition Edition)
- * Enforces strict logo rendering with prioritized loading and high-fidelity output.
+ * ScooperInsight ® — Central Branding Component
+ * Enforces strict logo rendering with high visibility.
  */
 export function BrandingBlock({ 
   className, 
-  logoSize = 16, 
+  logoSize = 24, 
   textColor = "text-amber-500",
   hideSignature = false
 }: BrandingBlockProps) {
-  const sizeValue = logoSize * 4; // 16 -> 64px
+  const sizeValue = logoSize * 4;
   
   return (
     <div className={cn("flex flex-col items-center", className)}>
       <div 
         className={cn(
-          "relative aspect-square overflow-hidden rounded-md border border-white/20 shadow-[0_15px_40px_rgba(0,0,0,0.5)] transition-transform duration-700 hover:scale-110"
+          "relative aspect-square overflow-hidden rounded-lg border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-transform duration-700 hover:scale-110 z-[200]"
         )}
         style={{ width: `${sizeValue}px`, height: `${sizeValue}px` }}
       >
         <Image 
           src={LOGO_URL} 
-          alt="ScooperInsight Premium Logo" 
+          alt="ScooperInsight ® Premium Logo" 
           fill 
           className="object-cover" 
           quality={100}
           priority 
           unoptimized={false}
-          style={{ filter: 'contrast(1.05) brightness(1.02) drop-shadow(0 0 10px rgba(0,0,0,0.3))' }}
+          style={{ filter: 'contrast(1.1) brightness(1.05) drop-shadow(0 0 15px rgba(0,0,0,0.4))' }}
         />
       </div>
       {!hideSignature && (
         <div className="flex flex-col items-center relative h-[60px] justify-start">
-          <span className={cn("text-[11px] uppercase tracking-[0.25em] font-extrabold mt-[12px] z-10 drop-shadow-md", textColor)}>
-            Daily Wellness Index
+          <span className={cn("text-[13px] uppercase tracking-[0.3em] font-extrabold mt-[16px] z-10 drop-shadow-md", textColor)}>
+            ScooperInsight ®
           </span>
-          <span className="text-[9px] uppercase tracking-[0.4em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap opacity-100 drop-shadow-[0_0_12px_rgba(57,255,20,0.6)]">
-            Design by Maximuseneca
+          <span className="text-[10px] uppercase tracking-[0.4em] text-[#39FF14] font-mono absolute top-[44px] whitespace-nowrap opacity-100 drop-shadow-[0_0_12px_rgba(57,255,20,0.6)]">
+            Daily Wellness Index
           </span>
         </div>
       )}

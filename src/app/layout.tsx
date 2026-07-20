@@ -4,21 +4,21 @@ import './globals.css';
 import React from 'react';
 
 /**
- * EVURO INC — Server-Side Metadata Architecture
+ * ScooperInsight ® — Server-Side Metadata Architecture
  * Metadata and Viewport exports are restricted to Server Components.
  * This file handles SEO and PWA discovery for scooperleash.com.
  */
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.scooperleash.com'),
-  title: "ScooperInsight — Daily Wellness Index",
+  title: "ScooperInsight ® — Daily Wellness Index",
   description: "Revolutionary NIR technology for pet health monitoring. Real-time veterinary-grade insights delivered to your dashboard.",
-  keywords: ["pet health", "NIR technology", "dog wellness", "biometric scan", "ScooperLeash"],
-  authors: [{ name: "EVURO INC" }],
+  keywords: ["pet health", "NIR technology", "dog wellness", "biometric scan", "ScooperInsight"],
+  authors: [{ name: "ScooperInsight ® INC" }],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: "ScooperInsight — Daily Wellness Index",
+    title: "ScooperInsight ® — Daily Wellness Index",
     description: "Revolutionary NIR technology for pet health monitoring.",
     url: 'https://www.scooperleash.com',
     siteName: 'ScooperInsight',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "ScooperInsight — Daily Wellness Index",
+    title: "ScooperInsight ® — Daily Wellness Index",
     description: "Revolutionary NIR technology for pet health monitoring.",
     images: ['https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media'],
   },
