@@ -1,11 +1,12 @@
 export const firebaseConfig = {
-  apiKey: "AIzaSyDFzWM3iK18aTNVpgD7iDGfKVIIvirdD80",
-  authDomain: "studio-9893300227-892de.firebaseapp.com",
-  projectId: "studio-9893300227-892de",
-  storageBucket: "studio-9893300227-892de.firebasestorage.app",
-  messagingSenderId: "7689020708",
-  appId: "1:7689020708:web:5134fecbe5a2486ef0bfb1",
-  measurementId: "G-65JXBT0W42"
+  apiKey: "AIzaSyCKeVNhC7GZ3xR58kh8By1DL6iZS02Q4o4",
+  authDomain: "studio-9843037033-ce692.firebaseapp.com",
+  databaseURL: "https://studio-9843037033-ce692-default-rtdb.firebaseio.com",
+  projectId: "studio-9843037033-ce692",
+  storageBucket: "studio-9843037033-ce692.firebasestorage.app",
+  messagingSenderId: "134747133049",
+  appId: "1:134747133049:web:7356611e771f7a30f670a8",
+  measurementId: "G-CC7R76GJZV"
 };
 
 export const isFirebaseConfigured = !!(firebaseConfig.apiKey && firebaseConfig.projectId);
