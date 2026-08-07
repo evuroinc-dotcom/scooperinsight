@@ -1,8 +1,7 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
-import { ArrowLeft, User, Activity, ShieldCheck, Zap, Heart, MapPin, Gauge } from 'lucide-react';
+import { Activity, ShieldCheck, Zap, Heart, MapPin, Gauge, Droplets, Utensils } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { LiveInsight } from '@/lib/firestore/listenInsight';
 
@@ -13,15 +12,13 @@ interface WellnessDashboardProps {
   onReset: () => void;
 }
 
-const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
-
 /**
- * ScooperInsight ® — Wellness Dashboard
- * Implements the EVURO technical layout for professional biometric monitoring.
+ * ScooperInsight ® — High-Fidelity Wellness Dashboard
+ * Implements the professional 2-column clinical layout for biometric monitoring.
  */
 export function WellnessDashboard({ insight, petName, petBreed, onReset }: WellnessDashboardProps) {
   return (
-    <div className="w-full max-w-[1080px] mx-auto animate-in fade-in duration-1000">
+    <div className="w-full max-w-[1080px] mx-auto animate-in fade-in duration-1000 pb-20">
       <style jsx>{`
         .gauge-tick { position: absolute; background: var(--green-light); opacity: 0.8; }
         .gauge-tick.top { width: 2px; height: 14px; top: -2px; left: 50%; transform: translateX(-50%); }
@@ -102,7 +99,7 @@ export function WellnessDashboard({ insight, petName, petBreed, onReset }: Welln
               <span className="text-[13px] tracking-[2.5px] text-[#6C8079] uppercase font-black">Activity Telemetry Layer</span>
             </div>
 
-            <div className="flex gap-12 mb-10 flex-wrap">
+            <div className="grid grid-cols-2 gap-8 mb-10">
               <div className="flex flex-col">
                 <span className="text-[12px] text-[#6C8079] tracking-widest mb-2 uppercase font-bold">Pet Heart Rate</span>
                 <div className="text-[42px] font-black text-[#C1615E] leading-none">74 <span className="text-[16px] font-bold text-[#6C8079] ml-1">BPM</span></div>
@@ -113,17 +110,18 @@ export function WellnessDashboard({ insight, petName, petBreed, onReset }: Welln
               </div>
             </div>
 
-            <div className="space-y-3">
-              <div className="flex justify-between mb-2">
-                <span className="text-[28px] font-black text-[#2E6B54]">2,408</span>
-                <span className="text-[13px] text-[#6C8079] font-black self-end uppercase tracking-widest">Steps Recorded</span>
+            <div className="space-y-4">
+              <div className="flex justify-between items-end">
+                <div className="flex flex-col">
+                   <span className="text-[28px] font-black text-[#2E6B54] leading-tight">2,408</span>
+                   <span className="text-[10px] text-[#6C8079] font-black uppercase tracking-widest">Steps Recorded</span>
+                </div>
+                <div className="text-right">
+                   <span className="text-[11px] text-[#6C8079] font-black uppercase tracking-widest">40% OF TARGET</span>
+                </div>
               </div>
               <div className="h-3 bg-[#DCEDE5] rounded-full overflow-hidden shadow-inner">
                 <div className="h-full bg-gradient-to-r from-[#3E8C74] via-[#7FC4A8] to-[#3E8C74] w-[40%] rounded-full animate-pulse" />
-              </div>
-              <div className="flex justify-between text-[11px] text-[#6C8079] mt-2 tracking-widest font-black">
-                <span>GOAL PROGRESS</span>
-                <span>40% OF TARGET</span>
               </div>
             </div>
           </div>

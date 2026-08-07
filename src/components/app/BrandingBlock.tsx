@@ -15,6 +15,7 @@ interface BrandingBlockProps {
 /**
  * ScooperInsight ® — Central Branding Component
  * Enforces strict logo rendering with high visibility and deep shadows.
+ * Designed to dominate visual weight in technical layouts.
  */
 export function BrandingBlock({ 
   className, 

@@ -14,13 +14,17 @@ import Link from 'next/link';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';
 
+/**
+ * ScooperInsight ® — Global Sticky Header
+ * The primary navigation hub for all platform layers.
+ */
 export default function Header() {
   const { mode, setMode } = useLayout();
 
   return (
     <header className="bg-gradient-to-b from-[#1a1f2e] to-[#0d0f14] text-gray-200 border-b border-white/5 shadow-2xl sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-        <Link href="/" className="hover:opacity-90 transition-opacity">
+        <Link href="/" className="hover:opacity-90 transition-opacity flex items-center">
           <BrandingBlock logoSize={14} hideSignature />
           <div className="hidden sm:block ml-4 text-left border-l border-white/10 pl-4">
              <span className="text-[10px] uppercase tracking-[0.3em] font-extrabold text-amber-500 block leading-none">ScooperInsight ®</span>
@@ -80,9 +84,6 @@ export default function Header() {
                   <Settings size={16} className="text-white/40" />
                   System Settings
                 </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl text-rose-400 hover:bg-rose-500/10">
-                <Link href="/">Terminate Session</Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

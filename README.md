@@ -7,11 +7,11 @@ The platform is accessible at: [https://www.scooperleash.com](https://www.scoope
 
 ## Key Features
 
-- **Simulated NIR Scan Pipeline:** A high-fidelity animated demonstration of the 128-band NIR data flow from hardware to cloud.
-- **AI-Powered Metabolic Insights:** Powered by Genkit and Gemini 2.5 Flash to generate clinical health reports based on spectral markers.
-- **Nutritional Blueprint:** Strictly typed macro-nutrient distribution (Protein, Fat, Carbs) visualized with technical Recharts components.
-- **Downloadable Wellness Journals:** Export generated health reports as professionally formatted PDFs for veterinarians.
-- **Breed-Aware Intelligence:** Specialized health profiles for over 200 dog breeds with interactive AI-assisted lookups.
+- **High-Fidelity Wellness Dashboard:** A clinical monitoring UI for real-time telemetry and metabolic markers.
+- **AI-Powered Metabolic Insights:** Powered by Genkit and Gemini 2.5 Flash to generate clinical health reports based on 128-band NIR data.
+- **Nutritional Blueprint:** Strictly typed macro-nutrient distribution (Protein, Fat, Carbs) visualized with technical precision.
+- **Edge Ingestion Gateway:** Low-latency 18-band spectral packet handling for hardware synchronization.
+- **Technical Registry Archive:** High-resolution hardware documentation and visual archives.
 
 ## Technical Architecture
 
@@ -21,9 +21,6 @@ The platform is accessible at: [https://www.scooperleash.com](https://www.scoope
 - **AI Layer:** Genkit with Gemini 2.5 Flash
 - **Hardware Bridge:** Web Bluetooth (BLE) for NIR matrix capture
 - **Styling:** Tailwind CSS & ShadCN UI
-
-## Privacy & Safety
-ScooperInsight ® is designed with privacy-first principles. Data is only collected during user-initiated scan events. Generated insights are informational and are not a substitute for professional veterinary advice.
 
 ---
 © 2026 ScooperInsight ® INC · scooperleash.com

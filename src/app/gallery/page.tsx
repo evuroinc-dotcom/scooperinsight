@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Play, Info, Grid } from 'lucide-react';
+import { Play, Info, Grid, X, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -15,6 +15,7 @@ import {
   CarouselPrevious,
   type CarouselApi
 } from "@/components/ui/carousel";
+import { BrandingBlock } from '@/components/app/BrandingBlock';
 
 const VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9893300227-892de.firebasestorage.app/o/grok-video-4f13e65f-4234-4259-b8f2-8efa1ad8d73f.mp4?alt=media&token=da3c6fcc-abb2-41d0-8624-1c49f8470dd9";
 const YOUTUBE_SHORT_ID = "pjLxG9KawF0";
@@ -41,7 +42,7 @@ export default function GalleryPage() {
       ...item,
       url: imgData?.imageUrl || null
     };
-  }).filter(item => item.url !== null && item.url !== "") as { id: string; url: string; hint: string; title: string }[];
+  }).filter(item => item.url !== null && item.url !== "");
 
   return (
     <div className="min-h-screen bg-[#0d0f14] flex flex-col transition-all duration-500 w-full overflow-y-auto pb-32">
@@ -58,7 +59,7 @@ export default function GalleryPage() {
         <div className="w-full flex flex-col gap-4">
            <div className="flex items-center gap-2 mb-2">
               <Play size={12} className="text-amber-400" />
-              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">EVURO_01</span>
+              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">PROMOTIONAL_01</span>
            </div>
            <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black aspect-[9/16] mx-auto max-w-[400px]">
               <iframe 
@@ -73,7 +74,7 @@ export default function GalleryPage() {
         <div className="w-full flex flex-col gap-4 mt-8">
            <div className="flex items-center gap-2 mb-2">
               <Info size={12} className="text-cyan-400" />
-              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Hardware Overview</span>
+              <span className="text-[10px] uppercase tracking-[0.4em] text-white/40 font-mono">Hardware Technical Overview</span>
            </div>
            <div className="relative w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl bg-black aspect-video max-w-4xl mx-auto">
               <video 
@@ -90,7 +91,7 @@ export default function GalleryPage() {
 
         <div className="w-full mt-12">
           <div className="flex items-center justify-between mb-6 px-2">
-            <span className="text-[10px] uppercase tracking-[0.4em] text-amber-400/60 font-mono">Hardware Inspection</span>
+            <span className="text-[10px] uppercase tracking-[0.4em] text-amber-400/60 font-mono">High-Fidelity Registry Inspection</span>
           </div>
           
           <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
@@ -101,7 +102,7 @@ export default function GalleryPage() {
                 onClick={() => setSelectedImageIndex(idx)}
               >
                 <Image 
-                  src={thumb.url} 
+                  src={thumb.url!} 
                   alt={thumb.title} 
                   fill 
                   className={cn(
@@ -124,7 +125,14 @@ export default function GalleryPage() {
       <Dialog open={selectedImageIndex !== null} onOpenChange={() => setSelectedImageIndex(null)}>
         <DialogContent className="max-w-4xl w-[95vw] h-[95vh] bg-[#0d0f14]/98 border-white/10 p-0 flex flex-col items-center overflow-y-auto gap-0 shadow-2xl backdrop-blur-xl scrollbar-hide">
           <DialogTitle className="sr-only">Visual Inspection View</DialogTitle>
-          <div className="w-full flex flex-col items-center pb-32 pt-20">
+          <div className="sticky top-0 p-6 w-full flex justify-between items-center bg-black/60 backdrop-blur-xl z-[150] border-b border-white/5">
+              <BrandingBlock logoSize={14} />
+              <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
+                <X size={28} />
+              </Button>
+          </div>
+
+          <div className="w-full flex flex-col items-center pb-32">
             <div className="relative w-full aspect-[1.58/1] md:aspect-[1.58/1] flex items-center justify-center p-4">
               <Carousel 
                 className="w-full h-full" 
@@ -136,7 +144,7 @@ export default function GalleryPage() {
                     <CarouselItem key={idx} className="h-full flex items-center justify-center">
                       <div className="relative w-full h-full max-h-[70vh] aspect-[1.58/1] cursor-pointer" onClick={() => modalApi?.scrollNext()}>
                         <Image 
-                          src={thumb.url} 
+                          src={thumb.url!} 
                           alt={thumb.title} 
                           fill 
                           className="object-contain pointer-events-none" 
@@ -165,7 +173,7 @@ export default function GalleryPage() {
                     modalApi?.selectedScrollSnap() === idx ? "border-amber-400 scale-110 shadow-xl shadow-amber-400/30" : "border-white/5 opacity-30 hover:opacity-100"
                   )}
                 >
-                  <Image src={thumb.url} alt={`Thumbnail ${idx}`} fill className="object-cover" />
+                  <Image src={thumb.url!} alt={`Thumbnail ${idx}`} fill className="object-cover" />
                 </button>
               ))}
             </div>
