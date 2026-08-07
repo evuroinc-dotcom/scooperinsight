@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ShieldCheck, Cpu, Terminal, Activity, Network, ChevronUp, Database } from 'lucide-react';
+import { ShieldCheck, Cpu, Terminal, Activity, Network, ChevronUp, Database, Mail } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,11 +41,11 @@ const TechnicalSpecContent = () => (
 
       <div className="flex gap-3">
         <div className="w-8 h-8 rounded bg-green-50 flex items-center justify-center shrink-0">
-          <Activity size={12} className="text-green-600" />
+          <Mail size={12} className="text-blue-600" />
         </div>
         <div>
-          <h4 className="text-[9px] font-bold text-slate-700 uppercase tracking-wider">Drift Correction</h4>
-          <p className="text-[8px] text-slate-500 leading-tight">Thermal monitoring adjusts spectral baseline relative to ambient LED shift (+/- 0.024A).</p>
+          <h4 className="text-[9px] font-bold text-slate-700 uppercase tracking-wider">Secure Identity Relay</h4>
+          <p className="text-[8px] text-slate-500 leading-tight">noreply@scooperleash.com mapped to Firebase Auth Domain for project studio-9843037033-ce692.</p>
         </div>
       </div>
     </div>
@@ -73,12 +73,12 @@ const TechnicalSpecContent = () => (
 
       <div className="grid grid-cols-1 gap-1 text-[8px] text-slate-400 opacity-60">
         <div className="flex justify-between border-b border-slate-50 pb-1">
-          <span>SYS.PROVENANCE.01</span>
-          <span className="font-bold">ERC-721 Hardware Proof</span>
+          <span>SYS.AUTH.RELAY</span>
+          <span className="font-bold">noreply@scooperleash.com</span>
         </div>
         <div className="flex justify-between">
-          <span>SYS.PAYMASTER.03</span>
-          <span className="font-bold">Hybrid Orchestration</span>
+          <span>SYS.PROVENANCE.01</span>
+          <span className="font-bold">ERC-721 Hardware Proof</span>
         </div>
       </div>
     </div>

@@ -16,6 +16,7 @@ The platform is accessible at: [https://www.scooperleash.com](https://www.scoope
 ## Technical Architecture
 
 - **Domain:** scooperleash.com
+- **Auth Identity:** noreply@scooperleash.com (Synchronized with Firebase Auth Relay)
 - **Framework:** Next.js (App Router)
 - **Data Layer:** Firebase Firestore (Real-time synchronization)
 - **AI Layer:** Genkit with Gemini 2.5 Flash
