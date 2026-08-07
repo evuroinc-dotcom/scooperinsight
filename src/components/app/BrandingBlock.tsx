@@ -14,11 +14,11 @@ interface BrandingBlockProps {
 
 /**
  * ScooperInsight ® — Central Branding Component
- * Enforces strict logo rendering with high visibility.
+ * Enforces strict logo rendering with high visibility and deep shadows.
  */
 export function BrandingBlock({ 
   className, 
-  logoSize = 24, 
+  logoSize = 32, 
   textColor = "text-amber-500",
   hideSignature = false
 }: BrandingBlockProps) {
@@ -28,7 +28,7 @@ export function BrandingBlock({
     <div className={cn("flex flex-col items-center", className)}>
       <div 
         className={cn(
-          "relative aspect-square overflow-hidden rounded-lg border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-transform duration-700 hover:scale-110 z-[200]"
+          "relative aspect-square overflow-hidden rounded-lg border border-white/20 shadow-[0_30px_60px_rgba(0,0,0,0.8)] transition-transform duration-700 hover:scale-110 z-[200]"
         )}
         style={{ width: `${sizeValue}px`, height: `${sizeValue}px` }}
       >
@@ -39,16 +39,15 @@ export function BrandingBlock({
           className="object-cover" 
           quality={100}
           priority 
-          unoptimized={false}
-          style={{ filter: 'contrast(1.1) brightness(1.05) drop-shadow(0 0 15px rgba(0,0,0,0.4))' }}
+          style={{ filter: 'contrast(1.1) brightness(1.05) drop-shadow(0 0 20px rgba(0,0,0,0.5))' }}
         />
       </div>
       {!hideSignature && (
-        <div className="flex flex-col items-center relative h-[60px] justify-start">
-          <span className={cn("text-[13px] uppercase tracking-[0.3em] font-extrabold mt-[16px] z-10 drop-shadow-md", textColor)}>
+        <div className="flex flex-col items-center relative h-[70px] justify-start">
+          <span className={cn("text-[15px] uppercase tracking-[0.4em] font-extrabold mt-[20px] z-10 drop-shadow-lg", textColor)}>
             ScooperInsight ®
           </span>
-          <span className="text-[10px] uppercase tracking-[0.4em] text-[#39FF14] font-mono absolute top-[44px] whitespace-nowrap opacity-100 drop-shadow-[0_0_12px_rgba(57,255,20,0.6)]">
+          <span className="text-[11px] uppercase tracking-[0.5em] text-[#39FF14] font-mono absolute top-[52px] whitespace-nowrap opacity-100 drop-shadow-[0_0_15px_rgba(57,255,20,0.7)]">
             Daily Wellness Index
           </span>
         </div>

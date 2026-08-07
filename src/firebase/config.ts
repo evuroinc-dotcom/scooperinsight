@@ -1,3 +1,7 @@
+/**
+ * ScooperInsight ® — Central Firebase Configuration
+ * Synchronized with project studio-9843037033-ce692
+ */
 export const firebaseConfig = {
   apiKey: "AIzaSyCKeVNhC7GZ3xR58kh8By1DL6iZS02Q4o4",
   authDomain: "studio-9843037033-ce692.firebaseapp.com",
