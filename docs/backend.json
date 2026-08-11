@@ -1,177 +1,61 @@
 {
   "entities": {
     "Pet": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Pet",
+      "title": "Pet Profile",
+      "description": "High-fidelity pet registration data for clinical analysis.",
       "type": "object",
-      "description": "Represents a pet that uses the EvuroPet service.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Pet entity."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the pet."
-        },
-        "breed": {
-          "type": "string",
-          "description": "The breed of the pet."
-        },
-        "birthDate": {
-          "type": "string",
-          "description": "The birth date of the pet.",
-          "format": "date-time"
-        }
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "breed": { "type": "string" },
+        "ageYears": { "type": "number" }
       },
-      "required": [
-        "id",
-        "name",
-        "breed",
-        "birthDate"
-      ]
+      "required": ["id", "name", "breed"]
     },
     "Scan": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Scan",
+      "title": "NIR Spectral Scan",
+      "description": "128-band NIR absorbance matrix ingested from hardware.",
       "type": "object",
-      "description": "Represents a single scan of a pet's waste.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the Scan entity."
-        },
-        "petId": {
-          "type": "string",
-          "description": "Reference to Pet. (Relationship: Pet 1:N Scan)"
-        },
-        "scanDate": {
-          "type": "string",
-          "description": "The date and time the scan was performed.",
-          "format": "date-time"
-        },
-        "moistureLevel": {
-          "type": "number",
-          "description": "The moisture level detected in the sample."
-        }
+        "id": { "type": "string" },
+        "petId": { "type": "string" },
+        "spectralMatrix": { "type": "array", "items": { "type": "number" } },
+        "deviceId": { "type": "string" },
+        "modelVersion": { "type": "string" },
+        "ambientTemp": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "processed": { "type": "boolean" }
       },
-      "required": [
-        "id",
-        "petId",
-        "scanDate",
-        "moistureLevel"
-      ]
+      "required": ["id", "petId", "spectralMatrix"]
     },
     "HealthInsight": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "HealthInsight",
+      "title": "Health Insight",
+      "description": "AI-generated clinical synthesis and metabolic markers.",
       "type": "object",
-      "description": "Represents the health insights derived from a scan.",
       "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the HealthInsight entity."
-        },
-        "scanId": {
-          "type": "string",
-          "description": "Reference to Scan. (Relationship: Scan 1:1 HealthInsight)"
-        },
-        "healthScore": {
-          "type": "number",
-          "description": "Overall health score based on the scan."
-        },
-        "systemsNormal": {
-          "type": "boolean",
-          "description": "Indicates if all systems are normal."
-        }
-      },
-      "required": [
-        "id",
-        "scanId",
-        "healthScore",
-        "systemsNormal"
-      ]
-    },
-    "Walk": {
-      "title": "Walk",
-      "type": "object",
-      "description": "Represents a scheduled or posted dog walk job.",
-      "properties": {
-        "description": {
-          "type": "string",
-          "description": "Details about the walk job."
-        },
-        "date": {
-          "type": "string",
-          "format": "date",
-          "description": "The date for the walk."
-        },
-        "time": {
-          "type": "string",
-          "description": "The time for the walk."
-        },
-        "timezone": {
-          "type": "string",
-          "description": "Timezone for the walk."
-        },
-        "conciergeService": {
-          "type": "string",
-          "description": "The selected concierge service."
-        },
-        "petName": {
-          "type": "string",
-          "description": "The name of the pet to be walked."
-        },
-        "status": {
-          "type": "string",
-          "description": "The current status of the walk job."
-        },
-        "postedAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "When the job was posted."
-        }
-      },
-      "required": [
-        "description",
-        "date",
-        "time",
-        "petName",
-        "status",
-        "postedAt"
-      ]
+        "headline": { "type": "string" },
+        "wellnessScore": { "type": "number" },
+        "hydration": { "type": "object" },
+        "digestion": { "type": "object" },
+        "nutrients": { "type": "object" }
+      }
     }
   },
   "auth": {
-    "providers": [
-      "password",
-      "anonymous"
-    ]
+    "providers": ["anonymous", "email"]
   },
   "firestore": {
     "/users/{userId}/pets/{petId}": {
-      "schema": {
-        "$ref": "#/entities/Pet"
-      },
-      "description": "Stores pet information for each user. Uses path-based ownership: `/users/{userId}`. This collection stores all of the user's pets."
+      "schema": { "$ref": "#/backend/entities/Pet" },
+      "description": "Stores individual pet profiles per owner."
     },
     "/users/{userId}/pets/{petId}/scans/{scanId}": {
-      "schema": {
-        "$ref": "#/entities/Scan"
-      },
-      "description": "Stores scan data for each pet. Uses path-based ownership under the pet: `/users/{userId}/pets/{petId}`."
+      "schema": { "$ref": "#/backend/entities/Scan" },
+      "description": "Stores historical raw spectral data packets."
     },
-    "/users/{userId}/pets/{petId}/scans/{scanId}/healthInsights/{healthInsightId}": {
-      "schema": {
-        "$ref": "#/entities/HealthInsight"
-      },
-      "description": "Stores health insights for each scan.  Uses path-based ownership under the scan: `/users/{userId}/pets/{petId}/scans/{scanId}`."
-    },
-    "/users/{userId}/walks/{walkId}": {
-      "schema": {
-        "$ref": "#/entities/Walk"
-      },
-      "description": "Stores walk job postings for each user."
+    "/users/{userId}/pets/{petId}/scans/{scanId}/healthInsights/{insightId}": {
+      "schema": { "$ref": "#/backend/entities/HealthInsight" },
+      "description": "Stores generated AI insights for specific scan events."
     }
   }
 }

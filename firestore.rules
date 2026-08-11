@@ -1,7 +1,7 @@
-
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    
     // Helper to check if user is authenticated
     function isSignedIn() {
       return request.auth != null;
@@ -12,30 +12,32 @@ service cloud.firestore {
       return request.auth.uid == userId;
     }
 
+    // Secure data hierarchy for ScooperInsight
     match /users/{userId} {
       allow read, write: if isOwner(userId);
-    }
-
-    match /pets/{petId} {
-      allow read, write: if isSignedIn();
-      match /metrics/{metricId} {
-        allow read, write: if isSignedIn();
+      
+      match /pets/{petId} {
+        allow read, write: if isOwner(userId);
+        
+        match /scans/{scanId} {
+          allow read, write: if isOwner(userId);
+          
+          match /healthInsights/{insightId} {
+            allow read, write: if isOwner(userId);
+          }
+        }
       }
     }
 
-    match /scans/{scanId} {
-      allow read: if isSignedIn();
-      allow create: if isSignedIn(); // In a real scenario, this might be restricted to system accounts
-    }
-
+    // Root level collections for hardware and system metadata
     match /devices/{deviceId} {
       allow read: if isSignedIn();
-      allow write: if isSignedIn();
+      allow write: if false; // Backend/Admin only
     }
-
-    match /insurance_signals/{userId} {
-      allow read: if isOwner(userId);
-      allow write: if false; // Only system can write signals
+    
+    match /insurance_signals/{uid} {
+      allow read: if isOwner(uid);
+      allow write: if false; // Backend/Admin only
     }
   }
 }
