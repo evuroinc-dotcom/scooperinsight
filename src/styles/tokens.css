@@ -1,73 +1,57 @@
+/**
+ * ScooperInsight ® — Platform Tokens
+ * Standardizing the high-fidelity clinical color palette.
+ */
 :root {
+  /* Brand Palette */
+  --green-deep: #1b4d3e;
+  --green-primary: #3E8C74;
+  --green-light: #7FC4A8;
+  --tech-cyan: #00e5c8;
+  --amber-brand: #f5a623;
+  --clinical-white: #ffffff;
+  
+  /* HSL Conversions for Tailwind compatibility */
   --background: 210 40% 98%;
   --foreground: 222.2 84% 4.9%;
   --card: 0 0% 100%;
   --card-foreground: 222.2 84% 4.9%;
   --popover: 24 95% 53%;
   --popover-foreground: 210 40% 98%;
-  --primary: 221 83% 53%;
+  --primary: 162 39% 39%;
   --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
+  --secondary: 162 20% 96%;
   --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
+  --muted: 162 10% 95%;
   --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 257 90% 66%;
-  --accent-foreground: 210 40% 98%;
+  --accent: 162 40% 90%;
+  --accent-foreground: 222.2 47.4% 11.2%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
-  --success: 142 71% 40%;
-  --success-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 221 83% 53%;
-  --chart-1: 12 76% 61%;
-  --chart-2: 173 58% 39%;
-  --chart-3: 197 37% 24%;
-  --chart-4: 43 74% 66%;
-  --chart-5: 27 87% 67%;
-  --radius: 0.5rem;
-  --sidebar-background: 0 0% 98%;
-  --sidebar-foreground: 240 5.3% 26.1%;
-  --sidebar-primary: 240 5.9% 10%;
-  --sidebar-primary-foreground: 0 0% 98%;
-  --sidebar-accent: 240 4.8% 95.9%;
-  --sidebar-accent-foreground: 240 5.9% 10%;
-  --sidebar-border: 220 13% 91%;
-  --sidebar-ring: 217.2 91.2% 59.8%;
+  --border: 162 20% 91%;
+  --input: 162 20% 91%;
+  --ring: 162 39% 39%;
+  --radius: 1rem;
 }
+
 .dark {
-  --background: 140 30% 6%;
-  --foreground: 140 10% 85%;
-  --card: 140 25% 10%;
-  --card-foreground: 140 10% 85%;
-  --popover: 24 80% 35%;
-  --popover-foreground: 20 20% 95%;
-  --primary: 140 70% 40%;
-  --primary-foreground: 140 15% 95%;
-  --secondary: 140 20% 15%;
-  --secondary-foreground: 140 10% 85%;
-  --muted: 140 20% 12%;
-  --muted-foreground: 140 10% 55%;
-  --accent: 130 60% 55%;
-  --accent-foreground: 130 10% 95%;
+  --background: 210 20% 4%;
+  --foreground: 210 40% 98%;
+  --card: 210 20% 8%;
+  --card-foreground: 210 40% 98%;
+  --popover: 210 20% 4%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 162 39% 39%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 20% 12%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 210 20% 12%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 210 20% 12%;
+  --accent-foreground: 210 40% 98%;
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
-  --success: 142 71% 40%;
-  --success-foreground: 210 40% 98%;
-  --border: 140 20% 18%;
-  --input: 140 20% 20%;
-  --ring: 140 70% 40%;
-  --chart-1: 140 70% 50%;
-  --chart-2: 150 60% 45%;
-  --chart-3: 130 80% 55%;
-  --chart-4: 145 65% 60%;
-  --chart-5: 155 75% 55%;
-  --sidebar-background: 140 20% 8%;
-  --sidebar-foreground: 140 10% 90%;
-  --sidebar-primary: 140 70% 45%;
-  --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 140 20% 14%;
-  --sidebar-accent-foreground: 140 10% 90%;
-  --sidebar-border: 140 20% 14%;
-  --sidebar-ring: 140 70% 45%;
+  --border: 210 20% 14%;
+  --input: 210 20% 14%;
+  --ring: 162 39% 39%;
 }

@@ -6,16 +6,23 @@ import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
-const MOCK_TRAFFIC = Array.from({ length: 24 }, (_, i) => ({
-  time: `${i}:00`,
-  requests: Math.floor(Math.random() * 500) + 200,
-  latency: Math.floor(Math.random() * 15) + 5,
-}));
-
+/**
+ * ScooperInsight ® — Edge Ingestion Dashboard
+ * Resolved hydration errors by moving randomization and date logic inside useEffect.
+ */
 export default function EdgeGatewayPage() {
   const [logs, setLogs] = useState<{ id: string; event: string; status: string; time: string }[]>([]);
+  const [trafficData, setTrafficData] = useState<{ time: string; requests: number; latency: number }[]>([]);
 
   useEffect(() => {
+    // Initialize mock traffic to prevent hydration mismatch
+    const data = Array.from({ length: 24 }, (_, i) => ({
+      time: `${i}:00`,
+      requests: Math.floor(Math.random() * 500) + 200,
+      latency: Math.floor(Math.random() * 15) + 5,
+    }));
+    setTrafficData(data);
+
     const events = ["NIR_PACKET_INGEST", "KV_BREED_FETCH", "AUTH_TOKEN_VERIFY", "PDF_GEN_TRIGGER", "LEDGER_HASH_ANCHOR"];
     const interval = setInterval(() => {
       const newLog = {
@@ -34,14 +41,7 @@ export default function EdgeGatewayPage() {
       <style jsx global>{`
         .font-syne { font-family: 'Syne', sans-serif; }
         .font-mono-tech { font-family: 'DM Mono', monospace; }
-        .edge-glow::before {
-          content: ''; position: fixed; inset: 0;
-          background: radial-gradient(circle at 80% 20%, rgba(249, 115, 22, 0.05) 0%, transparent 50%);
-          pointer-events: none;
-        }
       `}</style>
-
-      <div className="edge-glow" />
 
       <main className="max-w-7xl mx-auto p-6 space-y-6 pt-10">
         <div className="flex items-center justify-between mb-8 border-b border-white/5 pb-6">
@@ -57,10 +57,10 @@ export default function EdgeGatewayPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { label: 'Edge Requests', val: '1.2M', sub: 'Last 24h', icon: Zap, color: 'text-orange-500' },
-            { label: 'Avg Latency', val: '8.4ms', sub: 'Global Average', icon: Activity, color: 'text-sky-500' },
-            { label: 'WAF Blocked', val: '142', sub: 'Threats Neutralized', icon: Shield, color: 'text-rose-500' },
-            { label: 'Data Egress', val: '4.2GB', sub: 'Spectral Packets', icon: Globe, color: 'text-emerald-500' },
+            { label: 'Edge Requests', val: '1.2M', icon: Zap, color: 'text-orange-500' },
+            { label: 'Avg Latency', val: '8.4ms', icon: Activity, color: 'text-sky-500' },
+            { label: 'WAF Blocked', val: '142', icon: Shield, color: 'text-rose-500' },
+            { label: 'Data Egress', val: '4.2GB', icon: Globe, color: 'text-emerald-500' },
           ].map((stat, i) => (
             <Card key={i} className="bg-[#111114] border-white/5 shadow-2xl">
               <CardContent className="p-5">
@@ -68,7 +68,6 @@ export default function EdgeGatewayPage() {
                   <div className={cn("p-2 rounded-lg bg-white/5", stat.color)}>
                     <stat.icon size={18} />
                   </div>
-                  <span className="text-[10px] font-mono-tech text-slate-500">V4.0.2</span>
                 </div>
                 <div className="text-2xl font-bold text-white mb-1">{stat.val}</div>
                 <div className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">{stat.label}</div>
@@ -88,7 +87,7 @@ export default function EdgeGatewayPage() {
             <CardContent className="p-6">
               <div className="h-[300px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <LineChart data={MOCK_TRAFFIC}>
+                  <LineChart data={trafficData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#ffffff05" vertical={false} />
                     <XAxis dataKey="time" stroke="#475569" fontSize={10} tickLine={false} axisLine={false} />
                     <YAxis stroke="#475569" fontSize={10} tickLine={false} axisLine={false} />
@@ -96,7 +95,7 @@ export default function EdgeGatewayPage() {
                       contentStyle={{ background: '#0a0a0b', border: '1px solid #ffffff10', fontSize: '10px' }}
                       itemStyle={{ color: '#f97316' }}
                     />
-                    <Line type="monotone" dataKey="latency" stroke="#f97316" strokeWidth={2} dot={false} animationDuration={2000} />
+                    <Line type="monotone" dataKey="latency" stroke="#f97316" strokeWidth={2} dot={false} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>

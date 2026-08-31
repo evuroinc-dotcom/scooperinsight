@@ -9,12 +9,12 @@ service cloud.firestore {
 
     // Helper to check if the document belongs to the authenticated user
     function isOwner(userId) {
-      return request.auth.uid == userId;
+      return request.auth != null && request.auth.uid == userId;
     }
 
-    // Secure data hierarchy for ScooperInsight
+    // Standard User Data Protection
     match /users/{userId} {
-      allow read, write: if isOwner(userId);
+      allow get, write: if isOwner(userId);
       
       match /pets/{petId} {
         allow read, write: if isOwner(userId);
@@ -23,21 +23,23 @@ service cloud.firestore {
           allow read, write: if isOwner(userId);
           
           match /healthInsights/{insightId} {
-            allow read, write: if isOwner(userId);
+            allow read: if isOwner(userId);
+            // Insights are written by the Cloud Engine (Admin SDK)
           }
         }
       }
     }
 
-    // Root level collections for hardware and system metadata
+    // Legacy Scans Collection for Hardware Sync
+    match /scans/{scanId} {
+      allow create: if isSignedIn();
+      allow read: if isSignedIn() && request.auth.uid == resource.data.uid;
+    }
+
+    // Device Registry
     match /devices/{deviceId} {
       allow read: if isSignedIn();
-      allow write: if false; // Backend/Admin only
-    }
-    
-    match /insurance_signals/{uid} {
-      allow read: if isOwner(uid);
-      allow write: if false; // Backend/Admin only
+      allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
     }
   }
 }

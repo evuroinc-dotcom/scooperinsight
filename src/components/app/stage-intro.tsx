@@ -15,8 +15,12 @@ import { useLayout } from '@/components/app/LayoutProvider';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';
 
-const HERO_FRONT_URL = PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || '';
-const HERO_REAR_URL = PlaceHolderImages.find(img => img.id === 'leash-back')?.imageUrl || '';
+/**
+ * ScooperInsight ® — Stage Intro Component
+ * Resolved empty string 'src' error for next/image by using explicit null fallbacks.
+ */
+const HERO_FRONT_URL = PlaceHolderImages.find(img => img.id === 'leash-primary')?.imageUrl || null;
+const HERO_REAR_URL = PlaceHolderImages.find(img => img.id === 'leash-back')?.imageUrl || null;
 
 type StageIntroProps = {
   nextStage: () => void;
@@ -38,7 +42,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
       const response = await askAiAboutBreed(selectedBreed);
       setAiResponse(response);
     } catch (err) {
-      setAiError('Sorry, I was unable to retrieve health information for that breed.');
+      setAiError('Unable to retrieve health data.');
     } finally {
       setIsLoadingAi(false);
     }
@@ -46,43 +50,24 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
 
   const popularBreeds = [
     'Labrador Retriever', 'French Bulldog', 'Golden Retriever', 'German Shepherd', 
-    'Poodle', 'Bulldog', 'Beagle', 'Rottweiler', 'Dachshund', 'Corgi', 'Australian Shepherd', 'Boxer'
+    'Poodle', 'Bulldog', 'Beagle', 'Rottweiler'
+  ];
+
+  const allBreeds = [
+    'Labrador Retriever', 'French Bulldog', 'German Shepherd', 'Golden Retriever', 'Bulldog',
+    'Poodle', 'Beagle', 'Rottweiler', 'Dachshund', 'Corgi', 'Australian Shepherd', 'Boxer'
   ];
 
   const getBreedHardwareImage = (breedName: string): ImagePlaceholder => {
     const breed = breedName.toLowerCase();
-    if (breed.includes('french') || breed.includes('bulldog') || breed.includes('beagle') || breed.includes('corgi')) {
+    if (breed.includes('french') || breed.includes('bulldog') || breed.includes('beagle')) {
       return PlaceHolderImages.find(img => img.id === 'badu-55') || PlaceHolderImages[0];
     }
-    if (breed.includes('shepherd') || breed.includes('rottweiler') || breed.includes('boxer')) {
+    if (breed.includes('shepherd') || breed.includes('rottweiler')) {
       return PlaceHolderImages.find(img => img.id === 'rwal') || PlaceHolderImages[0];
     }
     return PlaceHolderImages[0];
   };
-
-  const allBreeds = [
-    'Labrador Retriever', 'French Bulldog', 'German Shepherd', 'Golden Retriever', 'Bulldog',
-    'Poodle', 'Beagle', 'Rottweiler', 'German Shorthaired Pointer', 'Dachshund',
-    'Pembroke Welsh Corgi', 'Australian Shepherd', 'Yorkshire Terrier', 'Boxer', 'Great Dane',
-    'Siberian Husky', 'Cavalier King Charles Spaniel', 'Doberman Pinscher', 'Miniature Schnauzer',
-    'Shih Tzu', 'Boston Terrier', 'Bernese Mountain Dog', 'Pomeranian', 'Havanese',
-    'Shetland Sheepdog', 'Brittany', 'Springer Spaniel', 'Pug', 'Cocker Spaniel',
-    'Border Collie', 'Mastiff', 'Chihuahua', 'Basset Hound', 'Newfoundland', 'Belgian Malinois',
-    'Rhodesian Ridgeback', 'West Highland White Terrier', 'Maltese', 'Shiba Inu',
-    'Bloodhound', 'Bull Terrier', 'Dalmatian', 'Bichon Frise', 'Akita', 'Collie',
-    'Papillon', 'Weimaraner', 'Saint Bernard', 'Vizsla', 'Portuguese Water Dog',
-    'Soft Coated Wheaten Terrier', 'Chinese Shar-Pei', 'Chesapeake Bay Retriever',
-    'Alaskan Malamute', 'Scottish Terrier', 'Australian Cattle Dog', 'Cairn Terrier',
-    'Airedale Terrier', 'Samoyed', 'Giant Schnauzer', 'Irish Setter', 'Lhasa Aprso',
-    'Old English Sheepdog', 'Great Pyrenees', 'Wirehaired Pointing Griffon', 'Basenji',
-    'English Springer Spaniel', 'Staffordshire Bull Terrier', 'Whippet', 'Italian Greyhound',
-    'Brussels Griffon', 'Chow Chow', 'Greyhound', 'Jack Russell Terrier', 'Afghan Hound',
-    'American Staffordshire Terrier', 'Anatolian Shepherd', 'Bearded Collie',
-    'Bouvier des Flandres', 'Cardigan Welsh Corgi', 'English Cocker Spaniel', 'English Setter',
-    'Field Spaniel', 'Finnish Spitz', 'Flat-Coated Retriever', 'Gordon Setter',
-    'Irish Wolfhound', 'Keeshond', 'Norwegian Elkhound', 'Pointer', 'Saluki',
-    'Standard Schnauzer', 'Welsh Springer Spaniel', 'Welsh Terrier'
-  ];
 
   return (
     <div className={cn(
@@ -92,30 +77,28 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
       <div className="w-full mb-12">
         <ScrollArea className="w-full whitespace-nowrap">
           <div className="flex gap-6 p-2">
-            <div className="flex-shrink-0 w-[90%] sm:w-[400px] relative aspect-[1.58/1] rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black group">
-              <Image 
-                src={HERO_FRONT_URL} 
-                alt="ScooperInsight Premium Hardware Front" 
-                fill 
-                className="object-contain group-hover:scale-105 transition-transform duration-700"
-                priority
-              />
-              <div className="absolute bottom-6 left-6 right-6 p-4 bg-black/60 backdrop-blur-md rounded-xl border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="text-[10px] text-amber-400 font-mono font-bold tracking-widest uppercase">Omaxy Front Perspective</span>
+            {HERO_FRONT_URL && (
+              <div className="flex-shrink-0 w-[90%] sm:w-[400px] relative aspect-[1.58/1] rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black group">
+                <Image 
+                  src={HERO_FRONT_URL} 
+                  alt="ScooperInsight ® Premium Hardware Front" 
+                  fill 
+                  className="object-contain group-hover:scale-105 transition-transform duration-700"
+                  priority
+                />
               </div>
-            </div>
-            <div className="flex-shrink-0 w-[90%] sm:w-[400px] relative aspect-[1.58/1] rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black group">
-              <Image 
-                src={HERO_REAR_URL} 
-                alt="ScooperInsight Premium Hardware Rear" 
-                fill 
-                className="object-contain group-hover:scale-105 transition-transform duration-700"
-                priority
-              />
-              <div className="absolute bottom-6 left-6 right-6 p-4 bg-black/60 backdrop-blur-md rounded-xl border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="text-[10px] text-amber-400 font-mono font-bold tracking-widest uppercase">Omaxy Rear Perspective</span>
+            )}
+            {HERO_REAR_URL && (
+              <div className="flex-shrink-0 w-[90%] sm:w-[400px] relative aspect-[1.58/1] rounded-3xl overflow-hidden shadow-2xl border border-white/5 bg-black group">
+                <Image 
+                  src={HERO_REAR_URL} 
+                  alt="ScooperInsight ® Premium Hardware Rear" 
+                  fill 
+                  className="object-contain group-hover:scale-105 transition-transform duration-700"
+                  priority
+                />
               </div>
-            </div>
+            )}
           </div>
           <ScrollBar orientation="horizontal" className="h-1.5 bg-white/5" />
         </ScrollArea>
@@ -128,122 +111,64 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         Revolutionary NIR technology analyzes your dog's waste in seconds,
         providing veterinary-grade health insights right from your daily walk.
       </p>
+
       <Button
         onClick={nextStage}
         size="lg"
-        className="bg-gradient-to-r from-primary to-success text-primary-foreground h-14 px-8 text-lg font-semibold hover:shadow-xl transition-all transform hover:scale-105"
+        className="bg-[#3E8C74] hover:bg-[#2E6B54] text-white h-14 px-8 text-lg font-bold rounded-2xl shadow-xl transition-all transform hover:-translate-y-1"
       >
-        See How It Works
+        Initiate Protocol Pipeline
       </Button>
-      
+
       <div className={cn(
         "grid gap-6 mt-16 mx-auto w-full",
         mode === 'compact' ? "grid-cols-1" : "grid-cols-3 max-w-4xl"
       )}>
-        <Card>
-          <CardContent className="p-6 text-center">
-            <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3">
-              <BatteryFull className="w-6 h-6 text-primary" />
-            </div>
-            <h3 className="font-semibold text-foreground mb-1">All-Day Battery</h3>
-            <p className="text-sm text-muted-foreground">Scan throughout the day</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="p-6 text-center">
-            <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3">
-              <Cloud className="w-6 h-6 text-success" />
-            </div>
-            <h3 className="font-semibold text-foreground mb-1">Cloud Access</h3>
-            <p className="text-sm text-muted-foreground">Sync data automatically</p>
-          </CardContent>
-        </Card>
-        <Link href="/enhanced-report" className="block rounded-lg transition-all transform hover:scale-105 hover:shadow-xl">
-          <Card className="h-full">
+        {[
+          { icon: BatteryFull, title: "All-Day Battery", sub: "Scan throughout the day", color: "text-[#3E8C74]" },
+          { icon: Cloud, title: "Cloud Access", sub: "Sync data automatically", color: "text-[#6BAECF]" },
+          { icon: TrendingUp, title: "Vet Data Export", sub: "Clinical Journal Access", color: "text-[#EEB77E]" }
+        ].map((item, i) => (
+          <Card key={i} className="border-white/5 bg-white/5">
             <CardContent className="p-6 text-center">
-              <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center mx-auto mb-3">
-                <TrendingUp className="w-6 h-6 text-accent" />
+              <div className="w-12 h-12 bg-white/5 rounded-lg flex items-center justify-center mx-auto mb-3">
+                <item.icon className={cn("w-6 h-6", item.color)} />
               </div>
-              <h3 className="font-semibold text-foreground mb-1">Vet Data Import</h3>
-              <p className="text-sm text-muted-foreground">Share insights easily</p>
+              <h3 className="font-bold text-foreground mb-1">{item.title}</h3>
+              <p className="text-xs text-muted-foreground uppercase tracking-widest">{item.sub}</p>
             </CardContent>
           </Card>
-        </Link>
-      </div>
-
-       <div className={cn("mx-auto mt-16 w-full", mode === 'compact' ? "" : "max-w-4xl")}>
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-center text-2xl font-bold text-foreground">Recommended Hardware for Breeds</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ul className={cn(
-              "grid gap-4 text-muted-foreground",
-              mode === 'compact' ? "grid-cols-2" : "grid-cols-3 md:grid-cols-4"
-            )}>
-              {popularBreeds.map((breed) => {
-                  const image = getBreedHardwareImage(breed);
-                  return (
-                    <li key={breed} className="text-center p-2 rounded-md hover:bg-secondary transition-colors">
-                      <div className="w-24 h-24 mx-auto mb-2 rounded-full overflow-hidden relative">
-                        <Image
-                          src={image.imageUrl}
-                          alt={breed}
-                          fill
-                          className="object-cover"
-                          data-ai-hint={image.imageHint}
-                        />
-                      </div>
-                      <span className="text-[10px] block mb-1 font-bold uppercase tracking-widest text-primary">{image.id}</span>
-                      <span className="text-xs">{breed}</span>
-                    </li>
-                  )
-                })}
-            </ul>
-          </CardContent>
-        </Card>
+        ))}
       </div>
 
       <div className={cn("mx-auto mt-16 w-full mb-12", mode === 'compact' ? "" : "max-w-4xl")}>
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center justify-center text-2xl font-bold text-foreground">
-              <Bot className="mr-2" />
-              Ask AI About Breed Health
+        <Card className="border-white/10 bg-white/5 overflow-hidden">
+          <CardHeader className="bg-white/5 border-b border-white/5">
+            <CardTitle className="flex items-center justify-center text-xl font-bold text-foreground font-playfair italic">
+              <Bot className="mr-3 text-amber-500" />
+              Breed Intelligence Engine
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="p-8 space-y-6">
             <div className="flex flex-col sm:flex-row items-center gap-4">
-               <Select onValueChange={setSelectedBreed} value={selectedBreed}>
-                <SelectTrigger className="w-full sm:w-72">
+              <Select onValueChange={setSelectedBreed} value={selectedBreed}>
+                <SelectTrigger className="w-full sm:w-72 bg-white/5 border-white/10 h-12">
                   <SelectValue placeholder="Select a breed..." />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="bg-[#1a1f2e] border-white/10 text-white">
                   <ScrollArea className="h-72">
                     {allBreeds.map(breed => (
-                      <SelectItem key={breed} value={breed}>{breed}</SelectItem>
+                      <SelectItem key={breed} value={breed} className="hover:bg-white/5">{breed}</SelectItem>
                     ))}
                   </ScrollArea>
                 </SelectContent>
               </Select>
-              <Button onClick={handleAskAi} disabled={!selectedBreed || isLoadingAi} className="w-full sm:w-auto">
-                {isLoadingAi ? 'Thinking...' : 'Get Health Insights'}
+              <Button onClick={handleAskAi} disabled={!selectedBreed || isLoadingAi} className="w-full sm:w-auto h-12 px-8 font-bold">
+                {isLoadingAi ? 'Synthesizing...' : 'Request Insights'}
               </Button>
             </div>
-            {isLoadingAi && (
-              <div className="flex items-center justify-center p-8">
-                <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
-                <p className="ml-4 text-muted-foreground">Fetching AI insights...</p>
-              </div>
-            )}
-            {aiError && (
-              <div className="p-4 bg-destructive/10 border border-destructive/20 rounded-md flex items-center text-destructive">
-                <AlertCircle className="w-5 h-5 mr-3" />
-                <span>{aiError}</span>
-              </div>
-            )}
             {aiResponse && (
-               <Card className="bg-secondary/50">
+               <Card className="bg-[#3E8C74]/5 border-[#3E8C74]/20">
                  <CardContent className="p-6">
                     <div className="prose prose-sm dark:prose-invert max-w-none text-left">
                       <ReactMarkdown>{aiResponse}</ReactMarkdown>
@@ -255,7 +180,7 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         </Card>
       </div>
 
-      <BrandingBlock className="pt-20 opacity-30 grayscale" />
+      <BrandingBlock className="pt-20 opacity-30 grayscale hover:opacity-100 transition-all duration-700" />
     </div>
   );
 }

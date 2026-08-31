@@ -1,21 +1,26 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
 
+/**
+ * ScooperInsight ® — Privacy & Data Security Policy
+ * Implements deferred state for dates to prevent hydration mismatches.
+ */
 export default function PrivacyPolicyPage() {
+  const [lastUpdated, setLastUpdated] = useState("");
+
+  useEffect(() => {
+    setLastUpdated(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }));
+  }, []);
+
   return (
     <div className="flex-grow max-w-4xl mx-auto px-6 py-8 w-full">
-       <div className="mb-8">
-          <Button asChild variant="outline">
-              <Link href="/">
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Back to Demo
-              </Link>
-          </Button>
-      </div>
       <div className="prose dark:prose-invert max-w-none">
-        <h1>Privacy & Data Security Policy</h1>
-        <p className="text-muted-foreground">Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+        <h1 className="font-playfair italic">Privacy & Data Security Policy</h1>
+        <p className="text-muted-foreground font-mono text-[10px] uppercase tracking-widest">Last updated: {lastUpdated || "Syncing..."}</p>
 
         <h2>1. Introduction</h2>
         <p>ScooperInsight ® ("we", "our", "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our application. The data processed in this application is for demonstration purposes only.</p>
@@ -28,33 +33,10 @@ export default function PrivacyPolicyPage() {
         </ul>
         <p>This information is not stored, shared, or used for any purpose other than running the demonstration on your local device.</p>
 
-        <h2>3. Cookies and Web Beacons</h2>
-        <p>Like any other website, ScooperInsight ® may use 'cookies'. These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.</p>
-
-        <h2>4. How We Use Your Information</h2>
-        <p>The information collected is used solely to:</p>
-        <ul>
-          <li>Operate and maintain the application's simulation features.</li>
-          <li>Provide you with a personalized demonstration of the product's capabilities.</li>
-          <li>Generate simulated health insights as part of the user experience.</li>
-        </ul>
-
-        <h2>5. Data Security</h2>
+        <h2>3. Data Security</h2>
         <p>We are committed to protecting the data you provide. Since this is a simulation and data is processed locally, we do not transmit or store your data on external servers. We implement a variety of security measures to maintain the safety of your information within the application environment during your session.</p>
 
-        <h2>6. Your Data Protection Rights</h2>
-        <p>As per regulations such as the GDPR and CCPA, you have rights over your personal data. In the context of this demonstration app, since no personal data is permanently stored or transmitted, your session data is cleared when you close or refresh the application.</p>
-
-        <h2>7. Third-Party Services</h2>
-        <p>This application does not integrate with any third-party services that would receive your data.</p>
-
-        <h2>8. Children's Privacy</h2>
-        <p>Our service does not address anyone under the age of 13. We do not knowingly collect personally identifiable information from children under 13.</p>
-
-        <h2>9. Changes to This Privacy Policy</h2>
-        <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
-        
-        <h2>10. Contact Us</h2>
+        <h2>4. Contact Us</h2>
         <p>If you have any questions about this Privacy Policy, please contact us at privacy@scooperleash.com.</p>
       </div>
     </div>
