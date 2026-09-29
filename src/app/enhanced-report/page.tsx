@@ -13,7 +13,8 @@ import {
   Plus,
   Cpu,
   Zap,
-  Info
+  Info,
+  RefreshCw
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -31,11 +32,18 @@ import { useLatestInsight } from '@/hooks/useLatestInsight';
 import { exportAndShareReport } from '@/lib/pdf';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
+const HARDWARE_REGISTRY = [
+  { id: 'leash-primary', name: 'Omaxy Primary', snr: '24.8 dB', range: '850-1750nm', protocol: 'BLE-AES-256' },
+  { id: 'badu-55', name: 'BaDu-55 Compact', snr: '21.2 dB', range: '900-1650nm', protocol: 'BLE-AES-128' },
+  { id: 'rwal', name: 'Rwal Heavy-Duty', snr: '28.5 dB', range: '800-1850nm', protocol: 'BLE-AES-256' },
+];
+
 export default function EnhancedReportPage() {
   const [selectedStyle, setSelectedStyle] = useState<ReportStyle>('journal');
   const [isStyleSelectorOpen, setIsStyleSelectorOpen] = useState(false);
   const [petData, setPetData] = useState<any>(null);
   const [petPhoto, setPetPhoto] = useState<string | null>(null);
+  const [manualHardwareId, setManualHardwareId] = useState<string | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -44,6 +52,9 @@ export default function EnhancedReportPage() {
     
     const savedPhoto = localStorage.getItem('si_pet_photo');
     if (savedPhoto) setPetPhoto(savedPhoto);
+
+    const savedHw = localStorage.getItem('si_active_hw');
+    if (savedHw) setManualHardwareId(savedHw);
   }, []);
 
   const { insight, loading } = useLatestInsight(petData?.id || null);
@@ -84,19 +95,35 @@ export default function EnhancedReportPage() {
   };
 
   const getHardwareProfile = () => {
-    if (!petData) return { name: 'Omaxy Primary', imageId: 'leash-primary' };
+    if (manualHardwareId) {
+      return HARDWARE_REGISTRY.find(h => h.id === manualHardwareId) || HARDWARE_REGISTRY[0];
+    }
+    if (!petData) return HARDWARE_REGISTRY[0];
     const breed = petData.breed.toLowerCase();
     if (breed.includes('french') || breed.includes('bulldog') || breed.includes('chihuahua') || breed.includes('corgi')) {
-      return { name: 'BaDu-55', imageId: 'badu-55' };
+      return HARDWARE_REGISTRY[1];
     }
     if (breed.includes('mastiff') || breed.includes('dane') || breed.includes('shepherd') || breed.includes('rottweiler')) {
-      return { name: 'Rwal Heavy-Duty', imageId: 'rwal' };
+      return HARDWARE_REGISTRY[2];
     }
-    return { name: 'Omaxy Primary', imageId: 'leash-primary' };
+    return HARDWARE_REGISTRY[0];
+  };
+
+  const cycleHardware = () => {
+    const current = getHardwareProfile();
+    const currentIndex = HARDWARE_REGISTRY.findIndex(h => h.id === current.id);
+    const nextIndex = (currentIndex + 1) % HARDWARE_REGISTRY.length;
+    const nextHw = HARDWARE_REGISTRY[nextIndex];
+    setManualHardwareId(nextHw.id);
+    localStorage.setItem('si_active_hw', nextHw.id);
+    toast({
+      title: "Hardware Calibrated",
+      description: `Active model switched to ${nextHw.name}.`,
+    });
   };
 
   const hw = getHardwareProfile();
-  const hwImage = PlaceHolderImages.find(img => img.id === hw.imageId);
+  const hwImage = PlaceHolderImages.find(img => img.id === hw.id);
 
   if (loading) {
     return (
@@ -276,15 +303,27 @@ export default function EnhancedReportPage() {
                   alt={hw.name} 
                   fill 
                   className={cn(
-                    "object-cover grayscale hover:grayscale-0 transition-all duration-700",
-                    hw.imageId === 'leash-primary' && "scale-[1.85]"
+                    "object-cover grayscale group-hover:grayscale-0 transition-all duration-700",
+                    hw.id === 'leash-primary' && "scale-[1.85]"
                   )}
                 />
               ) : (
                 <div className="w-full h-full bg-slate-200 flex items-center justify-center"><Cpu size={32} className="text-slate-400" /></div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-              <div className="absolute bottom-2 left-2 right-2 text-center">
+              
+              {/* Hardware Selection Trigger (Circle + Plus) */}
+              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center no-pdf">
+                <button 
+                  onClick={cycleHardware}
+                  className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-slate-900 shadow-xl hover:scale-110 active:scale-95 transition-transform"
+                  title="Switch Hardware Model"
+                >
+                  <Plus size={24} />
+                </button>
+              </div>
+
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+              <div className="absolute bottom-2 left-2 right-2 text-center pointer-events-none">
                 <span className="text-[8px] font-mono font-bold text-white uppercase tracking-tighter opacity-80">{hw.name} Profile</span>
               </div>
             </div>
@@ -293,9 +332,9 @@ export default function EnhancedReportPage() {
                {[
                  { l: 'Hardware Model', v: hw.name, i: Cpu },
                  { l: 'Firmware Ver.', v: 'v4.2.1-stable', i: Info },
-                 { l: 'Sensor SNR', v: '24.8 dB', i: Zap },
-                 { l: 'NIR Range', v: '850-1750nm', i: ShieldCheck },
-                 { l: 'Sync Protocol', v: 'BLE-AES-256', i: ShieldCheck },
+                 { l: 'Sensor SNR', v: hw.snr, i: Zap },
+                 { l: 'NIR Range', v: hw.range, i: ShieldCheck },
+                 { l: 'Sync Protocol', v: hw.protocol, i: ShieldCheck },
                  { l: 'Registry ID', v: insight?.id.slice(-12).toUpperCase() || 'REG-TX-004', i: Info },
                ].map((spec, i) => (
                  <div key={i} className="space-y-1">
