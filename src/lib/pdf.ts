@@ -9,6 +9,7 @@ interface ExportOptions {
 /**
  * EVURO INC — Technical Export Pipeline
  * Handles high-fidelity PDF generation and optional local mail client handover.
+ * Optimized for standard A4 format to match professional veterinary documentation.
  */
 export async function exportAndShareReport(options: ExportOptions = {}) {
   const { 
@@ -28,18 +29,24 @@ export async function exportAndShareReport(options: ExportOptions = {}) {
   excludedElements.forEach(el => (el as HTMLElement).style.visibility = 'hidden');
 
   const opt = {
-    margin: 0.2,
+    margin: 0,
     filename,
-    image: { type: 'jpeg', quality: 0.98 },
+    image: { type: 'jpeg', quality: 1.0 },
     html2canvas: { 
-      scale: 2, 
+      scale: 3, // Increased scale for high-fidelity clinical text
       useCORS: true,
       logging: false,
       letterRendering: true,
       scrollY: 0,
-      windowWidth: element.scrollWidth
+      windowWidth: element.scrollWidth,
+      backgroundColor: '#ffffff'
     },
-    jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+    jsPDF: { 
+      unit: 'mm', 
+      format: 'a4', // Locked to A4 standard
+      orientation: 'portrait',
+      compress: true
+    }
   };
 
   try {
@@ -48,15 +55,15 @@ export async function exportAndShareReport(options: ExportOptions = {}) {
 
     // 2. Handover to local mail client if requested
     if (emailAfterExport) {
-      const subject = `ScooperInsight Health Report: ${petName.toUpperCase()}`;
-      const body = `Hello,\n\nPlease find the ScooperInsight Health Report for ${petName} attached to this email.\n\nGenerated via ScooperInsight® Technical Gateway.\nscooperleash.com`;
+      const subject = `ScooperInsight Daily Wellness Report: ${petName.toUpperCase()}`;
+      const body = `Hello,\n\nPlease find the ScooperInsight Daily Wellness Report for ${petName} attached to this email.\n\nGenerated via ScooperInsight® Technical Gateway.\nhttps://www.scooperleash.com`;
       
       const mailto = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       
       // Short delay to allow download to initialize before window location changes
       setTimeout(() => {
         window.location.href = mailto;
-      }, 500);
+      }, 800);
     }
   } catch (error) {
     console.error("ScooperInsight: PDF Export pipeline failed:", error);
