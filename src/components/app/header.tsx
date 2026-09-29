@@ -1,6 +1,6 @@
 'use client';
 
-import { LayoutGrid, Maximize2, Minimize2, Settings, Globe, ShieldCheck } from 'lucide-react';
+import { LayoutGrid, Maximize2, Minimize2, Settings, Globe, ShieldCheck, Cpu } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -68,8 +68,8 @@ export default function Header() {
               <DropdownMenuSeparator className="bg-white/5 mx-2" />
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/protocol/edge" className="flex items-center gap-3">
-                  <Globe size={16} className="text-orange-400" />
-                  Edge Gateway
+                  <Cpu size={16} className="text-cyan-400" />
+                  Evuro™ Technical Details
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
