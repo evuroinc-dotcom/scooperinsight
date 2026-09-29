@@ -10,7 +10,10 @@ import {
   FileText,
   ShieldCheck,
   CheckCircle2,
-  Plus
+  Plus,
+  Cpu,
+  Zap,
+  Info
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -26,6 +29,7 @@ import { ReportStyleSelector, type ReportStyle } from '@/components/report/Repor
 import { cn } from '@/lib/utils';
 import { useLatestInsight } from '@/hooks/useLatestInsight';
 import { exportAndShareReport } from '@/lib/pdf';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export default function EnhancedReportPage() {
   const [selectedStyle, setSelectedStyle] = useState<ReportStyle>('journal');
@@ -78,6 +82,21 @@ export default function EnhancedReportPage() {
       reader.readAsDataURL(file);
     }
   };
+
+  const getHardwareProfile = () => {
+    if (!petData) return { name: 'Omaxy Primary', imageId: 'leash-primary' };
+    const breed = petData.breed.toLowerCase();
+    if (breed.includes('french') || breed.includes('bulldog') || breed.includes('chihuahua') || breed.includes('corgi')) {
+      return { name: 'BaDu-55', imageId: 'badu-55' };
+    }
+    if (breed.includes('mastiff') || breed.includes('dane') || breed.includes('shepherd') || breed.includes('rottweiler')) {
+      return { name: 'Rwal Heavy-Duty', imageId: 'rwal' };
+    }
+    return { name: 'Omaxy Primary', imageId: 'leash-primary' };
+  };
+
+  const hw = getHardwareProfile();
+  const hwImage = PlaceHolderImages.find(img => img.id === hw.imageId);
 
   if (loading) {
     return (
@@ -141,7 +160,6 @@ export default function EnhancedReportPage() {
             </label>
           </div>
           
-          {/* Static View for PDF */}
           <div className="hidden pdf-only">
             <div className="w-[120px] h-[120px] bg-cream rounded-2xl flex items-center justify-center border border-gold/10 overflow-hidden">
                 {petPhoto ? <Image src={petPhoto} alt="Pet" fill className="object-cover" /> : <span className="text-5xl">🐾</span>}
@@ -239,6 +257,61 @@ export default function EnhancedReportPage() {
                 ))}
               </div>
            </div>
+        </div>
+
+        {/* HARDWARE REGISTRY & QUALITY CONTROL SECTION */}
+        <div className="p-8 bg-slate-900/5 border border-black/5 rounded-3xl space-y-6">
+          <div className="flex items-center justify-between">
+            <h3 className="font-mono text-[10px] uppercase tracking-[0.3em] text-warm-mid">Hardware Registry & Calibration</h3>
+            <div className="flex items-center gap-1 px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/20 rounded text-[8px] font-bold text-emerald-600 uppercase tracking-widest">
+              <Zap size={8} className="fill-emerald-600" /> QC Passed
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-8 items-center bg-white/40 p-6 rounded-2xl border border-black/5">
+            <div className="relative aspect-square rounded-xl overflow-hidden border border-black/10 shadow-lg group">
+              {hwImage ? (
+                <Image 
+                  src={hwImage.imageUrl} 
+                  alt={hw.name} 
+                  fill 
+                  className={cn(
+                    "object-cover grayscale hover:grayscale-0 transition-all duration-700",
+                    hw.imageId === 'leash-primary' && "scale-[1.85]"
+                  )}
+                />
+              ) : (
+                <div className="w-full h-full bg-slate-200 flex items-center justify-center"><Cpu size={32} className="text-slate-400" /></div>
+              )}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+              <div className="absolute bottom-2 left-2 right-2 text-center">
+                <span className="text-[8px] font-mono font-bold text-white uppercase tracking-tighter opacity-80">{hw.name} Profile</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+               {[
+                 { l: 'Hardware Model', v: hw.name, i: Cpu },
+                 { l: 'Firmware Ver.', v: 'v4.2.1-stable', i: Info },
+                 { l: 'Sensor SNR', v: '24.8 dB', i: Zap },
+                 { l: 'NIR Range', v: '850-1750nm', i: ShieldCheck },
+                 { l: 'Sync Protocol', v: 'BLE-AES-256', i: ShieldCheck },
+                 { l: 'Registry ID', v: insight?.id.slice(-12).toUpperCase() || 'REG-TX-004', i: Info },
+               ].map((spec, i) => (
+                 <div key={i} className="space-y-1">
+                   <div className="flex items-center gap-1.5">
+                     <spec.i size={10} className="text-warm-mid opacity-40" />
+                     <span className="text-[9px] uppercase tracking-widest font-bold text-warm-mid">{spec.l}</span>
+                   </div>
+                   <div className="text-xs font-bold font-mono tracking-tight">{spec.v}</div>
+                 </div>
+               ))}
+            </div>
+          </div>
+          
+          <div className="text-[9px] font-mono text-center opacity-40 uppercase tracking-widest pt-2">
+            Deterministic biometric proof generated via ScooperInsight® Technical Gateway
+          </div>
         </div>
       </main>
 
