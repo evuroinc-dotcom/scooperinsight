@@ -11,9 +11,11 @@ import {
   FileText,
   Activity,
   ShieldCheck,
-  CheckCircle2
+  CheckCircle2,
+  Plus
 } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,11 +33,15 @@ export default function EnhancedReportPage() {
   const [selectedStyle, setSelectedStyle] = useState<ReportStyle>('journal');
   const [isStyleSelectorOpen, setIsStyleSelectorOpen] = useState(false);
   const [petData, setPetData] = useState<any>(null);
+  const [petPhoto, setPetPhoto] = useState<string | null>(null);
   const { toast } = useToast();
 
   useEffect(() => {
     const saved = localStorage.getItem('si_pet');
     if (saved) setPetData(JSON.parse(saved));
+    
+    const savedPhoto = localStorage.getItem('si_pet_photo');
+    if (savedPhoto) setPetPhoto(savedPhoto);
   }, []);
 
   const { insight, loading } = useLatestInsight(petData?.id || null);
@@ -50,6 +56,23 @@ export default function EnhancedReportPage() {
   const handleStyleSelect = (style: ReportStyle) => {
     setSelectedStyle(style);
     setIsStyleSelectorOpen(false);
+  };
+
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const base64 = reader.result as string;
+        setPetPhoto(base64);
+        localStorage.setItem('si_pet_photo', base64);
+        toast({
+          title: "Profile Updated",
+          description: "Pet photo synchronized with registry.",
+        });
+      };
+      reader.readAsDataURL(file);
+    }
   };
 
   if (loading) {
@@ -96,9 +119,24 @@ export default function EnhancedReportPage() {
 
         {/* PET PROFILE CARD */}
         <div className="bg-white border-t-4 border-t-gold border-x border-b border-paper shadow-2xl rounded-2xl p-8 grid grid-cols-1 md:grid-cols-[120px_1fr] gap-8 items-start relative overflow-hidden text-espresso">
-          <div className="w-[120px] h-[120px] bg-cream rounded-2xl flex items-center justify-center text-5xl border border-gold/10">
-             🐾
+          <div className="relative group">
+            <label className="cursor-pointer block">
+              <div className="w-[120px] h-[120px] bg-cream rounded-2xl flex items-center justify-center border border-gold/10 overflow-hidden relative">
+                {petPhoto ? (
+                  <Image src={petPhoto} alt="Pet" fill className="object-cover" />
+                ) : (
+                  <span className="text-5xl">🐾</span>
+                )}
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-espresso shadow-xl">
+                    <Plus size={20} />
+                  </div>
+                </div>
+              </div>
+              <input type="file" accept="image/*" className="hidden" onChange={handlePhotoChange} />
+            </label>
           </div>
+          
           <div className="space-y-6">
              <div>
                 <h2 className="text-3xl font-bold font-playfair mb-1">{petData?.name || "Buddy"}</h2>
@@ -194,7 +232,7 @@ export default function EnhancedReportPage() {
       </main>
 
       <div className="fixed bottom-0 inset-x-0 bg-white/80 backdrop-blur-xl border-t border-black/5 p-6 flex justify-center items-center gap-4 z-[200]">
-        <Button variant="outline" asChild className="rounded-full border-black/10 hover:bg-black/5 px-8 h-12 text-espresso font-bold">
+        <Button asChild className="rounded-full bg-blue-600 hover:bg-blue-700 text-white px-8 h-12 font-bold shadow-xl shadow-blue-600/20 border-none transition-all active:scale-95">
           <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" /> Dashboard</Link>
         </Button>
         
