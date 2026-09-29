@@ -14,7 +14,8 @@ import {
   Cpu,
   Zap,
   Info,
-  RefreshCw
+  RefreshCw,
+  Box
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -33,9 +34,9 @@ import { exportAndShareReport } from '@/lib/pdf';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const HARDWARE_REGISTRY = [
-  { id: 'leash-primary', name: 'Omaxy Primary', snr: '24.8 dB', range: '850-1750nm', protocol: 'BLE-AES-256' },
-  { id: 'badu-55', name: 'BaDu-55 Compact', snr: '21.2 dB', range: '900-1650nm', protocol: 'BLE-AES-128' },
-  { id: 'rwal', name: 'Rwal Heavy-Duty', snr: '28.5 dB', range: '800-1850nm', protocol: 'BLE-AES-256' },
+  { id: 'leash-primary', name: 'Omaxy Primary', snr: '24.8 dB', range: '850-1750nm', protocol: 'BLE-AES-256', volume: '1.2 Liters' },
+  { id: 'badu-55', name: 'BaDu-55 Compact', snr: '21.2 dB', range: '900-1650nm', protocol: 'BLE-AES-128', volume: '0.8 Liters' },
+  { id: 'rwal', name: 'Rwal Heavy-Duty', snr: '28.5 dB', range: '800-1850nm', protocol: 'BLE-AES-256', volume: '1.8 Liters' },
 ];
 
 export default function EnhancedReportPage() {
@@ -296,7 +297,7 @@ export default function EnhancedReportPage() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-[180px_1fr] gap-8 items-center bg-white/40 p-6 rounded-2xl border border-black/5">
-            <div className="relative aspect-square rounded-xl overflow-hidden border border-black/10 shadow-lg group">
+            <div className="relative aspect-square rounded-xl overflow-hidden border border-black/10 shadow-lg group bg-slate-100">
               {hwImage ? (
                 <Image 
                   src={hwImage.imageUrl} 
@@ -324,14 +325,16 @@ export default function EnhancedReportPage() {
 
               <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
               <div className="absolute bottom-2 left-2 right-2 text-center pointer-events-none">
-                <span className="text-[8px] font-mono font-bold text-white uppercase tracking-tighter opacity-80">{hw.name} Profile</span>
+                <span className="text-[10px] font-mono font-bold text-white uppercase tracking-tighter bg-black/40 px-2 py-0.5 rounded backdrop-blur-sm">
+                  {hw.name}
+                </span>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-x-8 gap-y-4">
                {[
                  { l: 'Hardware Model', v: hw.name, i: Cpu },
-                 { l: 'Firmware Ver.', v: 'v4.2.1-stable', i: Info },
+                 { l: 'Volume Capacity', v: hw.volume, i: Box },
                  { l: 'Sensor SNR', v: hw.snr, i: Zap },
                  { l: 'NIR Range', v: hw.range, i: ShieldCheck },
                  { l: 'Sync Protocol', v: hw.protocol, i: ShieldCheck },
