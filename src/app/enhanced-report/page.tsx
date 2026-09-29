@@ -5,11 +5,9 @@ import {
   ChevronDown, 
   ArrowLeft,
   Mail,
-  MessageSquare,
   Stethoscope,
   Download,
   FileText,
-  Activity,
   ShieldCheck,
   CheckCircle2,
   Plus
@@ -20,7 +18,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useToast } from '@/hooks/use-toast';
@@ -28,6 +25,7 @@ import { Button } from '@/components/ui/button';
 import { ReportStyleSelector, type ReportStyle } from '@/components/report/ReportStyleSelector';
 import { cn } from '@/lib/utils';
 import { useLatestInsight } from '@/hooks/useLatestInsight';
+import { exportAndShareReport } from '@/lib/pdf';
 
 export default function EnhancedReportPage() {
   const [selectedStyle, setSelectedStyle] = useState<ReportStyle>('journal');
@@ -46,10 +44,16 @@ export default function EnhancedReportPage() {
 
   const { insight, loading } = useLatestInsight(petData?.id || null);
 
-  const handleShare = (method: string) => {
+  const handleExport = async (emailAfter: boolean = false) => {
     toast({
-      title: `Preparing ${selectedStyle.toUpperCase()} export...`,
-      description: `Sending your health journal to ${method.toLowerCase()}.`,
+      title: emailAfter ? "Preparing Email Share..." : "Generating Clinical PDF...",
+      description: "Synchronizing visual registry for export.",
+    });
+
+    await exportAndShareReport({
+      filename: `ScooperInsight_${petData?.name || 'Pet'}_Report.pdf`,
+      emailAfterExport: emailAfter,
+      petName: petData?.name || 'my pet'
     });
   };
 
@@ -101,7 +105,7 @@ export default function EnhancedReportPage() {
       `}</style>
 
       {/* SUB-HEADER NAVIGATION */}
-      <div className="bg-black/10 border-b border-black/5 px-6 py-4 flex items-center justify-between">
+      <div className="bg-black/10 border-b border-black/5 px-6 py-4 flex items-center justify-between no-pdf">
         <Link href="/" className="text-muted-foreground hover:text-black transition-colors flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest">
            <ArrowLeft size={14} /> Return to Dashboard
         </Link>
@@ -119,7 +123,7 @@ export default function EnhancedReportPage() {
 
         {/* PET PROFILE CARD */}
         <div className="bg-white border-t-4 border-t-gold border-x border-b border-paper shadow-2xl rounded-2xl p-8 grid grid-cols-1 md:grid-cols-[120px_1fr] gap-8 items-start relative overflow-hidden text-espresso">
-          <div className="relative group">
+          <div className="relative group no-pdf">
             <label className="cursor-pointer block">
               <div className="w-[120px] h-[120px] bg-cream rounded-2xl flex items-center justify-center border border-gold/10 overflow-hidden relative">
                 {petPhoto ? (
@@ -135,6 +139,13 @@ export default function EnhancedReportPage() {
               </div>
               <input type="file" accept="image/*" className="hidden" onChange={handlePhotoChange} />
             </label>
+          </div>
+          
+          {/* Static View for PDF */}
+          <div className="hidden pdf-only">
+            <div className="w-[120px] h-[120px] bg-cream rounded-2xl flex items-center justify-center border border-gold/10 overflow-hidden">
+                {petPhoto ? <Image src={petPhoto} alt="Pet" fill className="object-cover" /> : <span className="text-5xl">🐾</span>}
+            </div>
           </div>
           
           <div className="space-y-6">
@@ -231,7 +242,7 @@ export default function EnhancedReportPage() {
         </div>
       </main>
 
-      <div className="fixed bottom-0 inset-x-0 bg-white/80 backdrop-blur-xl border-t border-black/5 p-6 flex justify-center items-center gap-4 z-[200]">
+      <div className="fixed bottom-0 inset-x-0 bg-white/80 backdrop-blur-xl border-t border-black/5 p-6 flex justify-center items-center gap-4 z-[200] no-pdf">
         <Button asChild className="rounded-full bg-blue-600 hover:bg-blue-700 text-white px-8 h-12 font-bold shadow-xl shadow-blue-600/20 border-none transition-all active:scale-95">
           <Link href="/"><ArrowLeft className="mr-2 h-4 w-4" /> Dashboard</Link>
         </Button>
@@ -249,10 +260,13 @@ export default function EnhancedReportPage() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="center" className="w-[280px] bg-white border-amber-100 p-2 shadow-2xl rounded-2xl mb-2">
-              <DropdownMenuItem onClick={() => handleShare('Email')} className="rounded-xl py-3 cursor-pointer hover:bg-amber-50">
+              <DropdownMenuItem onClick={() => handleExport(false)} className="rounded-xl py-3 cursor-pointer hover:bg-amber-50">
+                <Download className="mr-3 h-4 w-4 text-amber-600" /> Download Document
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => handleExport(true)} className="rounded-xl py-3 cursor-pointer hover:bg-amber-50">
                 <Mail className="mr-3 h-4 w-4 text-amber-600" /> Share via Email
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => handleShare('Vet')} className="rounded-xl py-3 cursor-pointer hover:bg-amber-50">
+              <DropdownMenuItem onClick={() => handleExport(true)} className="rounded-xl py-3 cursor-pointer hover:bg-amber-50">
                 <Stethoscope className="mr-3 h-4 w-4 text-amber-600" /> Send to Veterinarian
               </DropdownMenuItem>
             </DropdownMenuContent>
