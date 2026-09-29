@@ -1,7 +1,10 @@
-
 import { NextResponse } from 'next/server';
-import { getFirestore } from 'firebase-admin/firestore';
+import { adminDb } from '@/lib/firebase-admin';
 
+/**
+ * EVURO INC — Device Registration
+ * Securely links hardware to account registries using Admin SDK.
+ */
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -11,7 +14,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "deviceId, uid and model are required" }, { status: 400 });
     }
 
-    const db = getFirestore();
+    const db = adminDb();
     
     await db.collection('devices').doc(deviceId).set({
       deviceId,

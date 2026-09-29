@@ -1,11 +1,10 @@
-
 import { NextResponse } from 'next/server';
-import { getFirestore } from 'firebase-admin/firestore';
+import { adminDb } from '@/lib/firebase-admin';
 
 /**
  * EVURO INC — ScooperInsight API
  * Routes scan biomarker data from scooperleash.com
- * to Firestore for real-time analysis.
+ * to Firestore for real-time analysis using initialized Admin SDK.
  */
 export async function POST(request: Request) {
   try {
@@ -16,7 +15,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "deviceId and uid are required" }, { status: 400 });
     }
 
-    const db = getFirestore();
+    const db = adminDb();
     const scanId = `${deviceId}_${timestamp || Date.now()}`;
     const now = Date.now().toString();
 

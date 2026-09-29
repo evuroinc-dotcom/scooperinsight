@@ -10,7 +10,6 @@ import { z } from 'genkit';
 
 const SubscriptionTierSchema = z.enum(["free", "insight", "clinic"]);
 
-// Zod schema — forces Gemini to return structured JSON
 const GeminiInsightSchema = z.object({
   headline: z.string().describe("One sentence. Plain language. What the scan shows overall."),
   hydrationNarrative: z.string().describe("1-2 sentences on hydration status for this dog today."),
@@ -28,7 +27,6 @@ export const HealthInsightSchema = z.object({
   scanId: z.string(),
   tier: SubscriptionTierSchema,
   
-  // Gemini narratives
   headline: z.string(),
   hydrationNarrative: z.string().nullable(),
   digestionNarrative: z.string().nullable(),
@@ -39,7 +37,6 @@ export const HealthInsightSchema = z.object({
   wellnessScore: z.number(),
   geminiConfidence: z.string(),
   
-  // Telemetry data
   hydration: z.object({
     status: z.string(),
     score: z.number(),
@@ -64,7 +61,6 @@ export const HealthInsightSchema = z.object({
     rxAbsorption: z.number().optional(),
   }).nullable(),
 
-  // Metadata
   modelVersion: z.string(),
   nirConfidence: z.number(),
   flagged: z.boolean(),
@@ -85,42 +81,33 @@ const AnalyzeSpectralScanInputSchema = z.object({
 });
 export type AnalyzeSpectralScanInput = z.infer<typeof AnalyzeSpectralScanInputSchema>;
 
-/**
- * Standard Normal Variate (SNV) Inference Engine
- * Extracts clinical markers from raw 128-band absorbance data.
- */
 function runSpectralInference(spectral: number[], modelVersion: string) {
   if (spectral.length !== 128) {
     throw new Error(`Invalid spectral matrix: expected 128 bands, got ${spectral.length}`);
   }
 
-  // SNV scatter correction
   const mean = spectral.reduce((a, b) => a + b, 0) / 128;
   const std = Math.sqrt(spectral.reduce((a, b) => a + (b - mean) ** 2, 0) / 128) || 1;
   const snv = spectral.map(v => (v - mean) / std);
 
-  // Band map extraction (700-2500nm)
   const waterBand = (snv[54] + snv[90]) / 2;
   const fatBand = snv[72];
   const proteinBand = snv[108];
   const fiberBand = snv[118];
   const bileAcidBand = snv[18];
   const bloodBand = snv[6];
-  const rxBand = snv[40]; // 1100nm window proxy for therapeutic markers
+  const rxBand = snv[40];
 
-  // 1. Hydration
   const rawWater = Math.max(0, Math.min(1, (waterBand + 2) / 4));
   const waterPct = +(55 + rawWater * 30).toFixed(1);
   const hydScore = +rawWater.toFixed(3);
   const hydStatus = hydScore > 0.65 ? "optimal" : hydScore > 0.35 ? "monitor" : "deficient";
 
-  // 2. Digestion
   const bileAcidPct = +Math.max(0, Math.min(8, (bileAcidBand + 1) * 4)).toFixed(2);
   const transitScore = +Math.max(0, Math.min(1, (snv[36] + 1) / 2)).toFixed(3);
   const digScore = +((bileAcidPct / 8 * 0.5) + (transitScore * 0.5)).toFixed(3);
   const digStatus = digScore > 0.60 ? "well" : digScore > 0.30 ? "irregular" : "flag";
 
-  // 3. Nutrients (Macro distributions)
   const totalOrganic = Math.max(1, Math.abs(proteinBand) + Math.abs(fatBand) + Math.abs(fiberBand));
   const proteinPct = +Math.max(0, Math.min(50, (Math.abs(proteinBand) / totalOrganic) * 45)).toFixed(1);
   const fatPct = +Math.max(0, Math.min(30, (Math.abs(fatBand) / totalOrganic) * 25)).toFixed(1);
@@ -128,16 +115,12 @@ function runSpectralInference(spectral: number[], modelVersion: string) {
   const nitrogenPct = +(proteinPct * 0.16).toFixed(2);
   const oxygenPct = +Math.max(0, Math.min(15, Math.abs(snv[90]) * 5)).toFixed(2);
   const carbPct = +Math.max(0, (100 - proteinPct - fatPct - fiberPct - nitrogenPct - oxygenPct) * 0.7).toFixed(1);
-  
-  // 4. Rx Absorption
   const rxAbsorptionPct = +Math.max(0, Math.min(99, (Math.abs(rxBand) / 2) * 100)).toFixed(1);
 
-  // Confidence weighting
   const signalStr = Math.abs(mean) > 0.1 ? 1.0 : Math.abs(mean) / 0.1;
   const modelConf = modelVersion.startsWith("1.") ? 0.87 : 0.79;
   const overallConf = +Math.min(0.97, signalStr * modelConf).toFixed(3);
 
-  // Flags detection
   const flagReasons: string[] = [];
   if (hydStatus === "deficient") flagReasons.push("low_hydration");
   if (digStatus === "flag") flagReasons.push("digestion_flag");
@@ -169,9 +152,8 @@ const analyzeSpectralScanPrompt = ai.definePrompt({
     tier: SubscriptionTierSchema,
   })},
   output: { schema: GeminiInsightSchema },
-  prompt: `You are ScooperInsight, an AI veterinary wellness assistant.
-Analyzing a near-infrared (NIR) fecal scan from a dog. 
-Be warm, precise, and clinically grounded. Never vague.
+  prompt: `You are ScooperInsight, an AI veterinary wellness assistant analyzing NIR fecal scans.
+Be warm, precise, and clinically grounded.
 
 ## Pet Context
 Name: {{petName}} · Breed: {{breed}} · Age: {{ageYears}}yr · Tier: {{tier}}
@@ -192,17 +174,17 @@ Fiber: {{spectral.nutrients.fiber}}%
 Rx Markers: {{spectral.nutrients.rxAbsorption}}%
 {{/if}}
 
-## Instructions
-- headline: one sentence executive summary
-- hydrationNarrative: interpretation of hydration metrics
-- digestionNarrative: interpretation of digestive metrics
+Instructions:
+- headline: summary
+- hydrationNarrative: hydration interpretation
+- digestionNarrative: digestion interpretation
 {{#if (eq tier "clinic")}}
-- nutrientNarrative: interpretation of macro-nutrient patterns and diet efficacy
-- rxNarrative: interpretation of therapeutic/Rx markers if relevant
+- nutrientNarrative: nutrient distribution efficacy
+- rxNarrative: metabolic Rx markers if present
 {{/if}}
-- actionItems: max 3 specific actions for the owner
-- wellnessScore: synthesise all data into 0-100 score
-- confidence: high/moderate/low based on signal strength`,
+- actionItems: max 3 specific doable actions
+- wellnessScore: synthesis 0-100
+- confidence: high/moderate/low`,
 });
 
 export const analyzeSpectralScanFlow = ai.defineFlow(

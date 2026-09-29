@@ -2,44 +2,54 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     
-    // Helper to check if user is authenticated
     function isSignedIn() {
       return request.auth != null;
     }
 
-    // Helper to check if the document belongs to the authenticated user
     function isOwner(userId) {
-      return request.auth != null && request.auth.uid == userId;
+      return request.auth.uid == userId;
     }
 
-    // Standard User Data Protection
+    // Secure user metadata and registry
     match /users/{userId} {
-      allow get, write: if isOwner(userId);
+      allow read, write: if isOwner(userId);
       
+      // Pet registry and wellness telemetry
       match /pets/{petId} {
         allow read, write: if isOwner(userId);
         
+        // High-fidelity spectral scan path
         match /scans/{scanId} {
           allow read, write: if isOwner(userId);
           
+          // AI-generated health insights
           match /healthInsights/{insightId} {
             allow read: if isOwner(userId);
-            // Insights are written by the Cloud Engine (Admin SDK)
           }
+        }
+
+        // Sub-collection for real-time biometric metrics
+        match /metrics/{metricId} {
+          allow read, write: if isOwner(userId);
         }
       }
     }
 
-    // Legacy Scans Collection for Hardware Sync
-    match /scans/{scanId} {
-      allow create: if isSignedIn();
-      allow read: if isSignedIn() && request.auth.uid == resource.data.uid;
-    }
-
-    // Device Registry
+    // Hardware device registration index
     match /devices/{deviceId} {
       allow read: if isSignedIn();
       allow create: if isSignedIn() && request.resource.data.uid == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    // Public breed library (Read-only for optimization)
+    match /breeds/{breedId} {
+      allow read: if true;
+    }
+
+    // Insurance evaluation signals
+    match /insurance_signals/{uid} {
+      allow read: if isOwner(uid);
     }
   }
 }
