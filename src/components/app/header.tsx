@@ -57,10 +57,10 @@ export default function Header() {
                 <Link href="/">Dashboard Control</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
-                <Link href="/gallery">Media Registry Archive</Link>
+                <Link href="/gallery">Media</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
-                <Link href="/check-data">NIR Pipeline Ingress</Link>
+                <Link href="/check-data">Hardware connectivity</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/enhanced-report">Wellness Journal</Link>

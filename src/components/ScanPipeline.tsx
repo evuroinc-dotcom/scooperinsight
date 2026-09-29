@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from "react";
@@ -54,7 +53,7 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
   return (
     <div className="space-y-8 w-full max-w-[480px] mx-auto pt-12">
       <div className="text-center space-y-4 mb-12">
-        <h1 className="text-3xl font-extrabold text-[#142420] tracking-tight uppercase">Data Pipeline Ingress</h1>
+        <h1 className="text-3xl font-extrabold text-[#142420] tracking-tight uppercase">Hardware connectivity</h1>
         <p className="text-[10px] text-[#6C8079] leading-relaxed max-w-[280px] mx-auto uppercase tracking-widest font-bold">
           Establishing hardware link via Web Bluetooth. Ensure your device is powered on.
         </p>
