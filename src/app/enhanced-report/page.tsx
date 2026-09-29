@@ -132,6 +132,12 @@ export default function EnhancedReportPage() {
               <h3 className="text-xl font-bold font-playfair leading-tight italic">"{insight.headline}"</h3>
               <p className="text-sm leading-relaxed opacity-80">{insight.hydrationNarrative}</p>
               <p className="text-sm leading-relaxed opacity-80">{insight.digestionNarrative}</p>
+              {insight.rxNarrative && (
+                <div className="mt-4 p-4 bg-amber-50 rounded-xl border border-amber-200/50">
+                  <span className="text-[9px] font-bold text-amber-700 uppercase tracking-widest block mb-2">Rx Metabolic Note</span>
+                  <p className="text-xs italic leading-relaxed opacity-80">{insight.rxNarrative}</p>
+                </div>
+              )}
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
@@ -167,15 +173,19 @@ export default function EnhancedReportPage() {
                     </div>
                  </div>
               </div>
-              <div className="space-y-6">
+              <div className="space-y-4">
                 {[
-                  { l: 'Protein Absorption', v: insight?.nutrients?.protein ? `${insight.nutrients.protein}%` : '24%' },
-                  { l: 'Lipid Density', v: insight?.nutrients?.fat ? `${insight.nutrients.fat}%` : '18%' },
-                  { l: 'Complex Carb', v: insight?.nutrients?.carbohydrates ? `${insight.nutrients.carbohydrates}%` : '12%' },
+                  { l: 'Protein Absorption', v: insight?.nutrients?.protein ? `${insight.nutrients.protein}%` : '24.2%' },
+                  { l: 'Lipid Density', v: insight?.nutrients?.fat ? `${insight.nutrients.fat}%` : '18.5%' },
+                  { l: 'Complex Carb', v: insight?.nutrients?.carbohydrates ? `${insight.nutrients.carbohydrates}%` : '12.1%' },
+                  { l: 'Rx Absorption', v: insight?.nutrients?.rxAbsorption ? `${insight.nutrients.rxAbsorption}%` : '0.0%', highlight: true },
                 ].map((row, i) => (
-                  <div key={i} className="flex justify-between items-center border-b border-black/5 pb-3">
-                    <span className="text-sm text-warm-mid">{row.l}</span>
-                    <span className="text-lg font-bold">{row.v}</span>
+                  <div key={i} className={cn(
+                    "flex justify-between items-center border-b border-black/5 pb-3",
+                    row.highlight && "bg-amber-500/5 -mx-2 px-2 border-amber-500/20"
+                  )}>
+                    <span className={cn("text-sm", row.highlight ? "text-amber-700 font-bold" : "text-warm-mid")}>{row.l}</span>
+                    <span className={cn("text-lg font-bold", row.highlight && "text-amber-600")}>{row.v}</span>
                   </div>
                 ))}
               </div>

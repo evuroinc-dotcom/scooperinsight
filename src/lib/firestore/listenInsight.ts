@@ -13,6 +13,7 @@ export interface LiveInsight {
   hydrationNarrative: string | null;
   digestionNarrative: string | null;
   nutrientNarrative:  string | null;
+  rxNarrative:        string | null;
   actionItems:        string[];
   vetRecommended:     boolean;
   wellnessScore:      number;
@@ -41,6 +42,7 @@ export interface LiveInsight {
     oxygenation:   number;
     fat:           number;
     moisture:      number;
+    rxAbsorption?: number;
   } | null;
 
   nirConfidence: number;

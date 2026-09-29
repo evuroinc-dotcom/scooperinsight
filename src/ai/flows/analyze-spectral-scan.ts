@@ -16,6 +16,7 @@ const GeminiInsightSchema = z.object({
   hydrationNarrative: z.string().describe("1-2 sentences on hydration status for this dog today."),
   digestionNarrative: z.string().describe("1-2 sentences on digestive function. Clinical but readable."),
   nutrientNarrative: z.string().optional().describe("Clinic tier only. 2-3 sentences on nutrient absorption."),
+  rxNarrative: z.string().optional().describe("Clinic tier only. 1-2 sentences on Rx absorption markers."),
   actionItems: z.array(z.string()).max(3).describe("Max 3 specific, doable actions for today."),
   vetRecommended: z.boolean().describe("True only if flags suggest prompt veterinary review."),
   wellnessScore: z.number().min(0).max(100).describe("Overall wellness 0-100 from all spectral markers."),
@@ -32,6 +33,7 @@ export const HealthInsightSchema = z.object({
   hydrationNarrative: z.string().nullable(),
   digestionNarrative: z.string().nullable(),
   nutrientNarrative: z.string().nullable().optional(),
+  rxNarrative: z.string().nullable().optional(),
   actionItems: z.array(z.string()),
   vetRecommended: z.boolean(),
   wellnessScore: z.number(),
@@ -59,6 +61,7 @@ export const HealthInsightSchema = z.object({
     oxygenation: z.number(),
     fat: z.number(),
     moisture: z.number(),
+    rxAbsorption: z.number().optional(),
   }).nullable(),
 
   // Metadata
@@ -103,6 +106,7 @@ function runSpectralInference(spectral: number[], modelVersion: string) {
   const fiberBand = snv[118];
   const bileAcidBand = snv[18];
   const bloodBand = snv[6];
+  const rxBand = snv[40]; // 1100nm window proxy for therapeutic markers
 
   // 1. Hydration
   const rawWater = Math.max(0, Math.min(1, (waterBand + 2) / 4));
@@ -124,6 +128,9 @@ function runSpectralInference(spectral: number[], modelVersion: string) {
   const nitrogenPct = +(proteinPct * 0.16).toFixed(2);
   const oxygenPct = +Math.max(0, Math.min(15, Math.abs(snv[90]) * 5)).toFixed(2);
   const carbPct = +Math.max(0, (100 - proteinPct - fatPct - fiberPct - nitrogenPct - oxygenPct) * 0.7).toFixed(1);
+  
+  // 4. Rx Absorption
+  const rxAbsorptionPct = +Math.max(0, Math.min(99, (Math.abs(rxBand) / 2) * 100)).toFixed(1);
 
   // Confidence weighting
   const signalStr = Math.abs(mean) > 0.1 ? 1.0 : Math.abs(mean) / 0.1;
@@ -144,6 +151,7 @@ function runSpectralInference(spectral: number[], modelVersion: string) {
     nutrients: {
       protein: proteinPct, carbohydrates: carbPct, fiber: fiberPct,
       nitrogen: nitrogenPct, oxygenation: oxygenPct, fat: fatPct, moisture: waterPct,
+      rxAbsorption: rxAbsorptionPct
     },
     confidence: overallConf,
     flagged: flagReasons.length > 0,
@@ -171,6 +179,7 @@ Name: {{petName}} · Breed: {{breed}} · Age: {{ageYears}}yr · Tier: {{tier}}
 ## NIR Spectral Inference
 Hydration: {{spectral.hydration.status}} (Score {{spectral.hydration.score}}, Fecal Moisture {{spectral.hydration.waterPct}}%)
 Digestion: {{spectral.digestion.status}} (Score {{spectral.digestion.score}}, Bile Acid {{spectral.digestion.bileAcidPct}}%)
+Rx Absorption: {{spectral.nutrients.rxAbsorption}}%
 Inference Confidence: {{spectral.confidence}}
 Flags: {{#if spectral.flagged}}{{spectral.flagReasons}}{{else}}none{{/if}}
 
@@ -180,6 +189,7 @@ Protein: {{spectral.nutrients.protein}}%
 Lipid Density: {{spectral.nutrients.fat}}%
 Complex Carbs: {{spectral.nutrients.carbohydrates}}%
 Fiber: {{spectral.nutrients.fiber}}%
+Rx Markers: {{spectral.nutrients.rxAbsorption}}%
 {{/if}}
 
 ## Instructions
@@ -188,6 +198,7 @@ Fiber: {{spectral.nutrients.fiber}}%
 - digestionNarrative: interpretation of digestive metrics
 {{#if (eq tier "clinic")}}
 - nutrientNarrative: interpretation of macro-nutrient patterns and diet efficacy
+- rxNarrative: interpretation of therapeutic/Rx markers if relevant
 {{/if}}
 - actionItems: max 3 specific actions for the owner
 - wellnessScore: synthesise all data into 0-100 score
@@ -224,6 +235,7 @@ export const analyzeSpectralScanFlow = ai.defineFlow(
       hydrationNarrative: input.tier !== "free" ? gemini.hydrationNarrative : null,
       digestionNarrative: input.tier !== "free" ? gemini.digestionNarrative : null,
       nutrientNarrative: input.tier === "clinic" ? (gemini.nutrientNarrative ?? null) : null,
+      rxNarrative: input.tier === "clinic" ? (gemini.rxNarrative ?? null) : null,
       actionItems: gemini.actionItems,
       vetRecommended: gemini.vetRecommended,
       wellnessScore: gemini.wellnessScore,
