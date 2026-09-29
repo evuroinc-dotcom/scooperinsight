@@ -94,7 +94,7 @@ export function DocumentPreview({
         {/* DOCUMENT VIEWPORT - SCROLLABLE AREA */}
         <div className="flex-grow overflow-y-auto p-4 md:p-12 flex justify-center bg-slate-200/50 custom-scrollbar">
            {/* A4 SUBSTRATE: 210mm x 297mm */}
-           <div id="report-root" className="bg-white w-[210mm] min-h-[297mm] shadow-[0_30px_100px_rgba(0,0,0,0.1)] p-[15mm] md:p-[20mm] space-y-10 text-slate-900 border border-white flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-700 origin-top mb-20">
+           <div id="report-root" className="bg-white w-[210mm] min-h-[297mm] shadow-[0_30px_100px_rgba(0,0,0,0.1)] p-[15mm] md:p-[20mm] space-y-8 text-slate-900 border border-white flex flex-col animate-in fade-in slide-in-from-bottom-4 duration-700 origin-top mb-20">
               
               {/* HEADER SECTION */}
               <div className="space-y-6">
@@ -102,7 +102,7 @@ export function DocumentPreview({
                    <div className="space-y-4">
                       <div className="flex flex-col">
                          <h1 className="text-[24px] font-black tracking-tighter leading-none mb-2 uppercase">
-                            SCOOPERLEASH HARDWARE + <span className="text-burgundy">SCOOPERINSIGHT</span>
+                            SCOOPERLEASH HARDWARE + <span className="text-burgundy font-bold">SCOOPERINSIGHT</span>
                          </h1>
                          <div className="h-1 bg-amber-500 w-48 rounded-full shadow-sm" />
                       </div>
@@ -123,9 +123,12 @@ export function DocumentPreview({
                    </div>
                 </div>
 
+                {/* FINE FAINT DIVIDER */}
+                <div className="h-px w-full bg-slate-100" />
+
                 {/* POSTAGE SIZE PROFILE ROW */}
-                <div className="flex items-center gap-6 pt-2">
-                   <div className="relative w-16 h-16 rounded-lg border-2 border-slate-200 overflow-hidden shadow-sm bg-slate-50 shrink-0">
+                <div className="flex items-center gap-6">
+                   <div className="relative w-16 h-16 rounded-lg border-2 border-slate-100 overflow-hidden shadow-sm bg-slate-50 shrink-0">
                       {petPhoto ? (
                         <Image src={petPhoto} alt="Pet Profile" fill className="object-cover" />
                       ) : (
