@@ -15,7 +15,8 @@ import {
   Zap,
   Info,
   RefreshCw,
-  Box
+  Box,
+  Layers
 } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -32,11 +33,13 @@ import { cn } from '@/lib/utils';
 import { useLatestInsight } from '@/hooks/useLatestInsight';
 import { exportAndShareReport } from '@/lib/pdf';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 
 const HARDWARE_REGISTRY = [
-  { id: 'leash-primary', name: 'Omaxy Primary', snr: '24.8 dB', range: '850-1750nm', protocol: 'BLE-AES-256', volume: '1.2 Liters' },
-  { id: 'badu-55', name: 'BaDu-55 Compact', snr: '21.2 dB', range: '900-1650nm', protocol: 'BLE-AES-128', volume: '0.8 Liters' },
-  { id: 'rwal', name: 'Rwal Heavy-Duty', snr: '28.5 dB', range: '800-1850nm', protocol: 'BLE-AES-256', volume: '1.8 Liters' },
+  { id: 'leash-primary', name: 'Omaxy Primary', snr: '24.8 dB', range: '850-1750nm', protocol: 'BLE-AES-256', volume: '1200 cc' },
+  { id: 'badu-55', name: 'BaDu-55 Compact', snr: '21.2 dB', range: '900-1650nm', protocol: 'BLE-AES-128', volume: '800 cc' },
+  { id: 'rwal', name: 'Rwal Heavy-Duty', snr: '28.5 dB', range: '800-1850nm', protocol: 'BLE-AES-256', volume: '1800 cc' },
 ];
 
 export default function EnhancedReportPage() {
@@ -45,6 +48,7 @@ export default function EnhancedReportPage() {
   const [petData, setPetData] = useState<any>(null);
   const [petPhoto, setPetPhoto] = useState<string | null>(null);
   const [manualHardwareId, setManualHardwareId] = useState<string | null>(null);
+  const [linerType, setLinerType] = useState<'plastic' | 'paper'>('plastic');
   const { toast } = useToast();
 
   useEffect(() => {
@@ -56,6 +60,9 @@ export default function EnhancedReportPage() {
 
     const savedHw = localStorage.getItem('si_active_hw');
     if (savedHw) setManualHardwareId(savedHw);
+
+    const savedLiner = localStorage.getItem('si_liner_type') as 'plastic' | 'paper';
+    if (savedLiner) setLinerType(savedLiner);
   }, []);
 
   const { insight, loading } = useLatestInsight(petData?.id || null);
@@ -93,6 +100,15 @@ export default function EnhancedReportPage() {
       };
       reader.readAsDataURL(file);
     }
+  };
+
+  const handleLinerChange = (type: 'plastic' | 'paper') => {
+    setLinerType(type);
+    localStorage.setItem('si_liner_type', type);
+    toast({
+      title: "Liner Calibration",
+      description: `NIR profile adjusted for ${type} material.`,
+    });
   };
 
   const getHardwareProfile = () => {
@@ -312,7 +328,6 @@ export default function EnhancedReportPage() {
                 <div className="w-full h-full bg-slate-200 flex items-center justify-center"><Cpu size={32} className="text-slate-400" /></div>
               )}
               
-              {/* Hardware Selection Trigger (Circle + Plus) */}
               <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center no-pdf">
                 <button 
                   onClick={cycleHardware}
@@ -331,23 +346,49 @@ export default function EnhancedReportPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-x-8 gap-y-4">
-               {[
-                 { l: 'Hardware Model', v: hw.name, i: Cpu },
-                 { l: 'Volume Capacity', v: hw.volume, i: Box },
-                 { l: 'Sensor SNR', v: hw.snr, i: Zap },
-                 { l: 'NIR Range', v: hw.range, i: ShieldCheck },
-                 { l: 'Sync Protocol', v: hw.protocol, i: ShieldCheck },
-                 { l: 'Registry ID', v: insight?.id.slice(-12).toUpperCase() || 'REG-TX-004', i: Info },
-               ].map((spec, i) => (
-                 <div key={i} className="space-y-1">
-                   <div className="flex items-center gap-1.5">
-                     <spec.i size={10} className="text-warm-mid opacity-40" />
-                     <span className="text-[9px] uppercase tracking-widest font-bold text-warm-mid">{spec.l}</span>
+            <div className="space-y-4">
+              <div className="grid grid-cols-2 gap-x-8 gap-y-4">
+                 {[
+                   { l: 'Hardware Model', v: hw.name, i: Cpu },
+                   { l: 'Volume Capacity', v: hw.volume, i: Box },
+                   { l: 'Liner Type', v: linerType === 'plastic' ? 'Plastic' : 'Paper', i: Layers },
+                   { l: 'Sensor SNR', v: hw.snr, i: Zap },
+                   { l: 'NIR Range', v: hw.range, i: ShieldCheck },
+                   { l: 'Registry ID', v: insight?.id.slice(-12).toUpperCase() || 'REG-TX-004', i: Info },
+                 ].map((spec, i) => (
+                   <div key={i} className="space-y-1">
+                     <div className="flex items-center gap-1.5">
+                       <spec.i size={10} className="text-warm-mid opacity-40" />
+                       <span className="text-[9px] uppercase tracking-widest font-bold text-warm-mid">{spec.l}</span>
+                     </div>
+                     <div className="text-xs font-bold font-mono tracking-tight">{spec.v}</div>
                    </div>
-                   <div className="text-xs font-bold font-mono tracking-tight">{spec.v}</div>
+                 ))}
+              </div>
+
+              <div className="pt-4 border-t border-black/5 no-pdf">
+                 <div className="text-[9px] uppercase tracking-widest font-bold text-warm-mid mb-3">Liner Configuration</div>
+                 <div className="flex items-center gap-6">
+                    <div className="flex items-center space-x-2">
+                      <Checkbox 
+                        id="plastic" 
+                        checked={linerType === 'plastic'} 
+                        onCheckedChange={() => handleLinerChange('plastic')} 
+                        className="border-gold/30 data-[state=checked]:bg-gold data-[state=checked]:border-gold"
+                      />
+                      <Label htmlFor="plastic" className="text-[10px] font-bold uppercase tracking-widest text-warm-mid cursor-pointer">Plastic Liner</Label>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Checkbox 
+                        id="paper" 
+                        checked={linerType === 'paper'} 
+                        onCheckedChange={() => handleLinerChange('paper')} 
+                        className="border-gold/30 data-[state=checked]:bg-gold data-[state=checked]:border-gold"
+                      />
+                      <Label htmlFor="paper" className="text-[10px] font-bold uppercase tracking-widest text-warm-mid cursor-pointer">Paper Liner</Label>
+                    </div>
                  </div>
-               ))}
+              </div>
             </div>
           </div>
           
