@@ -62,7 +62,7 @@ const styleOptions: StyleOption[] = [
   },
   {
     id: 'clinical',
-    title: 'Clinical Precision',
+    title: 'Daily Wellness Report',
     description: 'Vet-grade biometric density with raw NIR data.',
     icon: <Activity className="w-5 h-5 text-amber-700" />,
     iconBg: 'bg-amber-50',
@@ -88,8 +88,8 @@ const BrandingBlock = ({ className }: { className?: string }) => (
       <Image src={LOGO_URL} alt="ScooperLeash Logo" fill className="object-cover" />
     </div>
     <div className="flex flex-col items-center relative h-[60px] justify-start">
-      <span className="text-[10px] uppercase tracking-[0.2em] text-amber-500 font-bold mt-[12px] z-10">
-        Daily Wellness Index
+      <span className="text-[10px] uppercase tracking-[0.2em] text-burgundy font-bold mt-[12px] z-10">
+        ScooperInsight ®
       </span>
       <span className="text-[8px] uppercase tracking-[0.3em] text-[#39FF14] font-mono absolute top-[40px] whitespace-nowrap">
         Design by Maximuseneca

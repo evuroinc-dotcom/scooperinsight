@@ -27,7 +27,7 @@ export default function Header() {
         <Link href="/" className="hover:opacity-90 transition-opacity flex items-center">
           <BrandingBlock logoSize={14} hideSignature />
           <div className="hidden sm:block ml-4 text-left border-l border-white/10 pl-4">
-             <span className="text-[10px] uppercase tracking-[0.3em] font-extrabold text-amber-500 block leading-none">ScooperInsight ®</span>
+             <span className="text-[10px] uppercase tracking-[0.3em] font-extrabold text-burgundy block leading-none">ScooperInsight ®</span>
              <span className="text-[8px] uppercase tracking-[0.4em] text-[#39FF14] font-mono block mt-1 opacity-60">Technical Gateway</span>
           </div>
         </Link>

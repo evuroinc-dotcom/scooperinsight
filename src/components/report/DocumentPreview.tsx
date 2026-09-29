@@ -90,7 +90,9 @@ export function DocumentPreview({
               <div className="border-b-2 border-slate-900 pb-8 flex justify-between items-start">
                  <div className="space-y-4">
                     <div className="flex flex-col">
-                       <h1 className="text-2xl font-black tracking-tighter leading-none mb-1">SCOOPERLEASH HARDWARE + SCOOPERINSIGHT</h1>
+                       <h1 className="text-2xl font-black tracking-tighter leading-none mb-1">
+                          SCOOPERLEASH HARDWARE + <span className="text-burgundy">SCOOPERINSIGHT</span>
+                       </h1>
                        <div className="h-1 bg-amber-500 w-24 rounded-full" />
                     </div>
                     <div className="space-y-1 text-xs font-mono uppercase tracking-widest text-slate-500">
@@ -105,7 +107,7 @@ export function DocumentPreview({
                     </div>
                  </div>
                  <div className="text-right space-y-2">
-                    <span className="text-[10px] font-mono font-bold bg-slate-900 text-white px-3 py-1 rounded uppercase tracking-[0.2em]">Clinical Precision Record</span>
+                    <span className="text-[10px] font-mono font-bold bg-slate-900 text-white px-3 py-1 rounded uppercase tracking-[0.2em]">Daily Wellness Report</span>
                     <p className="text-[10px] font-mono text-slate-400">ID: {insight?.id.slice(-12).toUpperCase() || 'REF-TX-004'}</p>
                  </div>
               </div>

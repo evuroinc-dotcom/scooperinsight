@@ -14,13 +14,12 @@ interface BrandingBlockProps {
 
 /**
  * ScooperInsight ® — Central Branding Component
- * Enforces strict logo rendering with high visibility and deep shadows.
- * Designed to dominate visual weight in technical layouts.
+ * Enforces burgundy signature color for primary platform branding.
  */
 export function BrandingBlock({ 
   className, 
   logoSize = 32, 
-  textColor = "text-amber-500",
+  textColor = "text-burgundy",
   hideSignature = false
 }: BrandingBlockProps) {
   const sizeValue = logoSize * 4;

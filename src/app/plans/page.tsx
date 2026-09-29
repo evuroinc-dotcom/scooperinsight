@@ -172,7 +172,7 @@ export default function PlansArchitecturePage() {
             </div>
             <h3 className="tier-name">Elite</h3>
             <div className="tier-price">$29 <span>/ month</span></div>
-            <div className="tier-report-badge" style={{ background: '#fffbeb', color: 'var(--gold)' }}>Format: Clinical Precision</div>
+            <div className="tier-report-badge" style={{ background: '#fffbeb', color: 'var(--gold)' }}>Format: Daily Wellness Report</div>
             <ul className="feature-list">
               <li className="feature-item"><Check size={16} className="text-success-green" /> Raw 128-Band NIR Data</li>
               <li className="feature-item"><Check size={16} className="text-success-green" /> Direct Vet Dashboard Link</li>
