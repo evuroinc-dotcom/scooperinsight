@@ -23,6 +23,8 @@ import { NutritionalPieChart } from '@/components/charts/NutritionalPieChart';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';
 
+const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
+
 interface DocumentPreviewProps {
   isOpen: boolean;
   onClose: () => void;
@@ -99,21 +101,33 @@ export function DocumentPreview({
               {/* HEADER SECTION */}
               <div className="space-y-6">
                 <div className="flex justify-between items-start">
-                   <div className="space-y-4">
-                      <div className="flex flex-col">
-                         <h1 className="text-[24px] font-black tracking-tighter leading-none mb-2 uppercase">
-                            SCOOPERLEASH HARDWARE + <span className="text-burgundy font-bold">SCOOPERINSIGHT</span>
-                         </h1>
-                         <div className="h-1 bg-amber-500 w-48 rounded-full shadow-sm" />
+                   <div className="flex gap-6 items-start">
+                      {/* POSTAGE STAMP LOGO */}
+                      <div className="relative w-14 h-14 rounded-lg overflow-hidden border border-slate-100 shadow-sm shrink-0 bg-white">
+                        <Image 
+                          src={LOGO_URL} 
+                          alt="ScooperLeash Logo" 
+                          fill 
+                          className="object-cover"
+                        />
                       </div>
-                      <div className="space-y-1 text-[10px] font-mono uppercase tracking-[0.1em] text-slate-500">
-                         <div className="flex items-center gap-2">
-                            <Calendar size={12} className="text-amber-600" />
-                            Registry Date: <span className="text-slate-900 font-bold">{currentDate}</span>
+                      
+                      <div className="space-y-4">
+                         <div className="flex flex-col">
+                            <h1 className="text-[24px] font-black tracking-tighter leading-none mb-2 uppercase">
+                               SCOOPERLEASH HARDWARE + <span className="text-burgundy font-bold">SCOOPERINSIGHT</span>
+                            </h1>
+                            <div className="h-1 bg-amber-500 w-48 rounded-full shadow-sm" />
                          </div>
-                         <div className="flex items-center gap-2">
-                            <User size={12} className="text-amber-600" />
-                            Registry Account: <span className="text-slate-900 font-bold">{userName.toUpperCase()}</span>
+                         <div className="space-y-1 text-[10px] font-mono uppercase tracking-[0.1em] text-slate-500">
+                            <div className="flex items-center gap-2">
+                               <Calendar size={12} className="text-amber-600" />
+                               Registry Date: <span className="text-slate-900 font-bold">{currentDate}</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                               <User size={12} className="text-amber-600" />
+                               Registry Account: <span className="text-slate-900 font-bold">{userName.toUpperCase()}</span>
+                            </div>
                          </div>
                       </div>
                    </div>
