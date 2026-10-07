@@ -3,6 +3,8 @@ import ClientLayout from './ClientLayout';
 import './globals.css';
 import React from 'react';
 
+const LOGO_URL = "https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media&token=e5c5b276-dca3-41df-9cb4-8a28bbd427e2";
+
 /**
  * ScooperInsight ® — Production Metadata Architecture
  * Enforces canonical domain mapping for scooperleash.com
@@ -38,14 +40,13 @@ export const metadata: Metadata = {
     description: "Revolutionary NIR technology for pet health monitoring.",
     images: ['https://firebasestorage.googleapis.com/v0/b/studio-9843037033-ce692.firebasestorage.app/o/Screenshot_20251002-162912.png?alt=media'],
   },
-  manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: LOGO_URL, type: 'image/png' },
     ],
+    shortcut: [LOGO_URL],
     apple: [
-      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+      { url: LOGO_URL, sizes: '180x180', type: 'image/png' },
     ],
   },
 };
