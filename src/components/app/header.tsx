@@ -122,7 +122,7 @@ export default function Header() {
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/check-data" className="flex items-center gap-3">
                   <Zap size={16} className="text-[#006699]" />
-                  Hardware Connectivity
+                  ScooperLeash Wired
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">

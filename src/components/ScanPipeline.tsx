@@ -64,7 +64,9 @@ export function ScanPipeline({ petId, petName }: { petId: string | null; petName
   return (
     <div className="space-y-8 w-full max-w-[480px] mx-auto pt-12">
       <div className="text-center space-y-4 mb-12">
-        <h1 className="text-3xl font-extrabold text-[#142420] tracking-tight uppercase">Hardware connectivity</h1>
+        <h1 className="text-3xl font-extrabold tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-r from-[#1a4fd6] via-[#00e5c8] to-[#f5a623]">
+          ScooperLeash Wired
+        </h1>
         <p className="text-[10px] text-[#6C8079] leading-relaxed max-w-[280px] mx-auto uppercase tracking-widest font-bold">
           Establishing hardware link via Web Bluetooth. Ensure your device is powered on.
         </p>
