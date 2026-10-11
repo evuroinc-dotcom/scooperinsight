@@ -1,13 +1,33 @@
 import { Db, ObjectId } from "mongodb";
+import crypto from "crypto";
 
 const AUTO_THRESH = 0.85;
 const SUGGEST_THRESH = 0.50;
 const MIN_SAMPLES_FOR_SPECTRAL = 10;
 const COSINE_SIMILARITY_THRESH = 0.96;
+const IDENTITY_CHAIN_THRESH = 0.985; // Very high similarity for SameDogGroup
 
 /**
  * EVURO INC — Resilient Attribution Engine
+ * Orchestrates Bayesian identity recognition and spectral fingerprinting.
  */
+
+// Generate a deterministic signature from the spectral matrix
+function generateSpectralSignature(matrix: number[]): string {
+  const buffer = Buffer.from(new Float32Array(matrix).buffer);
+  return crypto.createHash('sha256').update(buffer).digest('hex').slice(0, 16);
+}
+
+function calculateCosineSimilarity(a: number[], b: number[]) {
+  if (!a || !b || a.length !== b.length) return 0;
+  let dot = 0, mA = 0, mB = 0;
+  for (let i = 0; i < a.length; i++) {
+    dot += a[i] * b[i];
+    mA += a[i] * a[i];
+    mB += b[i] * b[i];
+  }
+  return dot / (Math.sqrt(mA) * Math.sqrt(mB));
+}
 
 // diagonal-covariance Mahalanobis → Likelihood
 function calculateSpectralLikelihood(spec: number[], fp: any) {
@@ -38,9 +58,28 @@ export async function attributeSample(db: Db, sampleId: ObjectId) {
 
   const account = await db.collection("accounts").findOne({ _id: device.accountId });
   
+  // 1. Generate AI Signature
+  const signature = generateSpectralSignature(s.spectralMatrix);
+
+  // 2. Identify Same-Dog Group (Look back 4 hours)
+  const recentSamples = await db.collection("samples").find({
+    accountId: account?._id,
+    capturedAt: { $gt: new Date(Date.now() - 4 * 3600000) },
+    _id: { $ne: s._id }
+  }).sort({ capturedAt: -1 }).toArray();
+
+  let sameDogGroupId: ObjectId | null = null;
+  for (const prev of recentSamples) {
+    const sim = calculateCosineSimilarity(s.spectralMatrix, prev.spectralMatrix);
+    if (sim >= IDENTITY_CHAIN_THRESH) {
+      sameDogGroupId = prev.aiSameDogGroupId || prev._id;
+      break;
+    }
+  }
+
+  // 3. Determine Candidate Roster
   let candidates = [];
   if (account?.type === 'walker') {
-    // Walker context: candidates from active roster
     const roster = await db.collection("rosterLinks").find({ 
       walkerAccountId: account._id, 
       status: "active" 
@@ -48,7 +87,6 @@ export async function attributeSample(db: Db, sampleId: ObjectId) {
     const dogIds = roster.map(r => r.dogId);
     candidates = await db.collection("dogs").find({ _id: { $in: dogIds }, isActive: true }).toArray();
   } else {
-    // Household context: candidates from device eligibility or household dogs
     candidates = device.eligibleDogIds?.length 
       ? await db.collection("dogs").find({ _id: { $in: device.eligibleDogIds.map((id: string) => new ObjectId(id)) }, isActive: true }).toArray()
       : await db.collection("dogs").find({ householdId: device.householdId, isActive: true }).toArray();
@@ -60,11 +98,19 @@ export async function attributeSample(db: Db, sampleId: ObjectId) {
     candidates = candidates.filter(d => extIds.includes(d._id.toString()));
   }
 
-  if (candidates.length === 0) return;
+  if (candidates.length === 0) {
+    await db.collection("samples").updateOne({ _id: sampleId }, {
+      $set: { 
+        aiDogSignature: signature,
+        aiSameDogGroupId: sameDogGroupId
+      }
+    });
+    return;
+  }
 
-  // Tier 0: Deterministic
+  // Tier 0: Deterministic Single Candidate
   if (candidates.length === 1) {
-    return finalizeAttribution(db, sampleId, candidates[0], "registry_single", 1.0, "auto");
+    return finalizeAttribution(db, sampleId, candidates[0], "registry_single", 1.0, "auto", signature, sameDogGroupId);
   }
 
   // Tier 1-3: Bayesian Posterior
@@ -93,6 +139,10 @@ export async function attributeSample(db: Db, sampleId: ObjectId) {
     $set: { 
       dogId: status === 'auto' ? top.dogId : null,
       householdId: status === 'auto' ? assignedDog.householdId : null,
+      aiDogSignature: signature,
+      aiSameDogGroupId: sameDogGroupId,
+      aiConfidence: top.probability,
+      aiIdentifiedDogId: top.dogId,
       attribution: { 
         status, 
         method: "multi_tier_posterior", 
@@ -107,12 +157,21 @@ export async function attributeSample(db: Db, sampleId: ObjectId) {
   }
 }
 
-async function finalizeAttribution(db: Db, sampleId: ObjectId, dog: any, method: string, confidence: number, status: string) {
+async function finalizeAttribution(db: Db, sampleId: ObjectId, dog: any, method: string, confidence: number, status: string, signature: string, sameDogGroupId: ObjectId | null) {
   await db.collection("samples").updateOne({ _id: sampleId }, {
     $set: { 
       dogId: dog._id, 
       householdId: dog.householdId,
-      attribution: { status, method, confidence, candidates: [{ dogId: dog._id.toString(), probability: 1.0 }] } 
+      aiDogSignature: signature,
+      aiSameDogGroupId: sameDogGroupId,
+      aiConfidence: confidence,
+      aiIdentifiedDogId: dog._id,
+      attribution: { 
+        status, 
+        method, 
+        confidence, 
+        candidates: [{ dogId: dog._id.toString(), probability: 1.0 }] 
+      } 
     },
   });
   await logAttributionEvent(db, sampleId, dog.householdId, dog._id, method, confidence);
@@ -125,24 +184,13 @@ async function logAttributionEvent(db: Db, sampleId: ObjectId, householdId: Obje
   });
 }
 
-export function cosineSimilarity(a: number[], b: number[]) {
-  if (a.length !== b.length) return 0;
-  let dot = 0, mA = 0, mB = 0;
-  for (let i = 0; i < a.length; i++) {
-    dot += a[i] * b[i];
-    mA += a[i] * a[i];
-    mB += b[i] * b[i];
-  }
-  return dot / (Math.sqrt(mA) * Math.sqrt(mB));
-}
-
 export async function clusterUnassignedSamples(db: Db, accountId: string) {
   const accId = new ObjectId(accountId);
   const samples = await db.collection("samples").find({
     accountId: accId,
     dogId: null,
     "attribution.status": { $in: ["unassigned", "suggested"] },
-    capturedAt: { $gt: new Date(Date.now() - 48 * 3600000) } // Last 48 hours
+    capturedAt: { $gt: new Date(Date.now() - 48 * 3600000) }
   }).sort({ capturedAt: 1 }).toArray();
 
   const clusters: any[] = [];
@@ -159,7 +207,7 @@ export async function clusterUnassignedSamples(db: Db, accountId: string) {
       const timeDiffHours = Math.abs(samples[i].capturedAt.getTime() - samples[j].capturedAt.getTime()) / 3600000;
       if (timeDiffHours > 4) continue;
 
-      const sim = cosineSimilarity(samples[i].spectralMatrix, samples[j].spectralMatrix);
+      const sim = calculateCosineSimilarity(samples[i].spectralMatrix, samples[j].spectralMatrix);
       if (sim >= COSINE_SIMILARITY_THRESH) {
         cluster.push(samples[j]);
         visited.add(samples[j]._id.toString());
@@ -175,10 +223,8 @@ export async function confirmAttribution(db: Db, sampleId: ObjectId, dogId: Obje
   const dog = await db.collection("dogs").findOne({ _id: dogId });
   if (!s || !dog) return;
 
-  const prevDogId = s.dogId;
   const alpha = 0.1;
 
-  // 1. Update Sample
   await db.collection("samples").updateOne({ _id: sampleId }, {
     $set: { 
       dogId, 
@@ -189,10 +235,8 @@ export async function confirmAttribution(db: Db, sampleId: ObjectId, dogId: Obje
     },
   });
 
-  // 2. Audit
   await logAttributionEvent(db, sampleId, dog.householdId, dogId, "user_confirmation", 1.0, uid);
 
-  // 3. EMA Profile Update
   const spec = s.spectralMatrix || [];
   let fp = dog.fingerprint || { centroid: spec, variance: spec.map(() => 0.01), nSamples: 0 };
   const newCentroid = fp.centroid.map((v: number, i: number) => (1 - alpha) * v + alpha * spec[i]);

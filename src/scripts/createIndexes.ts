@@ -2,6 +2,7 @@ import { getDb } from "../lib/mongo";
 
 /**
  * EVURO INC — Technical Registry Indexing (Walker Resilient)
+ * Optimized for AI Attribution and High-Fidelity Identification.
  */
 (async () => {
   try {
@@ -9,6 +10,7 @@ import { getDb } from "../lib/mongo";
     console.log("Synchronizing Professional Registry Indices...");
 
     await db.collection("accounts").createIndex({ ownerIds: 1 });
+    
     await db.collection("rosterLinks").createIndexes([
       { key: { walkerAccountId: 1, status: 1 } },
       { key: { dogId: 1, status: 1 } },
@@ -30,6 +32,8 @@ import { getDb } from "../lib/mongo";
       { key: { accountId: 1, capturedAt: -1 } },
       { key: { dogId: 1, capturedAt: -1 } },
       { key: { householdId: 1, capturedAt: -1 } },
+      { key: { aiDogSignature: 1 } },
+      { key: { aiSameDogGroupId: 1 }, sparse: true },
       {
         key: { accountId: 1, dogId: 1, "attribution.status": 1 },
         name: "unassigned_review_queue",

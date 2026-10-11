@@ -5,6 +5,7 @@ import { attributeSample } from '@/lib/attribute';
 
 /**
  * EVURO INC — Hardware Ingestion Gateway (Walker Resilient)
+ * Optimized for 128-band NIR spectral packets with AI Attribution support.
  */
 export async function POST(request: Request) {
   const token = request.headers.get('X-Device-Token');
@@ -15,7 +16,14 @@ export async function POST(request: Request) {
 
   try {
     const body = await request.json();
-    const { seq, spectralMatrix, bleTagId, ambientTemp, externalContext } = body;
+    const { 
+      seq, 
+      spectralMatrix, 
+      bleTagId, 
+      ambientTemp, 
+      externalContext,
+      linerId 
+    } = body;
 
     if (seq === undefined || !spectralMatrix) {
       return NextResponse.json({ error: 'MALFORMED_PACKET' }, { status: 400 });
@@ -31,12 +39,20 @@ export async function POST(request: Request) {
         seq,
         spectralMatrix,
         bleTagId: bleTagId || null,
+        linerId: linerId || null,
         ambientTemp: ambientTemp || 22,
         externalContext: externalContext || null,
         capturedAt: new Date(),
         processed: false,
         dogId: null,
         householdId: null,
+        
+        // AI Attribution Fields
+        aiDogSignature: null,
+        aiSameDogGroupId: null,
+        aiConfidence: 0,
+        aiIdentifiedDogId: null,
+
         attribution: { 
           status: 'pending', 
           confidence: 0,
@@ -48,7 +64,7 @@ export async function POST(request: Request) {
 
       const result = await db.collection('samples').insertOne(sample);
       
-      // Post-Ingestion Attribution
+      // Post-Ingestion Attribution Logic
       await attributeSample(db, result.insertedId);
 
       return NextResponse.json({ ok: true, id: result.insertedId }, { status: 201 });
