@@ -6,27 +6,37 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, Loader2, Zap, ArrowRight, Activity, CheckCircle2 } from "lucide-react";
 import { WellnessDashboard } from "./WellnessDashboard";
+import { AttributionCard } from "./attribution/AttributionCard";
+import { useCollection, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
+import { useFirebase } from "@/firebase/provider";
 
 const PHASE_LABELS: Record<ScanPhase, string> = {
   idle:       "Ready to scan",
   connecting: "Connecting to ScooperLeash...",
   scanning:   "NIR scan in progress...",
   uploading:  "Uploading scan data...",
+  attributing: "Matching dog identity...",
   processing: "Analysing with ScooperInsight...",
   done:       "Analysis complete",
   error:      "Scan failed",
 };
 
 interface ScanPipelineProps {
-  petId:    string;
+  petId:    string | null;
   petName:  string;
   onInsightReady?: (insight: any) => void;
 }
 
 export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelineProps) {
+  const { user, firestore } = useFirebase();
   const { state, scan, reset } = useScan(petId);
-  const { phase, insight, error, elapsedMs } = state;
+  const { phase, insight, error, elapsedMs, scanId } = state;
   const [petData, setPetData] = React.useState({ name: petName, breed: 'Mixed Breed' });
+
+  // Get other pets for attribution
+  const petsRef = useMemoFirebase(() => user ? collection(firestore, 'users', user.uid, 'pets') : null, [user, firestore]);
+  const { data: pets } = useCollection(petsRef);
 
   React.useEffect(() => {
     const saved = localStorage.getItem('si_pet');
@@ -40,13 +50,28 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
   }, [phase, insight, onInsightReady]);
 
   if (phase === "done" && insight) {
+    const needsVerification = (insight as any).isConfirmed === false;
+    
     return (
-      <WellnessDashboard 
-        insight={insight} 
-        petName={petData.name} 
-        petBreed={petData.breed} 
-        onReset={reset}
-      />
+      <div className="space-y-12">
+        {needsVerification && pets && (
+          <div className="max-w-[480px] mx-auto">
+            <AttributionCard 
+              scan={{ id: scanId, attribution: insight }} 
+              pets={pets} 
+              onConfirmed={() => reset()} 
+            />
+          </div>
+        )}
+        
+        <WellnessDashboard 
+          insight={insight} 
+          petName={petData.name} 
+          petBreed={petData.breed} 
+          onReset={reset}
+          isConfirmed={(insight as any).isConfirmed}
+        />
+      </div>
     );
   }
 
@@ -66,7 +91,7 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
         <div className={cn(
           "w-3 h-3 rounded-full shrink-0",
           phase === 'idle' ? "bg-slate-300" :
-          ["connecting","scanning","uploading","processing"].includes(phase) ? "bg-[#3E8C74] animate-pulse" :
+          ["connecting","scanning","uploading","processing","attributing"].includes(phase) ? "bg-[#3E8C74] animate-pulse" :
           phase === 'done' ? "bg-emerald-500" : "bg-rose-500"
         )} />
         <span className={cn("text-xs font-bold uppercase tracking-[0.15em] flex-1", phase === 'error' ? 'text-rose-600' : 'text-[#2E6B54]')}>
@@ -92,7 +117,7 @@ export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelinePro
             <Zap className="mr-3 w-5 h-5 fill-white" /> Initiate NIR Protocol
           </Button>
         )}
-        {["connecting","scanning","uploading","processing"].includes(phase) && (
+        {["connecting","scanning","uploading","processing","attributing"].includes(phase) && (
           <Button disabled className="w-full h-16 bg-white border border-[#DCEDE5] text-[#6C8079] rounded-2xl cursor-not-allowed">
             <Loader2 className="mr-3 w-5 h-5 animate-spin" /> {PHASE_LABELS[phase]}
           </Button>

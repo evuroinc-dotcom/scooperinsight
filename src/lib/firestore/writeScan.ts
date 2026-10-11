@@ -1,6 +1,15 @@
 import { getFirestore, doc, setDoc, serverTimestamp, Timestamp } from "firebase/firestore";
 import type { BLEScanPacket } from "../ble/scanCapture";
 
+export interface ScanAttribution {
+  status: 'unassigned' | 'suggested' | 'confirmed';
+  method: string;
+  confidence: number;
+  candidates: string[];
+  confirmedBy?: string;
+  confirmedAt?: string;
+}
+
 export interface ScanWriteResult {
   scanId:      string;
   scanPath:    string;
@@ -8,34 +17,37 @@ export interface ScanWriteResult {
 }
 
 /**
- * Writes the raw scan packet to Firestore using setDoc to ensure the 
- * document ID matches the payload 'id' field, satisfying strict security rules.
+ * Writes the raw scan packet to the top-level user scans collection.
+ * dogId is now nullable to allow for post-scan attribution.
  */
 export async function writeScanToFirestore(
   userId:        string,
-  petId:         string,
+  petId:         string | null,
   packet:        BLEScanPacket,
   walkSessionId: string | null = null,
 ): Promise<ScanWriteResult> {
   const db = getFirestore();
   const scanId = `scan_${Date.now()}`;
-  const scanRef = doc(db, "users", userId, "pets", petId, "scans", scanId);
+  const scanRef = doc(db, "users", userId, "scans", scanId);
 
-  // Payload must include 'id' and 'petId' to satisfy security rules:
-  // allow create: if isOwner(userId) && hasValidScanData(petId, scanId)
   const payload = {
     id:             scanId,
-    petId:          petId,
-    spectralMatrix: packet.spectralMatrix,   // 128-band NIR data
+    dogId:          petId, // Nullable
+    spectralMatrix: packet.spectralMatrix,
     deviceId:       packet.deviceId,
+    bleTagId:       packet.bagLotId, // Reusing bagLotId for BLE tag if present
     modelVersion:   packet.modelVersion,
     ambientTemp:    packet.ambientTemp,
-    bagLotId:       packet.bagLotId,
     walkSessionId,
     timestamp:   serverTimestamp(),
     capturedAt:  Timestamp.fromDate(packet.capturedAt),
     processed:       false,
-    insightId:       null,
+    attribution: {
+      status: petId ? 'confirmed' : 'unassigned',
+      method: petId ? 'manual_selection' : 'none',
+      confidence: petId ? 1.0 : 0,
+      candidates: [],
+    } as ScanAttribution,
     processedAt:     null,
     flagged:         null,
     processingError: null,

@@ -1,15 +1,12 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { collection, query, orderBy, limit, onSnapshot, getFirestore, DocumentData } from 'firebase/firestore';
+import { collection, query, orderBy, limit, onSnapshot, getFirestore, where } from 'firebase/firestore';
 import { useFirebase } from '@/firebase/provider';
 import type { LiveInsight } from '@/lib/firestore/listenInsight';
 
 /**
  * EVURO INC — Production Insight Listener
- * Implements a nested real-time observer:
- * 1. Watches for the most recent scan ID
- * 2. Watches for the associated AI healthInsight sub-document
  */
 export function useLatestInsight(petId: string | null) {
   const { user, firestore } = useFirebase();
@@ -17,16 +14,20 @@ export function useLatestInsight(petId: string | null) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!user || !petId) {
+    if (!user) {
       setLoading(false);
       return;
     }
 
     setLoading(true);
 
-    // Step 1: Listen to the most recent scan metadata
-    const scansRef = collection(firestore, "users", user.uid, "pets", petId, "scans");
-    const scansQuery = query(scansRef, orderBy("timestamp", "desc"), limit(1));
+    // Filter by petId if provided, otherwise show latest attributed scan
+    const scansRef = collection(firestore, "users", user.uid, "scans");
+    let scansQuery = query(scansRef, orderBy("timestamp", "desc"), limit(1));
+    
+    if (petId) {
+      scansQuery = query(scansRef, where("dogId", "==", petId), orderBy("timestamp", "desc"), limit(1));
+    }
 
     const unsubscribeScans = onSnapshot(scansQuery, (scanSnap) => {
       if (scanSnap.empty) {
@@ -35,22 +36,29 @@ export function useLatestInsight(petId: string | null) {
         return;
       }
 
+      const latestScan = scanSnap.docs[0].data();
       const latestScanId = scanSnap.docs[0].id;
 
-      // Step 2: Listen for the specific health insight produced by the Cloud Function
-      const insightsRef = collection(
-        firestore, 
-        "users", user.uid, 
-        "pets", petId, 
-        "scans", latestScanId, 
-        "healthInsights"
-      );
+      // Only show insights from confirmed or suggested scans
+      if (latestScan.attribution?.status === 'unassigned' && petId) {
+        setInsight(null);
+        setLoading(false);
+        return;
+      }
+
+      // Step 2: Listen for health insights
+      const insightsRef = collection(firestore, "users", user.uid, "scans", latestScanId, "healthInsights");
       const insightsQuery = query(insightsRef, orderBy("generatedAt", "desc"), limit(1));
 
       const unsubscribeInsights = onSnapshot(insightsQuery, (insightSnap) => {
         if (!insightSnap.empty) {
           const data = insightSnap.docs[0].data() as LiveInsight;
-          setInsight({ ...data, id: insightSnap.docs[0].id });
+          setInsight({ 
+            ...data, 
+            id: insightSnap.docs[0].id,
+            // Pass along confirmation status
+            isConfirmed: latestScan.attribution?.status === 'confirmed'
+          } as any);
         }
         setLoading(false);
       }, (err) => {

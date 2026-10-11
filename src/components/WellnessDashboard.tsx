@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Activity, ShieldCheck, Zap, Heart, MapPin, Gauge, Droplets, Utensils } from 'lucide-react';
+import { Activity, ShieldCheck, Zap, Heart, MapPin, Gauge, Droplets, Utensils, AlertTriangle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { LiveInsight } from '@/lib/firestore/listenInsight';
 
@@ -10,13 +10,13 @@ interface WellnessDashboardProps {
   petName: string;
   petBreed: string;
   onReset: () => void;
+  isConfirmed?: boolean;
 }
 
 /**
  * ScooperInsight ® — High-Fidelity Wellness Dashboard
- * Implements the professional 2-column clinical layout for biometric monitoring.
  */
-export function WellnessDashboard({ insight, petName, petBreed, onReset }: WellnessDashboardProps) {
+export function WellnessDashboard({ insight, petName, petBreed, onReset, isConfirmed = true }: WellnessDashboardProps) {
   return (
     <div className="w-full max-w-[1080px] mx-auto animate-in fade-in duration-1000 pb-20">
       <style jsx>{`
@@ -26,6 +26,16 @@ export function WellnessDashboard({ insight, petName, petBreed, onReset }: Welln
         .gauge-tick.left { width: 14px; height: 2px; left: -2px; top: 50%; transform: translateY(-50%); }
         .gauge-tick.right { width: 14px; height: 2px; right: -2px; top: 50%; transform: translateY(-50%); }
       `}</style>
+
+      {!isConfirmed && (
+        <div className="mb-8 p-4 bg-amber-500/10 border border-amber-500/20 rounded-2xl flex items-center gap-4 text-amber-700">
+           <AlertTriangle size={24} />
+           <div>
+              <p className="text-xs font-black uppercase tracking-widest leading-none mb-1">Attribution Uncertain</p>
+              <p className="text-[11px] font-medium opacity-80">This biometric profile is derived from unconfirmed identity data. Trends may be skewed.</p>
+           </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-8 items-start">
         
@@ -83,7 +93,7 @@ export function WellnessDashboard({ insight, petName, petBreed, onReset }: Welln
 
           <div className="text-[12px] text-[#6C8079] mt-6 leading-relaxed border-t border-[#DCEDE5] pt-5 font-medium">
             Logic: <b className="text-[#2E6B54]">Inference Engine V4.2</b> <br />
-            Calibration: <b className="text-[#2E6B54]">✓ 128-Band Precision</b>
+            Attribution: <b className="text-[#2E6B54]">{isConfirmed ? '✓ Confirmed' : '⚠ Suggested'}</b>
           </div>
         </div>
 

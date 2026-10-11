@@ -5,14 +5,16 @@ import { getAuth }                       from "firebase/auth";
 import { captureScanFromDevice }         from "@/lib/ble/scanCapture";
 import { writeScanToFirestore }          from "@/lib/firestore/writeScan";
 import { listenForInsight }              from "@/lib/firestore/listenInsight";
+import { attributeSample }              from "@/app/actions/attribution-actions";
 import type { LiveInsight }              from "@/lib/firestore/listenInsight";
 
 export type ScanPhase =
   | "idle"
-  | "connecting"     // BLE connecting to ScooperLeash
-  | "scanning"       // NIR scan in progress
-  | "uploading"      // Writing to Firestore
-  | "processing"     // Waiting for Cloud AI
+  | "connecting"
+  | "scanning"
+  | "uploading"
+  | "attributing"    // New stage for identity matching
+  | "processing"
   | "done"
   | "error";
 
@@ -28,7 +30,7 @@ export interface ScanState {
  * Orchestrates the full telemetry bridge from Web Bluetooth hardware capture
  * to real-time Cloud AI insight delivery.
  */
-export function useScan(petId: string) {
+export function useScan(petId: string | null = null) {
   const auth = getAuth();
   const [state, setState] = useState<ScanState>({
     phase:     "idle",
@@ -53,7 +55,7 @@ export function useScan(petId: string) {
   const scan = useCallback(async (walkSessionId: string | null = null) => {
     const userId = auth.currentUser?.uid;
     if (!userId) {
-      tick("error", { error: "Security synchronization required. Please refresh the session." });
+      tick("error", { error: "Security synchronization required." });
       return;
     }
     
@@ -61,18 +63,18 @@ export function useScan(petId: string) {
     tick("connecting");
 
     try {
-      // 1. Capture 128-band NIR matrix from hardware
       const packet = await captureScanFromDevice();
       tick("uploading");
 
-      // 2. Ingest to Firestore
       const { scanId } = await writeScanToFirestore(userId, petId, packet, walkSessionId);
-      tick("processing", { scanId });
+      
+      tick("attributing", { scanId });
+      await attributeSample(userId, scanId);
 
-      // 3. Listen for AI Insight result
+      tick("processing", { scanId });
       unsubRef.current = listenForInsight(
         userId,
-        petId,
+        petId || 'unassigned', // Listen at user level if pet unknown
         scanId,
         (insight) => tick("done", { insight, scanId }),
         (err)     => tick("error", { error: err.message }),
@@ -80,11 +82,7 @@ export function useScan(petId: string) {
 
     } catch (err: any) {
       console.error("Pipeline Error:", err);
-      if (err.code === "permission-denied") {
-        tick("error", { error: "Security Validation Failed: Incorrect ID path structure." });
-      } else {
-        tick("error", { error: err?.message ?? "Hardware synchronization failed." });
-      }
+      tick("error", { error: err?.message ?? "Hardware synchronization failed." });
     }
   }, [petId, auth]);
 
