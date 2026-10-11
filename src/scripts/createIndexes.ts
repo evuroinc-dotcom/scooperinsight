@@ -1,47 +1,60 @@
-import { MongoClient } from 'mongodb';
+import { getDb } from "../lib/mongo";
 
-/**
- * EVURO INC — Technical Registry Indexing
- * Synchronizes MongoDB Atlas indices for low-latency clinical lookups.
- */
-async function createIndexes() {
-  if (!process.env.MONGODB_URI) {
-    console.error('ERROR: MONGODB_URI not set.');
-    process.exit(1);
-  }
+(async () => {
+  const db = await getDb();
+  
+  // Households: Geospatial and identity lookups
+  await db.collection("households").createIndexes([
+    { key: { location: "2dsphere" } },
+    { key: { ownerIds: 1 } },
+    { key: { "address.zip": 1, "address.town": 1 } },
+  ]);
 
-  const client = new MongoClient(process.env.MONGODB_URI);
+  // Dogs: Breed tracking, identity tags, and status
+  await db.collection("dogs").createIndexes([
+    { key: { householdId: 1, isActive: 1 } },
+    { key: { breed: 1, birthDate: 1 } },
+    { key: { microchip: 1 }, unique: true, sparse: true },
+    { key: { bleTagId: 1 }, unique: true, sparse: true },
+  ]);
 
-  try {
-    await client.connect();
-    const db = client.db('scooperinsight');
+  // Scoopers: Hardware unit registry
+  await db.collection("scoopers").createIndexes([
+    { key: { deviceId: 1 }, unique: true },
+    { key: { householdId: 1 } },
+    { key: { status: 1, lastSeenAt: -1 } },
+  ]);
 
-    console.log('Synchronizing Technical Indices...');
+  // Samples: High-fidelity telemetry, geospatial logs, and attribution queue
+  await db.collection("samples").createIndexes([
+    { key: { dogId: 1, collectedAt: -1 } },
+    { key: { householdId: 1, collectedAt: -1 } },
+    { key: { scooperId: 1, collectedAt: -1 } },
+    { key: { location: "2dsphere" } },
+    { key: { walkId: 1 }, sparse: true },
+    {
+      key: { householdId: 1, collectedAt: -1 },
+      partialFilterExpression: { "attribution.status": { $in: ["pending", "suggested"] } },
+      name: "attribution_review_queue",
+    },
+  ]);
 
-    // Households: Search by owner
-    await db.collection('households').createIndex({ ownerIds: 1 });
+  // Walks: Temporal session tracking
+  await db.collection("walks").createIndexes([
+    { key: { householdId: 1, startedAt: -1 } },
+    { key: { dogIds: 1, startedAt: -1 } },
+  ]);
 
-    // Dogs: Search by household and BLE identity
-    await db.collection('dogs').createIndex({ householdId: 1 });
-    await db.collection('dogs').createIndex({ bleTagId: 1 });
+  // Health Reports: Clinical period tracking and deduplication
+  await db.collection("healthReports").createIndexes([
+    { key: { dogId: 1, type: 1, "period.to": -1 } },
+    { key: { householdId: 1, "period.to": -1 } },
+    { key: { dogId: 1, type: 1, "period.from": 1, "period.to": 1 }, unique: true },
+  ]);
 
-    // Samples: Temporal and identity queries
-    await db.collection('samples').createIndex({ householdId: 1, createdAt: -1 });
-    await db.collection('samples').createIndex({ dogId: 1, createdAt: -1 });
-    await db.collection('samples').createIndex({ 'attribution.status': 1 });
+  // Attribution Events: Identity audit log
+  await db.collection("attributionEvents").createIndex({ sampleId: 1, timestamp: -1 });
 
-    // Devices: Unique global identifiers
-    await db.collection('scoopers').createIndex({ deviceId: 1 }, { unique: true });
-
-    // Audit Log: Chronological events
-    await db.collection('attributionEvents').createIndex({ householdId: 1, timestamp: -1 });
-
-    console.log('Indices validated and active on Atlas.');
-  } catch (err) {
-    console.error('Indexing failed:', err);
-  } finally {
-    await client.close();
-  }
-}
-
-createIndexes();
+  console.log("indexes ready");
+  process.exit(0);
+})();
