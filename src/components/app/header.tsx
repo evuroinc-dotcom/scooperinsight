@@ -1,6 +1,23 @@
 'use client';
 
-import { LayoutGrid, Maximize2, Minimize2, Settings, Globe, ShieldCheck, Cpu, Eye } from 'lucide-react';
+import { 
+  LayoutGrid, 
+  Maximize2, 
+  Minimize2, 
+  Settings, 
+  ShieldCheck, 
+  Cpu, 
+  Eye, 
+  BookOpen, 
+  Activity, 
+  Zap, 
+  Layers, 
+  FileText, 
+  Database, 
+  FlaskConical, 
+  Play,
+  Heart
+} from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,7 +44,7 @@ export default function Header() {
         <Link href="/" className="hover:opacity-90 transition-opacity flex items-center">
           <BrandingBlock logoSize={14} hideSignature />
           <div className="hidden sm:block ml-4 text-left border-l border-white/10 pl-4">
-             <span className="text-[10px] uppercase tracking-[0.3em] font-extrabold text-burgundy block leading-none">ScooperInsight ®</span>
+             <span className="text-[10px] uppercase tracking-[0.3em] font-extrabold text-[#1a4fd6] block leading-none">ScooperInsight ®</span>
              <span className="text-[8px] uppercase tracking-[0.4em] text-[#39FF14] font-mono block mt-1 opacity-60">Technical Gateway</span>
           </div>
         </Link>
@@ -49,12 +66,24 @@ export default function Header() {
                 <LayoutGrid className="h-5 w-5" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-[280px] bg-[#1a1f2e] border-white/10 text-white p-2 shadow-2xl rounded-2xl">
+            <DropdownMenuContent align="end" className="w-[300px] bg-[#1a1f2e] border-white/10 text-white p-2 shadow-2xl rounded-2xl max-h-[85vh] overflow-y-auto custom-scrollbar">
               <div className="px-3 py-4 border-b border-white/5 mb-2">
                  <BrandingBlock logoSize={12} />
               </div>
+
+              {/* WELLNESS HUB */}
+              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Wellness Hub</div>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
-                <Link href="/">Dashboard Control</Link>
+                <Link href="/" className="flex items-center gap-3">
+                  <Activity size={16} className="text-[#1a4fd6]" />
+                  Dashboard Control
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
+                <Link href="/enhanced-report" className="flex items-center gap-3">
+                  <FileText size={16} className="text-[#1a4fd6]" />
+                  Wellness Journal
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/reveal" className="flex items-center gap-3">
@@ -62,29 +91,69 @@ export default function Header() {
                   What the Walk Reveals
                 </Link>
               </DropdownMenuItem>
+
+              <DropdownMenuSeparator className="bg-white/5 mx-2 my-2" />
+
+              {/* THE SCIENCE */}
+              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">The Science</div>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
-                <Link href="/gallery">Media</Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
-                <Link href="/check-data">Hardware connectivity</Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
-                <Link href="/enhanced-report">Wellness Journal</Link>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator className="bg-white/5 mx-2" />
-              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
-                <Link href="/protocol/edge" className="flex items-center gap-3">
-                  <Cpu size={16} className="text-cyan-400" />
-                  Evuro™ Technical Details
+                <Link href="/science" className="flex items-center gap-3">
+                  <FlaskConical size={16} className="text-cyan-400" />
+                  Scientific Foundation
                 </Link>
               </DropdownMenuItem>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
+                <Link href="/gallery" className="flex items-center gap-3">
+                  <Play size={16} className="text-amber-400" />
+                  Media Registry
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
+                <Link href="/concierge/storyboard" className="flex items-center gap-3">
+                  <Layers size={16} className="text-purple-400" />
+                  Concierge Storyboard
+                </Link>
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator className="bg-white/5 mx-2 my-2" />
+
+              {/* TECHNICAL GATEWAY */}
+              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Technical Gateway</div>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
+                <Link href="/check-data" className="flex items-center gap-3">
+                  <Zap size={16} className="text-[#006699]" />
+                  Hardware Connectivity
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
+                <Link href="/protocol/edge" className="flex items-center gap-3">
+                  <Cpu size={16} className="text-[#006699]" />
+                  Edge Telemetry
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
+                <Link href="/protocol/ledger" className="flex items-center gap-3">
+                  <Database size={16} className="text-[#006699]" />
+                  Biometric Ledger
+                </Link>
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator className="bg-white/5 mx-2 my-2" />
+
+              {/* OPERATIONS */}
+              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Operations</div>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/walker/dashboard" className="flex items-center gap-3">
                   <ShieldCheck size={16} className="text-emerald-400" />
                   Walker Operations
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuSeparator className="bg-white/5 mx-2" />
+              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
+                <Link href="/plans" className="flex items-center gap-3">
+                  <Heart size={16} className="text-rose-400" />
+                  Activation Plans
+                </Link>
+              </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/settings" className="flex items-center gap-3">
                   <Settings size={16} className="text-white/40" />
