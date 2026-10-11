@@ -1,144 +1,161 @@
-import { getDb } from '@/lib/mongo';
-import { ObjectId } from 'mongodb';
+import { Db, ObjectId } from "mongodb";
+
+const AUTO = 0.85, SUGGEST = 0.5, MIN_FP = 10;
 
 /**
  * EVURO INC — Dog Attribution Engine
  * Multi-tier identity recognition via spectral fingerprints and cadence priors.
  */
 
-export async function attributeSample(sampleId: string) {
-  const db = await getDb();
-  const sample = await db.collection('samples').findOne({ _id: new ObjectId(sampleId) });
-  if (!sample) return;
+// Diagonal-covariance Mahalanobis → Likelihood
+function fpLik(spec: number[], fp: any) {
+  if (!fp || fp.nSamples < MIN_FP) return 1; // Neutral until trained
+  let d2 = 0;
+  for (let i = 0; i < spec.length; i++) {
+    const v = fp.variance?.[i] || 0.01;
+    d2 += Math.pow(spec[i] - (fp.centroid?.[i] || 0), 2) / v;
+  }
+  return Math.exp(-0.5 * d2 / spec.length);
+}
 
-  const dogs = await db.collection('dogs').find({ householdId: sample.householdId }).toArray();
+// Hazard prior from time since this dog's last sample
+function cadencePrior(hoursSince: number, c: any) {
+  if (!c) return 1;
+  const z = (hoursSince - (c.meanIntervalHours || 12)) / (c.sdHours || 4);
+  return Math.exp(-0.5 * z * z) + 0.05; // Floor so no dog hits zero
+}
 
-  // Tier 0: Single Dog Household (Deterministic Assignment)
-  if (dogs.length === 1) {
-    await db.collection('samples').updateOne(
-      { _id: new ObjectId(sampleId) },
-      { $set: { 
-        dogId: dogs[0]._id, 
-        'attribution.status': 'confirmed',
-        'attribution.method': 'walk_single',
-        'attribution.confidence': 1.0
-      }}
-    );
-    return;
+export async function attributeSample(db: Db, sampleId: ObjectId) {
+  const s = await db.collection("samples").findOne({ _id: sampleId });
+  if (!s) return;
+
+  const walk = s.walkId ? await db.collection("walks").findOne({ _id: s.walkId }) : null;
+  const candidateIds: ObjectId[] = walk?.dogIds?.length
+    ? walk.dogIds
+    : (await db.collection("dogs").find({ householdId: s.householdId, isActive: true }).toArray()).map(d => d._id);
+
+  // Tier 0: Single Dog Household (Deterministic)
+  if (candidateIds.length === 1) {
+    return finalize(db, s, candidateIds[0], "walk_single", 1.0, [{ dogId: candidateIds[0], score: 1.0 }], "confirmed");
   }
 
-  // Tiered Bayesian Calculation
-  const candidates = dogs.map(dog => {
-    let score = 1.0;
+  const dogs = await db.collection("dogs").find({ _id: { $in: candidateIds } }).toArray();
+  const scores: { dogId: ObjectId; score: number }[] = [];
+
+  for (const d of dogs) {
+    // Tier 1: BLE Proximity
+    const prox = s.bleTagId ? (s.bleTagId === d.bleTagId ? 0.9 : 0.1) : 0.5;
     
-    // Tier 1: BLE Match
-    if (sample.bleTagId && dog.bleTagId === sample.bleTagId) {
-      score *= 10;
-    }
+    // Tier 3: Behavioral Cadence
+    const last = await db.collection("samples").findOne(
+      { dogId: d._id, capturedAt: { $lt: s.capturedAt } }, 
+      { sort: { capturedAt: -1 } }
+    );
+    const hrs = last ? (new Date(s.capturedAt).getTime() - new Date(last.capturedAt).getTime()) / 36e5 : 24;
+    
+    // Tier 2: Spectral Fingerprint Likelihood
+    const lik = prox * fpLik(s.spectralMatrix || [], d.fingerprint) * cadencePrior(hrs, d.cadence);
+    scores.push({ dogId: d._id, score: lik });
+  }
 
-    // Tier 2: Spectral Fingerprint (Mahalanobis Distance Approximation)
-    if (dog.fingerprint?.centroid) {
-      const dist = calculateSpectralDistance(sample.spectralMatrix, dog.fingerprint.centroid, dog.fingerprint.variance);
-      score *= Math.exp(-0.5 * dist);
-    }
+  const total = scores.reduce((a, b) => a + b.score, 0) || 1;
+  const post = scores.map(x => ({ dogId: x.dogId, score: x.score / total })).sort((a, b) => b.score - a.score);
+  const top = post[0];
+  const method = s.bleTagId ? "ble_tag" : "fingerprint";
 
-    // Tier 3: Cadence Hazard Prior
-    if (dog.cadence && dog.lastScanAt) {
-      const hoursSince = (Date.now() - new Date(dog.lastScanAt).getTime()) / 3600000;
-      const cadenceScore = Math.exp(-0.5 * Math.pow((hoursSince - dog.cadence.meanIntervalHours) / dog.cadence.sdHours, 2));
-      score *= (cadenceScore + 0.1);
-    }
+  if (top.score >= AUTO) return finalize(db, s, top.dogId, method, top.score, post, "confirmed");
+  if (top.score >= SUGGEST) return finalize(db, s, top.dogId, method, top.score, post, "suggested");
+  
+  return db.collection("samples").updateOne({ _id: s._id }, {
+    $set: { dogId: null, attribution: { status: "unassigned", method, confidence: top.score, candidates: post } },
+  });
+}
 
-    return { dogId: dog._id, score };
+async function finalize(db: Db, s: any, dogId: ObjectId, method: string, conf: number, cands: any[], status = "confirmed") {
+  await db.collection("samples").updateOne({ _id: s._id }, {
+    $set: { dogId, attribution: { status, method, confidence: conf, candidates: cands } },
+  });
+  
+  await db.collection("attributionEvents").insertOne({
+    sampleId: s._id,
+    householdId: s.householdId,
+    assignedDogId: dogId,
+    method,
+    confidence: conf,
+    actor: "system",
+    timestamp: new Date(),
+  });
+}
+
+export async function confirmAttribution(db: Db, sampleId: ObjectId, dogId: ObjectId, uid: string) {
+  const s = await db.collection("samples").findOne({ _id: sampleId });
+  if (!s) return;
+
+  const previousDogId = s.dogId;
+
+  // 1. Update Sample Registry
+  await db.collection("samples").updateOne({ _id: sampleId }, {
+    $set: { 
+      dogId, 
+      "attribution.status": "confirmed", 
+      "attribution.confirmedBy": uid, 
+      "attribution.confirmedAt": new Date() 
+    },
   });
 
-  const totalScore = candidates.reduce((a, b) => a + b.score, 0) || 1;
-  const normalized = candidates.map(c => ({
-    dogId: c.dogId,
-    probability: c.score / totalScore
-  })).sort((a, b) => b.probability - a.probability);
-
-  const top = normalized[0];
-  const status = top.probability > 0.85 ? 'confirmed' : top.probability > 0.50 ? 'suggested' : 'unassigned';
-
-  await db.collection('samples').updateOne(
-    { _id: new ObjectId(sampleId) },
-    { $set: {
-      dogId: status === 'confirmed' ? top.dogId : null,
-      'attribution.status': status,
-      'attribution.method': 'multi_tier_consensus',
-      'attribution.confidence': top.probability,
-      'attribution.candidates': normalized.slice(0, 3)
-    }}
-  );
-}
-
-function calculateSpectralDistance(sample: number[], centroid: number[], variance: number[]) {
-  if (sample.length !== centroid.length) return 100;
-  return sample.reduce((sum, val, i) => sum + Math.pow(val - centroid[i], 2) / (variance[i] || 0.01), 0);
-}
-
-export async function confirmAttribution(sampleId: string, dogId: string, actor: string = 'user') {
-  const db = await getDb();
-  const sample = await db.collection('samples').findOne({ _id: new ObjectId(sampleId) });
-  const dog = await db.collection('dogs').findOne({ _id: new ObjectId(dogId) });
-
-  if (!sample || !dog) throw new Error("Registry record missing for confirmation.");
-
-  const alpha = 0.1; // Learning rate for EMA
-  const spectral = sample.spectralMatrix as number[];
-
-  // Update Biometric Fingerprint (EMA)
-  const newCentroid = dog.fingerprint?.centroid 
-    ? dog.fingerprint.centroid.map((v: number, i: number) => (1 - alpha) * v + alpha * spectral[i])
-    : spectral;
-
-  const newVariance = dog.fingerprint?.variance
-    ? dog.fingerprint.variance.map((v: number, i: number) => (1 - alpha) * v + alpha * Math.pow(spectral[i] - newCentroid[i], 2))
-    : Array(128).fill(0.01);
-
-  // Update Behavioral Cadence
-  let newMeanInterval = dog.cadence?.meanIntervalHours || 12;
-  if (dog.lastScanAt) {
-    const hours = (Date.now() - new Date(dog.lastScanAt).getTime()) / 3600000;
-    newMeanInterval = (1 - alpha) * newMeanInterval + alpha * hours;
-  }
-
-  // 1. Update Dog Registry
-  await db.collection('dogs').updateOne(
-    { _id: dog._id },
-    { 
-      $set: {
-        'fingerprint.centroid': newCentroid,
-        'fingerprint.variance': newVariance,
-        'fingerprint.nSamples': (dog.fingerprint?.nSamples || 0) + 1,
-        'fingerprint.updatedAt': new Date(),
-        'cadence.meanIntervalHours': newMeanInterval,
-        lastScanAt: new Date()
-      }
-    }
-  );
-
-  // 2. Update Sample Attribution
-  await db.collection('samples').updateOne(
-    { _id: sample._id },
-    { $set: { 
-      dogId: dog._id, 
-      'attribution.status': 'confirmed',
-      'attribution.confirmedBy': actor,
-      'attribution.confirmedAt': new Date()
-    }}
-  );
-
-  // 3. Record Attribution Event (Audit Log)
-  await db.collection('attributionEvents').insertOne({
-    sampleId: sample._id,
-    householdId: sample.householdId,
-    assignedDogId: dog._id,
-    previousDogId: sample.dogId,
-    method: 'user_confirmation',
+  // 2. Audit Event
+  await db.collection("attributionEvents").insertOne({
+    sampleId,
+    householdId: s.householdId,
+    assignedDogId: dogId,
+    previousDogId: previousDogId ?? null,
+    method: "user",
     confidence: 1.0,
-    actor,
-    timestamp: new Date()
+    actor: uid,
+    timestamp: new Date(),
+  });
+
+  // 3. Biometric Learning (EMA Update)
+  const last = await db.collection("samples").findOne(
+    { dogId, capturedAt: { $lt: s.capturedAt } }, 
+    { sort: { capturedAt: -1 } }
+  );
+  const hrs = last ? (new Date(s.capturedAt).getTime() - new Date(last.capturedAt).getTime()) / 36e5 : 12;
+  
+  await updateLearning(db, dogId, s.spectralMatrix, hrs);
+}
+
+async function updateLearning(db: Db, dogId: ObjectId, spec: number[], hrs: number) {
+  const alpha = 0.1;
+  const dog = await db.collection("dogs").findOne({ _id: dogId });
+  if (!dog) return;
+
+  let fp = dog.fingerprint || { 
+    centroid: spec, 
+    variance: spec.map(() => 0.01), 
+    nSamples: 0 
+  };
+  const n = fp.nSamples + 1;
+
+  // EMA update of Biometric Centroid & Variance
+  const newCentroid = fp.centroid.map((v: number, i: number) => (1 - alpha) * v + alpha * spec[i]);
+  const newVariance = fp.variance.map((v: number, i: number) => {
+    const diff = Math.pow(spec[i] - newCentroid[i], 2);
+    return (1 - alpha) * v + alpha * diff;
+  });
+
+  // EMA update of Behavioral Cadence
+  const c = dog.cadence || { meanIntervalHours: 12, sdHours: 4 };
+  const newMean = (1 - alpha) * (c.meanIntervalHours || 12) + alpha * hrs;
+
+  await db.collection("dogs").updateOne({ _id: dogId }, {
+    $set: {
+      "fingerprint.centroid": newCentroid,
+      "fingerprint.variance": newVariance,
+      "fingerprint.nSamples": n,
+      "fingerprint.updatedAt": new Date(),
+      "cadence.meanIntervalHours": newMean,
+      lastScanAt: new Date()
+    }
   });
 }

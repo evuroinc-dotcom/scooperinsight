@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { requireHousehold } from '@/lib/auth';
 import { confirmAttribution } from '@/lib/attribute';
+import { ObjectId } from 'mongodb';
 
 /**
- * EVURO INC — Identity Confirmation Endpoint
+ * EVURO INC — Identity Verification Bridge
  * Confirms dog identity and triggers EMA biometric learning.
  */
 export async function POST(
@@ -14,21 +15,21 @@ export async function POST(
     const { id } = await params;
     const { dogId, householdId } = await request.json();
 
-    // Enforce household security - throws Response on failure
-    await requireHousehold(request, householdId);
+    // Enforce household security
+    const { uid, db } = await requireHousehold(request, householdId);
 
     try {
-      await confirmAttribution(id, dogId, 'user');
+      await confirmAttribution(db, new ObjectId(id), new ObjectId(dogId), uid);
       return NextResponse.json({ ok: true });
     } catch (error) {
       console.error('Attribution confirmation failed:', error);
       return NextResponse.json({ error: 'CONFIRMATION_FAILED' }, { status: 500 });
     }
   } catch (error: any) {
-    // Catch the Response thrown by requireHousehold
+    // Return early if requireHousehold threw a Response
     if (error instanceof Response) return error;
 
-    console.error('Security verification failure:', error);
+    console.error('Registry verification failure:', error);
     return NextResponse.json({ error: 'UNAUTHORIZED_ACCESS' }, { status: 401 });
   }
 }
