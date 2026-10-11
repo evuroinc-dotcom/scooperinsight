@@ -76,7 +76,7 @@ export default function RevealPage() {
               {[
                 { s: '01', t: 'Eggs shed through feces', b: 'An infected dog sheds millions of eggs. No odor. No visible sign. Normal consistency possible.', f: 'Invisible to owner', c: 'border-rose-500 bg-rose-500/5' },
                 { s: '02', t: 'Eggs incubate in environment', b: 'Eggs survive weeks in soil. Roundworm eggs are transmissible to humans and other pets.', f: 'Environmental risk', c: 'border-amber-500 bg-amber-500/5' },
-                { s: '03', t: 'Dog re-ingests larvated eggs', b: 'During the next walk or grass contact, your dog ingests eggs silently, restarting the cycle.', f: 'No behavioral sign', c: 'border-amber-500 bg-amber-500/5' },
+                { s: '03', t: 'Dog re-ingests larvated eggs', b: 'During the next walk or grass contact, your dog ingests eggs already in the environment — restarting the cycle silently.', f: 'No behavioral sign', c: 'border-amber-500 bg-amber-500/5' },
                 { s: '04', t: 'NIR scan detects metabolite', b: "Worms colonize for 2-4 weeks. ScooperInsight's 18-band NIR scan detects aberrant patterns here.", f: 'Intercept window', c: 'border-[#007d72] bg-[#007d72]/5' },
               ].map((step, i) => (
                 <div key={i} className={cn("p-5 rounded-xl border-l-4", step.c)}>
@@ -158,7 +158,7 @@ export default function RevealPage() {
         </div>
 
         <div className="mt-20 bg-[#1a1a14] rounded-[32px] p-10 md:p-16 text-center space-y-6">
-           <BrandingBlock logoSize={18} textColor="text-[#f7f3ec]" />
+           <BrandingBlock logoSize={18} textColor="text-burgundy" />
            <h3 className="font-syne text-3xl font-extrabold text-[#f7f3ec]">
              Start your pet's wellness journey.
            </h3>
