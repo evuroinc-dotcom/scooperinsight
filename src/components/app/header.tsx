@@ -1,6 +1,6 @@
 'use client';
 
-import { LayoutGrid, Maximize2, Minimize2, Settings, Globe, ShieldCheck, Cpu } from 'lucide-react';
+import { LayoutGrid, Maximize2, Minimize2, Settings, Globe, ShieldCheck, Cpu, Eye } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -55,6 +55,12 @@ export default function Header() {
               </div>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/">Dashboard Control</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
+                <Link href="/reveal" className="flex items-center gap-3">
+                  <Eye size={16} className="text-[#00b4a0]" />
+                  What the Walk Reveals
+                </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/gallery">Media</Link>

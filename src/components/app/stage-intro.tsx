@@ -1,6 +1,6 @@
 'use client';
 
-import { BatteryFull, Cloud, TrendingUp, Bot, AlertCircle } from 'lucide-react';
+import { BatteryFull, Cloud, TrendingUp, Bot, AlertCircle, Eye, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
@@ -48,26 +48,10 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
     }
   };
 
-  const popularBreeds = [
-    'Labrador Retriever', 'French Bulldog', 'Golden Retriever', 'German Shepherd', 
-    'Poodle', 'Bulldog', 'Beagle', 'Rottweiler'
-  ];
-
   const allBreeds = [
     'Labrador Retriever', 'French Bulldog', 'German Shepherd', 'Golden Retriever', 'Bulldog',
     'Poodle', 'Beagle', 'Rottweiler', 'Dachshund', 'Corgi', 'Australian Shepherd', 'Boxer'
   ];
-
-  const getBreedHardwareImage = (breedName: string): ImagePlaceholder => {
-    const breed = breedName.toLowerCase();
-    if (breed.includes('french') || breed.includes('bulldog') || breed.includes('beagle')) {
-      return PlaceHolderImages.find(img => img.id === 'badu-55') || PlaceHolderImages[0];
-    }
-    if (breed.includes('shepherd') || breed.includes('rottweiler')) {
-      return PlaceHolderImages.find(img => img.id === 'rwal') || PlaceHolderImages[0];
-    }
-    return PlaceHolderImages[0];
-  };
 
   return (
     <div className={cn(
@@ -112,13 +96,26 @@ export default function StageIntro({ nextStage }: StageIntroProps) {
         providing veterinary-grade health insights right from your daily walk.
       </p>
 
-      <Button
-        onClick={nextStage}
-        size="lg"
-        className="bg-[#3E8C74] hover:bg-[#2E6B54] text-white h-14 px-8 text-lg font-bold rounded-2xl shadow-xl transition-all transform hover:-translate-y-1"
-      >
-        Initiate Protocol Pipeline
-      </Button>
+      <div className="flex flex-col sm:flex-row gap-4 justify-center w-full max-w-md mx-auto">
+        <Button
+          onClick={nextStage}
+          size="lg"
+          className="bg-[#3E8C74] hover:bg-[#2E6B54] text-white h-14 px-8 text-lg font-bold rounded-2xl shadow-xl transition-all transform hover:-translate-y-1 flex-1"
+        >
+          Initiate Protocol Pipeline
+        </Button>
+        <Button
+          asChild
+          variant="outline"
+          size="lg"
+          className="border-white/10 h-14 px-8 text-lg font-bold rounded-2xl hover:bg-white/5 transition-all flex-1"
+        >
+          <Link href="/reveal">
+            <Eye className="mr-2 h-5 w-5 text-[#00b4a0]" />
+            See What's Hidden
+          </Link>
+        </Button>
+      </div>
 
       <div className={cn(
         "grid gap-6 mt-16 mx-auto w-full",
