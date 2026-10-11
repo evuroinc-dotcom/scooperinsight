@@ -1,12 +1,11 @@
 import { MongoClient, Db } from "mongodb";
 
-const g = globalThis as unknown as { _mongo?: Promise<MongoClient> };
-
 /**
  * EVURO INC — MongoDB Registry Connector
- * Implements a cached singleton pattern for high-performance telemetry ingestion
- * on Firebase App Hosting.
+ * Implements a cached promise singleton for high-performance telemetry ingestion.
  */
+const g = globalThis as unknown as { _mongo?: Promise<MongoClient> };
+
 export async function getDb(): Promise<Db> {
   if (!g._mongo) {
     if (!process.env.MONGODB_URI) {

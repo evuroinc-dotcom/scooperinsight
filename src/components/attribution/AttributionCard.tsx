@@ -4,39 +4,51 @@ import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { PawPrint, Check, HelpCircle, UserCheck } from 'lucide-react';
-import { useFirebase } from '@/firebase/provider';
-import { confirmAttribution } from '@/app/actions/attribution-actions';
+import { PawPrint, HelpCircle, UserCheck, Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
 interface AttributionCardProps {
-  scan: any;
-  pets: any[];
+  sampleId: string;
+  householdId: string;
+  attribution: {
+    status: string;
+    confidence: number;
+    candidates: Array<{ dogId: string; probability: number }>;
+  };
+  pets: Array<{ id: string; name: string }>;
   onConfirmed: () => void;
 }
 
-export function AttributionCard({ scan, pets, onConfirmed }: AttributionCardProps) {
-  const { user } = useFirebase();
+export function AttributionCard({ sampleId, householdId, attribution, pets, onConfirmed }: AttributionCardProps) {
   const { toast } = useToast();
   const [loading, setLoading] = React.useState<string | null>(null);
 
   const handleConfirm = async (dogId: string) => {
-    if (!user) return;
     setLoading(dogId);
-    const res = await confirmAttribution(user.uid, scan.id, dogId, 'user');
-    if (res.success) {
-      toast({ title: "Identity Confirmed", description: "Biometric registry updated." });
-      onConfirmed();
-    } else {
-      toast({ variant: "destructive", title: "Update Failed", description: res.error });
+    try {
+      const res = await fetch(`/api/samples/${sampleId}/confirm`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ dogId, householdId })
+      });
+      
+      if (res.ok) {
+        toast({ title: "Identity Confirmed", description: "Biometric registry updated." });
+        onConfirmed();
+      } else {
+        toast({ variant: "destructive", title: "Update Failed" });
+      }
+    } catch (err) {
+      toast({ variant: "destructive", title: "Network Error" });
+    } finally {
+      setLoading(null);
     }
-    setLoading(null);
   };
 
-  const status = scan.attribution?.status || 'unassigned';
-  const suggestedId = scan.attribution?.candidates?.[0]?.dogId;
-  const confidence = scan.attribution?.confidence || 0;
+  const status = attribution?.status || 'unassigned';
+  const suggestedId = attribution?.candidates?.[0]?.dogId;
+  const confidence = attribution?.confidence || 0;
 
   return (
     <Card className="border-amber-200 bg-amber-50/30 overflow-hidden shadow-xl animate-in fade-in zoom-in-95">
@@ -54,7 +66,7 @@ export function AttributionCard({ scan, pets, onConfirmed }: AttributionCardProp
           <div className="flex-1">
              <p className="text-sm font-bold text-slate-900">Which dog does this scan belong to?</p>
              <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">
-               Scan Registry: {scan.id.slice(-8).toUpperCase()} · {(confidence * 100).toFixed(0)}% Confidence
+               Scan Registry: {sampleId.slice(-8).toUpperCase()} · {(confidence * 100).toFixed(0)}% Confidence
              </p>
           </div>
         </div>
@@ -62,6 +74,7 @@ export function AttributionCard({ scan, pets, onConfirmed }: AttributionCardProp
         <div className="grid grid-cols-2 gap-2">
            {pets.map(pet => {
              const isSuggested = pet.id === suggestedId;
+             const isLocalLoading = loading === pet.id;
              return (
                <Button
                  key={pet.id}
@@ -73,19 +86,19 @@ export function AttributionCard({ scan, pets, onConfirmed }: AttributionCardProp
                    isSuggested ? "bg-amber-600 hover:bg-amber-700" : "border-amber-200 hover:bg-amber-50"
                  )}
                >
-                 <span className="text-xs font-black uppercase tracking-tight leading-none">{pet.name}</span>
-                 {isSuggested && (
-                   <span className="text-[8px] font-bold uppercase tracking-widest opacity-80">Likely Match</span>
+                 {isLocalLoading ? (
+                   <Loader2 size={16} className="animate-spin" />
+                 ) : (
+                   <>
+                    <span className="text-xs font-black uppercase tracking-tight leading-none">{pet.name}</span>
+                    {isSuggested && (
+                      <span className="text-[8px] font-bold uppercase tracking-widest opacity-80">Likely Match</span>
+                    )}
+                   </>
                  )}
                </Button>
              );
            })}
-        </div>
-
-        <div className="pt-2">
-           <p className="text-[9px] text-amber-800/60 italic leading-relaxed text-center">
-             Verification updates the spectral fingerprint to improve future autonomous recognition.
-           </p>
         </div>
       </CardContent>
     </Card>
