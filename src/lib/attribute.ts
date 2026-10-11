@@ -3,26 +3,24 @@ import { Db, ObjectId } from "mongodb";
 const AUTO_THRESH = 0.85;
 const SUGGEST_THRESH = 0.50;
 const MIN_SAMPLES_FOR_SPECTRAL = 10;
+const COSINE_SIMILARITY_THRESH = 0.96;
 
 /**
- * EVURO INC — Bayesian Attribution Engine
- * Orchestrates dog identity recognition via registry priors and biometric fingerprints.
+ * EVURO INC — Resilient Attribution Engine
  */
 
 // diagonal-covariance Mahalanobis → Likelihood
 function calculateSpectralLikelihood(spec: number[], fp: any) {
   if (!fp || fp.nSamples < MIN_SAMPLES_FOR_SPECTRAL) return 1.0;
-  
   let d2 = 0;
   for (let i = 0; i < spec.length; i++) {
     const variance = fp.variance?.[i] || 0.01;
     d2 += Math.pow(spec[i] - fp.centroid[i], 2) / variance;
   }
-  // Normalized exponential likelihood
   return Math.exp(-0.5 * d2 / spec.length);
 }
 
-// Hazard prior from behavioral cadence
+// Behavioral Cadence Prior
 function calculateCadencePrior(hoursSince: number, cadence: any) {
   if (!cadence) return 1.0;
   const mean = cadence.meanIntervalHours || 12;
@@ -31,112 +29,160 @@ function calculateCadencePrior(hoursSince: number, cadence: any) {
   return Math.exp(-0.5 * z * z) + 0.05;
 }
 
-export async function attributeSample(db: Db, sampleId: string | ObjectId) {
-  const sId = typeof sampleId === 'string' ? new ObjectId(sampleId) : sampleId;
-  const s = await db.collection("samples").findOne({ _id: sId });
+export async function attributeSample(db: Db, sampleId: ObjectId) {
+  const s = await db.collection("samples").findOne({ _id: sampleId });
   if (!s) return;
 
   const device = await db.collection("devices").findOne({ deviceId: s.deviceId });
-  const householdId = s.householdId;
+  if (!device) return;
 
-  // 1. Establish Candidates from Registry
-  let candidates = device?.eligibleDogIds?.length 
-    ? await db.collection("dogs").find({ _id: { $in: device.eligibleDogIds.map((id: string) => new ObjectId(id)) }, isActive: true }).toArray()
-    : await db.collection("dogs").find({ householdId, isActive: true }).toArray();
+  const account = await db.collection("accounts").findOne({ _id: device.accountId });
+  
+  let candidates = [];
+  if (account?.type === 'walker') {
+    // Walker context: candidates from active roster
+    const roster = await db.collection("rosterLinks").find({ 
+      walkerAccountId: account._id, 
+      status: "active" 
+    }).toArray();
+    const dogIds = roster.map(r => r.dogId);
+    candidates = await db.collection("dogs").find({ _id: { $in: dogIds }, isActive: true }).toArray();
+  } else {
+    // Household context: candidates from device eligibility or household dogs
+    candidates = device.eligibleDogIds?.length 
+      ? await db.collection("dogs").find({ _id: { $in: device.eligibleDogIds.map((id: string) => new ObjectId(id)) }, isActive: true }).toArray()
+      : await db.collection("dogs").find({ householdId: device.householdId, isActive: true }).toArray();
+  }
 
-  // 2. Intersect with External Context (Park/Walk Context)
+  // Intersect with external context (e.g. from EVUROPark)
   if (s.externalContext?.dogIds?.length) {
     const extIds = s.externalContext.dogIds.map((id: string) => id.toString());
     candidates = candidates.filter(d => extIds.includes(d._id.toString()));
   }
 
-  // Tier 0: Deterministic Assignment
+  if (candidates.length === 0) return;
+
+  // Tier 0: Deterministic
   if (candidates.length === 1) {
-    return finalizeAttribution(db, sId, candidates[0]._id, "registry_single", 1.0, "confirmed");
+    return finalizeAttribution(db, sampleId, candidates[0], "registry_single", 1.0, "auto");
   }
 
-  // Tier 1-3: Probabilistic posterior
+  // Tier 1-3: Bayesian Posterior
   const scores = candidates.map(dog => {
-    // BLE Proximity (if tag present on sample)
-    const bleMatch = s.bleTagId && dog.tagDeviceId === s.bleTagId ? 5.0 : 1.0;
-    
-    // Spectral Fingerprint
+    const bleMatch = s.bleTagId && dog.tagDeviceId === s.bleTagId ? 10.0 : 1.0;
     const spectralLik = calculateSpectralLikelihood(s.spectralMatrix || [], dog.fingerprint);
-    
-    // Cadence
     const hoursSince = dog.lastScanAt ? (Date.now() - new Date(dog.lastScanAt).getTime()) / 3600000 : 24;
     const cadencePrior = calculateCadencePrior(hoursSince, dog.cadence);
-
-    return { 
-      dogId: dog._id, 
-      name: dog.name,
-      score: bleMatch * spectralLik * cadencePrior 
-    };
+    return { dog, score: bleMatch * spectralLik * cadencePrior };
   });
 
   const totalScore = scores.reduce((a, b) => a + b.score, 0) || 1;
   const results = scores.map(x => ({ 
-    dogId: x.dogId.toString(), 
+    dogId: x.dog._id, 
     probability: x.score / totalScore 
   })).sort((a, b) => b.probability - a.probability);
 
   const top = results[0];
-  let status: 'unassigned' | 'suggested' | 'confirmed' = 'unassigned';
-  if (top.probability >= AUTO_THRESH) status = 'confirmed';
+  let status: 'unassigned' | 'suggested' | 'auto' = 'unassigned';
+  if (top.probability >= AUTO_THRESH) status = 'auto';
   else if (top.probability >= SUGGEST_THRESH) status = 'suggested';
 
-  await db.collection("samples").updateOne({ _id: sId }, {
+  const assignedDog = candidates.find(d => d._id.equals(top.dogId));
+  
+  await db.collection("samples").updateOne({ _id: sampleId }, {
     $set: { 
-      dogId: status === 'confirmed' ? new ObjectId(top.dogId) : null,
+      dogId: status === 'auto' ? top.dogId : null,
+      householdId: status === 'auto' ? assignedDog.householdId : null,
       attribution: { 
         status, 
         method: "multi_tier_posterior", 
         confidence: top.probability, 
-        candidates: results 
+        candidates: results.map(r => ({ ...r, dogId: r.dogId.toString() }))
       } 
     },
   });
 
+  if (status === 'auto') {
+    await logAttributionEvent(db, sampleId, assignedDog.householdId, top.dogId, "system_auto", top.probability);
+  }
+}
+
+async function finalizeAttribution(db: Db, sampleId: ObjectId, dog: any, method: string, confidence: number, status: string) {
+  await db.collection("samples").updateOne({ _id: sampleId }, {
+    $set: { 
+      dogId: dog._id, 
+      householdId: dog.householdId,
+      attribution: { status, method, confidence, candidates: [{ dogId: dog._id.toString(), probability: 1.0 }] } 
+    },
+  });
+  await logAttributionEvent(db, sampleId, dog.householdId, dog._id, method, confidence);
+}
+
+async function logAttributionEvent(db: Db, sampleId: ObjectId, householdId: ObjectId, dogId: ObjectId, method: string, confidence: number, actor: string = "system") {
   await db.collection("attributionEvents").insertOne({
-    sampleId: sId,
-    householdId,
-    assignedDogId: status === 'confirmed' ? new ObjectId(top.dogId) : null,
-    method: "system_inference",
-    confidence: top.probability,
-    actor: "system",
-    timestamp: new Date()
+    sampleId, householdId, assignedDogId: dogId,
+    method, confidence, actor, timestamp: new Date()
   });
 }
 
-async function finalizeAttribution(db: Db, sampleId: ObjectId, dogId: ObjectId, method: string, confidence: number, status: string) {
-  await db.collection("samples").updateOne({ _id: sampleId }, {
-    $set: { 
-      dogId, 
-      attribution: { status, method, confidence, candidates: [{ dogId: dogId.toString(), probability: 1.0 }] } 
-    },
-  });
-  
-  await db.collection("attributionEvents").insertOne({
-    sampleId,
-    assignedDogId: dogId,
-    method,
-    confidence,
-    actor: "system",
-    timestamp: new Date()
-  });
+export function cosineSimilarity(a: number[], b: number[]) {
+  if (a.length !== b.length) return 0;
+  let dot = 0, mA = 0, mB = 0;
+  for (let i = 0; i < a.length; i++) {
+    dot += a[i] * b[i];
+    mA += a[i] * a[i];
+    mB += b[i] * b[i];
+  }
+  return dot / (Math.sqrt(mA) * Math.sqrt(mB));
+}
+
+export async function clusterUnassignedSamples(db: Db, accountId: string) {
+  const accId = new ObjectId(accountId);
+  const samples = await db.collection("samples").find({
+    accountId: accId,
+    dogId: null,
+    "attribution.status": { $in: ["unassigned", "suggested"] },
+    capturedAt: { $gt: new Date(Date.now() - 48 * 3600000) } // Last 48 hours
+  }).sort({ capturedAt: 1 }).toArray();
+
+  const clusters: any[] = [];
+  const visited = new Set();
+
+  for (let i = 0; i < samples.length; i++) {
+    if (visited.has(samples[i]._id.toString())) continue;
+    const cluster = [samples[i]];
+    visited.add(samples[i]._id.toString());
+
+    for (let j = i + 1; j < samples.length; j++) {
+      if (visited.has(samples[j]._id.toString())) continue;
+      
+      const timeDiffHours = Math.abs(samples[i].capturedAt.getTime() - samples[j].capturedAt.getTime()) / 3600000;
+      if (timeDiffHours > 4) continue;
+
+      const sim = cosineSimilarity(samples[i].spectralMatrix, samples[j].spectralMatrix);
+      if (sim >= COSINE_SIMILARITY_THRESH) {
+        cluster.push(samples[j]);
+        visited.add(samples[j]._id.toString());
+      }
+    }
+    clusters.push({ id: `cluster_${samples[i]._id}`, samples: cluster });
+  }
+  return clusters;
 }
 
 export async function confirmAttribution(db: Db, sampleId: ObjectId, dogId: ObjectId, uid: string) {
   const s = await db.collection("samples").findOne({ _id: sampleId });
-  if (!s) return;
+  const dog = await db.collection("dogs").findOne({ _id: dogId });
+  if (!s || !dog) return;
 
   const prevDogId = s.dogId;
-  const alpha = 0.1; // Learning rate
+  const alpha = 0.1;
 
-  // 1. Update Registry
+  // 1. Update Sample
   await db.collection("samples").updateOne({ _id: sampleId }, {
     $set: { 
       dogId, 
+      householdId: dog.householdId,
       "attribution.status": "confirmed", 
       "attribution.confirmedBy": uid, 
       "attribution.confirmedAt": new Date() 
@@ -144,37 +190,16 @@ export async function confirmAttribution(db: Db, sampleId: ObjectId, dogId: Obje
   });
 
   // 2. Audit
-  await db.collection("attributionEvents").insertOne({
-    sampleId,
-    householdId: s.householdId,
-    assignedDogId: dogId,
-    previousDogId: prevDogId,
-    method: "user_confirmation",
-    confidence: 1.0,
-    actor: uid,
-    timestamp: new Date()
-  });
+  await logAttributionEvent(db, sampleId, dog.householdId, dogId, "user_confirmation", 1.0, uid);
 
-  // 3. EMA Training
-  const dog = await db.collection("dogs").findOne({ _id: dogId });
-  if (!dog) return;
-
+  // 3. EMA Profile Update
   const spec = s.spectralMatrix || [];
-  let fp = dog.fingerprint || { 
-    centroid: spec, 
-    variance: spec.map(() => 0.01), 
-    nSamples: 0 
-  };
-
+  let fp = dog.fingerprint || { centroid: spec, variance: spec.map(() => 0.01), nSamples: 0 };
   const newCentroid = fp.centroid.map((v: number, i: number) => (1 - alpha) * v + alpha * spec[i]);
-  const newVariance = fp.variance.map((v: number, i: number) => {
-    const diff = Math.pow(spec[i] - newCentroid[i], 2);
-    return (1 - alpha) * v + alpha * Math.max(0.0001, diff);
-  });
+  const newVariance = fp.variance.map((v: number, i: number) => (1 - alpha) * v + alpha * Math.max(0.0001, Math.pow(spec[i] - newCentroid[i], 2)));
 
   const hoursSince = dog.lastScanAt ? (Date.now() - new Date(dog.lastScanAt).getTime()) / 3600000 : 12;
-  const c = dog.cadence || { meanIntervalHours: 12, sdHours: 4 };
-  const newMean = (1 - alpha) * (c.meanIntervalHours || 12) + alpha * hoursSince;
+  const newMean = (1 - alpha) * (dog.cadence?.meanIntervalHours || 12) + alpha * hoursSince;
 
   await db.collection("dogs").updateOne({ _id: dogId }, {
     $set: {

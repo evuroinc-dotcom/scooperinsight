@@ -2,41 +2,42 @@ import { getAdminApp } from '@/lib/firebase-admin';
 import { getAuth } from "firebase-admin/auth";
 import { getDb } from "./mongo";
 import jwt from 'jsonwebtoken';
+import { ObjectId } from "mongodb";
 
-/**
- * EVURO INC — Household Security Orchestrator
- * Verifies Firebase ID tokens and enforces household boundaries.
- */
-export async function requireHousehold(req: Request, householdId?: string) {
+export async function requireAccount(req: Request) {
   getAdminApp();
-  const authHeader = req.headers.get("authorization");
-  const token = authHeader?.startsWith("Bearer ") ? authHeader.substring(7) : null;
-
+  const token = req.headers.get("authorization")?.replace("Bearer ", "");
   if (!token) throw new Response("Unauthorized", { status: 401 });
 
   try {
     const { uid } = await getAuth().verifyIdToken(token);
     const db = await getDb();
+    const account = await db.collection("accounts").findOne({ ownerIds: uid });
+    if (!account) throw new Response("No account found", { status: 404 });
     
-    if (householdId) {
-      const hh = await db.collection("households").findOne({
-        _id: householdId as any, // Standardizing on string IDs for prototype
-        ownerIds: uid,
-      });
-      if (!hh) throw new Response("Forbidden", { status: 403 });
-      return { uid, db, hh };
-    }
-
-    return { uid, db };
+    return { uid, db, account, accountId: account._id };
   } catch (error) {
     throw new Response("Unauthorized", { status: 401 });
   }
 }
 
-/**
- * Hardware Security: Device Auth
- * Verifies signed tokens from ScooperLeash hardware units.
- */
+export async function requireHousehold(req: Request, householdId?: string) {
+  const { uid, db, account } = await requireAccount(req);
+  
+  if (account.type !== 'household') throw new Response("Forbidden", { status: 403 });
+  
+  if (householdId) {
+    const hh = await db.collection("households").findOne({
+      _id: new ObjectId(householdId),
+      ownerIds: uid,
+    });
+    if (!hh) throw new Response("Forbidden", { status: 403 });
+    return { uid, db, hh, accountId: account._id };
+  }
+
+  return { uid, db, accountId: account._id };
+}
+
 export async function verifyDeviceToken(token: string) {
   try {
     const secret = process.env.DEVICE_SECRET || "SCOOPER_SECRET_PROT_V4";
@@ -46,7 +47,7 @@ export async function verifyDeviceToken(token: string) {
     const device = await db.collection('devices').findOne({ deviceId: decoded.deviceId });
     if (!device) return null;
     
-    return { deviceId: decoded.deviceId, householdId: device.householdId };
+    return { deviceId: decoded.deviceId, accountId: device.accountId };
   } catch (err) {
     return null;
   }

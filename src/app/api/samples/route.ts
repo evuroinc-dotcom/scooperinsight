@@ -4,8 +4,7 @@ import { verifyDeviceToken } from '@/lib/auth';
 import { attributeSample } from '@/lib/attribute';
 
 /**
- * EVURO INC — Hardware Ingestion Gateway
- * Optimized for idempotent spectral packet handling via device auth.
+ * EVURO INC — Hardware Ingestion Gateway (Walker Resilient)
  */
 export async function POST(request: Request) {
   const token = request.headers.get('X-Device-Token');
@@ -24,10 +23,10 @@ export async function POST(request: Request) {
 
     const db = await getDb();
     
-    // Idempotent insert based on (deviceId, seq)
+    // Idempotent Ingestion Protocol
     try {
       const sample = {
-        householdId: deviceAuth.householdId,
+        accountId: deviceAuth.accountId,
         deviceId: deviceAuth.deviceId,
         seq,
         spectralMatrix,
@@ -37,8 +36,9 @@ export async function POST(request: Request) {
         capturedAt: new Date(),
         processed: false,
         dogId: null,
+        householdId: null,
         attribution: { 
-          status: 'unassigned', 
+          status: 'pending', 
           confidence: 0,
           method: 'none',
           candidates: []
@@ -48,8 +48,7 @@ export async function POST(request: Request) {
 
       const result = await db.collection('samples').insertOne(sample);
       
-      // Trigger Background Attribution
-      // In production this might be a task queue, here we run inline for the prototype
+      // Post-Ingestion Attribution
       await attributeSample(db, result.insertedId);
 
       return NextResponse.json({ ok: true, id: result.insertedId }, { status: 201 });
