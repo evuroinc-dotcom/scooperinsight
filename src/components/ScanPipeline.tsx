@@ -72,26 +72,29 @@ export function ScanPipeline({ petId, petName }: { petId: string | null; petName
 
       <div className={cn(
         "flex items-center gap-4 p-5 rounded-2xl border-2 transition-all",
-        phase === 'error' ? "border-rose-500/20 bg-rose-500/5" : "border-[#DCEDE5] bg-white"
+        phase === 'error' ? "border-rose-500/20 bg-rose-500/5" : "border-blue-100 bg-white"
       )}>
         <div className={cn(
           "w-3 h-3 rounded-full shrink-0",
-          ["connecting","scanning","uploading","processing","attributing"].includes(phase) ? "bg-[#3E8C74] animate-pulse" :
-          phase === 'done' ? "bg-emerald-500" : "bg-slate-300"
+          ["connecting","scanning","uploading","processing","attributing"].includes(phase) ? "bg-[#1a4fd6] animate-pulse shadow-[0_0_8px_rgba(26,79,214,0.5)]" :
+          phase === 'done' ? "bg-emerald-500" : "bg-blue-600"
         )} />
-        <span className="text-xs font-bold uppercase tracking-[0.15em] flex-1 text-[#2E6B54]">
+        <span className={cn(
+          "text-xs font-bold uppercase tracking-[0.15em] flex-1",
+          phase === 'idle' ? "text-[#006699]" : "text-[#1a4fd6]"
+        )}>
           {PHASE_LABELS[phase]}
         </span>
       </div>
 
       <div className="pt-4">
         {phase === "idle" && (
-          <Button onClick={() => scan()} className="w-full h-16 bg-[#3E8C74] hover:bg-[#2E6B54] text-white font-extrabold text-sm uppercase tracking-widest rounded-2xl shadow-xl">
+          <Button onClick={() => scan()} className="w-full h-16 bg-[#006699] hover:bg-[#005580] text-white font-extrabold text-sm uppercase tracking-widest rounded-2xl shadow-xl shadow-blue-900/10">
             <Zap className="mr-3 w-5 h-5 fill-white" /> Initiate NIR Protocol
           </Button>
         )}
         {["connecting","scanning","uploading","processing","attributing"].includes(phase) && (
-          <Button disabled className="w-full h-16 bg-white border border-[#DCEDE5] text-[#6C8079] rounded-2xl">
+          <Button disabled className="w-full h-16 bg-white border border-blue-100 text-[#6C8079] rounded-2xl">
             <Loader2 className="mr-3 w-5 h-5 animate-spin" /> {PHASE_LABELS[phase]}
           </Button>
         )}

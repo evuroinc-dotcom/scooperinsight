@@ -62,7 +62,7 @@ const DEFAULT_REFERENCE = {
 };
 
 const STATUS: any = {
-  optimal:  { label: "Optimal",  color: "#00E5A0", glow: "rgba(0,229,160,0.25)", bar: "#00E5A0", icon: "●" },
+  optimal:  { label: "Optimal",  color: "#56d8ff", glow: "rgba(86,216,255,0.25)", bar: "#1a4fd6", icon: "●" },
   low:      { label: "Low",      color: "#FFB830", glow: "rgba(255,184,48,0.25)", bar: "#FFB830", icon: "◐" },
   critical: { label: "Critical", color: "#FF4560", glow: "rgba(255,69,96,0.25)", bar: "#FF4560", icon: "○" },
 };
@@ -248,7 +248,7 @@ export default function ScooperHydration() {
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             {phase === "scanning" || phase === "connecting"
-              ? <PulseDot color="#00E5A0" />
+              ? <PulseDot color="#56d8ff" />
               : <span style={{ width: 8, height: 8, borderRadius: "50%", background: "#1e2540", display: "inline-block" }} />
             }
             <span style={{ fontSize: 9, color: "#3a4260", letterSpacing: "0.1em" }}>
@@ -296,9 +296,9 @@ export default function ScooperHydration() {
           {phase === "scanning" && (
             <div style={{
               position: "absolute", top: 40, left: "50%", transform: "translateX(-50%)",
-              width: 140, height: 2, background: "#00E5A0", opacity: 0.5, borderRadius: 1,
+              width: 140, height: 2, background: "#56d8ff", opacity: 0.5, borderRadius: 1,
               animation: "scan-line 0.8s ease-in-out infinite alternate",
-              boxShadow: "0 0 8px #00E5A0"
+              boxShadow: "0 0 8px #56d8ff"
             }} />
           )}
         </div>
@@ -334,12 +334,12 @@ export default function ScooperHydration() {
             borderRadius: 14, padding: "14px 0",
             background: phase === "scanning" || phase === "connecting"
               ? "#1a1f2e"
-              : "linear-gradient(135deg, #00E5A0 0%, #00b87a 100%)",
-            color: phase === "scanning" || phase === "connecting" ? "#3a4260" : "#0b0e1a",
+              : "linear-gradient(135deg, #006699 0%, #004d73 100%)",
+            color: phase === "scanning" || phase === "connecting" ? "#3a4260" : "#ffffff",
             fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 14,
             letterSpacing: "0.04em", textAlign: "center",
             transition: "all 0.2s ease",
-            boxShadow: phase === "result" ? "0 4px 24px rgba(0,229,160,0.18)" : "none"
+            boxShadow: phase === "result" ? "0 4px 24px rgba(0,102,153,0.18)" : "none"
           }}>
             {phase === "connecting" ? "SYNCING..." :
              phase === "scanning"   ? "RECEIVING..." :
