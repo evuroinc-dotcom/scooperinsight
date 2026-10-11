@@ -1,40 +1,30 @@
 import { getAdminApp } from '@/lib/firebase-admin';
-import { getAuth } from 'firebase-admin/auth';
-import { getDb } from '@/lib/mongo';
+import { getAuth } from "firebase-admin/auth";
+import { getDb } from "./mongo";
+import { ObjectId } from "mongodb";
 import jwt from 'jsonwebtoken';
 
 /**
  * EVURO INC — Household Security Orchestrator
  * Verifies Firebase ID tokens and enforces household ownership constraints.
  */
-export async function requireHousehold(request: Request, householdId: string) {
-  const authHeader = request.headers.get('Authorization');
-  if (!authHeader?.startsWith('Bearer ')) {
-    return { error: 'UNAUTHORIZED_ACCESS', status: 401 };
-  }
+export async function requireHousehold(req: Request, householdId: string) {
+  // Ensure Firebase Admin is initialized
+  getAdminApp();
 
-  const idToken = authHeader.split('Bearer ')[1];
-  
-  try {
-    const app = getAdminApp();
-    const decodedToken = await getAuth(app).verifyIdToken(idToken);
-    const uid = decodedToken.uid;
+  const token = req.headers.get("authorization")?.replace("Bearer ", "");
+  if (!token) throw new Response("Unauthorized", { status: 401 });
 
-    const db = await getDb();
-    const household = await db.collection('households').findOne({
-      _id: householdId as any,
-      ownerIds: uid
-    });
+  const { uid } = await getAuth().verifyIdToken(token);
+  const db = await getDb();
+  const hh = await db.collection("households").findOne({
+    _id: new ObjectId(householdId),
+    ownerIds: uid,
+  });
 
-    if (!household) {
-      return { error: 'HOUSEHOLD_ACCESS_DENIED', status: 403 };
-    }
+  if (!hh) throw new Response("Forbidden", { status: 403 });
 
-    return { uid, household, status: 200 };
-  } catch (error) {
-    console.error('Auth verification failed:', error);
-    return { error: 'INVALID_TOKEN', status: 401 };
-  }
+  return { uid, db, hh };
 }
 
 /**
@@ -43,6 +33,9 @@ export async function requireHousehold(request: Request, householdId: string) {
  */
 export async function verifyDeviceToken(token: string) {
   try {
+    // Ensure Firebase Admin is initialized
+    getAdminApp();
+
     // DEVICE_SECRET is a server-side only environment variable
     const decoded = jwt.verify(token, process.env.DEVICE_SECRET!) as { deviceId: string };
     const db = await getDb();
