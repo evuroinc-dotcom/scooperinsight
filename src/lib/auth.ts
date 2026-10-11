@@ -1,13 +1,12 @@
 import { getAdminApp } from '@/lib/firebase-admin';
 import { getAuth } from 'firebase-admin/auth';
 import { getDb } from '@/lib/mongo';
-import { NextResponse } from 'next/server';
+import jwt from 'jsonwebtoken';
 
 /**
  * EVURO INC — Household Security Orchestrator
  * Verifies Firebase ID tokens and enforces household ownership constraints.
  */
-
 export async function requireHousehold(request: Request, householdId: string) {
   const authHeader = request.headers.get('Authorization');
   if (!authHeader?.startsWith('Bearer ')) {
@@ -40,19 +39,20 @@ export async function requireHousehold(request: Request, householdId: string) {
 
 /**
  * Hardware Security: Device Auth
+ * Verifies signed tokens from ScooperLeash hardware units.
  */
-import jwt from 'jsonwebtoken';
-
 export async function verifyDeviceToken(token: string) {
   try {
+    // DEVICE_SECRET is a server-side only environment variable
     const decoded = jwt.verify(token, process.env.DEVICE_SECRET!) as { deviceId: string };
     const db = await getDb();
     const scooper = await db.collection('scoopers').findOne({ deviceId: decoded.deviceId });
     
-    if (!scooper) throw new Error('Device not registered');
+    if (!scooper) throw new Error('Device not registered in registry.');
     
     return { deviceId: decoded.deviceId, householdId: scooper.householdId };
   } catch (err) {
+    console.error('Hardware handshake failed:', err);
     return null;
   }
 }

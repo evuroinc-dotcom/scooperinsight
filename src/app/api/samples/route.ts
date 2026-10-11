@@ -5,7 +5,7 @@ import { attributeSample } from '@/lib/attribute';
 
 /**
  * EVURO INC — Sample Ingestion Protocol
- * Secure gateway for ScooperLeash hardware telemetry.
+ * Secure gateway for ScooperLeash hardware telemetry on scooperleash.com.
  */
 export async function POST(request: Request) {
   const token = request.headers.get('X-Device-Token');
@@ -21,23 +21,29 @@ export async function POST(request: Request) {
     const sample = {
       householdId: deviceAuth.householdId,
       deviceId: deviceAuth.deviceId,
-      spectralMatrix: body.spectralMatrix,
+      spectralMatrix: body.spectralMatrix, // 128-band NIR
       bleTagId: body.bleTagId,
       ambientTemp: body.ambientTemp,
       capturedAt: new Date(body.capturedAt),
       processed: false,
-      dogId: null,
-      attribution: { status: 'unassigned', confidence: 0 },
+      dogId: null, // Assigned via attribution engine
+      attribution: { 
+        status: 'unassigned', 
+        confidence: 0,
+        method: 'none',
+        candidates: []
+      },
       createdAt: new Date()
     };
 
     const result = await db.collection('samples').insertOne(sample);
     
-    // Fire-and-forget attribution logic
-    attributeSample(result.insertedId.toString());
+    // Execute Bayesian attribution
+    await attributeSample(result.insertedId.toString());
 
     return NextResponse.json({ ok: true, id: result.insertedId }, { status: 201 });
   } catch (error) {
+    console.error('Ingestion failure:', error);
     return NextResponse.json({ error: 'INGESTION_FAILED' }, { status: 500 });
   }
 }

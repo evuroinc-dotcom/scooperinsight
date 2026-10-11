@@ -13,7 +13,7 @@ export async function attributeSample(sampleId: string) {
 
   const dogs = await db.collection('dogs').find({ householdId: sample.householdId }).toArray();
 
-  // Tier 0: Single Dog Household
+  // Tier 0: Single Dog Household (Deterministic Assignment)
   if (dogs.length === 1) {
     await db.collection('samples').updateOne(
       { _id: new ObjectId(sampleId) },
@@ -27,6 +27,7 @@ export async function attributeSample(sampleId: string) {
     return;
   }
 
+  // Tiered Bayesian Calculation
   const candidates = dogs.map(dog => {
     let score = 1.0;
     
@@ -51,7 +52,7 @@ export async function attributeSample(sampleId: string) {
     return { dogId: dog._id, score };
   });
 
-  const totalScore = candidates.reduce((a, b) => a + b.score, 0);
+  const totalScore = candidates.reduce((a, b) => a + b.score, 0) || 1;
   const normalized = candidates.map(c => ({
     dogId: c.dogId,
     probability: c.score / totalScore
@@ -73,6 +74,7 @@ export async function attributeSample(sampleId: string) {
 }
 
 function calculateSpectralDistance(sample: number[], centroid: number[], variance: number[]) {
+  if (sample.length !== centroid.length) return 100;
   return sample.reduce((sum, val, i) => sum + Math.pow(val - centroid[i], 2) / (variance[i] || 0.01), 0);
 }
 
@@ -81,12 +83,12 @@ export async function confirmAttribution(sampleId: string, dogId: string, actor:
   const sample = await db.collection('samples').findOne({ _id: new ObjectId(sampleId) });
   const dog = await db.collection('dogs').findOne({ _id: new ObjectId(dogId) });
 
-  if (!sample || !dog) return;
+  if (!sample || !dog) throw new Error("Registry record missing for confirmation.");
 
   const alpha = 0.1; // Learning rate for EMA
   const spectral = sample.spectralMatrix as number[];
 
-  // Update Fingerprint
+  // Update Biometric Fingerprint (EMA)
   const newCentroid = dog.fingerprint?.centroid 
     ? dog.fingerprint.centroid.map((v: number, i: number) => (1 - alpha) * v + alpha * spectral[i])
     : spectral;
@@ -95,13 +97,14 @@ export async function confirmAttribution(sampleId: string, dogId: string, actor:
     ? dog.fingerprint.variance.map((v: number, i: number) => (1 - alpha) * v + alpha * Math.pow(spectral[i] - newCentroid[i], 2))
     : Array(128).fill(0.01);
 
-  // Update Cadence
+  // Update Behavioral Cadence
   let newMeanInterval = dog.cadence?.meanIntervalHours || 12;
   if (dog.lastScanAt) {
     const hours = (Date.now() - new Date(dog.lastScanAt).getTime()) / 3600000;
     newMeanInterval = (1 - alpha) * newMeanInterval + alpha * hours;
   }
 
+  // 1. Update Dog Registry
   await db.collection('dogs').updateOne(
     { _id: dog._id },
     { 
@@ -116,6 +119,7 @@ export async function confirmAttribution(sampleId: string, dogId: string, actor:
     }
   );
 
+  // 2. Update Sample Attribution
   await db.collection('samples').updateOne(
     { _id: sample._id },
     { $set: { 
@@ -126,6 +130,7 @@ export async function confirmAttribution(sampleId: string, dogId: string, actor:
     }}
   );
 
+  // 3. Record Attribution Event (Audit Log)
   await db.collection('attributionEvents').insertOne({
     sampleId: sample._id,
     householdId: sample.householdId,
