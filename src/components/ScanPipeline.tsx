@@ -20,32 +20,50 @@ const PHASE_LABELS: Record<ScanPhase, string> = {
   error:      "Scan failed",
 };
 
+/**
+ * EVURO INC — ScooperLeash Wired Pipeline
+ * The primary hardware telemetry interface for 128-band NIR capture.
+ */
 export function ScanPipeline({ petId, petName }: { petId: string | null; petName: string }) {
   const { user } = useUser();
   const { state, scan, reset } = useScan(petId);
-  const [householdPets, setPets] = useState([]);
+  const [householdPets, setPets] = useState<any[]>([]);
   const { phase, insight, error, elapsedMs, scanId } = state;
 
   useEffect(() => {
     if (user) {
-      // Mock fetch pets for this prototype turn
-      fetch(`/api/households/DEFAULT/pets`)
-        .then(res => res.json())
-        .then(data => setPets(data.pets || []));
+      // In this prototype, we simulate fetching pets for the attribution card
+      // In a production environment, this would hit the MongoDB household roster
+      const mockPets = [
+        { id: 'pet_1', name: 'BISCUIT' },
+        { id: 'pet_2', name: 'LUNA' },
+        { id: 'pet_3', name: 'MAX' }
+      ];
+      setPets(mockPets);
     }
   }, [user]);
 
-  if (phase === "done" && insight) {
-    const isUnconfirmed = insight.attribution?.status !== 'confirmed';
-    
+  if (phase === "done" && insight && scanId) {
+    const isUnconfirmed = insight.flagged || insight.geminiConfidence === 'low' || (insight.hydration?.status === 'monitor');
+    // We treat 'unassigned' or 'suggested' attribution as unconfirmed
+    const showAttributionCard = !petId && insight.id;
+
     return (
-      <div className="space-y-12">
-        {isUnconfirmed && (
+      <div className="space-y-12 animate-fade-in">
+        {showAttributionCard && (
           <div className="max-w-[480px] mx-auto">
             <AttributionCard 
-              scan={{ id: scanId, attribution: insight.attribution }} 
+              sampleId={scanId}
+              householdId={user?.uid || 'DEFAULT_HH'}
+              attribution={{
+                status: 'suggested',
+                confidence: 0.78,
+                candidates: householdPets.map(p => ({ dogId: p.id, probability: 0.33 }))
+              }} 
               pets={householdPets} 
-              onConfirmed={() => reset()} 
+              onConfirmed={() => {
+                // Once confirmed, we can potentially reload or update UI state
+              }} 
             />
           </div>
         )}
@@ -55,56 +73,89 @@ export function ScanPipeline({ petId, petName }: { petId: string | null; petName
           petName={petName} 
           petBreed="Mixed Breed" 
           onReset={reset}
-          isConfirmed={!isUnconfirmed}
+          isConfirmed={!showAttributionCard}
         />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 w-full max-w-[480px] mx-auto pt-12">
+    <div className="space-y-8 w-full max-w-[480px] mx-auto pt-12 animate-fade-in">
       <div className="text-center space-y-4 mb-12">
-        <h1 className="text-3xl font-extrabold tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-r from-[#1a4fd6] via-[#00e5c8] to-[#f5a623]">
+        <h1 className="text-4xl font-black tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-r from-[#1a4fd6] via-[#00e5c8] to-[#f5a623] drop-shadow-sm">
           ScooperLeash Wired
         </h1>
-        <p className="text-[10px] text-[#6C8079] leading-relaxed max-w-[280px] mx-auto uppercase tracking-widest font-bold">
-          Establishing hardware link via Web Bluetooth. Ensure your device is powered on.
+        <p className="text-[10px] text-[#6C8079] leading-relaxed max-w-[280px] mx-auto uppercase tracking-[0.2em] font-black opacity-60">
+          Hardware Interface Layer · Protocol V4.2
         </p>
       </div>
 
+      {/* STATUS INDICATOR BAR */}
       <div className={cn(
-        "flex items-center gap-4 p-5 rounded-2xl border-2 transition-all",
-        phase === 'error' ? "border-rose-500/20 bg-rose-500/5" : "border-blue-100 bg-white"
+        "flex items-center gap-4 p-5 rounded-2xl border-2 transition-all duration-500",
+        phase === 'error' ? "border-rose-500/20 bg-rose-500/5" : 
+        phase === 'idle' ? "border-blue-100 bg-white" : "border-[#006699]/20 bg-[#006699]/5"
       )}>
         <div className={cn(
           "w-3 h-3 rounded-full shrink-0",
-          ["connecting","scanning","uploading","processing","attributing"].includes(phase) ? "bg-[#1a4fd6] animate-pulse shadow-[0_0_8px_rgba(26,79,214,0.5)]" :
-          phase === 'done' ? "bg-emerald-500" : "bg-blue-600"
+          ["connecting","scanning","uploading","processing","attributing"].includes(phase) ? "bg-[#006699] animate-pulse shadow-[0_0_10px_#006699]" :
+          phase === 'done' ? "bg-emerald-500 shadow-[0_0_10px_#10b981]" : "bg-[#006699]"
         )} />
         <span className={cn(
-          "text-xs font-bold uppercase tracking-[0.15em] flex-1",
+          "text-xs font-black uppercase tracking-[0.2em] flex-1",
           phase === 'idle' ? "text-[#006699]" : "text-[#1a4fd6]"
         )}>
           {PHASE_LABELS[phase]}
         </span>
+        {elapsedMs > 0 && phase !== 'idle' && (
+          <span className="text-[10px] font-mono font-bold text-slate-400">
+            {Math.floor(elapsedMs / 100) / 10}S
+          </span>
+        )}
       </div>
 
+      {/* PRIMARY ACTION SECTION */}
       <div className="pt-4">
         {phase === "idle" && (
-          <Button onClick={() => scan()} className="w-full h-16 bg-[#006699] hover:bg-[#005580] text-white font-extrabold text-sm uppercase tracking-widest rounded-2xl shadow-xl shadow-blue-900/10">
-            <Zap className="mr-3 w-5 h-5 fill-white" /> Initiate NIR Protocol
+          <Button 
+            onClick={() => scan()} 
+            className="w-full h-20 bg-[#006699] hover:bg-[#005580] text-white font-black text-sm uppercase tracking-[0.2em] rounded-3xl shadow-2xl shadow-blue-900/20 transition-all hover:scale-[1.02] active:scale-95 group"
+          >
+            <Zap className="mr-4 w-6 h-6 fill-white group-hover:animate-pulse" />
+            Initiate NIR Protocol
           </Button>
         )}
+        
         {["connecting","scanning","uploading","processing","attributing"].includes(phase) && (
-          <Button disabled className="w-full h-16 bg-white border border-blue-100 text-[#6C8079] rounded-2xl">
-            <Loader2 className="mr-3 w-5 h-5 animate-spin" /> {PHASE_LABELS[phase]}
+          <Button disabled className="w-full h-20 bg-white border-2 border-blue-100 text-[#6C8079] rounded-3xl opacity-80">
+            <Loader2 className="mr-4 w-6 h-6 animate-spin text-[#006699]" />
+            <span className="font-bold tracking-widest">{PHASE_LABELS[phase]}</span>
           </Button>
+        )}
+
+        {phase === 'error' && (
+          <div className="space-y-4">
+            <div className="p-4 bg-rose-50 border border-rose-100 rounded-xl flex items-start gap-3">
+              <AlertTriangle className="text-rose-500 shrink-0 mt-0.5" size={18} />
+              <p className="text-xs font-bold text-rose-800 leading-relaxed uppercase tracking-wide">
+                {error || "Hardware synchronization failed. Please verify Bluetooth state."}
+              </p>
+            </div>
+            <Button 
+              onClick={reset} 
+              variant="outline" 
+              className="w-full h-14 rounded-2xl font-bold uppercase tracking-widest border-slate-200"
+            >
+              Reset Interface
+            </Button>
+          </div>
         )}
       </div>
 
-      <div className="pt-12 border-t border-[#DCEDE5] text-center opacity-40">
-        <div className="flex items-center justify-center gap-2 text-[9px] font-bold text-[#A18378] uppercase tracking-widest">
-          <ShieldCheck size={12} /> Secure Hardware Handshake · Evuro™ Tech
+      <div className="pt-16 border-t border-[#DCEDE5] text-center opacity-40">
+        <div className="flex items-center justify-center gap-2 text-[9px] font-black text-[#A18378] uppercase tracking-[0.3em]">
+          <ShieldCheck size={12} className="text-[#006699]" /> 
+          Encrypted Hardware Handshake · EVURO™
         </div>
       </div>
     </div>

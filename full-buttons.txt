@@ -1,0 +1,53 @@
+src/components/attribution/AttributionCard.tsx:82:                 onClick={() => handleConfirm(pet.id)}
+src/components/report/DocumentPreview.tsx:78:            <Button variant="ghost" size="icon" onClick={onClose} className="rounded-full hover:bg-slate-100 h-10 w-10">
+src/components/report/DocumentPreview.tsx:87:            <Button variant="outline" size="sm" onClick={() => onFinalize()} className="rounded-full border-slate-200 bg-white hover:bg-slate-50 h-10 px-6 font-bold text-[11px] uppercase tracking-widest transition-all">
+src/components/report/DocumentPreview.tsx:90:            <Button variant="default" size="sm" onClick={() => onFinalize()} className="rounded-full bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-600/20 h-10 px-6 font-bold text-[11px] uppercase tracking-widest transition-all">
+src/components/report/ReportStyleSelector.tsx:126:                onClick={() => setSelected(option.id)}
+src/components/report/ReportStyleSelector.tsx:170:          <Button onClick={() => onSelect(selected)} className="w-full max-w-xs bg-amber-600 hover:bg-amber-700 text-white font-bold h-12 rounded-2xl shadow-lg shadow-amber-600/20">
+src/components/app/BreedSearchAutocomplete.tsx:110:                            onClick={() => handleSelect(breed)}
+src/components/app/NamePetModal.tsx:79:              <Button variant="outline" onClick={onClose} type="button">Cancel</Button>
+src/components/app/NamePetModal.tsx:112:              <Button variant="outline" onClick={() => setStep('name')} type="button">Back</Button>
+src/components/app/AppFlow.tsx:130:                        <CarouselItem key={idx} className="flex flex-col items-center cursor-pointer" onClick={() => setSelectedImageIndex(idx)}>
+src/components/app/AppFlow.tsx:163:                    onClick={(e) => {
+src/components/app/AppFlow.tsx:265:              <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
+src/components/app/AppFlow.tsx:280:                        <div className="relative w-full h-full max-h-[70vh] aspect-[1.58/1] cursor-pointer" onClick={() => modalApi?.scrollNext()}>
+src/components/app/AppFlow.tsx:305:                    onClick={() => modalApi?.scrollTo(idx)}
+src/components/app/AppFlow.tsx:318:                onClick={() => setSelectedImageIndex(null)}
+src/components/app/BreedCard.tsx:51:      <Card onClick={() => !isLoading && setIsModalOpen(true)} className="cursor-pointer hover:shadow-lg hover:border-primary transition-all group overflow-hidden bg-white/5 border-white/10">
+src/components/app/header.tsx:56:            onClick={() => setMode(mode === 'compact' ? 'full' : 'compact')}
+src/components/app/stage-scoop.tsx:51:          onClick={nextStage}
+src/components/app/stage-intro.tsx:101:          onClick={nextStage}
+src/components/app/stage-intro.tsx:163:              <Button onClick={handleAskAi} disabled={!selectedBreed || isLoadingAi} className="w-full sm:w-auto h-12 px-8 font-bold">
+src/components/app/ScooperHydration.tsx:323:          onClick={triggerScan}
+src/components/app/UpgradeControls.tsx:94:                          <Button onClick={() => setIsStyleSelectorOpen(true)}>
+src/components/app/UpgradeControls.tsx:108:                                  <DropdownMenuItem onClick={() => handleShare('Email')} className="cursor-pointer">
+src/components/app/UpgradeControls.tsx:112:                                  <DropdownMenuItem onClick={() => handleShare('SMS')} className="cursor-pointer">
+src/components/app/UpgradeControls.tsx:116:                                  <DropdownMenuItem onClick={() => handleShare('Vet')} className="cursor-pointer">
+src/components/app/UpgradeControls.tsx:121:                                  <DropdownMenuItem onClick={() => handleShare('Printer')} className="cursor-pointer">
+src/components/app/UpgradeControls.tsx:126:                                  <DropdownMenuItem onClick={() => setSelectedStyle(null)} className="cursor-pointer text-xs text-muted-foreground italic">
+src/components/app/ClaimDeviceForm.tsx:190:      <Button variant="ghost" size="sm" onClick={onResetPet} className="text-xs text-primary hover:text-primary hover:bg-primary/5">
+src/components/app/ClaimDeviceForm.tsx:212:              <Card key={hw.name} className="flex flex-col group hover:border-primary transition-all cursor-pointer" onClick={() => handleSelectHardware(hw)}>
+src/components/app/ClaimDeviceForm.tsx:249:      <Button variant="ghost" className="mb-6 hover:bg-transparent p-0 flex items-center gap-2 text-muted-foreground hover:text-foreground" onClick={() => setStep('selection')}>
+src/components/app/ClaimDeviceForm.tsx:305:                         onClick={() => setIsCameraRequested(true)}
+src/components/app/ClaimDeviceForm.tsx:337:                        onClick={() => setIsUsingProductImage(true)}
+src/components/app/ClaimDeviceForm.tsx:361:                      onClick={() => {
+src/components/app/AuthForm.tsx:84:              onClick={() => setMode(mode === "login" ? "register" : "login")}
+src/components/WellnessDashboard.tsx:88:            onClick={onReset}
+src/components/ui/carousel.tsx:216:      onClick={scrollPrev}
+src/components/ui/carousel.tsx:245:      onClick={scrollNext}
+src/components/ui/sidebar.tsx:265:>(({ className, onClick, ...props }, ref) => {
+src/components/ui/sidebar.tsx:275:      onClick={(event) => {
+src/components/ui/sidebar.tsx:276:        onClick?.(event)
+src/components/ui/sidebar.tsx:300:      onClick={toggleSidebar}
+src/components/ScanPipeline.tsx:94:          <Button onClick={() => scan()} className="w-full h-16 bg-[#006699] hover:bg-[#005580] text-white font-extrabold text-sm uppercase tracking-widest rounded-2xl shadow-xl shadow-blue-900/10">
+src/app/walker/dashboard/page.tsx:131:                                onClick={() => handleAssignCluster(cluster.samples.map((s:any) => s._id), dog.id)}
+src/app/enhanced-report/page.tsx:274:                <button onClick={cycleHardware} className="w-10 h-10 rounded-full bg-white/90 flex items-center justify-center text-slate-900 shadow-xl"><Plus size={24} /></button>
+src/app/enhanced-report/page.tsx:315:        <Button onClick={() => setIsStyleSelectorOpen(true)} className="rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold px-8 h-12 shadow-xl">
+src/app/enhanced-report/page.tsx:319:        <Button onClick={() => setIsPreviewOpen(true)} className="rounded-full bg-amber-600 hover:bg-amber-700 text-white font-bold px-10 h-12 shadow-xl">
+src/app/protocol/ledger/page.tsx:36:            onClick={() => setActiveTab(tab)}
+src/app/checkout/page.tsx:252:              <Button variant="outline" onClick={() => { setRunning(false); setFinished(false); setPaypalError(null); setActive(0); }} className="w-full h-12 border-[#e8e0d0] rounded-xl font-bold">
+src/app/gallery/page.tsx:102:                onClick={() => setSelectedImageIndex(idx)}
+src/app/gallery/page.tsx:130:              <Button variant="ghost" size="icon" onClick={() => setSelectedImageIndex(null)} className="text-white/40 hover:text-white h-12 w-12 rounded-full hover:bg-white/10">
+src/app/gallery/page.tsx:145:                      <div className="relative w-full h-full max-h-[70vh] aspect-[1.58/1] cursor-pointer" onClick={() => modalApi?.scrollNext()}>
+src/app/gallery/page.tsx:170:                  onClick={() => modalApi?.scrollTo(idx)}
+src/app/gallery/page.tsx:183:              onClick={() => setSelectedImageIndex(null)}
