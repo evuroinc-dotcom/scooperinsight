@@ -4,159 +4,197 @@ import React, { useState, useEffect } from "react";
 import { useScan, type ScanPhase } from "@/hooks/useScan";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { ShieldCheck, Loader2, Zap, AlertTriangle } from "lucide-react";
+import { ShieldCheck, Loader2, Zap, AlertTriangle, Cpu, Network, Activity } from "lucide-react";
 import { WellnessDashboard } from "./WellnessDashboard";
 import { AttributionCard } from "./attribution/AttributionCard";
-import { useUser } from "@/firebase";
+import { useFirebase, useCollection, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
 
 const PHASE_LABELS: Record<ScanPhase, string> = {
   idle:       "Ready to scan",
   connecting: "Connecting to ScooperLeash...",
-  scanning:   "NIR scan in progress...",
-  uploading:  "Uploading scan data...",
-  attributing: "Matching dog identity...",
-  processing: "Analysing with ScooperInsight...",
-  done:       "Analysis complete",
-  error:      "Scan failed",
+  scanning:   "NIR ingestion active",
+  uploading:  "Syncing spectral packet",
+  attributing: "Calibrating identity",
+  processing: "AI synthesis in progress",
+  done:       "Registry synchronized",
+  error:      "Protocol interrupted"
 };
 
+interface ScanPipelineProps {
+  petId?: string;
+  petName?: string;
+  onInsightReady?: (insight: any) => void;
+}
+
 /**
- * EVURO INC — ScooperLeash Wired Pipeline
- * The primary hardware telemetry interface for 128-band NIR capture.
+ * ScooperInsight ® — ScooperLeash Wired Gateway
+ * Multicolor branding, sea-blue highlight protocol, and integrated attribution.
  */
-export function ScanPipeline({ petId, petName }: { petId: string | null; petName: string }) {
-  const { user } = useUser();
-  const { state, scan, reset } = useScan(petId);
-  const [householdPets, setPets] = useState<any[]>([]);
-  const { phase, insight, error, elapsedMs, scanId } = state;
+export function ScanPipeline({ petId, petName, onInsightReady }: ScanPipelineProps) {
+  const { user, firestore } = useFirebase();
+  const { state, scan, reset } = useScan(petId || null);
+  
+  // Fetch pets for attribution card if needed
+  const petsRef = useMemoFirebase(() => 
+    user ? collection(firestore, "users", user.uid, "pets") : null,
+    [user, firestore]
+  );
+  const { data: pets } = useCollection(petsRef);
 
   useEffect(() => {
-    if (user) {
-      // In this prototype, we simulate fetching pets for the attribution card
-      // In a production environment, this would hit the MongoDB household roster
-      const mockPets = [
-        { id: 'pet_1', name: 'BISCUIT' },
-        { id: 'pet_2', name: 'LUNA' },
-        { id: 'pet_3', name: 'MAX' }
-      ];
-      setPets(mockPets);
+    if (state.phase === 'done' && state.insight && onInsightReady) {
+      onInsightReady(state.insight);
     }
-  }, [user]);
+  }, [state.phase, state.insight, onInsightReady]);
 
-  if (phase === "done" && insight && scanId) {
-    const isUnconfirmed = insight.flagged || insight.geminiConfidence === 'low' || (insight.hydration?.status === 'monitor');
-    // We treat 'unassigned' or 'suggested' attribution as unconfirmed
-    const showAttributionCard = !petId && insight.id;
+  if (state.phase === "done" && state.insight) {
+    const isAttributed = state.insight.isConfirmed;
+    
+    // If not confirmed, we show the Attribution Card before the full dashboard
+    if (!isAttributed && !petId) {
+      return (
+        <div className="max-w-md mx-auto space-y-8 animate-in fade-in duration-700 pt-10">
+          <div className="text-center">
+             <h2 className="text-2xl font-black font-syne text-white uppercase tracking-tighter mb-2">Identify Sample</h2>
+             <p className="text-xs text-slate-500 uppercase tracking-widest font-bold">Biometric packet received. Select pet to finalize.</p>
+          </div>
+          <AttributionCard 
+            sampleId={state.scanId!} 
+            householdId={user?.uid!} 
+            attribution={state.insight as any} 
+            pets={pets || []} 
+            onConfirmed={() => reset()} // Reset forces a fresh listener check in a real app
+          />
+        </div>
+      );
+    }
 
     return (
-      <div className="space-y-12 animate-fade-in">
-        {showAttributionCard && (
-          <div className="max-w-[480px] mx-auto">
-            <AttributionCard 
-              sampleId={scanId}
-              householdId={user?.uid || 'DEFAULT_HH'}
-              attribution={{
-                status: 'suggested',
-                confidence: 0.78,
-                candidates: householdPets.map(p => ({ dogId: p.id, probability: 0.33 }))
-              }} 
-              pets={householdPets} 
-              onConfirmed={() => {
-                // Once confirmed, we can potentially reload or update UI state
-              }} 
-            />
-          </div>
-        )}
-        
-        <WellnessDashboard 
-          insight={insight} 
-          petName={petName} 
-          petBreed="Mixed Breed" 
-          onReset={reset}
-          isConfirmed={!showAttributionCard}
-        />
-      </div>
+      <WellnessDashboard 
+        insight={state.insight} 
+        petName={petName || "Buddy"} 
+        petBreed={state.insight.headline.split('·')[0] || "Unknown"} 
+        onReset={reset}
+        isConfirmed={isAttributed}
+      />
     );
   }
 
   return (
-    <div className="space-y-8 w-full max-w-[480px] mx-auto pt-12 animate-fade-in">
-      <div className="text-center space-y-4 mb-12">
-        <h1 className="text-4xl font-black tracking-tight uppercase bg-clip-text text-transparent bg-gradient-to-r from-[#1a4fd6] via-[#00e5c8] to-[#f5a623] drop-shadow-sm">
-          ScooperLeash Wired
-        </h1>
-        <p className="text-[10px] text-[#6C8079] leading-relaxed max-w-[280px] mx-auto uppercase tracking-[0.2em] font-black opacity-60">
-          Hardware Interface Layer · Protocol V4.2
-        </p>
-      </div>
-
-      {/* STATUS INDICATOR BAR */}
-      <div className={cn(
-        "flex items-center gap-4 p-5 rounded-2xl border-2 transition-all duration-500",
-        phase === 'error' ? "border-rose-500/20 bg-rose-500/5" : 
-        phase === 'idle' ? "border-blue-100 bg-white" : "border-[#006699]/20 bg-[#006699]/5"
-      )}>
-        <div className={cn(
-          "w-3 h-3 rounded-full shrink-0",
-          ["connecting","scanning","uploading","processing","attributing"].includes(phase) ? "bg-[#006699] animate-pulse shadow-[0_0_10px_#006699]" :
-          phase === 'done' ? "bg-emerald-500 shadow-[0_0_10px_#10b981]" : "bg-[#006699]"
-        )} />
-        <span className={cn(
-          "text-xs font-black uppercase tracking-[0.2em] flex-1",
-          phase === 'idle' ? "text-[#006699]" : "text-[#1a4fd6]"
-        )}>
-          {PHASE_LABELS[phase]}
-        </span>
-        {elapsedMs > 0 && phase !== 'idle' && (
-          <span className="text-[10px] font-mono font-bold text-slate-400">
-            {Math.floor(elapsedMs / 100) / 10}S
+    <div className="w-full max-w-xl mx-auto space-y-10 py-12 px-4">
+      {/* SCOOPERLEASH WIRED BRANDING */}
+      <div className="text-center space-y-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded-full mb-2">
+           <div className={cn("w-1.5 h-1.5 rounded-full animate-pulse shadow-[0_0_10px_#00e5c8]", state.phase === 'idle' ? 'bg-[#006699]' : 'bg-emerald-400')} />
+           <span className="text-[9px] font-mono font-bold text-white/40 uppercase tracking-widest">Protocol V4.2.1</span>
+        </div>
+        <h1 className="text-4xl md:text-5xl font-black font-syne tracking-tighter leading-none">
+          <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-[#00e5c8] to-amber-500">
+            ScooperLeash Wired
           </span>
-        )}
+        </h1>
+        <p className="text-[11px] uppercase tracking-[0.4em] text-slate-500 font-bold">Hardware Connectivity Layer</p>
       </div>
 
-      {/* PRIMARY ACTION SECTION */}
-      <div className="pt-4">
-        {phase === "idle" && (
-          <Button 
-            onClick={() => scan()} 
-            className="w-full h-20 bg-[#006699] hover:bg-[#005580] text-white font-black text-sm uppercase tracking-[0.2em] rounded-3xl shadow-2xl shadow-blue-900/20 transition-all hover:scale-[1.02] active:scale-95 group"
-          >
-            <Zap className="mr-4 w-6 h-6 fill-white group-hover:animate-pulse" />
-            Initiate NIR Protocol
-          </Button>
-        )}
-        
-        {["connecting","scanning","uploading","processing","attributing"].includes(phase) && (
-          <Button disabled className="w-full h-20 bg-white border-2 border-blue-100 text-[#6C8079] rounded-3xl opacity-80">
-            <Loader2 className="mr-4 w-6 h-6 animate-spin text-[#006699]" />
-            <span className="font-bold tracking-widest">{PHASE_LABELS[phase]}</span>
-          </Button>
-        )}
+      {/* NIR PIPELINE VISUALIZATION */}
+      <div className="relative aspect-square max-w-[320px] mx-auto group">
+         {/* STATUS RING */}
+         <div className={cn(
+           "absolute inset-0 rounded-[48px] border-4 transition-all duration-1000",
+           state.phase === 'idle' ? "border-[#006699]/20 shadow-[0_0_40px_rgba(0,102,153,0.1)]" : "border-emerald-500/20 shadow-[0_0_60px_rgba(16,185,129,0.2)]"
+         )} />
 
-        {phase === 'error' && (
-          <div className="space-y-4">
-            <div className="p-4 bg-rose-50 border border-rose-100 rounded-xl flex items-start gap-3">
-              <AlertTriangle className="text-rose-500 shrink-0 mt-0.5" size={18} />
-              <p className="text-xs font-bold text-rose-800 leading-relaxed uppercase tracking-wide">
-                {error || "Hardware synchronization failed. Please verify Bluetooth state."}
-              </p>
-            </div>
-            <Button 
-              onClick={reset} 
-              variant="outline" 
-              className="w-full h-14 rounded-2xl font-bold uppercase tracking-widest border-slate-200"
-            >
-              Reset Interface
-            </Button>
+         <div className="absolute inset-8 rounded-[36px] bg-slate-900 border border-white/5 shadow-2xl flex flex-col items-center justify-center p-8 overflow-hidden">
+            {state.phase === 'idle' ? (
+              <div className="flex flex-col items-center gap-6 animate-in fade-in zoom-in-95 duration-500">
+                 <div className="w-20 h-20 rounded-3xl bg-[#006699]/10 flex items-center justify-center text-[#006699] shadow-[0_0_20px_rgba(0,102,153,0.2)] group-hover:scale-110 transition-transform">
+                    <Zap size={40} />
+                 </div>
+                 <div className="text-center">
+                    <p className="text-white font-bold text-lg mb-1 tracking-tight">System Ready</p>
+                    <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">128-Band NIR Active</p>
+                 </div>
+              </div>
+            ) : (
+              <div className="flex flex-col items-center w-full gap-8">
+                 {/* SPECTRAL LOAD ANIMATION */}
+                 <div className="w-full flex items-end justify-center gap-1.5 h-20 px-4">
+                    {Array.from({ length: 18 }).map((_, i) => (
+                      <div 
+                        key={i} 
+                        className={cn(
+                          "w-1 bg-emerald-500/40 rounded-full transition-all duration-300",
+                          state.phase === 'scanning' ? "animate-bounce" : "opacity-20"
+                        )}
+                        style={{ 
+                          height: `${Math.random() * 80 + 20}%`,
+                          animationDelay: `${i * 0.05}s`
+                        }} 
+                      />
+                    ))}
+                 </div>
+                 <div className="text-center">
+                    <Loader2 className="animate-spin text-emerald-400 mx-auto mb-4" size={28} />
+                    <p className="text-white font-bold text-sm tracking-tight">{PHASE_LABELS[state.phase]}</p>
+                    <p className="text-[9px] font-mono text-slate-500 uppercase tracking-widest mt-2">
+                       {state.elapsedMs > 0 ? `${(state.elapsedMs / 1000).toFixed(1)}s` : '0.0s'} / LATENCY_EST
+                    </p>
+                 </div>
+              </div>
+            )}
+
+            {/* SCAN LINE OVERLAY */}
+            {state.phase === 'scanning' && (
+              <div className="absolute top-0 left-0 right-0 h-1 bg-emerald-500 shadow-[0_0_15px_#10b981] animate-scan z-20" />
+            )}
+         </div>
+
+         {/* CORNER TECH DECORATIONS */}
+         <div className="absolute -top-2 -left-2 p-2 bg-slate-900 border border-white/10 rounded-xl shadow-lg">
+            <Cpu size={14} className="text-[#006699]" />
+         </div>
+         <div className="absolute -bottom-2 -right-2 p-2 bg-slate-900 border border-white/10 rounded-xl shadow-lg">
+            <Network size={14} className="text-amber-500" />
+         </div>
+      </div>
+
+      {/* PRIMARY ACTION */}
+      <div className="flex flex-col gap-4">
+        <Button 
+          onClick={() => scan()} 
+          disabled={state.phase !== 'idle'}
+          className={cn(
+            "w-full h-16 rounded-[20px] font-black text-sm uppercase tracking-[0.3em] transition-all active:scale-95 shadow-xl",
+            state.phase === 'idle' 
+              ? "bg-[#006699] hover:bg-[#005580] text-white shadow-[#006699]/20" 
+              : "bg-slate-800 text-slate-500 cursor-not-allowed"
+          )}
+        >
+          {state.phase === 'idle' ? "Initiate NIR Scan" : "Calibrating..."}
+        </Button>
+
+        {state.error && (
+          <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-2xl flex items-center gap-3 text-red-500 animate-in shake-in">
+             <AlertTriangle size={18} className="shrink-0" />
+             <p className="text-xs font-bold leading-tight uppercase tracking-widest">{state.error}</p>
+             <Button variant="ghost" size="sm" onClick={reset} className="ml-auto text-[10px] font-black underline p-0 h-auto">Retry</Button>
           </div>
         )}
       </div>
 
-      <div className="pt-16 border-t border-[#DCEDE5] text-center opacity-40">
-        <div className="flex items-center justify-center gap-2 text-[9px] font-black text-[#A18378] uppercase tracking-[0.3em]">
-          <ShieldCheck size={12} className="text-[#006699]" /> 
-          Encrypted Hardware Handshake · EVURO™
-        </div>
+      {/* FOOTER METADATA */}
+      <div className="pt-8 border-t border-white/5 flex justify-between items-center opacity-30 grayscale hover:opacity-100 hover:grayscale-0 transition-all duration-500">
+         <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+               <Activity size={16} className="text-[#006699]" />
+            </div>
+            <div className="flex flex-col">
+               <span className="text-[8px] font-black uppercase text-white tracking-widest">Hardware Link</span>
+               <span className="text-[9px] font-mono text-slate-500 tracking-tighter">USB_C_SERIAL: 0x92FB</span>
+            </div>
+         </div>
+         <span className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#00e5c8]">AES-256 SECURE</span>
       </div>
     </div>
   );
