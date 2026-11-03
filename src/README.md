@@ -5,6 +5,14 @@ ScooperInsight ® is a veterinary-grade health intelligence platform hosted at *
 ## Official Repository
 The source code for this platform is maintained at: [https://github.com/evuroinc-dotcom/scooperinsight](https://github.com/evuroinc-dotcom/scooperinsight)
 
+## Git Setup Instructions
+To synchronize your local environment with the official repository, run the following commands in your terminal:
+
+```bash
+git remote add origin https://github.com/evuroinc-dotcom/scooperinsight
+git push -u origin scooper
+```
+
 ## Key Features
 
 - **Simulated NIR Scan Pipeline:** A high-fidelity animated demonstration of the 128-band NIR data flow from hardware to cloud.
