@@ -16,7 +16,10 @@ import {
   Database, 
   FlaskConical, 
   Play,
-  Heart
+  Github,
+  Search,
+  ExternalLink,
+  ClipboardList
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -34,6 +37,7 @@ import { cn } from '@/lib/utils';
 /**
  * ScooperInsight ® — Global Sticky Header
  * The primary navigation hub for all platform layers.
+ * Synchronized with ScooperLeash Wired and Biometric Attribution protocols.
  */
 export default function Header() {
   const { mode, setMode } = useLayout();
@@ -71,8 +75,8 @@ export default function Header() {
                  <BrandingBlock logoSize={12} />
               </div>
 
-              {/* WELLNESS HUB */}
-              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Wellness Hub</div>
+              {/* BIOMETRIC HUB */}
+              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Biometric Hub</div>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/" className="flex items-center gap-3">
                   <Activity size={16} className="text-[#1a4fd6]" />
@@ -88,30 +92,30 @@ export default function Header() {
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/reveal" className="flex items-center gap-3">
                   <Eye size={16} className="text-[#00b4a0]" />
-                  What the Walk Reveals
+                  Internal Revelations
                 </Link>
               </DropdownMenuItem>
 
               <DropdownMenuSeparator className="bg-white/5 mx-2 my-2" />
 
-              {/* THE SCIENCE */}
-              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">The Science</div>
+              {/* SCIENTIFIC FOUNDATION */}
+              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Scientific Foundation</div>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/science" className="flex items-center gap-3">
                   <FlaskConical size={16} className="text-cyan-400" />
-                  Scientific Foundation
+                  Photonics Research
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/gallery" className="flex items-center gap-3">
                   <Play size={16} className="text-amber-400" />
-                  Media Registry
+                  Visual Registry
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/concierge/storyboard" className="flex items-center gap-3">
                   <Layers size={16} className="text-purple-400" />
-                  Concierge Storyboard
+                  Concierge Logic
                 </Link>
               </DropdownMenuItem>
 
@@ -134,14 +138,14 @@ export default function Header() {
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/protocol/ledger" className="flex items-center gap-3">
                   <Database size={16} className="text-[#006699]" />
-                  Biometric Ledger
+                  Identity Ledger
                 </Link>
               </DropdownMenuItem>
 
               <DropdownMenuSeparator className="bg-white/5 mx-2 my-2" />
 
-              {/* OPERATIONS */}
-              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Operations</div>
+              {/* REGISTRY OPERATIONS */}
+              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Registry Operations</div>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/walker/dashboard" className="flex items-center gap-3">
                   <ShieldCheck size={16} className="text-emerald-400" />
@@ -150,15 +154,27 @@ export default function Header() {
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/plans" className="flex items-center gap-3">
-                  <Heart size={16} className="text-rose-400" />
-                  Activation Plans
+                  <ClipboardList size={16} className="text-rose-400" />
+                  Activation Layers
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
                 <Link href="/settings" className="flex items-center gap-3">
                   <Settings size={16} className="text-white/40" />
-                  System Settings
+                  System Profiling
                 </Link>
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator className="bg-white/5 mx-2 my-2" />
+
+              {/* DOCUMENTATION */}
+              <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">Documentation</div>
+              <DropdownMenuItem asChild className="cursor-pointer py-3 rounded-xl hover:bg-white/5">
+                <a href="https://github.com/evuroinc-dotcom/scooperinsight" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3">
+                  <Github size={16} className="text-white/60" />
+                  Official Repository
+                  <ExternalLink size={10} className="ml-auto opacity-40" />
+                </a>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
