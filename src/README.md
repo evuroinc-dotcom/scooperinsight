@@ -2,8 +2,8 @@
 
 ScooperInsight ® is a veterinary-grade health intelligence platform hosted at **scooperleash.com**. It utilizes Near-Infrared (NIR) technology to revolutionize pet health monitoring, analyzing a dog's waste to provide real-time metabolic and hydration insights.
 
-## Official Domain
-The platform is accessible at: [https://www.scooperleash.com](https://www.scooperleash.com)
+## Official Repository
+The source code for this platform is maintained at: [https://github.com/evuroinc-dotcom/scooperinsight](https://github.com/evuroinc-dotcom/scooperinsight)
 
 ## Key Features
 
@@ -17,7 +17,7 @@ The platform is accessible at: [https://www.scooperleash.com](https://www.scoope
 
 - **Domain:** scooperleash.com
 - **Framework:** Next.js (App Router)
-- **Data Layer:** Firebase Firestore (Real-time synchronization)
+- **Data Layer:** MongoDB Atlas (Real-time synchronization)
 - **AI Layer:** Genkit with Gemini 2.5 Flash
 - **Hardware Bridge:** Web Bluetooth (BLE) for NIR matrix capture
 - **Styling:** Tailwind CSS & ShadCN UI

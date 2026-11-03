@@ -1,7 +1,15 @@
 {
-  "name": "nextn",
-  "version": "0.1.0",
+  "name": "scooperinsight",
+  "version": "1.0.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/evuroinc-dotcom/scooperinsight.git"
+  },
+  "bugs": {
+    "url": "https://github.com/evuroinc-dotcom/scooperinsight/issues"
+  },
+  "homepage": "https://www.scooperleash.com",
   "scripts": {
     "dev": "next dev",
     "build": "NODE_ENV=production next build",
