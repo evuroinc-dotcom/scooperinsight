@@ -48,3 +48,4 @@ next-env.d.ts
 /backend.json
 /docs/backend.json
 /firestore.rules
+firebase-debug.log
