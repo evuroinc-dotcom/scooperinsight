@@ -33,6 +33,7 @@ import { useLayout } from '@/components/app/LayoutProvider';
 import Link from 'next/link';
 import { BrandingBlock } from '@/components/app/BrandingBlock';
 import { cn } from '@/lib/utils';
+import SwitchAccountButton from '@/components/SwitchAccountButton';
 
 /**
  * ScooperInsight ® — Global Sticky Header
@@ -54,6 +55,7 @@ export default function Header() {
         </Link>
         
         <div className="flex items-center space-x-3">
+          <SwitchAccountButton className="text-[11px] uppercase tracking-widest text-white/50 hover:text-white" />
           <Button 
             variant="ghost" 
             size="icon" 
