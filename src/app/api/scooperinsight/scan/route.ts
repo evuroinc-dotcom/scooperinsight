@@ -11,8 +11,8 @@
 
 import { NextResponse } from "next/server";
 import { scanIngestSchema } from "@/lib/schema";
-import { verifyDeviceToken, DeviceAuthError } from "@/lib/device-auth";
-import { resolveDogIdentity } from "@/lib/identity-resolution";
+import { verifyDeviceToken, DeviceAuthError } from "@/lib/ble/devices/device-auth";
+import { resolveDogIdentity } from "@/lib/id/identity-resolution";
 import {
   findActiveDeviceBySerial,
   findDeviceSecret,
