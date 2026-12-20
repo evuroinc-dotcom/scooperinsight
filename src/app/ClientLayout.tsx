@@ -1,5 +1,6 @@
 'use client';
 
+import WelcomeMessage from "@/components/WelcomeMessage";
 import React from 'react';
 import { Toaster } from "@/components/ui/toaster";
 import Header from '@/components/app/header';
@@ -24,7 +25,8 @@ export default function ClientLayout({
         <LayoutWidthWrapper>
           <Header />
           <main className="flex-grow flex flex-col w-full min-h-screen">
-            {children}
+            <WelcomeMessage />
+{children}
           </main>
           <Footer />
           <Toaster />
