@@ -1,4 +1,5 @@
 'use client';
+import { useUser } from '@/firebase/provider';
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
@@ -53,6 +54,11 @@ export function AppFlow() {
     const deviceData = localStorage.getItem('si_device');
     if (deviceData) setDevice(JSON.parse(deviceData));
   }, []);
+
+  const { user: fbUser } = useUser();
+  useEffect(() => {
+    if (fbUser && !fbUser.isAnonymous) setUser({ accountId: fbUser.uid });
+  }, [fbUser]);
 
   const handleAuth = (authedUser: any) => setUser(authedUser);
   const handlePetCreated = (createdPet: any) => {
